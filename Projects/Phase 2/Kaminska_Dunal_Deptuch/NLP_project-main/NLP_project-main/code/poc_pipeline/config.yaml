@@ -1,0 +1,87 @@
+# PoC pipeline configuration. Everything that influences a model output lives here
+# or in prompts/ (hashed into every run manifest).
+
+seed: 0                     # python / numpy / torch / vLLM seed
+bootstrap: {resamples: 10000, seed: 0, ci: 0.95}
+
+data:
+  qa_csv: data/poc_qa/poc_qa.csv          # human-verified PoC questions (frozen)
+  image_root: data/hf_out_labeled/subset  # image paths in the csv are relative to this
+
+# Stages: which model runs which method on which chart.
+#   set = misleading -> the misleading chart; clean -> the clean twin (committee QA only)
+stages:
+  qwen:     [m0_detect, m1_plain, m2_defect_aware, m3_cot, qa]
+  internvl: [qa]
+  kimi:     [qa]
+  judge:    [judge]
+
+decoding:                   # greedy decoding everywhere (temperature 0)
+  temperature: 0.0
+  max_tokens: {qa: 48, m0_detect: 64, m1_plain: 8, m2_defect_aware: 8, m3_cot: 1024, judge: 8,
+               m2_text_only: 8, m2_wrong: 8}     # Phase 2 extra controls (same budget as M2)
+
+# Hardware: Kaggle 2x Tesla T4 (15 GB each, sm75: no bf16, no FlashAttention), 30 GB host RAM.
+models:
+  qwen:
+    repo: Qwen/Qwen2.5-VL-32B-Instruct-AWQ
+    revision: 66c370b74a18e7b1e871c97918f032ed3578dfef
+    dtype: half
+    quantization: awq
+    tensor_parallel_size: 2
+    max_model_len: 6144
+    gpu_memory_utilization: 0.92
+    cpu_offload_gb: 0
+    max_num_seqs: 8
+    mm_processor_kwargs: {min_pixels: 200704, max_pixels: 1003520}   # 256..1280 * 28*28
+  internvl:
+    repo: OpenGVLab/InternVL3-38B-AWQ
+    revision: beec2dad850e9d9eaf7b15c1aae3847afc29afcc
+    dtype: half
+    quantization: awq
+    tensor_parallel_size: 2
+    max_model_len: 4096
+    gpu_memory_utilization: 0.95
+    cpu_offload_gb: 6       # 30.7 GB checkpoint (6B vision tower stays fp16) > 2x T4; host RAM cap 30 GB
+    max_num_seqs: 4
+    trust_remote_code: true
+    mm_processor_kwargs: {}
+    engine_kwargs:          # passed to vllm.LLM as is
+      hf_overrides: {max_dynamic_patch: 6}          # <= 6 tiles + thumbnail (default 12 left no KV cache)
+      limit_mm_per_prompt: {image: 1, video: 0}
+      max_num_batched_tokens: 4096
+      mm_encoder_attn_backend: TORCH_SDPA           # T4 has no FlashAttention
+  kimi:
+    repo: moonshotai/Kimi-VL-A3B-Instruct
+    revision: 398eede0903cd983a2bfa0cc634e9ac1d843f375
+    dtype: half             # T4 has no bf16
+    quantization: null
+    tensor_parallel_size: 2
+    max_model_len: 3072     # ~900 image tokens + prompt; keeps the fp32 prefill attention small
+    gpu_memory_utilization: 0.95
+    cpu_offload_gb: 4       # 32.8 GB checkpoint > 2x T4; 8 GB/GPU exceeded the 30 GB host RAM cap
+    max_num_seqs: 4
+    trust_remote_code: true
+    mm_processor_kwargs: {}
+    engine_kwargs:
+      max_num_batched_tokens: 3072
+      mm_encoder_attn_backend: TORCH_SDPA           # MoonViT defaults to FlashAttention (Ampere+ only)
+    env:                    # set before vLLM is imported
+      VLLM_MLA_DISABLE: "1" # MLA kernels need sm80+ (FA prefill) or >64 KB smem (Triton decode); this
+                            # expands the latent to standard K/V attention (same maths, bigger KV cache)
+  judge:                    # text-only LLM judge, different family from the evaluated VLMs.
+                            # Planned Gemma-3-27B-it is refused by vLLM in fp16 ("numerical instability")
+                            # and T4 has no bf16, so the PoC uses Phi-4 (14B) instead.
+    repo: microsoft/phi-4
+    revision: 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+    dtype: half
+    quantization: null
+    tensor_parallel_size: 2
+    max_model_len: 2048
+    gpu_memory_utilization: 0.92
+    cpu_offload_gb: 4       # 29 GB fp16 checkpoint
+    max_num_seqs: 32
+    text_only: true
+    mm_processor_kwargs: {}
+
+batch_size: 16              # requests per generate() call; outputs are flushed after every batch

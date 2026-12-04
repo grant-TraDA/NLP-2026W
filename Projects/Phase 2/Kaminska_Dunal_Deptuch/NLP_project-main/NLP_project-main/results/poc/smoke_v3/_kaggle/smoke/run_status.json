@@ -1,0 +1,30 @@
+{
+  "internvl": {
+    "returncode": 1,
+    "seconds": 642.1,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  },
+  "kimi": {
+    "returncode": 1,
+    "seconds": 648.2,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  },
+  "judge": {
+    "returncode": 0,
+    "seconds": 592.4,
+    "expected": 0,
+    "done": 0,
+    "complete": true
+  },
+  "judge_check": {
+    "returncode": 0,
+    "seconds": 592.4,
+    "expected": 20,
+    "done": 20,
+    "complete": true
+  }
+}

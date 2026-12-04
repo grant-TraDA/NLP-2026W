@@ -1,0 +1,7 @@
+Here is a chart and a question about it.
+
+Question: {question}
+
+Do not answer the question. Instead, judge the chart's visual design: could the way this chart is drawn lead a reader who takes it at face value to a wrong answer to this question?
+
+Reply with only "Yes" or "No".

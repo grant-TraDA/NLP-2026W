@@ -1,0 +1,16 @@
+{
+  "internvl": {
+    "returncode": 0,
+    "seconds": 637.7,
+    "expected": 8,
+    "done": 8,
+    "complete": true
+  },
+  "kimi": {
+    "returncode": 1,
+    "seconds": 539.8,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  }
+}

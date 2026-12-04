@@ -1,0 +1,2 @@
+{"batch_id": 0, "method": "judge", "n": 16, "seconds": 25.167, "prompt_tokens": 2603, "output_tokens": 59, "truncated": 1, "t_done": "2026-11-30T22:27:47+0000"}
+{"batch_id": 1, "method": "judge", "n": 4, "seconds": 9.571, "prompt_tokens": 643, "output_tokens": 14, "truncated": 0, "t_done": "2026-11-30T22:27:57+0000"}

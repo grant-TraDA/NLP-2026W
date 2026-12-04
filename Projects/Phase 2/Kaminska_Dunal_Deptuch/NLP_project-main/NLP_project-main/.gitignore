@@ -1,0 +1,11 @@
+*.venv/
+*__pycache__
+*annotation_pack/
+# Ignore all question images
+data/hf_out_labeled/subset/images/q*.png
+
+# Keep images from q0000 to q0100 (inclusive)
+!data/hf_out_labeled/subset/images/q00*.png
+!data/hf_out_labeled/subset/images/q0100_*.png
+# Kaggle staging (rebuilt by prepare_kaggle.py)
+code/poc_pipeline/kaggle/build/

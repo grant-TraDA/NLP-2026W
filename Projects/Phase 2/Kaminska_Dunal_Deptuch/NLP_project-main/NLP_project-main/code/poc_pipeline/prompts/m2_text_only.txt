@@ -1,0 +1,8 @@
+You cannot see the chart. A chart about which the question below is asked contains the following design defect:
+{defect}
+
+Question: {question}
+
+Do not answer the question. Instead, judge whether this defect is relevant to answering the question: could it lead a reader who takes the chart at face value to a wrong answer to this question?
+
+Reply with only "Yes" or "No".

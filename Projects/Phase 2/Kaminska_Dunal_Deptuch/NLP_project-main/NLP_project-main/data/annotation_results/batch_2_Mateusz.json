@@ -1,0 +1,1177 @@
+{
+ "batch": "batch_2",
+ "annotator": "Mateusz",
+ "exported_at": "2026-11-30T16:15:04.651Z",
+ "items": {
+  "q0075": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/459a42be400a#0": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "axis ticks did change between the plots"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx31a34642",
+     "origin": "annotator",
+     "question": "Which country had the lowest fertiliser consumption per hectare of arable land in year 2002",
+     "answer": "Namibia",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0062": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/8e5ed1612cd7#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/8e5ed1612cd7#1": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx0",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest education completion rate of male students ?",
+     "answer": "20.758",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0050": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/bd37ef50cc8f#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30yx3041",
+     "origin": "annotator",
+     "question": "In what year was the amount spent on Travel Items second to highest?",
+     "answer": "2010",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0024": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/85e078818653#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx1",
+     "origin": "dataset-unlabelled",
+     "question": "Do a majority of the years between 2007 and 2008 (inclusive) have completeness of infant death reporting greater than 8 % ?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0025": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/880964b01b00#2": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    },
+    "v_bar/880964b01b00#1": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx2",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest merchandise exports ?",
+     "answer": "1.9600444978",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx3",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the merchandise exports greater than 32 % ?",
+     "answer": "0",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0002": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/332b914a71e6#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    },
+    "h_bar/332b914a71e6#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx31g9c743",
+     "origin": "annotator",
+     "question": "Which country had the lowest male enrolment rate?",
+     "answer": "Denmark",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0001": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/c0ece5176192#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx31lq8644",
+     "origin": "annotator",
+     "question": "Which country had the lowest participation rate?",
+     "answer": "Suriname",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0008": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/86990289ac12#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx4",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the earnings from merchandise imports greater than the average earnings from merchandise imports taken over all countries ?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0013": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/29393b017966#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx5",
+     "origin": "dataset-unlabelled",
+     "question": "What is the amount of emissions from human activities in 2000 ?",
+     "answer": "6292290.6",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0087": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/ab49512a1797#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3ebfky0",
+     "origin": "annotator",
+     "question": "In 2009, what was the highest proportion of economically active population (max across males and females)?",
+     "answer": "77.2",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0012": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/1c32e7a907c6#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx6",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what country had the smallest cost of damage caused due to CO2 emissisons in 1971 ?",
+     "answer": "Vanuatu",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0046": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/f4af4c97e3b0#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx7",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the amount earned from merchandise imports in 1961 greater than 3200000000 US$ ?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0088": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/787dc983365b#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/787dc983365b#0": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3emdr51",
+     "origin": "annotator",
+     "question": "What is the latest year for which there is data shown on the plot?",
+     "answer": "2009",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0031": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/f66f60346548#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx8",
+     "origin": "dataset-unlabelled",
+     "question": "Does the income share held by lowest 10% of the population monotonically increase over the years ?",
+     "answer": "No",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0077": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/fde2b2a8b6a5#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx9",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum expenditure in staff compensation ?",
+     "answer": "73.4120330811",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx10",
+     "origin": "dataset-unlabelled",
+     "question": "What is the expenditure in staff compensation in 1999 ?",
+     "answer": "73.4120330811",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0007": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/c5c9c52bac6f#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx11",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the amount of aid given by australia greater than the average amount of aid given by australia taken over all years ?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx12",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "1000000",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx13",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the amount of aid given by australia greater than 6000000 US$ ?",
+     "answer": "0",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0040": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/5cb69c69b21f#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/5cb69c69b21f#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3f0ck42",
+     "origin": "annotator",
+     "question": "Which fuel source did the least emissions in subsaharan Africa in 1993?",
+     "answer": "Liquid fuel",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0081": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/91b4af2010c3#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx14",
+     "origin": "dataset-unlabelled",
+     "question": "What is the earliest year for which the plot shows data?",
+     "answer": "2008",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0016": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/65847fcab247#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3f7jzx3",
+     "origin": "annotator",
+     "question": "In what year was the ODA received the highest?",
+     "answer": "1990",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0057": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/71da938e967c#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx15",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum total interest payments on external debt ?",
+     "answer": "3.0158309235",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0093": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/5eddf1fbd34a#3": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx16",
+     "origin": "dataset-unlabelled",
+     "question": "Is the difference between the percentage of new male entrants in Norway in 2004 and 2006 greater than the difference between the percentage of new male entrants in Central African Republic in 2004 and 2006 ?",
+     "answer": "Yes",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx17",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "20",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx18",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum percentage of new male entrants in Egypt, Arab Rep. ?",
+     "answer": "98.0571594238",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0035": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/fe991feae1de#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx19",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the female adult literacy rate greater than the average female adult literacy rate taken over all countries ?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3fet894",
+     "origin": "annotator",
+     "question": "What is the difference between two consecutive major ticks on the Y-axis ?",
+     "answer": "10",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0070": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/775df7605799#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3fhsi65",
+     "origin": "annotator",
+     "question": "For how many countries is the data shown on the plot?",
+     "answer": "4",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0015": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/2f9e3fc3382f#2": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx20",
+     "origin": "dataset-unlabelled",
+     "question": "What is the percentage of newborns who received vaccination for measles in 2006 ?",
+     "answer": "63",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx21",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the percentage of newborns who received vaccination for tetanus greater than 32 %?",
+     "answer": "3",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0048": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/403f45dc4a47#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx22",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum number of commercal bank branches ?",
+     "answer": "4.0734969314",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx23",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the number of atms greater than 44  ?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0083": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/0288b44953f1#0": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3fryxr6",
+     "origin": "annotator",
+     "question": "Which country had the lowest balance of payments recorder for exporting goods?",
+     "answer": "Pakistan",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0030": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/0ead8bbe9e93#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/0ead8bbe9e93#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3fwqxv7",
+     "origin": "annotator",
+     "question": "what was the percentage of part time workers in 2008 in Nicaragua",
+     "answer": "9.8",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0065": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/9da188917ba4#1": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx24",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the debt greater than the average debt taken over all countries ?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx25",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the debt greater than 20000000 US$ ?",
+     "answer": "2",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0099": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/5225c494539f#2": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx26",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest debt service ?",
+     "answer": "0",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx27",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum debt service ?",
+     "answer": "2.8655745699",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0039": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/90ba2562ce64#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx28",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the Y-axis ?",
+     "answer": "10",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx29",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum female life expectancy at birth in 1961 ?",
+     "answer": "48.68",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx30",
+     "origin": "dataset-unlabelled",
+     "question": "What is the lowest observed female life expectancy at birth in Iraq?",
+     "answer": "47.6",
+     "question_class": "arithmetic",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0073": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/276b79a378fd#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3g9n8b8",
+     "origin": "annotator",
+     "question": "What is the highest recorded value across all countries in 2009? ",
+     "answer": "1204677000000",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0000": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/014434c98ed0#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx31",
+     "origin": "dataset-unlabelled",
+     "question": "What is the percentage of school going boys in 1999 ?",
+     "answer": "76.8",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0049": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/07875754a47c#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/07875754a47c#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx32",
+     "origin": "dataset-unlabelled",
+     "question": "What is the expenditure on secondary education in 2002 ?",
+     "answer": "40.1204",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0080": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/a53cdcccbcfa#3": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/a53cdcccbcfa#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/a53cdcccbcfa#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx33",
+     "origin": "dataset-unlabelled",
+     "question": "What was the proportion of female employers in 2009?",
+     "answer": "0.4",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0011": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/77419298494f#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx34",
+     "origin": "dataset-unlabelled",
+     "question": "What number of years does the plot show data for?",
+     "answer": "4",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0045": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/59d1869424dd#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3gjjrf9",
+     "origin": "annotator",
+     "question": "What is the difference between two major ticks on the X axis? ",
+     "answer": "1",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0078": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/a9c2556ead73#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx35",
+     "origin": "dataset-unlabelled",
+     "question": "What is the percentage of urban population having access to drinking water in 1992 in Tunisia?",
+     "answer": "96.1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0020": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/19466e874118#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx36",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest claims on state government ?",
+     "answer": "55.467",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx37",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the maximum claims on central government ?",
+     "answer": "11.0876794814",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx30m1bx38",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the claims on central government greater than 4 % ?",
+     "answer": "2",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0055": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/13962bf9aac9#1": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx39",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum percentage of population within the age-group of 65 and above ?",
+     "answer": "2.4227874112",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0086": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/1bb2521514b1#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx30m1bx40",
+     "origin": "dataset-unlabelled",
+     "question": "What was the infant mortality rate in Suriname in 1991?",
+     "answer": "39.7",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+Charts can be drawn in misleading ways. These are the possible design issues:
+{misleader_menu}
+
+Which of these issues are present in the chart shown? Reply with the identifiers of all issues present, separated by commas, or with "none" if the chart has none of them. Reply with identifiers only.

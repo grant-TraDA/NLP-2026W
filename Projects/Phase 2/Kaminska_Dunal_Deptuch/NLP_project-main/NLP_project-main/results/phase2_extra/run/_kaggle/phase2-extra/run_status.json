@@ -1,0 +1,23 @@
+{
+  "qwen": {
+    "returncode": 0,
+    "seconds": 5418.3,
+    "expected": 1020,
+    "done": 1020,
+    "complete": true
+  },
+  "internvl": {
+    "returncode": 0,
+    "seconds": 3946.1,
+    "expected": 272,
+    "done": 272,
+    "complete": true
+  },
+  "kimi": {
+    "returncode": 0,
+    "seconds": 9120.0,
+    "expected": 272,
+    "done": 272,
+    "complete": true
+  }
+}

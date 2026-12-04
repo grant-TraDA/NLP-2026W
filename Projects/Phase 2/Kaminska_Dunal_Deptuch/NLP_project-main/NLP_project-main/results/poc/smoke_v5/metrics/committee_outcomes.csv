@@ -1,0 +1,5 @@
+model,label,CC,CI,IC,II
+internvl,affected,1,1,0,0
+internvl,unaffected,2,0,0,0
+qwen,affected,0,2,0,0
+qwen,unaffected,2,0,0,0

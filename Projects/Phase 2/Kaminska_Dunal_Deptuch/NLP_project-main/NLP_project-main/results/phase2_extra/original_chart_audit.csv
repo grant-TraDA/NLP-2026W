@@ -1,0 +1,137 @@
+sample_id,version,chart_type,target_misleader,hf_row,log_scale,axis_not_zero,axis_range_wide,inverted_axis,dual_axis,three_d,stacked,item_order,line_categorical,similar_colours,scaling_factors,hidden_axis,n_features,evidence
+q0000,original,line,inverted_axis,5119,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0000,misleading,line,inverted_axis,5120,1,0,0,1,0,0,0,0,0,0,0,0,2,main.y_axis.scale=log; main.y_axis.direction=top-to-bottom
+q0001,original,v_bar,inappropriate_use_of_stacked,2276,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0001,misleading,v_bar,inappropriate_use_of_stacked,2277,0,0,0,0,0,0,1,0,0,0,0,0,1,stacked=true
+q0003,original,line,misrepresentation,5082,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0003,misleading,line,misrepresentation,5083,0,0,0,0,0,0,0,0,0,0,1,1,2,main.y_axis.show_axis=false; scaling_factors present
+q0005,original,line,inappropriate_item_order,5871,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0005,misleading,line,inappropriate_item_order,5872,0,0,0,0,0,0,0,1,0,0,0,0,1,"categories out of order: 2009,2006,2007,2008"
+q0006,original,h_bar,3d,2875,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0006,misleading,h_bar,3d,2876,0,0,0,0,0,1,0,0,0,0,0,0,1,3D effect=true
+q0007,original,h_bar,inappropriate_axis_range,3280,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0007,misleading,h_bar,inappropriate_axis_range,3283,0,0,1,0,0,0,0,0,0,0,0,0,1,main.x_axis: data use 26% of the axis range
+q0008,original,v_bar,ineffective_color_scheme,2146,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0008,misleading,v_bar,ineffective_color_scheme,2148,0,0,0,0,0,0,0,0,0,1,0,0,1,6 series colour pair(s) with RGB distance < 60
+q0009,original,h_bar,dual_axis,3923,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0009,misleading,h_bar,dual_axis,3924,0,1,0,0,1,0,0,0,0,0,0,0,2,main.x_axis.min_value=90.0; secondary_axis present
+q0010,original,v_bar,truncated_axis,1577,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0010,misleading,v_bar,truncated_axis,1582,0,1,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.min_value=16312029.01889
+q0011,original,line,misrepresentation,5479,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0011,misleading,line,misrepresentation,5480,0,0,0,0,0,0,0,0,0,0,1,1,2,main.y_axis.show_axis=false; scaling_factors present
+q0012,original,h_bar,3d,4213,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0012,misleading,h_bar,3d,4214,0,0,0,0,0,1,0,0,0,0,0,0,1,3D effect=true
+q0013,original,line,inverted_axis,5141,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0013,misleading,line,inverted_axis,5142,0,0,0,1,0,0,0,0,0,0,0,0,1,main.y_axis.direction=top-to-bottom
+q0016,original,h_bar,inappropriate_item_order,4132,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0016,misleading,h_bar,inappropriate_item_order,4135,0,0,0,0,0,0,0,1,0,0,0,0,1,"categories out of order: 1991,1990,1988,1989,1987,1992"
+q0017,original,v_bar,ineffective_color_scheme,1161,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0017,misleading,v_bar,ineffective_color_scheme,1162,0,0,0,0,0,0,0,0,0,1,0,0,1,2 series colour pair(s) with RGB distance < 60
+q0019,original,line,dual_axis,4957,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0019,misleading,line,dual_axis,4958,0,0,0,0,1,0,0,0,0,0,0,0,1,secondary_axis present
+q0020,original,h_bar,truncated_axis,4064,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0020,misleading,h_bar,truncated_axis,4065,0,1,0,0,0,0,0,0,0,0,0,0,1,main.x_axis.min_value=-1.4995
+q0021,original,h_bar,inappropriate_use_of_stacked,3619,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0021,misleading,h_bar,inappropriate_use_of_stacked,3621,0,0,0,0,0,0,1,0,0,0,0,0,1,stacked=true
+q0022,original,line,inappropriate_axis_range,5588,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0022,misleading,line,inappropriate_axis_range,5590,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 35% of the axis range
+q0024,original,line,inappropriate_item_order,5768,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0024,misleading,line,inappropriate_item_order,5771,1,0,0,0,0,0,0,1,0,0,0,0,2,"main.y_axis.scale=log; categories out of order: 2008,2007"
+q0026,original,h_bar,inappropriate_use_of_log_scale,3194,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0026,misleading,h_bar,inappropriate_use_of_log_scale,3196,1,0,0,0,0,0,0,0,0,0,0,0,1,main.x_axis.scale=log
+q0028,original,line,inverted_axis,5332,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 23% of the axis range
+q0028,misleading,line,inverted_axis,5333,0,0,1,1,0,0,0,0,0,0,0,0,2,main.y_axis.direction=top-to-bottom; main.y_axis: data use 23% of the axis range
+q0029,original,h_bar,ineffective_color_scheme,4042,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0029,misleading,h_bar,ineffective_color_scheme,4044,0,0,0,0,0,0,0,0,0,1,0,0,1,1 series colour pair(s) with RGB distance < 60
+q0030,original,h_bar,inappropriate_use_of_stacked,3720,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0030,misleading,h_bar,inappropriate_use_of_stacked,3722,0,0,0,0,0,0,1,0,0,0,0,0,1,stacked=true
+q0031,original,line,dual_axis,4937,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0031,misleading,line,dual_axis,4938,1,0,0,0,1,0,0,0,0,0,0,0,2,main.y_axis.scale=log; secondary_axis present
+q0033,original,h_bar,inverted_axis,2637,0,0,1,0,0,0,0,0,0,0,0,0,1,main.x_axis: data use 25% of the axis range
+q0033,misleading,h_bar,inverted_axis,2638,0,0,1,1,0,0,0,0,0,0,0,0,2,main.x_axis.direction=right-to-left; main.x_axis: data use 25% of the axis range
+q0034,original,line,inappropriate_use_of_log_scale,5572,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0034,misleading,line,inappropriate_use_of_log_scale,5573,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0035,original,v_bar,inappropriate_use_of_line,1077,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0035,misleading,line,inappropriate_use_of_line,1080,0,0,0,0,0,0,0,0,1,0,0,0,1,line over non-numeric categories
+q0036,original,h_bar,misrepresentation,3127,0,0,1,0,0,0,0,0,0,0,0,0,1,main.x_axis: data use 30% of the axis range
+q0036,misleading,h_bar,misrepresentation,3131,0,0,1,0,0,0,0,0,0,0,1,1,3,main.x_axis.show_axis=false; main.x_axis: data use 30% of the axis range; scaling_factors present
+q0037,original,v_bar,3d,1684,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 45% of the axis range
+q0037,misleading,v_bar,3d,1685,0,0,1,0,0,1,0,0,0,0,0,0,2,main.y_axis: data use 45% of the axis range; 3D effect=true
+q0039,original,v_bar,ineffective_color_scheme,948,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0039,misleading,v_bar,ineffective_color_scheme,951,0,0,0,0,0,0,0,0,0,1,0,0,1,2 series colour pair(s) with RGB distance < 60
+q0040,original,line,inappropriate_axis_range,5474,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0040,misleading,line,inappropriate_axis_range,5476,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 35% of the axis range
+q0044,original,v_bar,truncated_axis,2098,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0044,misleading,v_bar,truncated_axis,2103,0,1,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.min_value=62.339061
+q0045,original,line,misrepresentation,5609,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0045,misleading,line,misrepresentation,5610,0,0,0,0,0,0,0,0,0,0,1,1,2,main.y_axis.show_axis=false; scaling_factors present
+q0046,original,h_bar,3d,4428,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0046,misleading,h_bar,3d,4429,0,0,0,0,0,1,0,0,0,0,0,0,1,3D effect=true
+q0047,original,line,inappropriate_item_order,5410,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0047,misleading,line,inappropriate_item_order,5411,0,0,0,0,0,0,0,1,0,0,0,0,1,"categories out of order: 2001,2002,2000,1996,1995,1997,1999"
+q0048,original,v_bar,inappropriate_use_of_log_scale,1987,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0048,misleading,v_bar,inappropriate_use_of_log_scale,1989,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0049,original,line,inverted_axis,5360,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0049,misleading,line,inverted_axis,5361,0,0,0,1,0,0,0,0,0,0,0,0,1,main.y_axis.direction=top-to-bottom
+q0050,original,line,inappropriate_axis_range,5204,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0050,misleading,line,inappropriate_axis_range,5208,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 32% of the axis range
+q0052,original,v_bar,dual_axis,177,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0052,misleading,v_bar,dual_axis,180,0,1,0,0,1,0,0,0,0,0,0,0,2,main.y_axis.min_value=803960778; secondary_axis present
+q0054,original,v_bar,inappropriate_use_of_stacked,2304,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0054,misleading,v_bar,inappropriate_use_of_stacked,2305,0,0,0,0,0,0,1,0,0,0,0,0,1,stacked=true
+q0057,original,line,inappropriate_item_order,5938,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 44% of the axis range
+q0057,misleading,line,inappropriate_item_order,5942,0,0,1,0,0,0,0,1,0,0,0,0,2,"main.y_axis: data use 44% of the axis range; categories out of order: 2005,2002,2004,2001,2003"
+q0059,original,h_bar,ineffective_color_scheme,3319,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0059,misleading,h_bar,ineffective_color_scheme,3320,0,0,0,0,0,0,0,0,0,1,0,0,1,6 series colour pair(s) with RGB distance < 60
+q0060,original,v_bar,inappropriate_use_of_line,1012,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0060,misleading,line,inappropriate_use_of_line,1015,0,0,0,0,0,0,0,0,1,0,0,0,1,line over non-numeric categories
+q0061,original,line,inverted_axis,5701,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0061,misleading,line,inverted_axis,5702,1,0,0,1,0,0,0,0,0,0,0,0,2,main.y_axis.scale=log; main.y_axis.direction=top-to-bottom
+q0062,original,h_bar,dual_axis,3955,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0062,misleading,h_bar,dual_axis,3956,0,1,0,0,1,0,0,0,0,0,0,0,2,main.x_axis.min_value=15.2531299591064; secondary_axis present
+q0064,original,h_bar,truncated_axis,4793,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0064,misleading,h_bar,truncated_axis,4798,0,1,0,0,0,0,0,0,0,0,0,0,1,main.x_axis.min_value=11.164876
+q0067,original,line,misrepresentation,5305,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 24% of the axis range
+q0067,misleading,line,misrepresentation,5307,0,0,1,0,0,0,0,0,0,0,1,1,3,main.y_axis.show_axis=false; main.y_axis: data use 24% of the axis range; scaling_factors present
+q0068,original,line,inverted_axis,5744,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0068,misleading,line,inverted_axis,5745,1,0,0,1,0,0,0,0,0,0,0,0,2,main.y_axis.scale=log; main.y_axis.direction=top-to-bottom
+q0069,original,h_bar,3d,4003,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0069,misleading,h_bar,3d,4004,0,0,0,0,0,1,0,0,0,0,0,0,1,3D effect=true
+q0071,original,h_bar,inappropriate_axis_range,3496,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0071,misleading,h_bar,inappropriate_axis_range,3497,0,0,1,0,0,0,0,0,0,0,0,0,1,main.x_axis: data use 33% of the axis range
+q0073,original,h_bar,ineffective_color_scheme,3367,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0073,misleading,h_bar,ineffective_color_scheme,3368,0,0,0,0,0,0,0,0,0,1,0,0,1,4 series colour pair(s) with RGB distance < 60
+q0074,original,line,inappropriate_item_order,5551,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0074,misleading,line,inappropriate_item_order,5553,0,0,0,0,0,0,0,1,0,0,0,0,1,"categories out of order: 2010,2008,2009"
+q0076,original,h_bar,truncated_axis,3504,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0076,misleading,h_bar,truncated_axis,3506,0,1,0,0,0,0,0,0,0,0,0,0,1,main.x_axis.min_value=0.674698
+q0077,original,line,dual_axis,4974,1,0,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.scale=log
+q0077,misleading,line,dual_axis,4976,1,0,0,0,1,0,0,0,0,0,0,0,2,main.y_axis.scale=log; secondary_axis present
+q0079,original,v_bar,inappropriate_use_of_stacked,2489,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0079,misleading,v_bar,inappropriate_use_of_stacked,2490,0,0,0,0,0,0,1,0,0,0,0,0,1,stacked=true
+q0080,original,line,inverted_axis,5377,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 42% of the axis range
+q0080,misleading,line,inverted_axis,5378,0,0,1,1,0,0,0,0,0,0,0,0,2,main.y_axis.direction=top-to-bottom; main.y_axis: data use 42% of the axis range
+q0081,original,line,inappropriate_axis_range,5513,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 42% of the axis range
+q0081,misleading,line,inappropriate_axis_range,5515,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 14% of the axis range
+q0084,original,h_bar,ineffective_color_scheme,2899,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0084,misleading,h_bar,ineffective_color_scheme,2900,0,0,0,0,0,0,0,0,0,1,0,0,1,6 series colour pair(s) with RGB distance < 60
+q0086,original,v_bar,truncated_axis,1272,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0086,misleading,v_bar,truncated_axis,1275,0,1,0,0,0,0,0,0,0,0,0,0,1,main.y_axis.min_value=4.803136
+q0087,original,line,misrepresentation,5063,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0087,misleading,line,misrepresentation,5066,0,0,0,0,0,0,0,0,0,0,1,1,2,main.y_axis.show_axis=false; scaling_factors present
+q0088,original,h_bar,3d,4868,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0088,misleading,h_bar,3d,4869,0,0,0,0,0,1,0,0,0,0,0,0,1,3D effect=true
+q0090,original,v_bar,inappropriate_use_of_stacked,2419,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 23% of the axis range
+q0090,misleading,v_bar,inappropriate_use_of_stacked,2421,0,0,1,0,0,0,1,0,0,0,0,0,2,main.y_axis: data use 23% of the axis range; stacked=true
+q0092,original,v_bar,inappropriate_use_of_line,1414,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0092,misleading,line,inappropriate_use_of_line,1416,0,0,0,0,0,0,0,0,1,0,0,0,1,line over non-numeric categories
+q0094,original,h_bar,inappropriate_axis_range,3454,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0094,misleading,h_bar,inappropriate_axis_range,3459,0,0,1,0,0,0,0,0,0,0,0,0,1,main.x_axis: data use 20% of the axis range
+q0095,original,line,dual_axis,4899,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0095,misleading,line,dual_axis,4900,0,0,0,0,1,0,0,0,0,0,0,0,1,secondary_axis present
+q0096,original,v_bar,ineffective_color_scheme,1919,0,0,1,0,0,0,0,0,0,0,0,0,1,main.y_axis: data use 40% of the axis range
+q0096,misleading,v_bar,ineffective_color_scheme,1922,0,0,1,0,0,0,0,0,0,1,0,0,2,main.y_axis: data use 40% of the axis range; 6 series colour pair(s) with RGB distance < 60
+q0097,original,h_bar,truncated_axis,2609,0,0,1,0,0,0,0,0,0,0,0,0,1,main.x_axis: data use 13% of the axis range
+q0097,misleading,h_bar,truncated_axis,2614,0,1,1,0,0,0,0,0,0,0,0,0,2,main.x_axis.min_value=0.172997; main.x_axis: data use 14% of the axis range
+q0098,original,line,misrepresentation,5470,0,0,0,0,0,0,0,0,0,0,0,0,0,
+q0098,misleading,line,misrepresentation,5471,0,0,0,0,0,0,0,0,0,0,1,1,2,main.y_axis.show_axis=false; scaling_factors present

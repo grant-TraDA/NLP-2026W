@@ -1,0 +1,7 @@
+model,label,CC,CI,IC,II
+internvl,affected,21,36,2,9
+internvl,unaffected,60,6,1,1
+kimi,affected,24,33,1,10
+kimi,unaffected,51,6,2,9
+qwen,affected,19,34,0,15
+qwen,unaffected,62,4,1,1

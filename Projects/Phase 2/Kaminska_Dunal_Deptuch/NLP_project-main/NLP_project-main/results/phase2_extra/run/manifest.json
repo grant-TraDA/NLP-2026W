@@ -1,0 +1,153 @@
+{
+  "run_id": "phase2-extra",
+  "kind": "phase2_extra",
+  "backend": "vllm",
+  "models": [
+    "qwen",
+    "internvl",
+    "kimi"
+  ],
+  "git_commit": "661757fd07d94aa2892bf8d122bf4508f254f719-dirty",
+  "started": "2026-12-02T15:05:03+0000",
+  "seed": 0,
+  "prompt_sha256": {
+    "judge.txt": "2bd5f4765e3e7e7aa808ae2ef3c2f37cd259fdcc00174c85eb4f015c81716dc1",
+    "m0_detect.txt": "b6450089859387f01099235c8a4c00d271977c5bab99db5ca6f4e902f2c1f21d",
+    "m1_plain.txt": "a9f1945965bf48da59eb34a28d26743f867b99f04bc38a85f52afcf7a048c5b6",
+    "m2_defect_aware.txt": "2771e4d99734ec279c2804ec41e3c4ddd76dd7b8e99d3e8c03356b270343207d",
+    "m2_text_only.txt": "f35c147fbae042a0d6707f49e64f9f81d2d9d74eec1cb0d6c1f62ee0f762d548",
+    "m3_cot.txt": "3e8e87461e95d8ccabf96c7688f9f5a3aa3c4f758f40e7b1e4192b9c27e3774b",
+    "qa.txt": "f8fcd0a96f39ccbe637d8f3c1fabdee8e6e8f8cc593b0307a35f51339908c257"
+  },
+  "config_sha256": "dc98371ee0217a9a08cae8db7be3b3a1cdcb21aac61d966370228372b746d0db",
+  "config": {
+    "seed": 0,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 0,
+      "ci": 0.95
+    },
+    "data": {
+      "qa_csv": "data/poc_qa/poc_qa.csv",
+      "image_root": "data/hf_out_labeled/subset"
+    },
+    "stages": {
+      "qwen": [
+        "m0_detect",
+        "m1_plain",
+        "m2_defect_aware",
+        "m3_cot",
+        "qa"
+      ],
+      "internvl": [
+        "qa"
+      ],
+      "kimi": [
+        "qa"
+      ],
+      "judge": [
+        "judge"
+      ]
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": {
+        "qa": 48,
+        "m0_detect": 64,
+        "m1_plain": 8,
+        "m2_defect_aware": 8,
+        "m3_cot": 1024,
+        "judge": 8,
+        "m2_text_only": 8,
+        "m2_wrong": 8
+      }
+    },
+    "models": {
+      "qwen": {
+        "repo": "Qwen/Qwen2.5-VL-32B-Instruct-AWQ",
+        "revision": "66c370b74a18e7b1e871c97918f032ed3578dfef",
+        "dtype": "half",
+        "quantization": "awq",
+        "tensor_parallel_size": 2,
+        "max_model_len": 6144,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 0,
+        "max_num_seqs": 8,
+        "mm_processor_kwargs": {
+          "min_pixels": 200704,
+          "max_pixels": 1003520
+        }
+      },
+      "internvl": {
+        "repo": "OpenGVLab/InternVL3-38B-AWQ",
+        "revision": "beec2dad850e9d9eaf7b15c1aae3847afc29afcc",
+        "dtype": "half",
+        "quantization": "awq",
+        "tensor_parallel_size": 2,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.95,
+        "cpu_offload_gb": 6,
+        "max_num_seqs": 4,
+        "trust_remote_code": true,
+        "mm_processor_kwargs": {},
+        "engine_kwargs": {
+          "hf_overrides": {
+            "max_dynamic_patch": 6
+          },
+          "limit_mm_per_prompt": {
+            "image": 1,
+            "video": 0
+          },
+          "max_num_batched_tokens": 4096,
+          "mm_encoder_attn_backend": "TORCH_SDPA"
+        }
+      },
+      "kimi": {
+        "repo": "moonshotai/Kimi-VL-A3B-Instruct",
+        "revision": "398eede0903cd983a2bfa0cc634e9ac1d843f375",
+        "dtype": "half",
+        "quantization": null,
+        "tensor_parallel_size": 2,
+        "max_model_len": 3072,
+        "gpu_memory_utilization": 0.95,
+        "cpu_offload_gb": 4,
+        "max_num_seqs": 4,
+        "trust_remote_code": true,
+        "mm_processor_kwargs": {},
+        "engine_kwargs": {
+          "max_num_batched_tokens": 3072,
+          "mm_encoder_attn_backend": "TORCH_SDPA"
+        },
+        "env": {
+          "VLLM_MLA_DISABLE": "1"
+        }
+      },
+      "judge": {
+        "repo": "microsoft/phi-4",
+        "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+        "dtype": "half",
+        "quantization": null,
+        "tensor_parallel_size": 2,
+        "max_model_len": 2048,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 4,
+        "max_num_seqs": 32,
+        "text_only": true,
+        "mm_processor_kwargs": {}
+      }
+    },
+    "batch_size": 16
+  },
+  "requests_sha256": {
+    "internvl.jsonl": "a1710f0534b1c7d40e8e17fde3440f5f67298c2e9314f454a48f35ebba50052c",
+    "kimi.jsonl": "83f41c16f467f217f762803658fe69ca23d71f2c6c2f1a0788f55709d69a2e96",
+    "qwen.jsonl": "15810e7c308786de60fa38b97b16b941507b8df32b9c69d48cfffc8da6795a88",
+    "summary.json": "1c34e383dec3557d8d8394de34b3d6578829054b08f69b994edae35653a2f405"
+  },
+  "calls": {
+    "internvl": 272,
+    "kimi": 272,
+    "qwen": 1020
+  },
+  "finished": "2026-12-02T20:13:07+0000"
+}

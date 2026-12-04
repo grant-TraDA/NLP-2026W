@@ -1,0 +1,5 @@
+{"batch_id": 0, "method": "m0_detect", "n": 2, "seconds": 10.689, "prompt_tokens": 2653, "output_tokens": 9, "truncated": 0, "t_done": "2026-11-30T23:10:11+0000"}
+{"batch_id": 1, "method": "m1_plain", "n": 4, "seconds": 1.371, "prompt_tokens": 3962, "output_tokens": 8, "truncated": 0, "t_done": "2026-11-30T23:10:13+0000"}
+{"batch_id": 2, "method": "m2_defect_aware", "n": 4, "seconds": 1.517, "prompt_tokens": 4102, "output_tokens": 8, "truncated": 0, "t_done": "2026-11-30T23:10:14+0000"}
+{"batch_id": 3, "method": "m3_cot", "n": 4, "seconds": 166.195, "prompt_tokens": 5770, "output_tokens": 3072, "truncated": 0, "t_done": "2026-11-30T23:13:01+0000"}
+{"batch_id": 4, "method": "qa", "n": 8, "seconds": 10.027, "prompt_tokens": 8300, "output_tokens": 43, "truncated": 0, "t_done": "2026-11-30T23:13:11+0000"}

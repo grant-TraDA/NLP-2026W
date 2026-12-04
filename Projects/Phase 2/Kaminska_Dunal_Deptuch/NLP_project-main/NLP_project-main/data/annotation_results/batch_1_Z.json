@@ -1,0 +1,1396 @@
+{
+ "batch": "batch_1",
+ "annotator": "Z",
+ "exported_at": "2026-11-30T10:29:45.212Z",
+ "items": {
+  "q0075": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/459a42be400a#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": "cant be answered correctly from chart, tick changed despite only \"3d\" transformation declared"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g36vt38",
+     "origin": "annotator",
+     "question": "Which country had the highest fertilizer consumption per hectare of arable land in 2004?",
+     "answer": "Netherlands",
+     "question_class": "min_max",
+     "rationale": "The Netherlands has a substantially taller bar than all other countries in 2004, making the maximum obvious despite the 3D perspective and removal of value labels.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0062": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/8e5ed1612cd7#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/8e5ed1612cd7#1": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": "two x axis, not specified which one"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f80",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest education completion rate of male students ?",
+     "answer": "20.758",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx32dr150",
+     "origin": "annotator",
+     "question": "What is the highest lower secondary completion rate among female students across all countries, rounded to one decimal place?",
+     "answer": "91.8",
+     "question_class": "min_max",
+     "rationale": "The printed value labels remain visible, and the maximum is determined within a single series, so the secondary axis does not affect the answer.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0050": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/bd37ef50cc8f#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx32gwkt1",
+     "origin": "annotator",
+     "question": "Was the amount spent on travel items increasing or decreasing from 2008 to 2011?",
+     "answer": "Increasing",
+     "question_class": "compound",
+     "rationale": "The altered Y-axis range compresses the line but preserves its consistently upward trend from 2008 to 2011.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0024": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/85e078818653#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f81",
+     "origin": "dataset-unlabelled",
+     "question": "Do a majority of the years between 2007 and 2008 (inclusive) have completeness of infant death reporting greater than 8 % ?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx32lbdx2",
+     "origin": "annotator",
+     "question": "In which year was the completeness of infant death reporting in Peru the highest?",
+     "answer": "2008",
+     "question_class": "min_max",
+     "rationale": "Reversing the X-axis changes the visual direction of the line but preserves the maximum value and its associated year.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0025": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/880964b01b00#2": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "wrong answer"
+    },
+    "v_bar/880964b01b00#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f82",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest merchandise exports ?",
+     "answer": "1.9600444978",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f83",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the merchandise exports greater than 32 % ?",
+     "answer": "0",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0002": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/332b914a71e6#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/332b914a71e6#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx32tldt3",
+     "origin": "annotator",
+     "question": "Which country had the highest enrollment rate of male students in 2007?",
+     "answer": "Aruba",
+     "question_class": "min_max",
+     "rationale": "The logarithmic scale preserves the ordering of values, and Aruba has the longest bar among male students in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0001": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/c0ece5176192#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx32vd134",
+     "origin": "annotator",
+     "question": "How many countries are represented in the chart?",
+     "answer": "5",
+     "question_class": "data_retrieval",
+     "rationale": "All five country names remain visible in both charts, either as X-axis labels or legend entries, regardless of the stacking.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0008": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/86990289ac12#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f84",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the earnings from merchandise imports greater than the average earnings from merchandise imports taken over all countries ?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0013": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/29393b017966#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f85",
+     "origin": "dataset-unlabelled",
+     "question": "What is the amount of emissions from human activities in 2000 ?",
+     "answer": "6292290.6",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0087": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/ab49512a1797#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx32zykb5",
+     "origin": "annotator",
+     "question": "For how many years is the economically active population in Ethiopia represented in the chart?",
+     "answer": "7",
+     "question_class": "data_retrieval",
+     "rationale": "The seven year labels on the X-axis remain unchanged, regardless of the distorted data point positions.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0006": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/4ce673a16acd#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f86",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "20",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f87",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the total CO2 emitted in Guatemala greater than 64 % ?",
+     "answer": "5",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0037": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/404a4daf0a70#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "v_bar/404a4daf0a70#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    },
+    "v_bar/404a4daf0a70#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx337i7q6",
+     "origin": "annotator",
+     "question": "Which country had the lowest CPIA rating for Social Protection in 2006?",
+     "answer": "Kenya",
+     "question_class": "min_max",
+     "rationale": "Kenya's Social Protection bar is substantially shorter than the corresponding bars for all other countries, making the minimum clear despite the 3D perspective.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0069": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/01eeef3478be#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f88",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest rating of statistical capacity in Dominica ?",
+     "answer": "0",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f89",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "10",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33bac57",
+     "origin": "annotator",
+     "question": "Was the rating of statistical capacity in Dominica higher than that in Turkmenistan in 2012?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "Dominica's bar (50) is substantially longer than Turkmenistan's bar (30) in 2012, making the comparison clear despite the 3D perspective.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0019": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/f4dbb8b09367#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx33cpwx8",
+     "origin": "annotator",
+     "question": "In which year was the current education expenditure in Iceland the highest?",
+     "answer": "2008",
+     "question_class": "min_max",
+     "rationale": "The secondary Y-axis preserves the ordering of values within the current education expenditure series, making its highest point identifiable in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0052": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/501b41de7925#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx33ej9e9",
+     "origin": "annotator",
+     "question": "Did Benin collect more money from taxes on revenue than from taxes on goods and services in 2011?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "Both bars belong to the same series and use the same axis, so their relative heights remain unaffected by the secondary axis.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0095": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/a86f6fcf968c#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f810",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum percentage of registered firms ?",
+     "answer": "24.0833333333",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33hjkg10",
+     "origin": "annotator",
+     "question": "Did the percentage of registered firms increase continuously from 2002 to 2006 across the years shown?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "The secondary Y-axis preserves the upward trend within the registered firms series, and all its data points are clearly labelled in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0022": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/2876eac22630#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx33jbf611",
+     "origin": "annotator",
+     "question": "Which DAC member provided the highest amount of aid in 1971?",
+     "answer": "United States",
+     "question_class": "min_max",
+     "rationale": "The United States remains the highest data point in 1971 in both charts, as changing the Y-axis range preserves the ordering of values.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0071": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/c6b682e822e8#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f811",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "100000000",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33kyhj12",
+     "origin": "annotator",
+     "question": "In which year was the net official aid flow from WHO to Middle income economies the lowest?",
+     "answer": "2009",
+     "question_class": "min_max",
+     "rationale": "The expanded X-axis range preserves the ordering of bar lengths, and the shortest bar remains identifiable in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0005": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/7b67eb79895e#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx33p7wn13",
+     "origin": "annotator",
+     "question": "In which year was Brazil's education expenditure the lowest?",
+     "answer": "2006",
+     "question_class": "min_max",
+     "rationale": "Rearranging the years on the X-axis changes the apparent trend but preserves the minimum value and its associated year.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0047": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/43616d4d6967#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f812",
+     "origin": "dataset-unlabelled",
+     "question": "Is the percentage of male labor force who received primary education strictly greater than the percentage of male labor force who received tertiary education over the years ?",
+     "answer": "Yes",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f813",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum percentage of male labor force who received primary education ?",
+     "answer": "29.3999996185",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33rjtv14",
+     "origin": "annotator",
+     "question": "What was the percentage of the male labor force with tertiary education in the year when the percentage with primary education was the highest?",
+     "answer": "19.2",
+     "question_class": "compound",
+     "rationale": "Reordering the years preserves the maximum of the primary education series and the corresponding printed value of tertiary education in 1995.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0074": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/7d97c942be98#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f814",
+     "origin": "dataset-unlabelled",
+     "question": "Is the amount of aid given by who strictly greater than the amount of aid given by wfp over the years ?",
+     "answer": "Yes",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f815",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum amount of aid given by undp ?",
+     "answer": "2110000",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f816",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the amount of aid given by who greater than 800000 US$?",
+     "answer": "3",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33t90015",
+     "origin": "annotator",
+     "question": "What is the difference between the amount of aid given by UNDP and WHO in 2009?",
+     "answer": "1460000",
+     "question_class": "arithmetic",
+     "rationale": "Reordering the years on the X-axis preserves both printed values (2650000 and 1190000) and their association with 2009, allowing the difference to be calculated equally easily in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0014": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/38ad37e3dd8e#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx33uya116",
+     "origin": "annotator",
+     "question": "Which economy had the highest arms imports in 1968?",
+     "answer": "European Union",
+     "question_class": "min_max",
+     "rationale": "Changing the bar chart to a line chart preserves the ordering of values. The European Union's data point for arms imports is clearly higher than all others in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0060": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/d15a3258841b#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "v_bar/d15a3258841b#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f817",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the total amount of goods and services imported in 2007 greater than 130000000000 US$?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33wuku17",
+     "origin": "annotator",
+     "question": "Was the amount of goods and services imported by Mexico higher in 2007 than in 2005?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "Both charts clearly show Mexico's 2007 value above its 2005 value. Connecting countries with lines does not affect this comparison.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0092": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/99da15072cd1#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f818",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum rent towards oil ?",
+     "answer": "0.7868504072",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33y2s318",
+     "origin": "annotator",
+     "question": "What was the highest oil rent as a percentage of GDP in 2006, rounded to one decimal place?",
+     "answer": "10.3",
+     "question_class": "min_max",
+     "rationale": "The highest oil rent is clearly identifiable in both charts, and its printed value remains unchanged when the bars are replaced by lines.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0034": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/b217c3f8f816#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f819",
+     "origin": "dataset-unlabelled",
+     "question": "Is the amount spent on services strictly greater than the amount spent on labor taxes over the years ?",
+     "answer": "Yes",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx33zwsi19",
+     "origin": "annotator",
+     "question": "What was the amount spent on Grants and Revenue in 2003?",
+     "answer": "8225300000",
+     "question_class": "data_retrieval",
+     "rationale": "The printed value is clearly visible and isolated from other labels in both charts, allowing direct retrieval without interpreting the logarithmic scale.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0072": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/826e821ffdb0#1": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f820",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum time to import ?",
+     "answer": "10",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f821",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the time to export greater than 15 days ?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx341ixb20",
+     "origin": "annotator",
+     "question": "By how many days did the time to export exceed the time to import in Namibia in 2011?",
+     "answer": "4",
+     "question_class": "arithmetic",
+     "rationale": "Both values (24 and 20) are clearly printed in both charts, allowing the difference to be calculated without interpreting the logarithmic scale.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0021": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/aa74077c98f7#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx342xoj21",
+     "origin": "annotator",
+     "question": "What was the net enrollment rate in primary schools of Tajikistan in 2003, rounded to one decimal place?",
+     "answer": "96.9",
+     "question_class": "data_retrieval",
+     "rationale": "The 2003 value is clearly printed in both charts and corresponds to the first stacked segment, which starts at zero.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0054": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/36b224435683#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx343xy122",
+     "origin": "annotator",
+     "question": "How many countries are represented in the current account balance chart for 2014?",
+     "answer": "5",
+     "question_class": "data_retrieval",
+     "rationale": "All five country names remain visible in both charts, either as X-axis labels or legend entries. Distorted stacking and misplaced value labels do not affect the count.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0090": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/77040552e2d8#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f822",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum number of required meetings with tax officials ?",
+     "answer": "0.6",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f823",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the number of required meetings with tax officials in Philippines and Samoa ?",
+     "answer": "0.4",
+     "question_class": "arithmetic",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f824",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the number of required meetings with tax officials greater than 1.4  ?",
+     "answer": "3",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3463dr23",
+     "origin": "annotator",
+     "question": "Was the number of required meetings with tax officials in the Philippines greater than 1 in 2009?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "The Philippines occupies the bottom segment of the stacked chart, which starts at zero. Its value of 1.5 remains directly comparable to the Y-axis in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0029": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/4d69eb1ec743#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f825",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the amount earned from national visitors greater than 280000000 US$ ?",
+     "answer": "3",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx347mdm24",
+     "origin": "annotator",
+     "question": "In which year were the highest tourism earnings recorded across both types of visitors?",
+     "answer": "1999",
+     "question_class": "min_max",
+     "rationale": "The longest bar remains clearly identifiable in both charts, and determining its associated year does not require distinguishing between the series colours.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0059": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/a9b5ce5ce8df#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/a9b5ce5ce8df#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx348qcz25",
+     "origin": "annotator",
+     "question": "Across all countries and years shown, what is the lowest neonatal mortality rate?",
+     "answer": "4.1",
+     "question_class": "min_max",
+     "rationale": "The shortest bar and its printed value remain unchanged in both charts. Identifying the corresponding series by colour is not necessary.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0096": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/4fa6e8c2dc8a#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f826",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum CPIA rating in 2006 ?",
+     "answer": "2.5",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f827",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the CPIA rating in 2008 in Sierra Leone and that in Solomon Islands ?",
+     "answer": "1",
+     "question_class": "arithmetic",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34af5j26",
+     "origin": "annotator",
+     "question": "Which country maintained a CPIA rating of 4 throughout all four years shown?",
+     "answer": "Sri Lanka",
+     "question_class": "compound",
+     "rationale": "All four bars for Sri Lanka have identical heights and printed values of 4. Distinguishing between the individual series colours is unnecessary.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0033": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/f8ad5ba97677#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/f8ad5ba97677#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f828",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "0.5",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f829",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the amount of stocks in in 1965 greater than 0.7 % ?",
+     "answer": "2",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34buta27",
+     "origin": "annotator",
+     "question": "What was the international migrant stock of Guyana in 1960, rounded to one decimal place?",
+     "answer": "2.5",
+     "question_class": "data_retrieval",
+     "rationale": "The printed value of 2.5 remains clearly visible in both charts, so reversing the X-axis does not affect its retrieval.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0068": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/e4aa819382e3#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/e4aa819382e3#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx34cz7328",
+     "origin": "annotator",
+     "question": "By how many days did the average time to clear exports through customs in 2011 exceed that in 2006?",
+     "answer": "11.5",
+     "question_class": "arithmetic",
+     "rationale": "Both values (15.8 and 4.3) are clearly printed in both charts, allowing the difference to be calculated independently of the reversed Y-axis.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0003": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/e454e229b1a6#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f830",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest enrollment rate in secondary education ?",
+     "answer": "2.3345832825",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f831",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum enrollment rate in secondary education ?",
+     "answer": "49.3103065491",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34eglv29",
+     "origin": "annotator",
+     "question": "How many years of male enrollment data are represented in the chart?",
+     "answer": "8",
+     "question_class": "data_retrieval",
+     "rationale": "All eight year labels remain unchanged on the X-axis, regardless of the distorted data point positions and removal of the Y-axis.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0036": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/07ac2b020f16#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/07ac2b020f16#3": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f832",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "0.5",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f833",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum percentage of imports to different countries in Slovak Republic ?",
+     "answer": "1.2704794284",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34fcew30",
+     "origin": "annotator",
+     "question": "Was the percentage of agricultural raw materials imported in Lithuania higher than that in Croatia in 2005?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "Both bars are multiplied by the same scaling factor within 2005, preserving their relative ordering. The printed values (2.3 and 1.3) also remain unchanged.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0067": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/e5428823770d#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/e5428823770d#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f834",
+     "origin": "dataset-unlabelled",
+     "question": "Across all years, what is the minimum merchandise imports ?",
+     "answer": "0.7665477377",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34i3db31",
+     "origin": "annotator",
+     "question": "Were merchandise exports greater than merchandise imports in every year shown?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "The merchandise exports line remains above the merchandise imports line in both charts, despite the distorted point positions. The printed values also confirm this ordering.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0010": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/593d5e1ae47c#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f835",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the Amount of goods and services exports in 1960 greater than 9000000000 LCU?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34iyi732",
+     "origin": "annotator",
+     "question": "Was the amount of goods and services exported by Gabon greater than that exported by France in every year shown?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "Truncating the Y-axis preserves the relative ordering of bar heights. Gabon's bars remain substantially taller than France's bars in all four years.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0044": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/ce13f2688378#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx34ksmq33",
+     "origin": "annotator",
+     "question": "In how many countries were emissions in 2008 greater than 10000?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "Truncating the Y-axis does not change the printed values or their ordering. India is clearly the only country exceeding 10000 in 2008 in both charts.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0076": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/0a6fb8c6f675#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx2g14f836",
+     "origin": "dataset-unlabelled",
+     "question": "Is the difference between the percentage of vaccinated children in 1981 in Iran and Iraq greater than the difference between the percentage of vaccinated children in 1982 in Iran and Iraq ?",
+     "answer": "No",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx2g14f837",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "5",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx34lo5b34",
+     "origin": "annotator",
+     "question": "Which country had the highest percentage of newborns vaccinated for tetanus in 1983?",
+     "answer": "Kuwait",
+     "question_class": "min_max",
+     "rationale": "Truncating the X-axis preserves the ordering of bar lengths. Kuwait has the longest bar for 1983, and its printed value of 29 remains unchanged.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  }
+ }
+}

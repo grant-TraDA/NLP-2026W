@@ -1,0 +1,14 @@
+You are grading an answer to a question about a chart.
+
+Question: {question}
+Gold answer: {gold}
+Model answer: {answer}
+
+Grading rules:
+- CORRECT if the model answer means the same as the gold answer.
+- Ignore capitalisation, punctuation, articles, units, singular/plural and number formatting (e.g. "6.5 billion" = 6500000000).
+- A numeric answer is CORRECT if it is within 5% (relative) of the gold number.
+- Yes/No answers must match exactly in meaning.
+- An empty, evasive or multiple-choice answer is INCORRECT.
+
+Reply with exactly one word: CORRECT or INCORRECT.

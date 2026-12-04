@@ -1,0 +1,5 @@
+model,repo,backend,gpus,n_calls,download_s,load_s,generate_s,gpu_seconds,s_per_call,prompt_tokens,output_tokens,truncated_outputs,peak_vram_mib_per_gpu,peak_vram_mib_total
+internvl,OpenGVLab/InternVL3-38B-AWQ,vllm,"Tesla T4, Tesla T4",272,126.9,447.3,6459.3,12918.6,23.747,315270,1100,0,"{""0"": 14277, ""1"": 14277}",28554
+judge,microsoft/phi-4,vllm,"Tesla T4, Tesla T4",816,127.7,364.3,1266.2,2532.5,1.552,137056,2934,62,"{""0"": 13349, ""1"": 13349}",26698
+kimi,moonshotai/Kimi-VL-A3B-Instruct,vllm,"Tesla T4, Tesla T4",272,139.6,468.5,8800.1,17600.2,32.353,277354,1188,0,"{""0"": 14901, ""1"": 14901}",29802
+qwen,Qwen/Qwen2.5-VL-32B-Instruct-AWQ,vllm,"Tesla T4, Tesla T4",748,85.2,290.5,4920.2,9840.4,6.578,811777,93517,0,"{""0"": 14891, ""1"": 14891}",29782

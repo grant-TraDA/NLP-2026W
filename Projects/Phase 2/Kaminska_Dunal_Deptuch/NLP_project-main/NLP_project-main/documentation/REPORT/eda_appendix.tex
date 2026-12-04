@@ -1,0 +1,96 @@
+% eda_appendix.tex -- input after phase2_appendix (already in \onecolumn \appendix mode).
+% >>> [NEW] F: additional EDA (REQ 2.2). All tables/figures/numbers come from eda/ (code/attackviz_hf/eda_phase2.py).
+
+\clearpage
+\section{Additional exploratory data analysis}
+\label{app:eda}
+This appendix holds the statistics behind Section~\ref{sec:eda}. All tables, figures and numbers are written by \texttt{eda\_phase2.py} from the Hugging Face release of AttackViz, the selection file, the annotation pack, the annotators' exports and the merged PoC file (Section~\ref{sec:repo}).
+
+\subsection{The three splits}
+Table~\ref{tab:eda-splits} profiles the splits used: the test split, from which the PoC and most of the selection come, and the validation and train splits that top up the reserve. A \emph{label} is a question--misleader pair that AttackViz marks as effective; a \emph{pair} is eligible if the clean answer applies to the misleading chart, the data table is not a duplicate, and the chart did not appear in an earlier split.
+
+\begin{table}[!htbp]
+\centering
+\caption{AttackViz splits on Hugging Face (PlotQA charts only). Percentages of questions or of labelled pairs.}
+\label{tab:eda-splits}
+\small
+\edainput{tab_splits}
+\end{table}
+
+\subsection{Applicability of the clean answer}
+Table~\ref{tab:eda-applicability} breaks the applicability check of Section~\ref{sec:eda} down by misleader. Tick questions on a redrawn value axis occur only with misleaders that change the axis; reduced data tables occur only with stacked bars.
+
+\begin{table}[!htbp]
+\centering
+\caption{Labelled test pairs by misleader: does the clean question and gold answer apply to the misleading chart? \emph{Data reduced}: the stacked chart keeps fewer values than the clean one. \emph{Series removed}: the question names a series that is missing from the misleading chart. \emph{Tick, axis redrawn}: an axis-tick question on a chart whose value axis changed.}
+\label{tab:eda-applicability}
+\small
+\edainput{tab_applicability}
+\end{table}
+
+\subsection{Questions by group}
+Table~\ref{tab:eda-qgroups} describes the test questions by question group. Groups differ in length, in answer type and in how many misleaders were effective per question, which is why results are stratified by group (Section~\ref{sec:metrics}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Test questions by question group: number, length in words, effective misleaders per question, share with more than one effective misleader, and answer type.}
+\label{tab:eda-qgroups}
+\small
+\edainput{tab_qgroups}
+\end{table}
+
+\subsection{Labels by misleader and question group}
+Table~\ref{tab:eda-label-counts} gives the label counts behind the rates in Figure~\ref{fig:eda-rate}. Misleaders occur only on some chart types (last column), so misleader and chart type are partly confounded; the selection therefore balances chart type as well.
+
+\begin{table}[!htbp]
+\centering
+\caption{Test labels (question $\times$ effective misleader) by misleader and question group. Charts: chart types on which the misleader occurs (V = vertical bar, H = horizontal bar, L = line).}
+\label{tab:eda-label-counts}
+\small
+\edainput{tab_label_counts}
+\end{table}
+
+\subsection{Chart and answer types at each stage}
+Table~\ref{tab:eda-composition-extra} completes Table~\ref{tab:eda-composition} with chart types and answer types.
+
+\begin{table}[!htbp]
+\centering
+\caption{Chart type and answer type of the relevant question at each stage (stages as in Table~\ref{tab:eda-composition}).}
+\label{tab:eda-composition-extra}
+\small
+\edainput{tab_composition_extra}
+\end{table}
+
+\subsection{PoC annotation}
+Table~\ref{tab:eda-flags} lists the reasons for flagging AttackViz questions. \emph{Main} is the item's relevant question; \emph{other} are the remaining AttackViz questions labelled for the same misleader on the same chart, which annotators saw as context. A question can be flagged by more than one annotator, so flags can outnumber flagged questions.
+
+\begin{table}[!htbp]
+\centering
+\caption{Flags on AttackViz questions in the PoC, by reason (one flag per annotator and question).}
+\label{tab:eda-flags}
+\small
+\edainput{tab_flags}
+\end{table}
+
+Table~\ref{tab:eda-class-pairs} shows, for every final item, the question group of the relevant question against that of the irrelevant one. Annotators were asked to match the group where the misleader allows; the diagonal holds the items where they did. Figure~\ref{fig:eda-lengths} compares question lengths.
+
+\begin{table}[!htbp]
+\centering
+\caption{Final PoC items: question group of the relevant (rows) and of the irrelevant question (columns).}
+\label{tab:eda-class-pairs}
+\small
+\edainput{tab_class_pairs}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\edafig{width=0.5\linewidth}{fig_lengths}
+\caption{Question length in words, relevant (AttackViz) and irrelevant (annotator) questions of the final PoC items.}
+\label{fig:eda-lengths}
+\end{figure}
+
+Table~\ref{tab:eda-examples} shows one final PoC item per misleader.
+
+{\small
+\edainput{tab_examples}
+}

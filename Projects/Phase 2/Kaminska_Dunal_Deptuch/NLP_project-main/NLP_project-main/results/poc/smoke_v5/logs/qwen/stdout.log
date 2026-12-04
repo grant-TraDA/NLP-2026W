@@ -1,0 +1,1042 @@
+[qwen] 22 requests, 0 already done, 22 to run
+W1130 23:03:27.272000 52 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 23:03:27.273000 52 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 23:03:27.274000 52 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=52) INFO 11-30 23:05:25 [startup.py:96] non-default args: {'tokenizer': '/tmp/hf/qwen', 'dtype': 'half', 'max_model_len': 6144, 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.92, 'max_num_seqs': 8, 'disable_log_stats': True, 'quantization': 'awq', 'enforce_eager': True, 'limit_mm_per_prompt': {'image': 1}, 'mm_processor_kwargs': {'min_pixels': 200704, 'max_pixels': 1003520}, 'model': '/tmp/hf/qwen'}
+(MainProcess pid=52) INFO 11-30 23:05:46 [model.py:761] Resolved architecture: Qwen2_5_VLForConditionalGeneration
+(MainProcess pid=52) WARNING 11-30 23:05:46 [model.py:2560] Casting torch.bfloat16 to torch.float16.
+(MainProcess pid=52) INFO 11-30 23:05:46 [model.py:2214] Using max model len 6144
+(MainProcess pid=52) INFO 11-30 23:05:49 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=52) WARNING 11-30 23:05:49 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=52) WARNING 11-30 23:05:49 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=52) INFO 11-30 23:05:49 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=52) INFO 11-30 23:05:49 [vllm.py:1917] Cudagraph is disabled under eager mode
+(MainProcess pid=52) INFO 11-30 23:05:49 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=52) INFO 11-30 23:05:58 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1130 23:06:00.890000 475 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 23:06:00.891000 475 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 23:06:00.891000 475 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/video_processing_qwen2_vl.py:156: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+(MainProcess pid=52) INFO 11-30 23:06:13 [base.py:283] Multi-modal warmup completed in 14.493s
+(EngineCore pid=475) INFO 11-30 23:06:14 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='/tmp/hf/qwen', speculative_config=None, tokenizer='/tmp/hf/qwen', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=6144, download_dir=None, load_format=auto, tensor_parallel_size=2, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_awq, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/tmp/hf/qwen, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'prefill_cudagraph_capture_token_sizes': None, 'max_prefill_cudagraph_capture_tokens': None, 'decode_cudagraph_capture_request_sizes': None, 'max_decode_cudagraph_capture_requests': None, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=False, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=475) INFO 11-30 23:06:14 [multiproc_executor.py:191] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=172.19.2.2 (local), world_size=2, local_world_size=2
+W1130 23:06:17.056000 528 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 23:06:17.057000 528 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 23:06:17.058000 528 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1130 23:06:17.086000 527 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 23:06:17.087000 527 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 23:06:17.088000 527 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(Worker pid=527) INFO 11-30 23:06:29 [parallel_state.py:1935] world_size=2 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_432c4514c8564eb59934d64713e0e4a8 backend=nccl
+(Worker pid=528) INFO 11-30 23:06:29 [parallel_state.py:1935] world_size=2 rank=1 local_rank=1 distributed_init_method=file:///tmp/vllm_dist_432c4514c8564eb59934d64713e0e4a8 backend=nccl
+(Worker pid=527) INFO 11-30 23:06:31 [pynccl.py:148] vLLM is using nccl==2.30.7
+(Worker pid=527) WARNING 11-30 23:06:31 [symm_mem.py:67] SymmMemCommunicator: Device capability 7.5 not supported, communicator is not available.
+(Worker pid=528) WARNING 11-30 23:06:31 [symm_mem.py:67] SymmMemCommunicator: Device capability 7.5 not supported, communicator is not available.
+(Worker pid=528) WARNING 11-30 23:06:31 [flashinfer_all_reduce.py:446] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=527) WARNING 11-30 23:06:31 [flashinfer_all_reduce.py:446] FlashInfer All Reduce is disabled because it is not supported for world_size=2.
+(Worker pid=527) INFO 11-30 23:06:31 [cuda_communicator.py:380] Using ['CUSTOM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=527) INFO 11-30 23:06:31 [parallel_state.py:2394] rank 0 in world size 2 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(Worker pid=527) INFO 11-30 23:06:32 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(Worker pid=528) INFO 11-30 23:06:32 [cuda.py:239] NVIDIA Confidential Computing not detected via NVML
+(Worker_TP0 pid=527) INFO 11-30 23:06:32 [model_runner.py:412] Loading model from scratch...
+(Worker_TP0 pid=527) ERROR 11-30 23:06:33 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(Worker_TP1 pid=528) ERROR 11-30 23:06:33 [fa_utils.py:212] Cannot use FA version 2 is not supported due to FA2 is only supported on devices with compute capability >= 8
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [mm_encoder_attention.py:372] Using AttentionBackendEnum.TORCH_SDPA for MMEncoderAttention.
+(Worker_TP1 pid=528) INFO 11-30 23:06:33 [auto_awq.py:457] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [__init__.py:949] Using MarlinLinearKernel for mixed-precision linear
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [auto_awq.py:457] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [cuda.py:549] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [base_loader.py:95] Initializing model took 0.866098 seconds
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [weight_utils.py:1154] Filesystem type for checkpoints: OVERLAY. Checkpoint size: 19.28 GiB. Available RAM: 2.32 GiB.
+(Worker_TP0 pid=527) INFO 11-30 23:06:33 [weight_utils.py:1184] Auto-prefetch is disabled because the filesystem (OVERLAY) is not a recognized network FS (NFS/Lustre) and the checkpoint size (19.28 GiB) exceeds 90% of available RAM (2.32 GiB).
+
+Loading safetensors checkpoint shards:   0% Completed | 0/6 [00:00<?, ?it/s]
+(Worker_TP0 pid=527) WARNING 11-30 23:06:33 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:34 [utils.py:345] Attempted to load weight embed_tokens.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:37 [utils.py:345] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:38 [utils.py:345] Attempted to load weight layers.0.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:38 [utils.py:345] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:38 [utils.py:345] Attempted to load weight layers.0.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:38 [utils.py:345] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:38 [utils.py:345] Attempted to load weight layers.1.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:39 [utils.py:345] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:39 [utils.py:345] Attempted to load weight layers.1.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:39 [utils.py:345] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:39 [utils.py:345] Attempted to load weight layers.2.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:40 [utils.py:345] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:40 [utils.py:345] Attempted to load weight layers.2.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:40 [utils.py:345] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:40 [utils.py:345] Attempted to load weight layers.3.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight layers.3.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.0.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:41 [utils.py:345] Attempted to load weight blocks.1.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.1.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.1.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.1.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.1.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.10.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.11.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.12.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.13.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.14.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.15.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.16.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.17.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.18.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.19.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.2.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.20.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.21.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.22.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.23.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.24.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.25.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.26.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.27.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.28.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.29.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.3.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.30.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.31.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.4.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.5.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.6.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.7.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.8.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.attn.proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.attn.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.mlp.down_proj.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.mlp.down_proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.ln_q.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.0.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.0.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.norm1.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight blocks.9.norm2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.ln_q.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.0.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.0.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.2.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.2.bias with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight merger.mlp.2.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight patch_embed.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards:  17% Completed | 1/6 [00:08<00:44,  8.95s/it]
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight patch_embed.proj.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:42 [utils.py:345] Attempted to load weight layers.10.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:43 [utils.py:345] Attempted to load weight layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:43 [utils.py:345] Attempted to load weight layers.10.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:43 [utils.py:345] Attempted to load weight layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:43 [utils.py:345] Attempted to load weight layers.11.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:44 [utils.py:345] Attempted to load weight layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:44 [utils.py:345] Attempted to load weight layers.11.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:44 [utils.py:345] Attempted to load weight layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:44 [utils.py:345] Attempted to load weight layers.12.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:45 [utils.py:345] Attempted to load weight layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:45 [utils.py:345] Attempted to load weight layers.12.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:45 [utils.py:345] Attempted to load weight layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:45 [utils.py:345] Attempted to load weight layers.13.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:46 [utils.py:345] Attempted to load weight layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:46 [utils.py:345] Attempted to load weight layers.13.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:46 [utils.py:345] Attempted to load weight layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:46 [utils.py:345] Attempted to load weight layers.14.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:47 [utils.py:345] Attempted to load weight layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:47 [utils.py:345] Attempted to load weight layers.14.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:47 [utils.py:345] Attempted to load weight layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:47 [utils.py:345] Attempted to load weight layers.15.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:48 [utils.py:345] Attempted to load weight layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:48 [utils.py:345] Attempted to load weight layers.15.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:48 [utils.py:345] Attempted to load weight layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:48 [utils.py:345] Attempted to load weight layers.16.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:49 [utils.py:345] Attempted to load weight layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:49 [utils.py:345] Attempted to load weight layers.16.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:49 [utils.py:345] Attempted to load weight layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:49 [utils.py:345] Attempted to load weight layers.17.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:49 [utils.py:345] Attempted to load weight layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:49 [utils.py:345] Attempted to load weight layers.17.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:50 [utils.py:345] Attempted to load weight layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:50 [utils.py:345] Attempted to load weight layers.18.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:50 [utils.py:345] Attempted to load weight layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:50 [utils.py:345] Attempted to load weight layers.18.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:51 [utils.py:345] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:51 [utils.py:345] Attempted to load weight layers.4.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:52 [utils.py:345] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:52 [utils.py:345] Attempted to load weight layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:52 [utils.py:345] Attempted to load weight layers.4.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:52 [utils.py:345] Attempted to load weight layers.5.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:53 [utils.py:345] Attempted to load weight layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:53 [utils.py:345] Attempted to load weight layers.5.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:53 [utils.py:345] Attempted to load weight layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:53 [utils.py:345] Attempted to load weight layers.6.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:53 [utils.py:345] Attempted to load weight layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:53 [utils.py:345] Attempted to load weight layers.6.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:54 [utils.py:345] Attempted to load weight layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:54 [utils.py:345] Attempted to load weight layers.7.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:54 [utils.py:345] Attempted to load weight layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:54 [utils.py:345] Attempted to load weight layers.7.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.8.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.8.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.9.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.9.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards:  33% Completed | 2/6 [00:22<00:45, 11.36s/it]
+(Worker_TP0 pid=527) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:55 [utils.py:345] Attempted to load weight layers.19.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:56 [utils.py:345] Attempted to load weight layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:56 [utils.py:345] Attempted to load weight layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:56 [utils.py:345] Attempted to load weight layers.19.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:56 [utils.py:345] Attempted to load weight layers.20.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:56 [utils.py:345] Attempted to load weight layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:56 [utils.py:345] Attempted to load weight layers.20.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:57 [utils.py:345] Attempted to load weight layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:57 [utils.py:345] Attempted to load weight layers.21.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:57 [utils.py:345] Attempted to load weight layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:57 [utils.py:345] Attempted to load weight layers.21.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:58 [utils.py:345] Attempted to load weight layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:58 [utils.py:345] Attempted to load weight layers.22.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:58 [utils.py:345] Attempted to load weight layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:58 [utils.py:345] Attempted to load weight layers.22.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:59 [utils.py:345] Attempted to load weight layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:59 [utils.py:345] Attempted to load weight layers.23.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:06:59 [utils.py:345] Attempted to load weight layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:06:59 [utils.py:345] Attempted to load weight layers.23.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:00 [utils.py:345] Attempted to load weight layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:00 [utils.py:345] Attempted to load weight layers.24.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:00 [utils.py:345] Attempted to load weight layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:00 [utils.py:345] Attempted to load weight layers.24.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:01 [utils.py:345] Attempted to load weight layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:01 [utils.py:345] Attempted to load weight layers.25.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:01 [utils.py:345] Attempted to load weight layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:01 [utils.py:345] Attempted to load weight layers.25.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:02 [utils.py:345] Attempted to load weight layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:02 [utils.py:345] Attempted to load weight layers.26.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:02 [utils.py:345] Attempted to load weight layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:02 [utils.py:345] Attempted to load weight layers.26.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:03 [utils.py:345] Attempted to load weight layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:03 [utils.py:345] Attempted to load weight layers.27.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:03 [utils.py:345] Attempted to load weight layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:03 [utils.py:345] Attempted to load weight layers.27.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:04 [utils.py:345] Attempted to load weight layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:04 [utils.py:345] Attempted to load weight layers.28.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:04 [utils.py:345] Attempted to load weight layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:04 [utils.py:345] Attempted to load weight layers.28.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:05 [utils.py:345] Attempted to load weight layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:05 [utils.py:345] Attempted to load weight layers.29.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:05 [utils.py:345] Attempted to load weight layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:05 [utils.py:345] Attempted to load weight layers.29.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:06 [utils.py:345] Attempted to load weight layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:06 [utils.py:345] Attempted to load weight layers.30.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:06 [utils.py:345] Attempted to load weight layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:06 [utils.py:345] Attempted to load weight layers.30.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:07 [utils.py:345] Attempted to load weight layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:07 [utils.py:345] Attempted to load weight layers.31.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:07 [utils.py:345] Attempted to load weight layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:07 [utils.py:345] Attempted to load weight layers.31.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:08 [utils.py:345] Attempted to load weight layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:08 [utils.py:345] Attempted to load weight layers.32.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:08 [utils.py:345] Attempted to load weight layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:08 [utils.py:345] Attempted to load weight layers.32.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:09 [utils.py:345] Attempted to load weight layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:09 [utils.py:345] Attempted to load weight layers.33.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:09 [utils.py:345] Attempted to load weight layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:09 [utils.py:345] Attempted to load weight layers.33.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:10 [utils.py:345] Attempted to load weight layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:10 [utils.py:345] Attempted to load weight layers.34.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:10 [utils.py:345] Attempted to load weight layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:10 [utils.py:345] Attempted to load weight layers.34.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards:  50% Completed | 3/6 [00:37<00:39, 13.33s/it]
+(Worker_TP0 pid=527) WARNING 11-30 23:07:11 [utils.py:345] Attempted to load weight layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:11 [utils.py:345] Attempted to load weight layers.35.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:12 [utils.py:345] Attempted to load weight layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:12 [utils.py:345] Attempted to load weight layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:12 [utils.py:345] Attempted to load weight layers.35.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:12 [utils.py:345] Attempted to load weight layers.36.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:12 [utils.py:345] Attempted to load weight layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:12 [utils.py:345] Attempted to load weight layers.36.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:13 [utils.py:345] Attempted to load weight layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:13 [utils.py:345] Attempted to load weight layers.37.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:13 [utils.py:345] Attempted to load weight layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:13 [utils.py:345] Attempted to load weight layers.37.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:14 [utils.py:345] Attempted to load weight layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:14 [utils.py:345] Attempted to load weight layers.38.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:14 [utils.py:345] Attempted to load weight layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:14 [utils.py:345] Attempted to load weight layers.38.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:15 [utils.py:345] Attempted to load weight layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:15 [utils.py:345] Attempted to load weight layers.39.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:15 [utils.py:345] Attempted to load weight layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:15 [utils.py:345] Attempted to load weight layers.39.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:16 [utils.py:345] Attempted to load weight layers.40.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:16 [utils.py:345] Attempted to load weight layers.40.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:16 [utils.py:345] Attempted to load weight layers.40.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:16 [utils.py:345] Attempted to load weight layers.40.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:17 [utils.py:345] Attempted to load weight layers.41.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:17 [utils.py:345] Attempted to load weight layers.41.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:17 [utils.py:345] Attempted to load weight layers.41.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:17 [utils.py:345] Attempted to load weight layers.41.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:18 [utils.py:345] Attempted to load weight layers.42.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:18 [utils.py:345] Attempted to load weight layers.42.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:18 [utils.py:345] Attempted to load weight layers.42.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:18 [utils.py:345] Attempted to load weight layers.42.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:19 [utils.py:345] Attempted to load weight layers.43.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:19 [utils.py:345] Attempted to load weight layers.43.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:19 [utils.py:345] Attempted to load weight layers.43.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:19 [utils.py:345] Attempted to load weight layers.43.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:20 [utils.py:345] Attempted to load weight layers.44.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:20 [utils.py:345] Attempted to load weight layers.44.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:20 [utils.py:345] Attempted to load weight layers.44.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:20 [utils.py:345] Attempted to load weight layers.44.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:21 [utils.py:345] Attempted to load weight layers.45.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:21 [utils.py:345] Attempted to load weight layers.45.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:21 [utils.py:345] Attempted to load weight layers.45.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:21 [utils.py:345] Attempted to load weight layers.45.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:22 [utils.py:345] Attempted to load weight layers.46.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:22 [utils.py:345] Attempted to load weight layers.46.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:22 [utils.py:345] Attempted to load weight layers.46.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:22 [utils.py:345] Attempted to load weight layers.46.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:23 [utils.py:345] Attempted to load weight layers.47.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:23 [utils.py:345] Attempted to load weight layers.47.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:23 [utils.py:345] Attempted to load weight layers.47.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:23 [utils.py:345] Attempted to load weight layers.47.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:24 [utils.py:345] Attempted to load weight layers.48.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:24 [utils.py:345] Attempted to load weight layers.48.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:24 [utils.py:345] Attempted to load weight layers.48.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:24 [utils.py:345] Attempted to load weight layers.48.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:25 [utils.py:345] Attempted to load weight layers.49.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:25 [utils.py:345] Attempted to load weight layers.49.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:26 [utils.py:345] Attempted to load weight layers.49.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:26 [utils.py:345] Attempted to load weight layers.49.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:26 [utils.py:345] Attempted to load weight layers.50.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:26 [utils.py:345] Attempted to load weight layers.50.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:27 [utils.py:345] Attempted to load weight layers.50.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:27 [utils.py:345] Attempted to load weight layers.50.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards:  67% Completed | 4/6 [00:53<00:28, 14.31s/it]
+(Worker_TP1 pid=528) WARNING 11-30 23:07:27 [utils.py:345] Attempted to load weight layers.51.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:27 [utils.py:345] Attempted to load weight layers.51.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:28 [utils.py:345] Attempted to load weight layers.51.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:28 [utils.py:345] Attempted to load weight layers.52.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:28 [utils.py:345] Attempted to load weight layers.51.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:28 [utils.py:345] Attempted to load weight layers.52.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:29 [utils.py:345] Attempted to load weight layers.52.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:29 [utils.py:345] Attempted to load weight layers.52.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:29 [utils.py:345] Attempted to load weight layers.53.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:29 [utils.py:345] Attempted to load weight layers.53.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:30 [utils.py:345] Attempted to load weight layers.53.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:30 [utils.py:345] Attempted to load weight layers.53.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:30 [utils.py:345] Attempted to load weight layers.54.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:30 [utils.py:345] Attempted to load weight layers.54.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:31 [utils.py:345] Attempted to load weight layers.54.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:31 [utils.py:345] Attempted to load weight layers.54.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:31 [utils.py:345] Attempted to load weight layers.55.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:31 [utils.py:345] Attempted to load weight layers.55.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:32 [utils.py:345] Attempted to load weight layers.55.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:32 [utils.py:345] Attempted to load weight layers.55.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:32 [utils.py:345] Attempted to load weight layers.56.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:32 [utils.py:345] Attempted to load weight layers.56.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:33 [utils.py:345] Attempted to load weight layers.56.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:33 [utils.py:345] Attempted to load weight layers.56.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:33 [utils.py:345] Attempted to load weight layers.57.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:33 [utils.py:345] Attempted to load weight layers.57.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:34 [utils.py:345] Attempted to load weight layers.57.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:34 [utils.py:345] Attempted to load weight layers.57.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:34 [utils.py:345] Attempted to load weight layers.58.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:34 [utils.py:345] Attempted to load weight layers.58.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:35 [utils.py:345] Attempted to load weight layers.58.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:35 [utils.py:345] Attempted to load weight layers.58.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:35 [utils.py:345] Attempted to load weight layers.59.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:35 [utils.py:345] Attempted to load weight layers.59.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:36 [utils.py:345] Attempted to load weight layers.59.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:36 [utils.py:345] Attempted to load weight layers.59.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:36 [utils.py:345] Attempted to load weight layers.60.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:36 [utils.py:345] Attempted to load weight layers.60.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:37 [utils.py:345] Attempted to load weight layers.60.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:37 [utils.py:345] Attempted to load weight layers.60.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:37 [utils.py:345] Attempted to load weight layers.61.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:37 [utils.py:345] Attempted to load weight layers.61.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:38 [utils.py:345] Attempted to load weight layers.61.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:38 [utils.py:345] Attempted to load weight layers.61.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:38 [utils.py:345] Attempted to load weight layers.62.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:38 [utils.py:345] Attempted to load weight layers.62.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:39 [utils.py:345] Attempted to load weight layers.62.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:39 [utils.py:345] Attempted to load weight layers.62.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:39 [utils.py:345] Attempted to load weight layers.63.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:39 [utils.py:345] Attempted to load weight layers.63.input_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:40 [utils.py:345] Attempted to load weight layers.63.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:40 [utils.py:345] Attempted to load weight layers.63.post_attention_layernorm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:40 [utils.py:345] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP1 pid=528) WARNING 11-30 23:07:40 [utils.py:345] Attempted to load weight norm.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards:  83% Completed | 5/6 [01:06<00:13, 13.86s/it]
+(Worker_TP1 pid=528) WARNING 11-30 23:07:40 [utils.py:345] Attempted to load weight lm_head.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+(Worker_TP0 pid=527) WARNING 11-30 23:07:40 [utils.py:345] Attempted to load weight lm_head.weight with dtype torch.bfloat16 into parameter with dtype torch.float16
+
+Loading safetensors checkpoint shards: 100% Completed | 6/6 [01:12<00:00, 11.33s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 6/6 [01:12<00:00, 12.16s/it]
+
+(Worker_TP0 pid=527) INFO 11-30 23:07:46 [default_loader.py:543] Loading weights took 72.97 seconds
+[rank0]:[W1130 23:07:49.860697636 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.864692386 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.868259515 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.870791168 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.872243323 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.875237771 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.877593450 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.879405798 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.932220374 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.934247391 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.939111163 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.942244318 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.945243831 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.948259368 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.950434113 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.952468329 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.005436688 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.009355570 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.013267648 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.016238563 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.018378029 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.021266503 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.023537784 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.026239630 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.080314781 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.081880226 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.086874743 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.089233569 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.092238907 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.095270622 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.097429165 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.099418929 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.152638085 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.154704498 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.158761481 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.162239398 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.165265681 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.168281297 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.170558858 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.172397526 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.225211726 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.229316820 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.231969298 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.234221259 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.237368845 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.239246152 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.242233559 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.244317513 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.297543484 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.301203704 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.305327413 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.307331899 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.309320892 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.312134853 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:49.315397855 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:49.318296807 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.373305720 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.374878196 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.381276372 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.383899591 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.386226589 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.389234452 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.391411979 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.393390629 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.446420104 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.450287568 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.454259507 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.456801977 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.459233095 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.462224673 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.465218711 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.467437870 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.520310674 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.522422713 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.526743799 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.529069962 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.531249617 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.534261111 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.537328254 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.540203460 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.593485504 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.597333505 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.600284420 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.602986813 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.605239333 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.608258962 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.610563510 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.612478344 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.665574855 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.669357402 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.672244122 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.675142147 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.678179199 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.681249581 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.683564553 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.685582065 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.738305789 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.742302321 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.746294556 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.748934833 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.751238652 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.753315415 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.757223563 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.760234496 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.813153367 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.817345573 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.819898114 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.822275783 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.825243979 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.827300830 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.830212621 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.832631750 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.885975998 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.890345736 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.893255447 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.896153640 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.898199023 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.901235914 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.904244501 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.906611444 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.959666873 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.961527044 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.965816350 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.968277909 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.970288755 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.973242031 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.976244332 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.978473648 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.031103521 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.033125225 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.039284535 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.041869347 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.044242764 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.047233755 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.050231271 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.052414605 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.105095368 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.107245247 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.111699397 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.115274156 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.118289969 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.120246948 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.123269040 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.125669095 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.177826092 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.182298943 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.186289603 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.188892251 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.191228229 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.193228227 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.196244012 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.198548203 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.252309415 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.254492471 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.258860881 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.262272773 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.265242648 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.268234577 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.270453335 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.272461642 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.326325029 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:50.328461385 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:50.333076680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.336320159 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.339301916 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.342235644 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.344419097 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.346611631 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.401829391 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.405328085 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.409308479 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.412165570 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.412603688 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.417265097 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.419585752 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.421445441 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.474439920 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.475689836 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.482074277 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.485276844 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.487266547 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.490241271 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.492452738 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.494456726 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.547226174 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.548569941 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.554249282 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.557173515 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.557557588 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.562225398 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.565243858 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.567582095 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.620257152 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.621626707 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.628222043 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.631277597 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.634283963 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.636232931 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.639271438 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.642228248 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.695728559 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.699288674 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.702809732 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.705402117 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.708226412 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.710245623 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.712498675 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.714440488 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.767588510 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.771420219 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.775259501 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.777889194 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.780238751 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.783239680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.786213430 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.788457025 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.842073885 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.844067773 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.849266353 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.851319331 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.853299007 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.856287053 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.859314912 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.861853647 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.915510224 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.919317766 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.923277150 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.925898058 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.928305637 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.930256456 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.933207466 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.936225602 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.989343945 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.991133240 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.995768316 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.998225192 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.001237472 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.003232016 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.005453309 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.007392788 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.060115756 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.062257391 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.066980229 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.069223805 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.072226068 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.075253482 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.077430703 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.079450043 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.131850127 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.133538733 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.139621803 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.141235470 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.144245514 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.146232431 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank0]:[W1130 23:07:51.148375984 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+[rank1]:[W1130 23:07:51.150324659 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 1 while trying to allocate 20971520 bytes (free: 21823488, total: 15636037632).
+(Worker_TP0 pid=527) INFO 11-30 23:07:53 [model_runner.py:441] Model loading took 9.85 GiB memory and 81.017484 seconds
+(Worker_TP1 pid=528) INFO 11-30 23:07:53 [model_runner.py:441] Model loading took 9.85 GiB memory and 81.073440 seconds
+(Worker_TP0 pid=527) WARNING 11-30 23:07:53 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: unsupported compute capability 7.5; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(Worker_TP0 pid=527) INFO 11-30 23:07:53 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=475) INFO 11-30 23:07:53 [torch_utils.py:301] Reducing Torch threads from 2 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=475) INFO 11-30 23:07:53 [utils.py:419] Using LBNHC KV cache layout.
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/video_processing_qwen2_vl.py:156: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+(Worker_TP0 pid=527) INFO 11-30 23:08:03 [encoder_runner.py:131] Encoder cache will be initialized with a budget of 8192 tokens, and profiled with 1 video items of the maximum feature size.
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/video_processing_qwen2_vl.py:156: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[transformers] Qwen2VL video processing does not apply the per-frame pixel cap the reference implementation (qwen-vl-utils) applies, so some videos cost far more tokens than they would there. In v5.22 the capped behavior will become the default and `cap_pixels_per_frame` will be removed. Pass `cap_pixels_per_frame=True` to adopt the reference behavior now, or `False` to keep the current behavior and silence this warning.
+(Worker_TP0 pid=527) INFO 11-30 23:08:31 [gpu_worker.py:795] Available KV cache memory: 2.36 GiB
+(Worker_TP1 pid=528) INFO 11-30 23:08:32 [qwen_vl_triton_warmup.py:102] Warmed M-RoPE Triton kernels.
+(Worker_TP0 pid=527) INFO 11-30 23:08:32 [qwen_vl_triton_warmup.py:102] Warmed M-RoPE Triton kernels.
+(EngineCore pid=475) INFO 11-30 23:09:33 [shm_broadcast.py:878] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation, weight/kv cache quantization).
+(Worker_TP0 pid=527) INFO 11-30 23:09:50 [gpu_worker.py:1175] Free memory on device (14.3/14.56 GiB) on startup. Desired GPU memory utilization is (0.92, 13.4 GiB). Actual usage is 10.05 GiB for consumed memory (weights + non-torch), 0.99 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=2377910846` (2.21 GiB) to fit into requested memory, or `--kv-cache-memory=3351052288` (3.12 GiB) to fully utilize gpu memory. Current kv cache memory in use is 2.36 GiB.
+(Worker_TP1 pid=528) INFO 11-30 23:09:50 [gpu_worker.py:1175] Free memory on device (14.3/14.56 GiB) on startup. Desired GPU memory utilization is (0.92, 13.4 GiB). Actual usage is 10.05 GiB for consumed memory (weights + non-torch), 0.99 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=2377910846` (2.21 GiB) to fit into requested memory, or `--kv-cache-memory=3351052288` (3.12 GiB) to fully utilize gpu memory. Current kv cache memory in use is 2.36 GiB.
+(Worker_TP0 pid=527) INFO 11-30 23:09:51 [extensible_kv_cache.py:693] Memory after warmup: 3.13 GiB free, 1.12 GiB committed to the KV cache, 1.03 GiB kept for transient activations (0.99 GiB allocated at peak, 1.03 GiB of torch reservation growth); 272 KV cache blocks (2.12 GiB) fit within the requested 13.4 GiB. Torch may reserve up to 11.7 GiB.
+(Worker_TP1 pid=528) INFO 11-30 23:09:51 [extensible_kv_cache.py:693] Memory after warmup: 3.13 GiB free, 1.12 GiB committed to the KV cache, 1.03 GiB kept for transient activations (0.99 GiB allocated at peak, 1.03 GiB of torch reservation growth); 272 KV cache blocks (2.12 GiB) fit within the requested 13.4 GiB. Torch may reserve up to 11.7 GiB.
+(EngineCore pid=475) INFO 11-30 23:09:51 [kv_cache_utils.py:1168] GPU KV cache size: 17,408 tokens, Maximum concurrency for 6,144 tokens per request: 2.83x
+(Worker_TP0 pid=527) INFO 11-30 23:09:51 [extensible_kv_cache.py:536] Extended KV cache to 272 blocks (2.12 GiB).
+(Worker_TP1 pid=528) INFO 11-30 23:09:51 [extensible_kv_cache.py:536] Extended KV cache to 272 blocks (2.12 GiB).
+(EngineCore pid=475) INFO 11-30 23:09:51 [core.py:458] init engine (profile, create kv cache, warmup model) took 117.74 s
+(EngineCore pid=475) WARNING 11-30 23:09:59 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(EngineCore pid=475) WARNING 11-30 23:09:59 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore pid=475) INFO 11-30 23:09:59 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=475) INFO 11-30 23:09:59 [vllm.py:1917] Cudagraph is disabled under eager mode
+(EngineCore pid=475) INFO 11-30 23:09:59 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=52) INFO 11-30 23:10:01 [hf.py:743] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+[qwen] download 93s, load 283s
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[qwen] m0_detect 2/2 batch 10.7s
+[qwen] m1_plain 4/4 batch 1.4s
+[qwen] m2_defect_aware 4/4 batch 1.5s
+[qwen] m3_cot 4/4 batch 166.2s
+/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_vl/image_processing_qwen2_vl.py:129: FutureWarning: Passing `min_pixels` and `max_pixels` to a processor call is deprecated and will be removed in v5.23. Pass in `size={'longest_edge': xxx, 'shortest_edge': xxx} to override the target size.`
+  warnings.warn(
+[qwen] qa 8/8 batch 10.0s
+[qwen] done: generate {'qwen': 189.8}
+(MainProcess pid=52) INFO 11-30 23:13:11 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=475) INFO 11-30 23:13:11 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=475) INFO 11-30 23:13:11 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=475) INFO 11-30 23:13:11 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=475) INFO 11-30 23:13:11 [core.py:1746] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=475) INFO 11-30 23:13:11 [multiproc_executor.py:614] [shutdown] Executor: waiting for worker exit count=2
+(Worker_TP0 pid=527) INFO 11-30 23:13:11 [multiproc_executor.py:978] Parent process exited, terminating worker queues
+(MainProcess pid=52) WARNING 11-30 23:13:16 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=52) WARNING 11-30 23:13:16 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 475
+(MainProcess pid=52) WARNING 11-30 23:13:16 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP0 pid 527
+(MainProcess pid=52) WARNING 11-30 23:13:16 [system_utils.py:251] [shutdown] force killing sub process VLLM::Worker_TP1 pid 528
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown: {'/psm_61b7161d'}
+  warnings.warn(

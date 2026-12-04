@@ -1,0 +1,30 @@
+{
+  "qwen": {
+    "returncode": 0,
+    "seconds": 607.3,
+    "expected": 22,
+    "done": 22,
+    "complete": true
+  },
+  "internvl": {
+    "returncode": 0,
+    "seconds": 715.1,
+    "expected": 8,
+    "done": 8,
+    "complete": true
+  },
+  "kimi": {
+    "returncode": 1,
+    "seconds": 517.2,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  },
+  "judge": {
+    "returncode": 0,
+    "seconds": 552.6,
+    "expected": 16,
+    "done": 16,
+    "complete": true
+  }
+}

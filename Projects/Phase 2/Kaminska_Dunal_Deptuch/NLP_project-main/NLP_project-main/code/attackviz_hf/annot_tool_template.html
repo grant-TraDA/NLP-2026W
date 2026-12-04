@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart annotation</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ed,#161514);--panel:light-dark(#fff,#211f1d);--ink:light-dark(#151515,#ece8e2);--ink2:light-dark(#5c5750,#a8a199);--rule:light-dark(#d8d3cb,#3a3530);--acc:light-dark(#1f5fbf,#7aa7ee);--ok:light-dark(#1f6b3a,#6fcf8f);--bad:light-dark(#b3321b,#ec6a4f);--warn:light-dark(#8a5a00,#e0b050)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px}
+header h1{font-size:16px;margin:0 8px 0 0}
+header .grow{flex:1}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 9px;font-size:15px}
+textarea{width:100%;resize:vertical;min-height:44px}
+button{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--acc)}button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 60px)}
+nav{border-right:1px solid var(--rule);overflow-y:auto;max-height:calc(100vh - 60px);position:sticky;top:60px}
+nav button{display:flex;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);border-radius:0;gap:8px;align-items:center;background:transparent;font-size:13px}
+nav button.cur{background:light-dark(#e6eefb,#22324a)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--ink2)}.dot.part{border-color:var(--warn);background:var(--warn)}.dot.done{border-color:var(--ok);background:var(--ok)}
+main{padding:18px clamp(12px,3vw,32px) 80px;max-width:1150px}
+h2{font-size:22px;margin:0 0 4px}.sub{color:var(--ink2);font-size:14px;margin-bottom:14px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;display:block;cursor:zoom-in}figure figcaption{font-size:13px;font-weight:600;color:#333;margin-bottom:4px}
+figure.mis figcaption{color:#b3321b}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out;padding:20px}
+.zoom img{max-width:100%;max-height:100%;background:#fff}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin:14px 0}
+.card h3{font-size:15px;margin:0 0 6px}
+.card p{margin:4px 0}
+.known{border-left:4px solid var(--bad)}
+.krow{border-top:1px solid var(--rule);padding:6px 0}.krow:first-of-type{border-top:0}
+.krow p{margin:2px 0 6px}.krow.flagged p{text-decoration:line-through;text-decoration-color:var(--bad)}
+.flagbtn{font-size:13px;min-height:32px;padding:4px 10px}.flagbtn.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.flagf{display:grid;grid-template-columns:330px minmax(0,1fr);gap:8px;margin-top:6px}.flagf select,.flagf input{width:100%}
+.flagchip{color:var(--bad);border-color:var(--bad)}
+.small{font-size:12px;color:var(--ink2)}
+.diff{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--ink2);margin:6px 0 0;padding-left:18px}
+details summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:4px 10px;text-align:right}th:first-child,td:first-child{text-align:left}
+.tscroll{overflow-x:auto}
+.q{background:var(--panel);border:1px solid var(--rule);border-left:5px solid var(--rule);border-radius:8px;padding:10px 12px;margin:10px 0}
+.q.accepted{border-left-color:var(--ok)}.q.rejected{border-left-color:var(--bad);opacity:.6}
+.q input,.q select{width:100%}
+.q .row{display:grid;grid-template-columns:minmax(0,1fr) 160px 150px;gap:8px;margin-top:6px}
+.q .row2{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
+.q .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);color:var(--ink2)}
+.count{font-weight:600}.count.ok{color:var(--ok)}
+.msg{color:var(--warn);font-size:14px;min-height:20px}
+.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+#guide{white-space:pre-wrap}
+label.small{font-size:12px;color:var(--ink2);display:block}
+@media(max-width:800px){.flagf{grid-template-columns:1fr}.wrap{grid-template-columns:1fr}nav{position:static;max-height:220px;border-right:0;border-bottom:1px solid var(--rule)}.imgs{grid-template-columns:1fr}.q .row,.q .row2{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+  <h1 id="title">Annotation</h1>
+  <label>Your name <input id="annot" size="12" autocomplete="name"></label>
+  <span id="prog" class="chip"></span>
+  <span class="grow"></span>
+  <button id="bGuide">Guidelines</button>
+  <button id="bImport">Import</button><input id="fImport" type="file" accept=".json" hidden>
+  <button id="bExport" class="primary">Export</button>
+</header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<div class="zoom" id="zoom"><img alt="enlarged chart" id="zoomImg"></div>
+<script>
+{
+const D = /*__DATA__*/null;
+const KEY = "avz-annot-" + D.batch;
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === "text") n.textContent = v; else if (k === "cls") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } for (const c of [].concat(kids)) if (c) n.append(c); return n; };
+let uid = 0; const newId = () => "q" + Date.now().toString(36) + (uid++);
+
+function fresh() {
+  const s = { annotator: "", items: {} };
+  for (const it of D.items) s.items[it.sample_id] = { done: false, notes: "", flags: {}, qs: it.candidates.map(c => ({ id: newId(), origin: c.origin, question: c.question, answer: c.answer, question_class: D.classes.includes(c.question_class) ? c.question_class : "", rationale: c.rationale || "", status: "pending", confidence: "sure", edited: false })) };
+  return s;
+}
+let st;
+try { st = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { st = fresh(); }
+for (const it of D.items) if (!st.items[it.sample_id]) st.items[it.sample_id] = fresh().items[it.sample_id];
+for (const v of Object.values(st.items)) if (!v.flags) v.flags = {};
+const REASONS = ["wrong gold answer", "question ambiguous or badly worded", "not really affected by this misleader", "can't be answered from the chart", "other"];
+const nFlags = (sid) => Object.values(st.items[sid].flags).filter(f => f.flag).length;
+let cur = 0;
+let saveWarned = false;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { if (!saveWarned) { saveWarned = true; const w = document.createElement("div"); w.className = "msg"; w.textContent = "This browser won't autosave here. Use Export regularly so you don't lose work."; document.querySelector("header").append(w); } } };
+
+const accepted = (sid) => st.items[sid].qs.filter(q => q.status === "accepted");
+function status(sid) { const s = st.items[sid]; if (s.done) return "done"; return s.qs.some(q => q.status !== "pending" || q.origin === "annotator") ? "part" : ""; }
+
+function renderNav() {
+  const nav = $("nav"); nav.replaceChildren();
+  D.items.forEach((it, i) => nav.append(el("button", { cls: i === cur ? "cur" : "", onclick: () => { cur = i; render(); } },
+    [el("span", { cls: "dot " + status(it.sample_id) }), el("span", { text: `${i + 1}. ${it.misleader_name}` }), D.overlap.includes(it.sample_id) ? el("span", { cls: "chip", text: "shared" }) : null,
+    nFlags(it.sample_id) ? el("span", { cls: "chip flagchip", text: "⚑ " + nFlags(it.sample_id) }) : null])));
+  const done = D.items.filter(it => st.items[it.sample_id].done).length;
+  $("prog").textContent = `${done} / ${D.items.length} done`;
+}
+
+function tableEl(t) {
+  return el("div", { cls: "tscroll" }, el("table", {}, [el("thead", {}, el("tr", {}, t.columns.map(c => el("th", { text: c })))),
+    el("tbody", {}, t.rows.map(r => el("tr", {}, r.map(c => el("td", { text: c })))))]));
+}
+
+function qCard(sid, q) {
+  const s = st.items[sid];
+  const upd = (k) => (e) => { q[k] = e.target.value; if (q.origin !== "annotator") q.edited = true; save(); };
+  const card = el("div", { cls: "q " + q.status });
+  const qa = el("textarea", { rows: 2, "aria-label": "question", id: "qa-" + q.id }); qa.value = q.question; qa.addEventListener("input", upd("question"));
+  const ans = el("input", { placeholder: "answer", "aria-label": "answer" }); ans.value = q.answer; ans.addEventListener("input", upd("answer"));
+  const cls = el("select", { "aria-label": "question class" }, [el("option", { value: "", text: "class…" }), ...D.classes.map(c => el("option", { value: c, text: c }))]); cls.value = q.question_class; cls.addEventListener("change", upd("question_class"));
+  const conf = el("select", { "aria-label": "confidence" }, [el("option", { value: "sure", text: "sure" }), el("option", { value: "unsure", text: "unsure" })]); conf.value = q.confidence; conf.addEventListener("change", (e) => { q.confidence = e.target.value; save(); });
+  const rat = el("input", { placeholder: "why is it unaffected? (short)", "aria-label": "rationale" }); rat.value = q.rationale; rat.addEventListener("input", upd("rationale"));
+  const setS = (v) => () => { q.status = q.status === v ? "pending" : v; save(); render(); };
+  card.append(
+    el("div", { cls: "acts" }, [el("span", { cls: "chip", text: q.origin === "llm" ? "LLM draft" : q.origin === "dataset-unlabelled" ? "dataset, not labelled affected" : "your question" }), q.edited ? el("span", { cls: "chip", text: "edited" }) : null]),
+    el("label", { cls: "small", text: "Question" }), qa,
+    el("div", { cls: "row" }, [el("div", {}, [el("label", { cls: "small", text: "Answer (from the data table)" }), ans]), el("div", {}, [el("label", { cls: "small", text: "Class" }), cls]), el("div", {}, [el("label", { cls: "small", text: "Confidence" }), conf])]),
+    el("div", { cls: "row2" }, [el("div", {}, [el("label", { cls: "small", text: "Why unaffected" }), rat])]),
+    el("div", { cls: "acts" }, [
+      el("button", { cls: q.status === "accepted" ? "primary" : "", onclick: setS("accepted"), text: q.status === "accepted" ? "✓ Accepted" : "Accept" }),
+      el("button", { onclick: setS("rejected"), text: q.status === "rejected" ? "Rejected (undo)" : "Reject" }),
+      q.origin === "annotator" ? el("button", { onclick: () => { s.qs = s.qs.filter(x => x !== q); save(); render(); }, text: "Delete" }) : null]));
+  return card;
+}
+
+function flagRow(sid, k) {
+  const s = st.items[sid];
+  const f = s.flags[k.qid] || (s.flags[k.qid] = { flag: false, reason: "", note: "" });
+  const row = el("div", { cls: "krow" + (f.flag ? " flagged" : "") });
+  const txt = el("p", { text: `${k.primary ? "★ " : ""}${k.question}  →  correct: ${k.gold}; models said: ${k.misleading_answer ?? "?"}` });
+  const btn = el("button", { cls: "flagbtn" + (f.flag ? " on" : ""), "aria-pressed": f.flag ? "true" : "false",
+    text: f.flag ? "⚑ Flagged for removal (undo)" : "⚑ Flag for removal",
+    onclick: () => { f.flag = !f.flag; if (f.flag && !f.reason) f.reason = REASONS[0]; save(); render(); } });
+  row.append(txt, btn);
+  if (f.flag) {
+    const sel = el("select", { "aria-label": "reason" }, REASONS.map(r => el("option", { value: r, text: r }))); sel.value = f.reason;
+    sel.addEventListener("change", e => { f.reason = e.target.value; save(); });
+    const note = el("input", { placeholder: "what's wrong? (e.g. the correct answer is 7)", "aria-label": "flag note" }); note.value = f.note;
+    note.addEventListener("input", e => { f.note = e.target.value; save(); });
+    row.append(el("div", { cls: "flagf" }, [el("div", {}, [el("label", { cls: "small", text: "Reason" }), sel]), el("div", {}, [el("label", { cls: "small", text: "Note" }), note])]));
+  }
+  return row;
+}
+
+let lastShown = -1;
+function render() {
+  renderNav();
+  const it = D.items[cur], s = st.items[it.sample_id], m = $("main");
+  const nAcc = accepted(it.sample_id).length;
+  const diffs = it.spec_diff.length ? el("ul", { cls: "diff" }, it.spec_diff.map(x => el("li", { text: x }))) : null;
+  const tablesDiffer = JSON.stringify(it.table) !== JSON.stringify(it.table_misleading);
+  const msg = el("div", { cls: "msg", id: "msg" });
+  m.replaceChildren(
+    el("h2", { text: `${cur + 1}. ${it.misleader_name}` }),
+    el("div", { cls: "sub", text: `${it.sample_id} · ${it.chart_type} · ${it.title}` + (it.show_labels ? " · value labels shown" : "") + (D.overlap.includes(it.sample_id) ? " · shared item (also given to other annotators)" : "") }),
+    el("div", { cls: "imgs" }, [
+      el("figure", {}, [el("figcaption", { text: "Clean chart" }), it.img_clean ? el("img", { src: it.img_clean, alt: "clean chart", onclick: zoom }) : el("p", { text: "(image missing)" })]),
+      el("figure", { cls: "mis" }, [el("figcaption", { text: "Misleading chart: " + it.misleader_name }), it.img_mis ? el("img", { src: it.img_mis, alt: "misleading chart", onclick: zoom }) : el("p", { text: "(image missing)" })])]),
+    el("div", { cls: "card" }, [el("h3", { text: "What the misleader changes" }), el("p", { text: MG(it).changes }),
+      el("p", {}, [el("b", { text: "Usually still readable: " }), document.createTextNode(MG(it).stable)]),
+      el("p", {}, [el("b", { text: "Ideas: " }), document.createTextNode(MG(it).ideas)]),
+      el("details", {}, [el("summary", { text: "Exact changes on this chart" }), diffs || el("p", { text: "none listed" })])]),
+    el("div", { cls: "card known" }, [el("h3", { text: "Known to be AFFECTED by this misleader (don't repeat these)" }),
+      el("p", { cls: "small", text: "If an AttackViz question looks wrong, flag it for removal from the dataset." }),
+      ...it.known_affected.map(k => flagRow(it.sample_id, k))]),
+    el("details", { cls: "card", open: "" }, [el("summary", { text: "Data table (clean chart): answers must follow from this" }), tableEl(it.table),
+      tablesDiffer ? el("div", {}, [el("p", { text: "The misleading chart holds different data. Only ask about values that are in both:" }), tableEl(it.table_misleading)]) : null]),
+    el("h3", {}, [document.createTextNode("Questions the misleader should NOT affect  "), el("span", { cls: "count" + (nAcc >= D.target ? " ok" : ""), text: `${nAcc} / ${D.target} accepted` })]),
+    ...s.qs.map(q => qCard(it.sample_id, q)),
+    el("button", { onclick: () => { const nid = newId(); s.qs.push({ id: nid, origin: "annotator", question: "", answer: "", question_class: it.question_class, rationale: "", status: "accepted", confidence: "sure", edited: false }); save(); render(); const t = $("qa-" + nid); if (t) { t.scrollIntoView({ block: "center" }); t.focus(); } }, text: "+ Add your own question" }),
+    el("div", { cls: "card" }, [el("label", { cls: "small", text: "Notes on this item (optional)" }), (() => { const t = el("textarea", { rows: 2 }); t.value = s.notes; t.addEventListener("input", e => { s.notes = e.target.value; save(); }); return t; })()]),
+    el("div", { cls: "foot" }, [
+      el("button", { onclick: () => go(-1), text: "← Previous" }),
+      el("button", { cls: "primary", onclick: () => markDone(it), text: s.done ? "Done ✓ (click to reopen)" : "Mark done & next →" }),
+      el("button", { onclick: () => go(1), text: "Next →" }), msg]));
+  if (lastShown !== cur) window.scrollTo(0, 0);
+  lastShown = cur;
+}
+const MG = (it) => it.guide || {};
+function go(d) { cur = Math.max(0, Math.min(D.items.length - 1, cur + d)); render(); }
+function markDone(it) {
+  const s = st.items[it.sample_id];
+  if (s.done) { s.done = false; save(); render(); return; }
+  const acc = accepted(it.sample_id);
+  const bad = acc.filter(q => !q.question.trim() || !q.answer.trim() || !q.question_class);
+  if (bad.length) { $("msg").textContent = `${bad.length} accepted question(s) still need a question, answer and class.`; return; }
+  if (acc.length < D.target && !$("msg").dataset.warned) { $("msg").textContent = `Only ${acc.length} of ${D.target} accepted. Click again to mark done anyway.`; $("msg").dataset.warned = "1"; return; }
+  s.done = true; save(); go(1);
+}
+function zoom(e) { $("zoomImg").src = e.target.src; $("zoom").style.display = "flex"; }
+$("zoom").addEventListener("click", () => $("zoom").style.display = "none");
+$("title").textContent = "Unaffected-question annotation · " + D.batch;
+$("annot").value = st.annotator || "";
+$("annot").addEventListener("input", e => { st.annotator = e.target.value.trim(); save(); });
+$("bGuide").addEventListener("click", () => {
+  const m = $("main");
+  m.replaceChildren(el("div", { cls: "card", id: "guide", text: D.guidelines }), el("button", { onclick: render, text: "Back to items" }));
+});
+$("bExport").addEventListener("click", () => {
+  if (!st.annotator) { $("annot").focus(); $("annot").placeholder = "enter your name first"; return; }
+  const out = { batch: D.batch, annotator: st.annotator, exported_at: new Date().toISOString(), items: st.items };
+  const blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `${D.batch}_${st.annotator.replace(/[^\w-]+/g, "_")}.json` });
+  document.body.append(a); a.click(); a.remove();
+});
+$("bImport").addEventListener("click", () => $("fImport").click());
+$("fImport").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (j.batch !== D.batch) throw new Error("file is for " + j.batch); st = { annotator: j.annotator || "", items: { ...fresh().items, ...j.items } }; save(); $("annot").value = st.annotator; render(); }
+  catch (err) { $("main").prepend(el("div", { cls: "msg", text: "Import failed: " + err.message })); }
+});
+document.addEventListener("keydown", e => { if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+render();
+}
+</script></body></html>

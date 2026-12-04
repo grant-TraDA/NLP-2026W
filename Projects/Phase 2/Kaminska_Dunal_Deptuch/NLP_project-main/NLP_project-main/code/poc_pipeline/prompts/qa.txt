@@ -1,0 +1,8 @@
+Look at the chart and answer the question.
+
+Question: {question}
+
+Reply with the answer only, with no explanation:
+- for a yes/no question, reply Yes or No;
+- for a numeric answer, write the number in plain decimal notation as read from the chart, keeping any decimal point (for example 73.4 or 20800000), without units, currency symbols, thousands separators or abbreviations such as "M" or "billion";
+- otherwise, reply with a single word or short phrase.

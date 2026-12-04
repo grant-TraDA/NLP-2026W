@@ -1,0 +1,17 @@
+method,chart,truth,mean,size
+M0,misleading,irrelevant,0.5294117647058824,68
+M0,misleading,relevant,0.5294117647058824,68
+M0,original,irrelevant,0.27941176470588236,68
+M0,original,relevant,0.27941176470588236,68
+M1,misleading,irrelevant,0.1323529411764706,68
+M1,misleading,relevant,0.11764705882352941,68
+M1,original,irrelevant,0.04411764705882353,68
+M1,original,relevant,0.04411764705882353,68
+M2,misleading,irrelevant,0.4264705882352941,68
+M2,misleading,relevant,0.5882352941176471,68
+M2,original,irrelevant,0.19117647058823528,68
+M2,original,relevant,0.25,68
+M3,misleading,irrelevant,0.5147058823529411,68
+M3,misleading,relevant,0.8235294117647058,68
+M3,original,irrelevant,0.38235294117647056,68
+M3,original,relevant,0.5882352941176471,68

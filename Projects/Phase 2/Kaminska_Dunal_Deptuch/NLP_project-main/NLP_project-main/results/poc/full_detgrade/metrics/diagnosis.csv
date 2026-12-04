@@ -1,0 +1,5 @@
+analysis,condition,n,accuracy
+M3 accuracy | M3 named true misleader,no,34,0.6470588235294118
+M3 accuracy | M3 named true misleader,yes,102,0.6568627450980392
+M1 accuracy | M0 detected true misleader,no,96,0.5104166666666666
+M1 accuracy | M0 detected true misleader,yes,40,0.45

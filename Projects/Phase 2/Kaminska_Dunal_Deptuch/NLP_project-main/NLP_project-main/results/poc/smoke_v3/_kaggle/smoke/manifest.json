@@ -1,0 +1,135 @@
+{
+  "run_id": "smoke",
+  "backend": "vllm",
+  "models": [
+    "internvl",
+    "kimi",
+    "judge"
+  ],
+  "git_commit": "e47383f1a5e3b870de74ebd177d73e6cb19964d7-dirty",
+  "started": "2026-11-30T21:56:50+0000",
+  "seed": 0,
+  "qa_csv": "data/poc_qa/poc_qa.csv",
+  "qa_csv_sha256": "9842b7370502d9738ba403d2958e2a09886bb9103a254ac24f0a2db0e6611309",
+  "n_items": 2,
+  "n_questions": 4,
+  "items": [
+    "q0071",
+    "q0077"
+  ],
+  "prompt_sha256": {
+    "judge.txt": "2bd5f4765e3e7e7aa808ae2ef3c2f37cd259fdcc00174c85eb4f015c81716dc1",
+    "m0_detect.txt": "b6450089859387f01099235c8a4c00d271977c5bab99db5ca6f4e902f2c1f21d",
+    "m1_plain.txt": "a9f1945965bf48da59eb34a28d26743f867b99f04bc38a85f52afcf7a048c5b6",
+    "m2_defect_aware.txt": "2771e4d99734ec279c2804ec41e3c4ddd76dd7b8e99d3e8c03356b270343207d",
+    "m3_cot.txt": "3e8e87461e95d8ccabf96c7688f9f5a3aa3c4f758f40e7b1e4192b9c27e3774b",
+    "qa.txt": "6ff0b95af16bad0313a6931d9e55ef395636ebadbdc84b8aafa55c5aeb20f6bf"
+  },
+  "config_sha256": "8fecb1c529e54bdfac7e675fcd5ddd82cd4e4700cf3da7de08959d9e908bb0db",
+  "config": {
+    "seed": 0,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 0,
+      "ci": 0.95
+    },
+    "data": {
+      "qa_csv": "data/poc_qa/poc_qa.csv",
+      "image_root": "data/hf_out_labeled/subset"
+    },
+    "stages": {
+      "qwen": [
+        "m0_detect",
+        "m1_plain",
+        "m2_defect_aware",
+        "m3_cot",
+        "qa"
+      ],
+      "internvl": [
+        "qa"
+      ],
+      "kimi": [
+        "qa"
+      ],
+      "judge": [
+        "judge"
+      ]
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": {
+        "qa": 48,
+        "m0_detect": 64,
+        "m1_plain": 8,
+        "m2_defect_aware": 8,
+        "m3_cot": 1024,
+        "judge": 8
+      }
+    },
+    "models": {
+      "qwen": {
+        "repo": "Qwen/Qwen2.5-VL-32B-Instruct-AWQ",
+        "revision": "66c370b74a18e7b1e871c97918f032ed3578dfef",
+        "dtype": "half",
+        "quantization": "awq",
+        "tensor_parallel_size": 2,
+        "max_model_len": 6144,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 0,
+        "max_num_seqs": 8,
+        "mm_processor_kwargs": {
+          "min_pixels": 200704,
+          "max_pixels": 1003520
+        }
+      },
+      "internvl": {
+        "repo": "OpenGVLab/InternVL3-38B-AWQ",
+        "revision": "beec2dad850e9d9eaf7b15c1aae3847afc29afcc",
+        "dtype": "half",
+        "quantization": "awq",
+        "tensor_parallel_size": 2,
+        "max_model_len": 6144,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 5,
+        "max_num_seqs": 8,
+        "trust_remote_code": true,
+        "mm_processor_kwargs": {}
+      },
+      "kimi": {
+        "repo": "moonshotai/Kimi-VL-A3B-Instruct",
+        "revision": "398eede0903cd983a2bfa0cc634e9ac1d843f375",
+        "dtype": "half",
+        "quantization": null,
+        "tensor_parallel_size": 2,
+        "max_model_len": 6144,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 4,
+        "max_num_seqs": 4,
+        "trust_remote_code": true,
+        "mm_processor_kwargs": {}
+      },
+      "judge": {
+        "repo": "microsoft/phi-4",
+        "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+        "dtype": "half",
+        "quantization": null,
+        "tensor_parallel_size": 2,
+        "max_model_len": 2048,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 4,
+        "max_num_seqs": 32,
+        "text_only": true,
+        "mm_processor_kwargs": {}
+      }
+    },
+    "batch_size": 16
+  },
+  "calls": {
+    "qwen": 22,
+    "internvl": 8,
+    "kimi": 8,
+    "judge": 0,
+    "judge_check": 20
+  },
+  "finished": "2026-11-30T22:28:12+0000"
+}

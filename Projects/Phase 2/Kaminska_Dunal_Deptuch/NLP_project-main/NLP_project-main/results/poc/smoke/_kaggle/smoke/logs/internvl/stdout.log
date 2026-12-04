@@ -1,0 +1,73 @@
+[internvl] 8 requests, 0 already done, 8 to run
+W1130 21:23:15.042000 1588 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 21:23:15.043000 1588 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 21:23:15.044000 1588 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(MainProcess pid=1588) INFO 11-30 21:25:47 [startup.py:96] non-default args: {'tokenizer': '/tmp/hf/internvl', 'trust_remote_code': True, 'dtype': 'half', 'max_model_len': 6144, 'tensor_parallel_size': 2, 'cpu_offload_gb': 7, 'gpu_memory_utilization': 0.92, 'max_num_seqs': 8, 'disable_log_stats': True, 'quantization': 'awq', 'enforce_eager': True, 'limit_mm_per_prompt': {'image': 1}, 'mm_processor_kwargs': {'max_dynamic_patch': 6}, 'model': '/tmp/hf/internvl'}
+(MainProcess pid=1588) INFO 11-30 21:26:11 [model.py:761] Resolved architecture: InternVLChatModel
+(MainProcess pid=1588) INFO 11-30 21:26:11 [model.py:2214] Using max model len 6144
+(MainProcess pid=1588) WARNING 11-30 21:26:11 [model.py:1136] Model does not support mm_device_do_normalize, forcing mm_device_do_normalize = False.
+[transformers] The tokenizer you are loading from '/tmp/hf/internvl' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+(MainProcess pid=1588) INFO 11-30 21:26:13 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=1588) WARNING 11-30 21:26:13 [vllm.py:1709] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=1588) WARNING 11-30 21:26:13 [vllm.py:1733] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=1588) INFO 11-30 21:26:13 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=1588) INFO 11-30 21:26:13 [vllm.py:1917] Cudagraph is disabled under eager mode
+(MainProcess pid=1588) INFO 11-30 21:26:13 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+Traceback (most recent call last):
+  File "/tmp/poc/code/poc_pipeline/infer.py", line 260, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/poc/code/poc_pipeline/infer.py", line 219, in main
+    be = MockBackend() if a.backend == "mock" else VllmBackend(mcfg, os.path.join(a.weights_dir, a.model), cfg["seed"])
+                                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/poc/code/poc_pipeline/infer.py", line 124, in __init__
+    self.llm = LLM(**kw)
+               ~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/llm.py", line 352, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+    return cls(
+        vllm_config=vllm_config,
+    ...<4 lines>...
+        multiprocess_mode=enable_multiprocessing,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 101, in __init__
+    self.input_processor = InputProcessor(self.vllm_config, renderer)
+                           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/input_processor.py", line 71, in __init__
+    mm_budget = MultiModalBudget(vllm_config, mm_registry)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/multimodal/encoder_budget.py", line 90, in __init__
+    all_mm_max_toks_per_item = get_mm_max_toks_per_item(
+        processor,
+        cache=cache,
+        mm_counts=dict.fromkeys(active_modalities, 1),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/vllm/multimodal/encoder_budget.py", line 35, in get_mm_max_toks_per_item
+    mm_inputs = processor.get_dummy_mm_inputs(mm_counts, cache=cache)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/multimodal/processing/processor.py", line 1109, in get_dummy_mm_inputs
+    processor_inputs = self.get_dummy_inputs(
+        seq_len=seq_len,
+        mm_counts=mm_counts,
+        mm_options=mm_config.limit_per_prompt,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/vllm/multimodal/processing/processor.py", line 1076, in get_dummy_inputs
+    dummy_mm_data = builder.get_dummy_mm_data(seq_len, mm_counts, mm_options)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/model_executor/models/internvl.py", line 427, in get_dummy_mm_data
+    dummy_image = super().get_dummy_mm_data(seq_len, mm_counts, mm_options)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/model_executor/models/internvl.py", line 208, in get_dummy_mm_data
+    target_width, target_height = self.info.get_image_size_with_most_features()
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/model_executor/models/internvl.py", line 156, in get_image_size_with_most_features
+    processor = self.get_hf_processor()
+  File "/usr/local/lib/python3.13/dist-packages/vllm/model_executor/models/internvl.py", line 378, in get_hf_processor
+    self.get_video_processor(**kwargs) if ctx_video_token else None
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/model_executor/models/internvl.py", line 345, in get_video_processor
+    return InternVLChatVideoProcessor(**kwargs)
+TypeError: InternVLChatVideoProcessor.__init__() got an unexpected keyword argument 'max_dynamic_patch'

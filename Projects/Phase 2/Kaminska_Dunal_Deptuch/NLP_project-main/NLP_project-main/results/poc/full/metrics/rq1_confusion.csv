@@ -1,0 +1,13 @@
+method,truth,irrelevant,relevant,undetermined
+M0,irrelevant,32,36,0
+M0,relevant,32,36,0
+M1,irrelevant,59,9,0
+M1,relevant,60,8,0
+M2,irrelevant,39,29,0
+M2,relevant,28,40,0
+M3,irrelevant,33,35,0
+M3,relevant,12,56,0
+M4,irrelevant,62,2,4
+M4,relevant,15,35,18
+TP,irrelevant,46,22,0
+TP,relevant,44,24,0

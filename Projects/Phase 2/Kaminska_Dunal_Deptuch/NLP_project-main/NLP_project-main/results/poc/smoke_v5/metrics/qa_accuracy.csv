@@ -1,0 +1,5 @@
+model,label,clean,misleading
+internvl,affected,1.0,0.5
+internvl,unaffected,1.0,1.0
+qwen,affected,1.0,0.0
+qwen,unaffected,1.0,1.0

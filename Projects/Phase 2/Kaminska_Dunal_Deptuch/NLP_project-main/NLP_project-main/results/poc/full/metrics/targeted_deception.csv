@@ -1,0 +1,4 @@
+model,targeted_rate,n_wrong_affected_misleading
+internvl,0.8222222222222222,45
+kimi,0.7674418604651163,43
+qwen,0.8775510204081632,49

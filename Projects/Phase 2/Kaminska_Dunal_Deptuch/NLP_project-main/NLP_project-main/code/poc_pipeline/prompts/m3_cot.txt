@@ -1,0 +1,13 @@
+Here is a chart and a question about it.
+
+Question: {question}
+
+Do not answer the question itself. Instead, reason step by step:
+1. List the misleading or problematic design features you see in this chart (look at the axes, scales, item order, colours, 3D effects, chart type and value labels). Use these identifiers where they fit:
+{misleader_menu}
+2. For each feature, explain whether it would change the answer a reader would read off this chart for the question above.
+3. Decide whether the way this chart is drawn could lead a reader who takes it at face value to a wrong answer to this question.
+
+End your response with exactly these two lines:
+DEFECTS: <comma-separated identifiers from the list above, or none>
+ANSWER: <Yes or No>

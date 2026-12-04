@@ -1,0 +1,41 @@
+{
+  "baseline_fit_seconds": {
+    "B2": 0.026,
+    "QT": 0.086,
+    "QTN": 0.061
+  },
+  "baseline_fold_seconds": {
+    "B2": [
+      0.0141,
+      0.0037,
+      0.0029,
+      0.003,
+      0.0027
+    ],
+    "QT": [
+      0.0126,
+      0.0132,
+      0.0127,
+      0.0355,
+      0.0124
+    ],
+    "QTN": [
+      0.0122,
+      0.0119,
+      0.0124,
+      0.0128,
+      0.0123
+    ]
+  },
+  "baseline_fit_peak_mib": {
+    "B2": 0.1,
+    "QT": 2.3,
+    "QTN": 2.2
+  },
+  "cpu": "Apple M1",
+  "cpu_count": 8,
+  "ram_gib": 8.0,
+  "python": "3.11.7",
+  "analysis_seconds": 2.9,
+  "machine": "macOS-27.2.1-arm64-arm-64bit"
+}

@@ -1,0 +1,1125 @@
+{
+ "batch": "batch_3",
+ "annotator": "karo",
+ "exported_at": "2026-11-30T19:05:29.222Z",
+ "items": {
+  "q0075": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/459a42be400a#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3k2l6337",
+     "origin": "annotator",
+     "question": "Which country has the highest fertilizer consumption in 2002?",
+     "answer": "Netherlands",
+     "question_class": "min_max",
+     "rationale": "The highest value country is very distinguishable.",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0062": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/8e5ed1612cd7#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/8e5ed1612cd7#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb0",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest education completion rate of male students ?",
+     "answer": "20.758",
+     "question_class": "compound",
+     "rationale": "does not require looking at values at axes, only next to the bars concerning male category",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0050": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/bd37ef50cc8f#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3kbbwx38",
+     "origin": "annotator",
+     "question": "In which year was expenditure on Travel Items highest?",
+     "answer": "2011",
+     "question_class": "data_retrieval",
+     "rationale": "visible highest value despite wrong axis range",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0024": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/85e078818653#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb1",
+     "origin": "dataset-unlabelled",
+     "question": "Do years 2007 and 2008 have completeness of infant death reporting greater than 8 %?",
+     "answer": "Yes",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0025": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/880964b01b00#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "v_bar/880964b01b00#1": {
+     "flag": true,
+     "reason": "other",
+     "note": "the models mistake is caused by the lack of providing exact values not using wrong chart type"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb2",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the highest and the second highest merchandise exports ?",
+     "answer": "1.9600444978",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb3",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the merchandise exports greater than 32 % ?",
+     "answer": "0",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0002": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/332b914a71e6#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/332b914a71e6#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3klgxe39",
+     "origin": "annotator",
+     "question": "Which gender had the higher enrollment rate in Aruba?",
+     "answer": "Male",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0001": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/c0ece5176192#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3kq21q40",
+     "origin": "annotator",
+     "question": "Which country had the highest labor force participation rate?",
+     "answer": "Switzerland",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0008": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/86990289ac12#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb4",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the earnings from merchandise imports greater than the average earnings from merchandise imports taken over all countries ?",
+     "answer": "1",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0013": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/29393b017966#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb5",
+     "origin": "dataset-unlabelled",
+     "question": "What is the amount of emissions from human activities in 2000 ?",
+     "answer": "6292290.6",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0087": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/ab49512a1797#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3kxzpw41",
+     "origin": "annotator",
+     "question": "What two categories are represented by colors in the chart?",
+     "answer": "Male and Female",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0027": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/261bdb05f714#1": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "the answer is wring not because of the chart type used but because of the models problem to read that axis is 10^9"
+    },
+    "v_bar/261bdb05f714#2": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "the answer is wring not because of the chart type used but because of the models problem to read that axis is 10^9"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb6",
+     "origin": "dataset-unlabelled",
+     "question": "Is the difference between the earnings from national visitors in 1996 in Morocco and Myanmar greater than the difference between the earnings from national visitors in 1997 in Morocco and Myanmar ?",
+     "answer": "Yes",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb7",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the earnings from national visitors in 1995 greater than 800000000 US$?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0056": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/d18636aa2eea#0": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "the answer is pretty much correct"
+    }
+   },
+   "qs": []
+  },
+  "q0009": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/cc7a7794f2a0#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/cc7a7794f2a0#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb8",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "20",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb9",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the rating of statistical capacity in Morocco greater than 84  ?",
+     "answer": "6",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3l5wd442",
+     "origin": "annotator",
+     "question": "How many times is the rating of statistical capacity in Morocco greater than 84  ?",
+     "answer": "6",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0043": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/295dfd0cceac#1": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "model was correct"
+    },
+    "h_bar/295dfd0cceac#0": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "no labels in second chart so how is the model supposed to kno what the bars refer to"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb10",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the amount collected as tax on income greater than 2600000000000 $ ?",
+     "answer": "0",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0085": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/55923d606a60#1": {
+     "flag": true,
+     "reason": "wrong gold answer",
+     "note": "the model was correct"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb11",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum employment in industrial sector in 1980 ?",
+     "answer": "30.7999992371",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb12",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the employment in industrial sector in 1980 greater than 10 %?",
+     "answer": "4",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0018": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/002424450033#0": {
+     "flag": false,
+     "reason": "wrong gold answer",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3lisjq43",
+     "origin": "annotator",
+     "question": "Which economies received the highest amount of official aid?",
+     "answer": "Myanmar",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0063": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/e4659e39fc47#1": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": "those values are not explicitly provided on any of the charts"
+    },
+    "line/e4659e39fc47#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": "those values are not explicitly provided on any of the charts"
+    }
+   },
+   "qs": []
+  },
+  "q0094": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/76056658eab8#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/76056658eab8#1": {
+     "flag": true,
+     "reason": "other",
+     "note": "model answered probably correctly just regarding the axis of wrong chart not the right one, but that was not specified in the question"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb13",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the percentage of value added in manufacturing by advanced machineries in 1963 greater than 2.4 % ?",
+     "answer": "5",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0038": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/93240fff5db1#0": {
+     "flag": false,
+     "reason": "wrong gold answer",
+     "note": "this question"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3lrqdj44",
+     "origin": "annotator",
+     "question": "Across all years, what is the maximum earnings from merchandise exports ? ",
+     "answer": "42479658000",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0066": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/bb2eac83bff9#0": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": "the problem is with 1e6 axis scale, it is for both plots so the misleader does not change anything"
+    }
+   },
+   "qs": []
+  },
+  "q0004": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/dc99923f3b98#0": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": "it might have been the answer to the correct chart, not really specified and not affected by misleader"
+    }
+   },
+   "qs": []
+  },
+  "q0042": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/ac57bc0d3c0c#0": {
+     "flag": true,
+     "reason": "question ambiguous or badly worded",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb14",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum global emissions of Hydrofluorocarbons in 2008 ?",
+     "answer": "691.6",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0082": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/151abbe3b98a#3": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": "no data provided to arrive at such precise answer"
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb15",
+     "origin": "dataset-unlabelled",
+     "question": "Is the difference between the total imports in 1960 in Norway and Senegal greater than the difference between the total imports in 1961 in Norway and Senegal ?",
+     "answer": "Yes",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb16",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the Y-axis ?",
+     "answer": "5",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb17",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum total imports in 1962 ?",
+     "answer": "12.7999991808",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb18",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the total imports in 1962 greater than 16 %?",
+     "answer": "4",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "pending",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0026": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/9c4d1a3ca374#3": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "h_bar/9c4d1a3ca374#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb19",
+     "origin": "dataset-unlabelled",
+     "question": "Is the difference between the net ODA received in 1960 in Benin and Burkina Faso greater than the difference between the net ODA received in 1962 in Benin and Burkina Faso ?",
+     "answer": "No",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb20",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between the net ODA received in 1962 in Algeria and that in Brazil ?",
+     "answer": "51.8250944067",
+     "question_class": "arithmetic",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0058": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/e0092406c880#1": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": ""
+    },
+    "line/e0092406c880#0": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb21",
+     "origin": "dataset-unlabelled",
+     "question": "Do a majority of the years between 2013 and 2010 (inclusive) have distance to frontier score greater than 18  ?",
+     "answer": "Yes",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0091": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/a5ff55ebfe50#0": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": ""
+    }
+   },
+   "qs": []
+  },
+  "q0041": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/bfc0d4e5487b#0": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": ""
+    }
+   },
+   "qs": []
+  },
+  "q0079": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/125c39b387bf#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "v_bar/125c39b387bf#2": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb22",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum unemployed female youth ?",
+     "answer": "9.2",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0017": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/f3aff4c8b295#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb23",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the net national savings greater than 1000 ?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    },
+    {
+     "id": "qmx3jmdqb24",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the maximum net national savings ?",
+     "answer": "1642574399.8",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    },
+    {
+     "id": "qmx3jmdqb25",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the net savings(excluding particulate emission damage) greater than 64000000000 US$ ?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0051": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/902c6055c2ba#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb26",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the amount paid to workers in Middle East & North Africa (developing only) greater than 9000000000 US$ ?",
+     "answer": "4",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0084": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/cf43c782ab65#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb27",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "20",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3mgt9q45",
+     "origin": "annotator",
+     "question": "Which country had the lowest average CO2 emissions in years 1960-1963?",
+     "answer": "Venezuela",
+     "question_class": "arithmetic",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0028": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/73a64617fc38#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb28",
+     "origin": "dataset-unlabelled",
+     "question": "In 2003 what was the private funds expendinture?",
+     "answer": "2.3",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  },
+  "q0061": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/007c34fce068#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    },
+    "line/007c34fce068#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3mo6dd46",
+     "origin": "annotator",
+     "question": "What was the air freight percentage in 2009?",
+     "answer": "48.6",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0089": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/4fad517e8549#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    },
+    "line/4fad517e8549#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3mqhgu47",
+     "origin": "annotator",
+     "question": "What was the number of fixed telephone subcriptions per 100 people in 1996?",
+     "answer": "0.5",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0023": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/66cf5527ebf9#0": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb29",
+     "origin": "dataset-unlabelled",
+     "question": "Across all countries, what is the minimum balance of payments of travel services in 2007 ?",
+     "answer": "2.1936957195",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb30",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the balance of payments of travel services in 2006 greater than 13 %?",
+     "answer": "2",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0053": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/99671b91c4b4#0": {
+     "flag": true,
+     "reason": "can't be answered from the chart",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb31",
+     "origin": "dataset-unlabelled",
+     "question": "In how many years, is the number of days required to enforce a contract in OECD members greater than 60 days ?",
+     "answer": "4",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0098": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "line/f5e100d986da#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3mvdkj48",
+     "origin": "annotator",
+     "question": "What three service categories are represented in the chart?",
+     "answer": "Transport services, Travel services and ICT services",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0032": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "v_bar/7b4b519a8e3c#1": {
+     "flag": true,
+     "reason": "not really affected by this misleader",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb32",
+     "origin": "dataset-unlabelled",
+     "question": "Is the difference between the amount of goods exported in 2000 in Lower middle income and North America greater than the difference between the amount of goods exported in 2001 in Lower middle income and North America ?",
+     "answer": "No",
+     "question_class": "compound",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0064": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/b10868cacc2b#0": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb33",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "100",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb34",
+     "origin": "dataset-unlabelled",
+     "question": "In how many countries, is the percentage of fertilizers consumed in 2002 greater than 320 % ?",
+     "answer": "1",
+     "question_class": "comparison",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": false
+    }
+   ]
+  },
+  "q0097": {
+   "done": true,
+   "notes": "",
+   "flags": {
+    "h_bar/2f57cffe5e40#1": {
+     "flag": false,
+     "reason": "",
+     "note": ""
+    }
+   },
+   "qs": [
+    {
+     "id": "qmx3jmdqb35",
+     "origin": "dataset-unlabelled",
+     "question": "What is the difference between two consecutive major ticks on the X-axis ?",
+     "answer": "0.2",
+     "question_class": "data_retrieval",
+     "rationale": "",
+     "status": "rejected",
+     "confidence": "sure",
+     "edited": false
+    },
+    {
+     "id": "qmx3jmdqb36",
+     "origin": "dataset-unlabelled",
+     "question": "Which country had the highest price level ratio in 2008?",
+     "answer": "Sweden",
+     "question_class": "min_max",
+     "rationale": "",
+     "status": "accepted",
+     "confidence": "sure",
+     "edited": true
+    }
+   ]
+  }
+ }
+}

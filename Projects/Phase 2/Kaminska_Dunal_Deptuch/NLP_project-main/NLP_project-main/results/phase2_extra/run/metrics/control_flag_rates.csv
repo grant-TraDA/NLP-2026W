@@ -1,0 +1,9 @@
+method,subset,unit,n,n_items,flag_rate,parse_errors
+M0,all,chart,68,68,0.27941176470588236,0
+M0,spec-clean,chart,51,51,0.2549019607843137,0
+M1,all,question,136,68,0.04411764705882353,0
+M1,spec-clean,question,102,51,0.049019607843137254,0
+M2,all,question,136,68,0.22058823529411764,0
+M2,spec-clean,question,102,51,0.17647058823529413,0
+M3,all,question,136,68,0.4852941176470588,0
+M3,spec-clean,question,102,51,0.4803921568627451,0
