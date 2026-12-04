@@ -1,0 +1,241 @@
+
+% phase2_appendix.tex -- input after literature_review_appendix (already in \onecolumn \appendix mode).
+% >>> [NEW] D: prompt templates (REQ 2.3, 2.6) ; E: rebuttal (REQ 2.4). Blue \chg marks verified and made plain on 2 Dec 2026.
+
+\clearpage
+\section{Prompt templates}
+\label{app:prompts}
+% >>> [REVISED] prompts frozen at tag poc-prompts-v1 (code/poc_pipeline/prompts/, SHA-256 in every run manifest)
+The prompts used in the PoC, frozen at tag \texttt{poc-prompts-v1} (files in \texttt{code/poc\_pipeline/prompts/}; their SHA-256 hashes are stored in every run manifest). \texttt{\{question\}} is the question, \texttt{\{defect\}} the description of the item's misleader, \texttt{\{misleader\_menu\}} the list of the 11 AttackViz misleaders, one per line as ``identifier: description'', \texttt{\{gold\}} the gold answer and \texttt{\{answer\}} a committee answer. Descriptions reuse the AttackViz wording of what each misleader changes, not which questions it affects. The M2-T prompt was added after the PoC and frozen at tag \texttt{poc-prompts-v2} before the control runs; M2-wrong and the original-chart controls reuse the M0--M3 prompts unchanged (M2-wrong fills \texttt{\{defect\}} with the description of a misleader absent from the chart, listed in \texttt{results/phase2\_extra/m2\_wrong\_map.csv}). Long lines are wrapped here. Every prompt is sent as one user message with the chart image, except the judge prompt, which is text only. A model output is parsed as follows. M1 and M2: the leading Yes or No, else an explicit ``Answer: Yes/No''. M3: the \texttt{ANSWER:} and \texttt{DEFECTS:} lines. M0: the identifiers listed, where any identifier means relevant. Judge: CORRECT or INCORRECT.
+
+\begin{scriptsize}
+\begin{verbatim}
+--- M0 (detection-only)  [m0_detect.txt]
+Charts can be drawn in misleading ways. These are the possible design issues:
+{misleader_menu}
+
+Which of these issues are present in the chart shown? Reply with the identifiers of all issues
+  present, separated by commas, or with "none" if the chart has none of them. Reply with identifiers
+  only.
+
+--- M1 (plain)  [m1_plain.txt]
+Here is a chart and a question about it.
+
+Question: {question}
+
+Do not answer the question. Instead, judge the chart's visual design: could the way this chart is
+  drawn lead a reader who takes it at face value to a wrong answer to this question?
+
+Reply with only "Yes" or "No".
+
+--- M2 (defect-aware)  [m2_defect_aware.txt]
+Here is a chart and a question about it. The chart contains the following design defect:
+{defect}
+
+Question: {question}
+
+Do not answer the question. Instead, judge whether this defect is relevant to answering the
+  question: could it lead a reader who takes the chart at face value to a wrong answer to this
+  question?
+
+Reply with only "Yes" or "No".
+
+--- M3 (CoT)  [m3_cot.txt]
+Here is a chart and a question about it.
+
+Question: {question}
+
+Do not answer the question itself. Instead, reason step by step:
+1. List the misleading or problematic design features you see in this chart (look at the axes,
+  scales, item order, colours, 3D effects, chart type and value labels). Use these identifiers where
+  they fit:
+{misleader_menu}
+2. For each feature, explain whether it would change the answer a reader would read off this chart
+  for the question above.
+3. Decide whether the way this chart is drawn could lead a reader who takes it at face value to a
+  wrong answer to this question.
+
+End your response with exactly these two lines:
+DEFECTS: <comma-separated identifiers from the list above, or none>
+ANSWER: <Yes or No>
+
+--- QA (committee, both charts)  [qa.txt]
+Look at the chart and answer the question.
+
+Question: {question}
+
+Reply with the answer only, with no explanation:
+- for a yes/no question, reply Yes or No;
+- for a numeric answer, write the number in plain decimal notation as read from the chart, keeping
+  any decimal point (for example 73.4 or 20800000), without units, currency symbols, thousands
+  separators or abbreviations such as "M" or "billion";
+- otherwise, reply with a single word or short phrase.
+
+--- Judge (text only)  [judge.txt]
+You are grading an answer to a question about a chart.
+
+Question: {question}
+Gold answer: {gold}
+Model answer: {answer}
+
+Grading rules:
+- CORRECT if the model answer means the same as the gold answer.
+- Ignore capitalisation, punctuation, articles, units, singular/plural and number formatting (e.g.
+  "6.5 billion" = 6500000000).
+- A numeric answer is CORRECT if it is within 5% (relative) of the gold number.
+- Yes/No answers must match exactly in meaning.
+- An empty, evasive or multiple-choice answer is INCORRECT.
+
+Reply with exactly one word: CORRECT or INCORRECT.
+--- M2-T (text only, no image; added at tag poc-prompts-v2)  [m2_text_only.txt]
+You cannot see the chart. A chart about which the question below is asked contains the following
+  design defect:
+{defect}
+
+Question: {question}
+
+Do not answer the question. Instead, judge whether this defect is relevant to answering the question:
+  could it lead a reader who takes the chart at face value to a wrong answer to this question?
+
+Reply with only "Yes" or "No".
+\end{verbatim}
+\end{scriptsize}
+In the PoC the judge applied the 5\% tolerance to every number, including years and counts, and turned out too lenient (Section~\ref{sec:poc}); the rubric is tightened before the full run.
+
+\clearpage
+\section{Rebuttal to the Phase 1 reviews and the mid-term Q\&A}
+\label{app:rebuttal}
+Every point of the supervisors' written review (Table~\ref{tab:rebuttal-review}) and every question from the mid-term Q\&A session (Table~\ref{tab:rebuttal-qa}) is answered below as \textbf{Fixed}, \textbf{Rejected} (with justification) or \textbf{Deferred}, with a short qualifier where needed and the place in this report where the change can be checked.
+
+\paragraph{How this rebuttal is organised.} Feedback points that refer to essentially the same issue share one row, and the feedback was reordered so that points about the same issue are adjacent. Points not listed were read and acknowledged but required no correction: they stated what had been completed or done well (these practices were kept in Phase 2) or were purely informative (e.g.\ ``Sibling teams: none''). Explicit remarks not listed separately were judged by Zofia Kamińska to restate, in other words, a concern already listed or to summarise other concerns; each is answered by the row of the concern it restates. Every required revision (RR1--RR11) and further action (FA1--FA4) is mapped to the row(s) that answer it, shown in brackets in the No.\ column. RR11 (this point-by-point rebuttal and the extended SOTA table) is answered by this appendix as a whole and by items 9, 10 and 37. The Source column gives the criterion (1.1--1.5), the required revision (RR), the further action of the parallel review (FA), the topic-alignment note (Topic), the rebuttal question (RQ-a, RQ-b) or the formal-completeness note (Formal) and the page of the feedback document. Row numbers follow our enumeration of all feedback remarks and are not renumbered, so that references to them stay valid: rows 9, 10, 37 and 29, 30, 38 are merged, and the remark numbered 39 (``Out of scope: respected'', Topic, p.~6) confirms the design and needs no change, so it has no row.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.06\linewidth}p{0.22\linewidth}p{0.09\linewidth}p{0.10\linewidth}p{0.45\linewidth}@{}}
+\caption{Answers to the supervisors' written review of Phase 1. Source = criterion or section and page of the feedback document.}\label{tab:rebuttal-review}\\
+\toprule
+\textbf{No.} & \textbf{Remark} & \textbf{Source} & \textbf{Decision} & \textbf{Change and location} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{No.} & \textbf{Remark} & \textbf{Source} & \textbf{Decision} & \textbf{Change and location} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 (RR5) & Mahbub et al.: truncated axes affect 7/10 models, not 8/10. & 1.1, p.~1; RR5, p.~5 & Fixed & Truncated axes 7/10, re-checked against the paper (which gives no count for continuous encodings) in Table~\ref{tab:literature-1}, row 2, and Table~\ref{tab:sota-compact}. \\
+2 (RR5) & Chen et al.: numbers are test-set numbers. & 1.1, pp.~1--2; RR5, p.~5 & Fixed & Table~\ref{tab:literature-1}, row 1 and Table~\ref{tab:sota-compact} state the test set (about 30\% of 3,026 items). \\
+3 (RR5) & Split not named for every number. & 1.1, p.~2 & Fixed & Table~\ref{tab:sota-compact} has a dataset-and-split column; every row of Appendix~\ref{app:sota} names its evaluation set. \\
+4 (RR5) & Tonglet et al.\ 2026a: no evaluation set. & 1.1, p.~2; RR5, p.~5 & Fixed & Evaluation set (the 143-chart misleading visualization set of their Experiments 1 and 3) named in Table~\ref{tab:literature-1}, row 3, and Table~\ref{tab:sota-compact}. \\
+5 (RR5) & Ortiz-Barajas et al.: name the test splits. & 1.1, p.~2; RR5, p.~5 & Fixed & ``PlotQA, ChartQA and ChartX test splits of AttackViz'' in Table~\ref{tab:literature-1}, row 8, and Table~\ref{tab:sota-compact}. \\
+6 (RR5) & Lo and Qu: Experiment 1 test set (27 charts). & 1.1, p.~2; RR5, p.~5 & Fixed & Table~\ref{tab:literature-1}, row 5, and Table~\ref{tab:sota-compact} attribute the precision values to the 27-chart test set of Experiment 1. \\
+7 (RR5) & EncQA row has no result. & 1.1, p.~2; RR5, p.~5 & Fixed & Table~\ref{tab:literature-3}, row 16 reports the EncQA score of five models on the benchmark's 2,250 questions on 2,076 charts (the paper's body gives 2,250 questions on 2,076 charts; its abstract's ``2,076 question--answer pairs'' counts charts). \\
+8 (RR5) & Ortiz-Barajas et al.\ evaluate 19 models. & 1.1, p.~2; RR5, p.~5 & Fixed & Table~\ref{tab:literature-1}, row 8 (Table 4, row 8 in Phase 1): 16 open-weight and 3 closed models, named. \\
+9, 10, 37 (RR5) & Tables do not compare; SOTA mostly in the appendix; add a compact comparison table. & 1.1, p.~2; RR5, RR11, p.~5 & Fixed & New body Table~\ref{tab:sota-compact} (Section~\ref{sec:sota}), limited to accuracy on faithful vs misleading charts and detection quality, with dataset and split per number and the first PoC row. \\
+11 (RR9) & Undefined abbreviations (MAE, HMI, MPO, CSV, GPLv3, $\alpha$, $\omega$, CoT). & 1.4, p.~3; RR9, p.~5 & Fixed & All are in the list of abbreviations (Appendix~\ref{app:abbreviations}), sorted alphabetically, together with $\kappa$, MCC, CI, EDA, HF, PoC, AWQ, RQ1--RQ3, H1--H3, TP and the other new terms; the format name \texttt{fp16} was replaced by float16. A script (\texttt{check\_abbrev.py}) checks the list in both directions: every abbreviation-like token of the report, including lower-case format names, must be listed, and every listed entry must occur in the report. MAE and HMI are also spelled out in Table~\ref{tab:literature-1}, row 4; CoT is defined at first use in Section~\ref{sec:methods}, GPLv3 in Table~\ref{tab:dataset-status}, QA in Section~\ref{sec:intro}, VLM in Table~\ref{tab:sota-compact}, GPU in Section~\ref{sec:models} and VRAM in Section~\ref{sec:runtime}. EX1--EX3 are explained in Section~\ref{sec:methods}. \\
+12 (RR9) & Wrong metadata in three references. & 1.4, p.~3; RR9, p.~5 & Fixed (Mukherjee et al., Methani et al.); Rejected (Chen et al.\ page range) & Mukherjee et al.: missing co-author added, author order corrected to the published order (Mukherjee, Ren, Moritz, Assogba), TVCG DOI, volume and pages added. Methani et al.: pages 1527--1536, checked against the paper's page headers, and DOI added. Chen et al.: the ACL Anthology paper page gives pp.\ 13756--13789, its BibTeX export 13767--13800; we keep the paper-page range. Ortiz-Barajas et al.: DOI corrected to the one registered at doi.org (10.18653/2026.emnlp-main.196). Also corrected: Hong et al.\ with full author names, Kwon et al.\ with DOI, and Phi-4 with its full author list in place of ``and others''. Every DOI we found is printed in the bibliography and resolves at doi.org; six of 34 references are preprint-only (arXiv: CHARTOM and five model reports, none with a published version found on 4 Dec 2026). \\
+13 (RR9) & Bharti et al.\ residue; state what was checked by hand. & 1.4, pp.~3--4; Formal, p.~6 & Fixed & Entry cites arXiv:2408.14419v3 (revised 29 June 2025), the version read; the residue is removed. The LLM-use declaration (Section~\ref{sec:contrib}) lists the four things the authors checked by hand and who directed the Claude Code revision. \\
+14 & Grammar and wording. & 1.4, p.~4 & Fixed & Whole text re-edited; all quoted errors removed. \\
+15 & Table numbering jumps. & 1.4, p.~4 & Fixed & All tables are numbered automatically and consecutively. \\
+16 & Suggested literature: say whether each work is used. & Literature, p.~7 & Fixed (five works); Rejected (DePlot) & Used in Section~\ref{sec:intro} (``Related work''): Correll et al.\ and Yang et al.\ (the effect of truncation depends on the judgment and persists after warnings), Lauer and O'Brien, and Lee et al.\ (VLAT); these four and Hong et al.\ (also cited in the related work) are summarised in Appendix~\ref{app:sota}; the VLAT row was taken from the paper. Not used: DePlot \cite{liu2023deplot}. A table-extraction method answers from an extracted table, a different method class from the image-only relevance predictors compared here, and would add a model the schedule does not allow; whether table-based reasoning also helps relevance prediction is future work. \\
+17 (RR1, FA1) & The relevance annotation layer has no specification. & 1.2, p.~2; RR1, pp.~4--5; FA1, p.~5; Topic, p.~6 & Fixed & TO COLLECT row in Table~\ref{tab:dataset-status} (deadlines: PoC 30.11.2026, \poc{nCandidates} candidates 21.12.2026); Section~\ref{sec:benchmark} gives the label definition, one relevant and one irrelevant PoC example for each of the 11 misleaders (Table~\ref{tab:guideline}), the annotation protocol, the prespecified sample (\poc{nCandidates} candidates, all eligible items kept, 1:1) and the annotators. \\
+18 (RR1) & How disagreement is measured and resolved. & 1.2, p.~2; RR1, p.~5 & Fixed (protocol); Deferred (relevance agreement, 8--14 Dec) & Protocol specified and piloted: stratified 20\% double annotation, pairwise $\kappa$ and pooled Krippendorff's $\alpha$, third-annotator adjudication, calibration round (Section~\ref{sec:benchmark}). The PoC $\kappa=\eda{annFlagKappa}$ is \emph{flag} agreement on 10 items (Section~\ref{sec:eda}); relevance-label agreement and independent adjudication are measured from item 101 (Table~\ref{tab:workplan}). \\
+19 (RR7) & Good counterparts for Misleading ChartQA; document modifications and keep originals. & 1.2, p.~2; 1.5, p.~4; RR7, p.~5 & Rejected (superseded) / Fixed & Misleading ChartQA is not used (Section~\ref{sec:datasets}), so nothing is reconstructed. No chart is modified; added questions live in a separate file keyed to the unchanged original rows (Section~\ref{sec:datastatement}). \\
+20 (RR6) & No licence for Misleading ChartQA. & 1.2, p.~2; 1.5, p.~4; RR6, p.~5 & Fixed & Stated in Section~\ref{sec:datasets} as one reason it is not used; nothing from it is redistributed (Section~\ref{sec:datastatement}). \\
+21 (RR6) & AttackViz class counts; questions per chart and answer types; VisDeception answer format. & 1.2, p.~2; RR6, p.~5 & Fixed (AttackViz); Rejected, superseded (VisDeception) & Train, validation and test counts per label, questions per original chart and the shares of numeric and yes/no answers are in Table~\ref{tab:dataset-status}; per-split profiles in Table~\ref{tab:eda-splits}. Our subset uses one question per chart and open-ended gold answers (Section~\ref{sec:eda}). VisDeception is no longer used, so its answer format is not needed. \\
+22 & Which subset is used and why. & 1.2, pp.~2--3 & Fixed & Section~\ref{sec:eda} (``Applicability'' and ``Selection, duplicates and leakage''). \\
+23 (RR3, FA3) & No primary metric. & 1.3, p.~3; RR3, FA3, p.~5 & Fixed & Macro-F1 on the main set (Section~\ref{sec:metrics}). \\
+24 (RR3) & No metric for RQ2. & 1.3, p.~3; RR3, p.~5 & Fixed & Cohen's $\kappa$ between predicted relevance and observed flip on original-correct answers (Section~\ref{sec:metrics}). \\
+25 (RR2, FA1) & Ambiguous ground truth. & 1.3, p.~3; RR2, FA1, p.~5 & Fixed & Ground truth = human label, fixed before any model run; answer changes are measured for RQ2, never used as labels. AttackViz committee flips only propose candidate relevant questions, which annotators confirm or flag (Section~\ref{sec:benchmark}). \\
+26 (RR8) & Name one closed and one open-weight model and the budget or hardware. & 1.3, p.~3; RR8, p.~5 & Fixed (open) / Rejected (closed) & Open-weight models in Section~\ref{sec:models}; hardware and measured cost in Section~\ref{sec:runtime}. No closed model: M4 must use the AttackViz committee, M0--M3 must use a committee model for RQ2, closed models change without notice, and we need full access to hardware metrics. \\
+27 & Text and Figure 1 inconsistent. & 1.3, p.~3 & Fixed & Figure~\ref{fig:pipeline} redrawn from Table~\ref{tab:methods}; both list the same inputs. \\
+28 (RR8) & Multi-week plan blocks. & 1.3, p.~3; RR8, p.~5 & Fixed & One row per week in Table~\ref{tab:workplan}; the holiday weeks 22--28 Dec and 29 Dec--4 Jan are separate rows. \\
+29, 30, 38 (RR4, RR10) & No detection-only baseline; evaluate it on the same paired examples; separate visual reasoning failures from other errors. & 1.3, p.~3; expert note, p.~4; RR4, RR10, p.~5; Topic, p.~6 & Fixed & M0 (flaw detector, ``flagged means relevant'') runs on the same items as M1--M3 (Section~\ref{sec:methods}, Table~\ref{tab:methods}) and is also scored as a detector, so detection quality and relevance are reported separately (Section~\ref{sec:poc}, ``Detection and relevance''); the PoC suggests that recognising the target misleader does not by itself predict relevance. The original-chart answer separates the outcomes C$\rightarrow$W and W$\rightarrow$W (Section~\ref{sec:metrics}); the transitions separate outcomes but do not establish the cause of an error. The Misviz linter is not used: it needs extracted axis metadata, and keeping the same MLLM isolates the effect of seeing the question. \\
+31 (RR6) & Personal data per dataset. & 1.5, p.~4; RR6, p.~5 & Fixed & Section~\ref{sec:datastatement}: AttackViz/PlotQA contains no personal data; Misleading ChartQA and VisDeception are not used. \\
+32 & What gold label makes a flaw consequential rather than stylistic? & RQ-a, p.~6 & Fixed & Label definition in Section~\ref{sec:benchmark}. \\
+33 & How human labels validate automated judgments. & RQ-b, p.~6 & Fixed (pilot, grader); Deferred (200-answer validation, 15--21 Dec) & Pilot: the judge was checked on \poc{judgeCheckN} hand-labelled hard cases; the deterministic rubric is now the primary grader and the judge a reported sensitivity check (Section~\ref{sec:poc}, Table~\ref{tab:poc-grading}). The 200-answer human validation is scheduled in Table~\ref{tab:workplan}. Committee answers are consistent with the human labels (Table~\ref{tab:poc-committee}). \\
+34 & Independent reference standard, controlled conditions, new insight. & 1.3, p.~3 & Fixed & The PoC suggests two insights: recognising the target misleader does not by itself predict which questions it affects, and question form alone separates the PoC labels (Q-rule macro-F1 \poc{f1QR}), so benchmarks of this kind must control phrasing (Section~\ref{sec:poc}); success is judged by a hierarchy of baselines (Section~\ref{sec:metrics}). Human ground truth is frozen before runs (Section~\ref{sec:benchmark}); controls run on the original charts, without the image and with a wrong defect (Section~\ref{sec:methods}, Table~\ref{tab:poc-controls}). \\
+35 (FA1) & Tested annotation protocol with independent adjudication. & Additional evidence, p.~6; FA1, p.~5 & Fixed (protocol, pilot); Deferred (adjudication, 8--14 Dec) & The PoC round piloted the protocol (Section~\ref{sec:benchmark}); its flags and flag agreement are in Section~\ref{sec:eda} and Table~\ref{tab:eda-flags}. Independent adjudication starts with item 101 (Table~\ref{tab:workplan}). \\
+36 & Supervisor named incorrectly. & Topic, p.~6 & Fixed & The author block names Bartosz Maj with his correct e-mail address; the line crediting Anna Wróblewska is the template credit the template requires. \\
+40 & No comparison point. & Topic, p.~6 & Fixed & AttackViz committee accuracy before and after filtering (Section~\ref{sec:sota}, Table~\ref{tab:sota-compact}). \\
+FA2 & Audit Tables 3--5 against the original papers. & FA2, p.~5 & Fixed & Items 1--8; the hand-check list in Section~\ref{sec:contrib} (item 1: Table~\ref{tab:sota-compact} against the papers). \\
+FA3 & Freeze the primary metric and the image/table comparison protocol. & FA3, p.~5 & Fixed (metric, protocol); Rejected (table-based method) & Primary metric (macro-F1) and statistics protocol frozen: four contrasts fixed in advance and two added after the PoC, plus an exploratory family added at the revision, with paired bootstrap intervals and permutation tests, Holm-corrected; all ten are prespecified for Phase 3 (Section~\ref{sec:metrics}); labels and prompts frozen in a fixed order before any run (Section~\ref{sec:settings}). No table-extraction method is added, for the reasons in item 16. \\
+FA4 & Sentence addressed to automated graders. & FA4, p.~5 & Fixed & Removed; not present in this report (Section~\ref{sec:contrib}). \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.04\linewidth}p{0.27\linewidth}p{0.11\linewidth}p{0.52\linewidth}@{}}
+\caption{Answers to the mid-term Q\&A questions. Q = question number in the Q\&A record (Q1--Q19 on p.~1, Q20 on p.~2). Where the redesign changed an answer given in the session, the old answer is named.}\label{tab:rebuttal-qa}\\
+\toprule
+\textbf{Q} & \textbf{Question} & \textbf{Decision} & \textbf{Answer and location} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{Table \thetable\ (continued)}}\\
+\toprule
+\textbf{Q} & \textbf{Question} & \textbf{Decision} & \textbf{Answer and location} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & Will original (clean) charts be included to check whether models flag defects that are not there? & Fixed & Run on the PoC: M0--M3 on all \poc{origCharts} original charts, with the share predicted relevant overall and on spec-clean charts: M1--M3 call \poc{origFlagM1}, \poc{origFlagM2} and \poc{origFlagM3}\% of questions relevant (Section~\ref{sec:poc}, Table~\ref{tab:poc-controls}). Original charts are not certified defect-free, so a programmatic audit marks pre-existing features (Table~\ref{tab:audit}). \\
+2 & Which manipulation do you expect to mislead most? & Fixed & Expected: axis manipulations, following \newcite{mahbub2025perils}. Measured as the committee flip rate per misleader for each model and the majority, with $n$ per cell (Table~\ref{tab:flip-model}, Appendix~\ref{app:poc}); with \poc{flipCellMin}--\poc{flipCellMax} original-correct questions per cell this is descriptive, and no ranking is claimed before the full set. \\
+3 & Is the answer shift measured from the model's own answers or from dataset labels? & Fixed & From the committee models' own answers on both charts, graded against gold, on original-correct questions only (Section~\ref{sec:metrics}). It is M4's input and RQ2's target; relevance labels are human (Section~\ref{sec:benchmark}). \\
+4 & How many irrelevant questions per chart? & Fixed & One per item (original chart $\times$ target misleader); PoC from test, reserve topped up from validation (Section~\ref{sec:eda}). \\
+5 & Accuracy as primary metric; what if a model flags most questions as affected? & Fixed; earlier answer withdrawn & The session answer read ``model'' as the committee; the concern is the evaluated model. The set is 1:1 by construction, the primary metric is macro-F1, and we report the share predicted relevant; B1 (always relevant) scores macro-F1 \poc{f1B1} and pair accuracy 0 (Sections~\ref{sec:metrics}, \ref{sec:baselines}, Table~\ref{tab:poc}). \\
+6 & Will generated questions be checked by hand? & Rejected (superseded) & No questions are generated. Irrelevant questions are written by annotators or are AttackViz questions an annotator accepted, and from item 101 a second annotator labels them blind, with $\kappa$ (Section~\ref{sec:benchmark}). \\
+7 & Relevant and irrelevant questions may differ in type; question-only baseline? & Fixed (baselines run); Deferred (phrasing normalisation of the full annotation set, 15--21 Dec) & Run on the PoC with three question-only baselines (Section~\ref{sec:baselines}, Table~\ref{tab:poc}): a rule on PlotQA's detached `` ?'' reaches macro-F1 \poc{f1QR}, a character n-gram LR \poc{f1QT} and the same LR on normalised questions \poc{f1QTN}, above M3 (\poc{f1M3}) and M4 (\poc{f1M4}); \poc{detachedRel}\% of relevant but \poc{detachedIrr}\% of irrelevant questions end with `` ?'', and \poc{textAnsIrr}\% of irrelevant but \poc{textAnsRel}\% of relevant questions have text answers. So on the PoC the wording alone predicts relevance, and the MLLM scores may partly reflect it (Section~\ref{sec:poc}, Section~\ref{sec:limits}). Only \eda{classMatchPct} of irrelevant questions share their item's question type (Table~\ref{tab:eda-class-pairs}). The guideline now fixes type, tense, spacing and punctuation (Section~\ref{sec:benchmark}); normalising the full annotation set and rerunning these baselines on it is pending (Table~\ref{tab:deferred}). \\
+8 & The model says the defect matters but still answers correctly? & Fixed & Relevance means ``may be affected'', not ``will be wrong''. M1--M3 do not answer; RQ2 cross-tabulates predicted relevance with C$\rightarrow$C, C$\rightarrow$W, W$\rightarrow$C, W$\rightarrow$W (Section~\ref{sec:metrics}). The design evaluates relevance prediction separately from answer generation; it does not establish whether the prompts improve chart-QA accuracy (Section~\ref{sec:metrics}). \\
+9 & Which model sizes; a closed model? & Fixed; earlier answer corrected & The session answer wrongly named Qwen3.8-27B. Models and sizes are in Section~\ref{sec:models}; no closed model, for the reasons in Table~\ref{tab:rebuttal-review}, item 26. \\
+10 & Questions generated by Qwen3 and judged by Qwen-VL: family bias? & Rejected (superseded) & No model writes questions. The concern now applies to the correctness judge, which is from another family (Section~\ref{sec:models}). \\
+11 & Same models filter the ground truth and are evaluated: circularity? & Fixed (mitigated, not removed) & The committee no longer builds labels, and RQ2 reports peer and majority flips besides the model's own. Selection bias remains for relevant questions, which AttackViz selected with these models; Phase 3 adds an independently sampled subset (Section~\ref{sec:limits}). \\
+12 & Severity levels within a manipulation type? & Rejected & AttackViz has one fixed strength per misleader and no graded severity, so studying severity would need newly rendered charts at several strengths and a new human study of their effect, which the schedule does not allow; the project asks \emph{which} questions a given manipulation affects, not how strong it must be. Stated as a limitation (Section~\ref{sec:limits}). \\
+13 & Non-determinism vs real answer changes? & Fixed & Greedy decoding, and the committee QA was repeated on the PoC: all \poc{rerunN} answers are identical in two runs (\poc{rerunAnswerChanged}\% changed), so flips are not run-to-run noise; sensitivity to sampling settings is not tested (Section~\ref{sec:poc}, Table~\ref{tab:poc-rerun}). \\
+14 & Does AttackViz include task-type labels? & Fixed; earlier answer corrected & The session answer said both ``no'' and ``yes''. The release has a \texttt{question\_class} field with five types derived from the PlotQA templates, which we use; annotators tag their questions with the same scheme (Section~\ref{sec:eda}). \\
+15 & Questions the model already answers wrongly on the original chart? & Fixed & A flip is defined only for original-correct answers (counts in Table~\ref{tab:poc-origcorrect}); W$\rightarrow$C and W$\rightarrow$W are separate categories; M4 is undetermined when neither outcome has a majority (Sections~\ref{sec:methods}, \ref{sec:metrics}). \\
+16 & A control with a wrong defect annotation in EX2? & Fixed & Run on the PoC: M2-wrong gives M2 a misleader that occurs on the chart type but is absent from the chart (seeded per item) and reaches macro-F1 \poc{f1MtwoW} against M2's \poc{f1M2}; on the original charts M2's description is false (Section~\ref{sec:methods}, Table~\ref{tab:poc-controls}). The earlier rejection is withdrawn. \\
+17 & Why only the test split; any fine-tuning? & Fixed & M0--M4 are zero-shot; B2 and the Q-text LRs are fitted by item-grouped cross-validation. The PoC is from test; the reserve is topped up from validation, with data-table deduplication across splits (Sections~\ref{sec:eda}, \ref{sec:settings}). \\
+18 & Are models predicting their own errors? & Fixed (mitigated, not removed) & Partly, and we use it: RQ2 compares a model's prediction with its own flips, with the flips of each other committee model and with the committee majority (Table~\ref{tab:poc-rq2}); the residual selection bias is a stated limitation (Sections~\ref{sec:metrics}, \ref{sec:limits}). \\
+19 & What counts as success; is a negative result informative? & Fixed & A five-level hierarchy (Section~\ref{sec:metrics}): question-aware prompts beat M0, then B1 and TP, then B2, then the same model without the image (M2-T), and finally hold on an independent subset; contrasts use paired bootstrap intervals and permutation tests, Holm-corrected. In the PoC, M3 reaches levels 1 and 2 (exploratory contrasts, $\ddagger$), M2 does not reach significance against M0 or TP, and no prompt passes level 3; M2 beats M2-T. The question-only Q-rule (\poc{f1QR}) is above every prompt, so these levels hold only for these items (Section~\ref{sec:poc}). A negative result is informative (Section~\ref{sec:limits}). \\
+20 & Wrong defect judgment vs misreading the chart? & Fixed & The original-chart answer separates the outcomes W$\rightarrow$W and C$\rightarrow$W; the transitions separate outcomes, they do not establish the cause of an error. For M3, the defects it names separate failures to find the target from relevance errors (Section~\ref{sec:poc}, ``Detection and relevance''). \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.25\linewidth}p{0.12\linewidth}p{0.15\linewidth}p{0.11\linewidth}p{0.29\linewidth}@{}}
+\caption{Deferred items. Owners and deadlines follow the work plan (Table~\ref{tab:workplan}); the last column names what Phase 3 will show.}\label{tab:deferred}\\
+\toprule
+\textbf{Item} & \textbf{Rebuttal row} & \textbf{Owner} & \textbf{Deadline} & \textbf{Evidence in Phase 3} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Item} & \textbf{Rebuttal row} & \textbf{Owner} & \textbf{Deadline} & \textbf{Evidence in Phase 3} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Relevance-label agreement from item 101 (pairwise $\kappa$, pooled Krippendorff's $\alpha$) & 18 & Zofia Kamińska (report); all three annotate & 21 Dec 2026 & Agreement table for relevance and for validity flags, per pair and pooled \\
+Adjudication of every disagreement by a third annotator & 18, 35 & Zofia Kamińska, Karolina Dunal & 21 Dec 2026 & Adjudication log; frozen label file (21 Dec) \\
+Human validation of the grader on 200 stratified answers & 33 & Mateusz Deptuch & 21 Dec 2026 & Agreement of rubric and judge with the human grades \\
+Human confirmation of the original-chart audit & Q1 & Karolina Dunal & 14 Dec 2026 & Filled confirmation columns of the audit sheet named in Table~\ref{tab:audit}; confirmed counts \\
+Phrasing normalisation of the full annotation set & Q7, 34 & Karolina Dunal & 21 Dec 2026 & Q-rule and Q-text LR rerun on the frozen set \\
+Independently sampled subset (not selected by committee effectiveness) & Q11, Q19 & Zofia Kamińska & 11 Jan 2027 & Level 5 of the success hierarchy: results on that subset \\
+One model outside the committee & Q11, Q18 & Mateusz Deptuch & 11 Jan 2027 & M2/M3 results of that model; RQ2 without selection bias \\
+M1 plus misleader menu (ablation of M3's differences from M1) & Section~\ref{sec:methods} & Karolina Dunal & 11 Jan 2027 & Macro-F1 of M1+menu between M1 and M3 \\
+\end{longtable}
+\endgroup

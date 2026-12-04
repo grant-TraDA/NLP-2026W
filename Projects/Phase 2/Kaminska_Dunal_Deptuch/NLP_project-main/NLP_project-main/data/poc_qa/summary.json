@@ -1,0 +1,39 @@
+{
+ "items": 100,
+ "final_items": 68,
+ "dropped_items": 32,
+ "rows": 136,
+ "by_label": {
+  "affected": 68,
+  "unaffected": 68
+ },
+ "items_without_irrelevant": 20,
+ "items_main_question_flagged": 30,
+ "items_both": 18,
+ "flagged_affected_questions": 39,
+ "flagged_dropped": true,
+ "min_flags": 1,
+ "flag_reasons": {
+  "can't be answered from the chart": 15,
+  "wrong gold answer": 10,
+  "question ambiguous or badly worded": 8,
+  "not really affected by this misleader": 8,
+  "other": 2
+ },
+ "answer_conflicts": 0,
+ "unfinished_items": 0,
+ "unaffected_by_origin": {
+  "annotator": 41,
+  "attackviz-unlabelled+annotator": 27
+ },
+ "drop_reasons": {
+  "main question flagged; no accepted irrelevant question": 18,
+  "main question flagged": 12,
+  "no accepted irrelevant question": 2
+ },
+ "annotators": [
+  "Mateusz",
+  "Z",
+  "karo"
+ ]
+}

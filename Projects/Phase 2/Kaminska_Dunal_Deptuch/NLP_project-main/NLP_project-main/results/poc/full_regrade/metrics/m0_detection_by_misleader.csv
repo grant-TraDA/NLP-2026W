@@ -1,0 +1,12 @@
+misleader,n_charts,detection_recall,any_flag_rate
+3d,6,1.0,1.0
+dual_axis,7,0.5714285714285714,0.7142857142857143
+inappropriate_axis_range,7,0.42857142857142855,0.42857142857142855
+inappropriate_item_order,6,0.0,0.5
+inappropriate_use_of_line,3,0.6666666666666666,0.6666666666666666
+inappropriate_use_of_log_scale,3,1.0,1.0
+inappropriate_use_of_stacked,6,0.0,0.16666666666666666
+ineffective_color_scheme,8,0.0,0.125
+inverted_axis,8,0.125,0.875
+misrepresentation,7,0.14285714285714285,0.5714285714285714
+truncated_axis,7,0.0,0.14285714285714285

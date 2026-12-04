@@ -1,0 +1,39 @@
+[judge] 8 requests, 0 already done, 8 to run
+W1130 21:36:27.741000 3692 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1130 21:36:27.741000 3692 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1130 21:36:27.742000 3692 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(MainProcess pid=3692) INFO 11-30 21:36:40 [startup.py:96] non-default args: {'tokenizer': '/tmp/hf/judge', 'dtype': 'half', 'max_model_len': 2048, 'tensor_parallel_size': 2, 'gpu_memory_utilization': 0.92, 'max_num_seqs': 32, 'disable_log_stats': True, 'quantization': 'awq', 'enforce_eager': True, 'limit_mm_per_prompt': {'image': 0}, 'model': '/tmp/hf/judge'}
+(MainProcess pid=3692) INFO 11-30 21:36:40 [model.py:761] Resolved architecture: Gemma3ForConditionalGeneration
+Traceback (most recent call last):
+  File "/tmp/poc/code/poc_pipeline/infer.py", line 260, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/poc/code/poc_pipeline/infer.py", line 219, in main
+    be = MockBackend() if a.backend == "mock" else VllmBackend(mcfg, os.path.join(a.weights_dir, a.model), cfg["seed"])
+                                                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/poc/code/poc_pipeline/infer.py", line 124, in __init__
+    self.llm = LLM(**kw)
+               ~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/llm.py", line 352, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        engine_args=engine_args, usage_context=UsageContext.LLM_CLASS
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/vllm/v1/engine/llm_engine.py", line 183, in from_engine_args
+    vllm_config = engine_args.create_engine_config(usage_context)
+  File "/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py", line 2313, in create_engine_config
+    model_config = self.create_model_config()
+  File "/usr/local/lib/python3.13/dist-packages/vllm/engine/arg_utils.py", line 2025, in create_model_config
+    return ModelConfig(
+        model=self.model,
+    ...<69 lines>...
+        renderer_num_workers=self.renderer_num_workers,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/pydantic/_internal/_dataclasses.py", line 121, in __init__
+    s.__pydantic_validator__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelConfig
+  Value error, The model type 'gemma3' does not support float16. Reason: Numerical instability. Please use bfloat16 or float32 instead. [type=value_error, input_value=ArgsKwargs((), {'model': ...nderer_num_workers': 1}), input_type=ArgsKwargs]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error

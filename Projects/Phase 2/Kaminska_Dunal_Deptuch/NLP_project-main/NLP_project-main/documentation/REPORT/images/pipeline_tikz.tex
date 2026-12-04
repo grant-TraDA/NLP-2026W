@@ -1,0 +1,36 @@
+% Figure 1 (study design) as TikZ: vector, smallest text \scriptsize (8 pt at 11 pt base). Input inside a figure*.
+\begin{tikzpicture}[
+  font=\footnotesize, >=stealth, line width=0.5pt,
+  box/.style={draw=black!45, rounded corners=2pt, align=left, inner sep=3pt, anchor=north west},
+  meth/.style={box, text width=5.0cm},
+  side/.style={box, text width=4.3cm},
+  arr/.style={->, draw=black!55}]
+% benchmark item
+\node[box, text width=3.4cm] (item) at (0,-0.6) {\textbf{Benchmark item}\\[1pt]\scriptsize original chart\\ misleading chart (one target misleader)\\ relevant question (AttackViz)\\ irrelevant question (annotators)\\ gold answer per question};
+% methods, stacked by their real height
+\node[meth] (m0) at (4.2,0) {\textbf{M0 Detection-only}\\\scriptsize misleading chart only; any flaw $\rightarrow$ relevant};
+\node[meth] (m1) at ([yshift=-1.2mm]m0.south west) {\textbf{M1 EX1 plain}\\\scriptsize misleading chart + question};
+\node[meth] (m2) at ([yshift=-1.2mm]m1.south west) {\textbf{M2 EX2 defect-aware}\\\scriptsize + description of the target misleader};
+\node[meth] (m3) at ([yshift=-1.2mm]m2.south west) {\textbf{M3 EX3 defect-menu CoT}\\\scriptsize misleader menu; lists defects, then Yes/No};
+\node[meth, dashed] (m4) at ([yshift=-1.2mm]m3.south west) {\textbf{M4 Committee (3 MLLMs)}\\\scriptsize answers on both charts; its flips feed RQ2};
+\node[meth, fill=black!4] (bl) at ([yshift=-1.2mm]m4.south west) {\textbf{Baselines and controls}\\\scriptsize B1, TP, B2 (no model); M2-T (no image);\\ M2-wrong; M0--M3 on original charts};
+% right column
+\node[side, draw=blue!60!black, fill=blue!6, line width=0.8pt] (gt) at (10.2,0) {\textbf{Human ground truth}\\\scriptsize relevance of the target misleader,\\ frozen before any model run};
+\node[side] (rq1) at ($(gt.west |- m2.north)+(0,0)$) {\textbf{RQ1}\\\scriptsize predictions vs human labels:\\ macro-F1, pair accuracy};
+\node[side] (rq2) at ($(gt.west |- m4.north)+(0,0)$) {\textbf{RQ2}\\\scriptsize predictions vs observed flips (C$\rightarrow$W)\\ of each committee model: Cohen's $\kappa$};
+% item to every method
+\coordinate (fan) at (3.75,0);
+\foreach \m in {m0,m1,m2,m3,m4,bl} \draw[arr] (fan |- \m.west) -- (\m.west);
+\draw[draw=black!55] (fan |- m0.west) -- (fan |- bl.west);
+\draw[draw=black!55] (item.east) -- (fan |- item.east);
+% human labels
+\draw[arr] (item.north) -- (item.north |- 0,0.35) -| ([xshift=-1.2cm]gt.north) node[pos=0.25, above, font=\scriptsize] {human labels};
+% methods to RQ1 and RQ2
+\coordinate (bus) at (9.75,0);
+\foreach \m in {m0,m1,m2,m3,bl} \draw[draw=black!55] (\m.east) -- (bus |- \m.east);
+\draw[draw=black!55] (m4.east) -- (bus |- m4.east);
+\draw[draw=black!55] (bus |- m0.east) -- (bus |- bl.east);
+\draw[arr] (bus |- rq1.west) -- (rq1.west);
+\draw[arr] (bus |- rq2.west) -- (rq2.west);
+\draw[arr] (gt.south) -- (gt.south |- rq1.north);
+\end{tikzpicture}

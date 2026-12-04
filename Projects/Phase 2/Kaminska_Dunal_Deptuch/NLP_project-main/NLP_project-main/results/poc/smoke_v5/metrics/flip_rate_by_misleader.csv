@@ -1,0 +1,5 @@
+misleader,label,mean,size
+dual_axis,affected,1.0,2
+dual_axis,unaffected,0.0,2
+inappropriate_axis_range,affected,0.5,2
+inappropriate_axis_range,unaffected,0.0,2

@@ -1,0 +1,51 @@
+{
+  "poc_items": 100,
+  "kept": 68,
+  "dropped": 32,
+  "main_flagged": 30,
+  "no_accepted_irrelevant": 20,
+  "flagged_and_no_irrelevant": 18,
+  "dropped_explained": true,
+  "selected_by_split": {
+    "poc/test": 100,
+    "reserve/test": 835,
+    "reserve/val": 65
+  },
+  "train_items_selected": 0,
+  "qgroup_to_question_class": {
+    "arithmetic": [
+      "arithmetic"
+    ],
+    "axis ticks": [
+      "data_retrieval"
+    ],
+    "comparison": [
+      "comparison"
+    ],
+    "compound": [
+      "compound"
+    ],
+    "min/max": [
+      "min_max"
+    ],
+    "retrieval": [
+      "data_retrieval"
+    ]
+  },
+  "smoke_items": [
+    "q0071",
+    "q0077"
+  ],
+  "smoke_items_in_final_poc": [
+    "q0071",
+    "q0077"
+  ],
+  "question_origins": {
+    "annotator/accepted": 60,
+    "annotator/pending": 2,
+    "dataset-unlabelled/accepted": 44,
+    "dataset-unlabelled/pending": 39,
+    "dataset-unlabelled/rejected": 33
+  },
+  "llm_origin_questions": 0
+}

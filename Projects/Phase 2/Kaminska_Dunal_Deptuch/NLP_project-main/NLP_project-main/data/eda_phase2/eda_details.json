@@ -1,0 +1,573 @@
+{
+ "test": {
+  "rows": 6042,
+  "clean_rows": 2102,
+  "mis_rows": 3940,
+  "questions": 2102,
+  "questions_labelled": 2100,
+  "charts": 1019,
+  "variants": 3130,
+  "labels": 3940,
+  "misleaders": 11,
+  "charts_single_q": 348,
+  "charts_multi_q": 671,
+  "max_q_per_chart": 7,
+  "q_per_chart_mean": 2.06,
+  "labels_per_q": 1.87,
+  "pct_multi_label": 47.8,
+  "answer": {
+   "numeric": 1749,
+   "yes/no": 351,
+   "text": 2
+  },
+  "chart_type": {
+   "h_bar": 818,
+   "v_bar": 807,
+   "line": 477
+  },
+  "qgroup": {
+   "min/max": 583,
+   "comparison": 516,
+   "compound": 468,
+   "axis ticks": 303,
+   "arithmetic": 158,
+   "retrieval": 74
+  },
+  "labels_by_misleader": {
+   "inappropriate_use_of_stacked": 890,
+   "misrepresentation": 562,
+   "inverted_axis": 559,
+   "inappropriate_axis_range": 453,
+   "3d": 424,
+   "inappropriate_use_of_log_scale": 327,
+   "truncated_axis": 167,
+   "inappropriate_item_order": 162,
+   "inappropriate_use_of_line": 156,
+   "ineffective_color_scheme": 153,
+   "dual_axis": 87
+  },
+  "words_median": "16",
+  "words_iqr": "13--19",
+  "twin_groups": 2,
+  "series_mean": 2.6,
+  "cats_mean": 4.5,
+  "lab_pairs": 3940,
+  "applies": {
+   "yes": 2613,
+   "data reduced": 467,
+   "no: asked-about data removed": 383,
+   "no: tick question, axis redrawn": 477
+  },
+  "all_pairs": 7599,
+  "all_pairs_yes": 5678,
+  "funnel": {
+   "eligible_pairs": 2606,
+   "eligible_questions": 1607,
+   "eligible_charts": 935,
+   "charts_seen_before": 0
+  }
+ },
+ "val": {
+  "rows": 6146,
+  "clean_rows": 2133,
+  "mis_rows": 4013,
+  "questions": 2133,
+  "questions_labelled": 2133,
+  "charts": 1039,
+  "variants": 3135,
+  "labels": 4013,
+  "misleaders": 11,
+  "charts_single_q": 366,
+  "charts_multi_q": 673,
+  "max_q_per_chart": 5,
+  "q_per_chart_mean": 2.05,
+  "labels_per_q": 1.88,
+  "pct_multi_label": 48.1,
+  "answer": {
+   "numeric": 1775,
+   "yes/no": 358
+  },
+  "chart_type": {
+   "h_bar": 837,
+   "v_bar": 829,
+   "line": 467
+  },
+  "qgroup": {
+   "min/max": 594,
+   "comparison": 520,
+   "compound": 469,
+   "axis ticks": 322,
+   "arithmetic": 159,
+   "retrieval": 69
+  },
+  "labels_by_misleader": {
+   "inappropriate_use_of_stacked": 905,
+   "misrepresentation": 565,
+   "inverted_axis": 559,
+   "inappropriate_axis_range": 449,
+   "3d": 425,
+   "inappropriate_use_of_log_scale": 337,
+   "inappropriate_use_of_line": 210,
+   "ineffective_color_scheme": 171,
+   "truncated_axis": 164,
+   "inappropriate_item_order": 151,
+   "dual_axis": 77
+  },
+  "words_median": "15",
+  "words_iqr": "13--19",
+  "twin_groups": 0,
+  "series_mean": 2.6,
+  "cats_mean": 4.6,
+  "lab_pairs": 4013,
+  "applies": {
+   "yes": 2657,
+   "data reduced": 458,
+   "no: asked-about data removed": 406,
+   "no: tick question, axis redrawn": 492
+  },
+  "all_pairs": 7620,
+  "all_pairs_yes": 5662,
+  "funnel": {
+   "eligible_pairs": 2655,
+   "eligible_questions": 1655,
+   "eligible_charts": 960,
+   "charts_seen_before": 1
+  }
+ },
+ "train": {
+  "rows": 6059,
+  "clean_rows": 2138,
+  "mis_rows": 3921,
+  "questions": 2138,
+  "questions_labelled": 2138,
+  "charts": 1013,
+  "variants": 3045,
+  "labels": 3921,
+  "misleaders": 11,
+  "charts_single_q": 336,
+  "charts_multi_q": 677,
+  "max_q_per_chart": 5,
+  "q_per_chart_mean": 2.11,
+  "labels_per_q": 1.83,
+  "pct_multi_label": 44.8,
+  "answer": {
+   "numeric": 1791,
+   "yes/no": 347
+  },
+  "chart_type": {
+   "h_bar": 813,
+   "v_bar": 807,
+   "line": 518
+  },
+  "qgroup": {
+   "min/max": 585,
+   "comparison": 520,
+   "compound": 458,
+   "axis ticks": 309,
+   "arithmetic": 184,
+   "retrieval": 82
+  },
+  "labels_by_misleader": {
+   "inappropriate_use_of_stacked": 894,
+   "misrepresentation": 567,
+   "inverted_axis": 556,
+   "inappropriate_axis_range": 468,
+   "3d": 427,
+   "inappropriate_use_of_log_scale": 278,
+   "inappropriate_use_of_line": 182,
+   "ineffective_color_scheme": 174,
+   "truncated_axis": 167,
+   "inappropriate_item_order": 147,
+   "dual_axis": 61
+  },
+  "words_median": "15",
+  "words_iqr": "13--19",
+  "twin_groups": 2,
+  "series_mean": 2.6,
+  "cats_mean": 4.6,
+  "lab_pairs": 3921,
+  "applies": {
+   "yes": 2590,
+   "data reduced": 460,
+   "no: asked-about data removed": 390,
+   "no: tick question, axis redrawn": 481
+  },
+  "all_pairs": 7642,
+  "all_pairs_yes": 5686,
+  "funnel": {
+   "eligible_pairs": 2569,
+   "eligible_questions": 1601,
+   "eligible_charts": 914,
+   "charts_seen_before": 9
+  }
+ },
+ "rates": {
+  "count": {
+   "inappropriate_use_of_stacked": {
+    "retrieval": 3,
+    "axis ticks": 236,
+    "min/max": 237,
+    "comparison": 187,
+    "arithmetic": 48,
+    "compound": 179
+   },
+   "misrepresentation": {
+    "retrieval": 59,
+    "axis ticks": 38,
+    "min/max": 165,
+    "comparison": 129,
+    "arithmetic": 24,
+    "compound": 147
+   },
+   "inverted_axis": {
+    "retrieval": 8,
+    "axis ticks": 19,
+    "min/max": 180,
+    "comparison": 136,
+    "arithmetic": 30,
+    "compound": 186
+   },
+   "inappropriate_axis_range": {
+    "retrieval": 8,
+    "axis ticks": 266,
+    "min/max": 23,
+    "comparison": 61,
+    "arithmetic": 15,
+    "compound": 80
+   },
+   "3d": {
+    "retrieval": 1,
+    "axis ticks": 43,
+    "min/max": 83,
+    "comparison": 112,
+    "arithmetic": 31,
+    "compound": 154
+   },
+   "inappropriate_use_of_log_scale": {
+    "retrieval": 6,
+    "axis ticks": 66,
+    "min/max": 23,
+    "comparison": 124,
+    "arithmetic": 24,
+    "compound": 84
+   },
+   "truncated_axis": {
+    "retrieval": 0,
+    "axis ticks": 106,
+    "min/max": 8,
+    "comparison": 9,
+    "arithmetic": 9,
+    "compound": 35
+   },
+   "inappropriate_item_order": {
+    "retrieval": 2,
+    "axis ticks": 4,
+    "min/max": 6,
+    "comparison": 51,
+    "arithmetic": 16,
+    "compound": 83
+   },
+   "inappropriate_use_of_line": {
+    "retrieval": 0,
+    "axis ticks": 40,
+    "min/max": 20,
+    "comparison": 33,
+    "arithmetic": 12,
+    "compound": 51
+   },
+   "ineffective_color_scheme": {
+    "retrieval": 1,
+    "axis ticks": 2,
+    "min/max": 33,
+    "comparison": 36,
+    "arithmetic": 12,
+    "compound": 69
+   },
+   "dual_axis": {
+    "retrieval": 0,
+    "axis ticks": 20,
+    "min/max": 16,
+    "comparison": 29,
+    "arithmetic": 7,
+    "compound": 15
+   }
+  },
+  "denominator": {
+   "inappropriate_use_of_stacked": {
+    "retrieval": 6,
+    "axis ticks": 303,
+    "min/max": 406,
+    "comparison": 408,
+    "arithmetic": 129,
+    "compound": 373
+   },
+   "misrepresentation": {
+    "retrieval": 74,
+    "axis ticks": 303,
+    "min/max": 583,
+    "comparison": 516,
+    "arithmetic": 158,
+    "compound": 468
+   },
+   "inverted_axis": {
+    "retrieval": 74,
+    "axis ticks": 303,
+    "min/max": 583,
+    "comparison": 516,
+    "arithmetic": 158,
+    "compound": 468
+   },
+   "inappropriate_axis_range": {
+    "retrieval": 74,
+    "axis ticks": 303,
+    "min/max": 583,
+    "comparison": 516,
+    "arithmetic": 158,
+    "compound": 468
+   },
+   "3d": {
+    "retrieval": 6,
+    "axis ticks": 303,
+    "min/max": 406,
+    "comparison": 408,
+    "arithmetic": 129,
+    "compound": 373
+   },
+   "inappropriate_use_of_log_scale": {
+    "retrieval": 74,
+    "axis ticks": 303,
+    "min/max": 583,
+    "comparison": 516,
+    "arithmetic": 158,
+    "compound": 468
+   },
+   "truncated_axis": {
+    "retrieval": 6,
+    "axis ticks": 303,
+    "min/max": 406,
+    "comparison": 408,
+    "arithmetic": 129,
+    "compound": 373
+   },
+   "inappropriate_item_order": {
+    "retrieval": 74,
+    "axis ticks": 303,
+    "min/max": 583,
+    "comparison": 516,
+    "arithmetic": 158,
+    "compound": 468
+   },
+   "inappropriate_use_of_line": {
+    "retrieval": 5,
+    "axis ticks": 134,
+    "min/max": 204,
+    "comparison": 216,
+    "arithmetic": 55,
+    "compound": 193
+   },
+   "ineffective_color_scheme": {
+    "retrieval": 6,
+    "axis ticks": 303,
+    "min/max": 406,
+    "comparison": 408,
+    "arithmetic": 129,
+    "compound": 373
+   },
+   "dual_axis": {
+    "retrieval": 74,
+    "axis ticks": 303,
+    "min/max": 583,
+    "comparison": 516,
+    "arithmetic": 158,
+    "compound": 468
+   }
+  },
+  "rate": {
+   "inappropriate_use_of_stacked": {
+    "retrieval": 50.0,
+    "axis ticks": 77.9,
+    "min/max": 58.4,
+    "comparison": 45.8,
+    "arithmetic": 37.2,
+    "compound": 48.0
+   },
+   "misrepresentation": {
+    "retrieval": 79.7,
+    "axis ticks": 12.5,
+    "min/max": 28.3,
+    "comparison": 25.0,
+    "arithmetic": 15.2,
+    "compound": 31.4
+   },
+   "inverted_axis": {
+    "retrieval": 10.8,
+    "axis ticks": 6.3,
+    "min/max": 30.9,
+    "comparison": 26.4,
+    "arithmetic": 19.0,
+    "compound": 39.7
+   },
+   "inappropriate_axis_range": {
+    "retrieval": 10.8,
+    "axis ticks": 87.8,
+    "min/max": 3.9,
+    "comparison": 11.8,
+    "arithmetic": 9.5,
+    "compound": 17.1
+   },
+   "3d": {
+    "retrieval": 16.7,
+    "axis ticks": 14.2,
+    "min/max": 20.4,
+    "comparison": 27.5,
+    "arithmetic": 24.0,
+    "compound": 41.3
+   },
+   "inappropriate_use_of_log_scale": {
+    "retrieval": 8.1,
+    "axis ticks": 21.8,
+    "min/max": 3.9,
+    "comparison": 24.0,
+    "arithmetic": 15.2,
+    "compound": 17.9
+   },
+   "truncated_axis": {
+    "retrieval": 0.0,
+    "axis ticks": 35.0,
+    "min/max": 2.0,
+    "comparison": 2.2,
+    "arithmetic": 7.0,
+    "compound": 9.4
+   },
+   "inappropriate_item_order": {
+    "retrieval": 2.7,
+    "axis ticks": 1.3,
+    "min/max": 1.0,
+    "comparison": 9.9,
+    "arithmetic": 10.1,
+    "compound": 17.7
+   },
+   "inappropriate_use_of_line": {
+    "retrieval": 0.0,
+    "axis ticks": 29.9,
+    "min/max": 9.8,
+    "comparison": 15.3,
+    "arithmetic": 21.8,
+    "compound": 26.4
+   },
+   "ineffective_color_scheme": {
+    "retrieval": 16.7,
+    "axis ticks": 0.7,
+    "min/max": 8.1,
+    "comparison": 8.8,
+    "arithmetic": 9.3,
+    "compound": 18.5
+   },
+   "dual_axis": {
+    "retrieval": 0.0,
+    "axis ticks": 6.6,
+    "min/max": 2.7,
+    "comparison": 5.6,
+    "arithmetic": 4.4,
+    "compound": 3.2
+   }
+  },
+  "overall": {
+   "inappropriate_use_of_stacked": 54.8,
+   "misrepresentation": 26.7,
+   "inverted_axis": 26.6,
+   "inappropriate_axis_range": 21.6,
+   "3d": 26.1,
+   "inappropriate_use_of_log_scale": 15.6,
+   "truncated_axis": 10.3,
+   "inappropriate_item_order": 7.7,
+   "inappropriate_use_of_line": 19.3,
+   "ineffective_color_scheme": 9.4,
+   "dual_axis": 4.1
+  }
+ },
+ "selection": {
+  "by_source": {
+   "test": 935,
+   "val": 65
+  },
+  "per_misleader": {
+   "misrepresentation": 148,
+   "inverted_axis": 140,
+   "3d": 135,
+   "inappropriate_use_of_log_scale": 104,
+   "inappropriate_use_of_line": 90,
+   "inappropriate_axis_range": 84,
+   "inappropriate_item_order": 84,
+   "ineffective_color_scheme": 84,
+   "truncated_axis": 47,
+   "dual_axis": 44,
+   "inappropriate_use_of_stacked": 40
+  },
+  "poc_per_misleader": {
+   "misrepresentation": 10,
+   "inappropriate_use_of_stacked": 9,
+   "inverted_axis": 9,
+   "inappropriate_use_of_log_scale": 9,
+   "inappropriate_use_of_line": 9,
+   "inappropriate_item_order": 9,
+   "3d": 9,
+   "inappropriate_axis_range": 9,
+   "ineffective_color_scheme": 9,
+   "dual_axis": 9,
+   "truncated_axis": 9
+  }
+ },
+ "flags": {
+  "main_by_misleader": {
+   "inappropriate_use_of_line": 6,
+   "inappropriate_use_of_log_scale": 6,
+   "3d": 3,
+   "inappropriate_use_of_stacked": 3,
+   "misrepresentation": 3,
+   "inappropriate_item_order": 2,
+   "truncated_axis": 2,
+   "dual_axis": 2,
+   "inappropriate_axis_range": 1,
+   "ineffective_color_scheme": 1,
+   "inverted_axis": 1
+  },
+  "by_reason": {
+   "can't be answered from the chart": 15,
+   "wrong gold answer": 10,
+   "question ambiguous or badly worded": 8,
+   "not really affected by this misleader": 8,
+   "other": 2
+  }
+ },
+ "final": {
+  "rel_groups": {
+   "compound": 16,
+   "comparison": 16,
+   "retrieval": 12,
+   "min/max": 9,
+   "arithmetic": 8,
+   "axis ticks": 7
+  },
+  "irr_groups": {
+   "min/max": 20,
+   "retrieval": 17,
+   "comparison": 17,
+   "compound": 7,
+   "axis ticks": 4,
+   "arithmetic": 3
+  },
+  "irr_origin": {
+   "annotator": 41,
+   "attackviz-unlabelled+annotator": 27
+  },
+  "length_perm_p": 0.0024
+ },
+ "stages": [
+  "Test, labelled pairs",
+  "Test, eligible pairs",
+  "Selected (1,000)",
+  "PoC",
+  "PoC final"
+ ]
+}

@@ -1,0 +1,10 @@
+model,method,n_calls,generate_s,gpu_seconds,s_per_call,prompt_tokens,output_tokens,mean_output_tokens,relevance_method,macro_f1_per_gpu_hour
+internvl,qa,272,3423.1,6846.2,12.585,315270,1100,4.0,,
+kimi,qa,272,8489.6,16979.1,31.212,277354,1188,4.4,,
+qwen,m0_detect,68,258.8,517.5,3.805,87774,228,3.4,M0,
+qwen,m1_plain,136,343.9,687.8,2.529,130463,272,2.0,M1,
+qwen,m2_defect_aware,136,357.6,715.1,2.629,135221,272,2.0,M2,
+qwen,m2_text_only,136,38.8,77.6,0.285,18833,272,2.0,,
+qwen,m2_wrong,136,352.7,705.4,2.593,133741,272,2.0,,
+qwen,m3_cot,136,2909.6,5819.2,21.394,191935,89299,656.6,M3,
+qwen,qa,272,733.6,1467.1,2.697,272082,1107,4.1,,

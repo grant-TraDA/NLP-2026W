@@ -1,0 +1,9 @@
+pool,data_reduced,k,max_charts,max_questions,min_per_m,cells_ge3,cells,rand_min_per_m,rand_cells_ge3
+variant,excluded,1,951,1964,8,5,58,1.0,13.6
+variant,excluded,2,696,1556,16,47,59,3.2,28.0
+variant,allowed,1,996,2065,8,5,60,1.2,15.0
+variant,allowed,2,746,1702,17,50,60,4.0,29.6
+labeled,excluded,1,935,1607,9,11,56,0.6,14.2
+labeled,excluded,2,491,585,15,43,54,3.2,22.6
+labeled,allowed,1,996,1907,8,9,57,1.0,14.2
+labeled,allowed,2,558,701,16,47,55,4.8,24.4

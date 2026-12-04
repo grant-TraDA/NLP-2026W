@@ -1,0 +1,13 @@
+method,target,relation,n,kappa,mcc,p_flip_given_rel,p_flip_given_irr,flip_rate_difference
+M0,flip_qwen,self,4,0.0,0.0,0.5,0.5,0.0
+M0,flip_internvl,peer,4,0.5,0.5773502691896258,0.5,0.0,0.5
+M0,majority_flip(M4),majority,3,0.3999999999999999,0.5,0.5,0.0,0.5
+M1,flip_qwen,self,4,0.0,0.0,0.5,0.5,0.0
+M1,flip_internvl,peer,4,0.5,0.5773502691896258,0.5,0.0,0.5
+M1,majority_flip(M4),majority,3,0.3999999999999999,0.5,0.5,0.0,0.5
+M2,flip_qwen,self,4,0.5,0.5773502691896258,1.0,0.3333333333333333,0.6666666666666667
+M2,flip_internvl,peer,4,1.0,1.0,1.0,0.0,1.0
+M2,majority_flip(M4),majority,3,1.0,1.0,1.0,0.0,1.0
+M3,flip_qwen,self,4,0.5,0.5773502691896258,0.6666666666666666,0.0,0.6666666666666666
+M3,flip_internvl,peer,4,0.19999999999999996,0.3333333333333333,0.3333333333333333,0.0,0.3333333333333333
+M3,majority_flip(M4),majority,3,0.3999999999999999,0.5,0.5,0.0,0.5

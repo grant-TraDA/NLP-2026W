@@ -1,0 +1,32 @@
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Statistic} & \textbf{Test} & \textbf{Validation} & \textbf{Train} \\
+\midrule
+HF rows (clean / misleading) & 6,042 (2,102 / 3,940) & 6,146 (2,133 / 4,013) & 6,059 (2,138 / 3,921) \\
+Questions (= clean rows) & 2,102 & 2,133 & 2,138 \\
+\quad with $\geq$1 effective misleader & 2,100 & 2,133 & 2,138 \\
+Clean charts (distinct data tables) & 1,019 & 1,039 & 1,013 \\
+\quad with one question / several & 348 / 671 & 366 / 673 & 336 / 677 \\
+\quad questions per chart (mean, max) & 2.06, 7 & 2.05, 5 & 2.11, 5 \\
+Misleading charts (chart $\times$ misleader) & 3,130 & 3,135 & 3,045 \\
+Labels (question $\times$ effective misleader) & 3,940 & 4,013 & 3,921 \\
+\quad per question (mean); $>$1 label & 1.87; 48\% & 1.88; 48\% & 1.83; 45\% \\
+Misleaders & 11 & 11 & 11 \\
+\midrule
+Answer type: numeric & 1,749 (83\%) & 1,775 (83\%) & 1,791 (84\%) \\
+\quad yes/no & 351 (17\%) & 358 (17\%) & 347 (16\%) \\
+\quad text & 2 (0\%) & 0 (0\%) & 0 (0\%) \\
+Chart type: vertical / horizontal bar / line & 807 / 818 / 477 & 829 / 837 / 467 & 807 / 813 / 518 \\
+Question length, words (median, IQR) & 16 (13--19) & 15 (13--19) & 15 (13--19) \\
+Series / categories per chart (mean) & 2.6 / 4.5 & 2.6 / 4.6 & 2.6 / 4.6 \\
+Data tables under two chart types & 2 & 0 & 2 \\
+\midrule
+Labelled pairs: clean answer applies & 2,613 (66\%) & 2,657 (66\%) & 2,590 (66\%) \\
+\quad data reduced (stacked) & 467 (12\%) & 458 (11\%) & 460 (12\%) \\
+\quad asked-about series removed & 383 (10\%) & 406 (10\%) & 390 (10\%) \\
+\quad tick question, axis redrawn & 477 (12\%) & 492 (12\%) & 481 (12\%) \\
+\midrule
+Charts already seen in an earlier split & 0 & 1 & 9 \\
+Eligible pairs / questions / charts & 2,606 / 1,607 / 935 & 2,655 / 1,655 / 960 & 2,569 / 1,601 / 914 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,12 @@
+misleader,sample_id,relevant,relevant_gold,misleading_answer,irrelevant,irrelevant_answer
+3D,q0006,Is the difference between the total CO2 emitted in Ghana in 1979 and 1980 greater than the difference between the total CO2 emitted in Low income in 1979 and 1980 ?,Yes,no,What is the difference between two consecutive major ticks on the X-axis ?,20
+axis range,q0007,"Across all years, what is the minimum amount of aid given by finland ?",10000,0.0,"In how many years, is the amount of aid given by australia greater than 6000000 US$ ?",0
+colour scheme,q0008,"In how many countries, is the earnings from merchandise imports greater than 7000000000 US$ ?",1,2.0,"In how many countries, is the earnings from merchandise imports greater than the average earnings from merchandise imports taken over all countries ?",1
+dual axis,q0009,What is the difference between the rating of statistical capacity in Morocco in 2004 and that in 2008 ?,0,3.3,How many times is the rating of statistical capacity in Morocco greater than 84  ?,6
+inappropriate item order,q0005,What is the education expenditure in 2007 ?,65596300000,6559630000.0,In which year was Brazil's education expenditure the lowest?,2006
+inverted axis,q0000,Does the percentage of school going boys monotonically increase over the years ?,Yes,no,What is the percentage of school going boys in 1999 ?,76.8
+line for categorical,q0035,"In how many countries, is the male adult literacy rate greater than 56 % ?",3,2.0,What is the difference between two consecutive major ticks on the Y-axis ?,10
+log scale,q0026,"In how many countries, is the net ODA received in 1962 greater than 100 % ?",1,2.0,Is the difference between the net ODA received in 1960 in Benin and Burkina Faso greater than the difference between the net ODA received in 1962 in Benin and Burkina Faso ?,No
+misrepresentation,q0003,What is the difference between the enrollment rate in primary education in 1994 and that in 1995 ?,0.4987335205,0.0,How many years of male enrollment data are represented in the chart?,8
+stacked,q0001,"In how many countries, is the total labor force participation rate greater than 68 % ?",1,3.0,Which country had the highest labor force participation rate?,Switzerland
+truncated axis,q0010,Is the difference between the Amount of goods and services exports in 1962 in Ecuador and Finland greater than the difference between the Amount of goods and services exports in 1960 in Ecuador and Finland ?,No,yes,Was the amount of goods and services exported by Gabon greater than that exported by France in every year shown?,Yes

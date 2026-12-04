@@ -1,0 +1,13 @@
+# local: packaging, grading, analysis (the GPU side installs vllm==0.34.0 on Kaggle)
+kaggle
+six
+pandas
+numpy
+scipy
+scikit-learn
+statsmodels
+matplotlib
+pyyaml
+tabulate
+pytest
+pillow

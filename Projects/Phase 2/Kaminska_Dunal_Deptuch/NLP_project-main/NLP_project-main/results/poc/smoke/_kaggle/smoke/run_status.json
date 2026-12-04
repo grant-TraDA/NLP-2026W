@@ -1,0 +1,51 @@
+{
+  "qwen": {
+    "returncode": 0,
+    "seconds": 649.0,
+    "expected": 22,
+    "done": 22,
+    "complete": true
+  },
+  "internvl": {
+    "returncode": 1,
+    "seconds": 200.3,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  },
+  "kimi": {
+    "returncode": 1,
+    "seconds": 441.6,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  },
+  "judge_check": {
+    "returncode": 1,
+    "seconds": 157.6,
+    "expected": 20,
+    "done": 0,
+    "complete": false
+  },
+  "judge": {
+    "returncode": 1,
+    "seconds": 22.7,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  },
+  "judge_alt_check": {
+    "returncode": 1,
+    "seconds": 79.4,
+    "expected": 20,
+    "done": 0,
+    "complete": false
+  },
+  "judge_alt": {
+    "returncode": 1,
+    "seconds": 1.4,
+    "expected": 8,
+    "done": 0,
+    "complete": false
+  }
+}

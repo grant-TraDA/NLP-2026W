@@ -1,0 +1,6 @@
+method,both right,only irrelevant right,only relevant right
+M0,0,1,1
+M1,0,1,1
+M2,1,1,0
+M3,1,0,1
+M4,1,1,0

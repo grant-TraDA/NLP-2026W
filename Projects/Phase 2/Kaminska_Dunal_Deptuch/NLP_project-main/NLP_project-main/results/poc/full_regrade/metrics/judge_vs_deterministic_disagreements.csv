@@ -1,0 +1,38 @@
+model,set,question,gold,answer,judge_correct,det_correct
+qwen,clean,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+qwen,misleading,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+qwen,clean,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+qwen,misleading,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+qwen,clean,What is the difference between two consecutive major ticks on the Y-axis ?,50000000000,0.5,True,False
+qwen,misleading,What is the difference between two consecutive major ticks on the Y-axis ?,50000000000,0.5,True,False
+qwen,misleading,What is the difference between the percentage of total employers in 2011 and that in 2012 ?,0.2999999523,0.2,True,False
+qwen,clean,"Across all years, what is the minimum price level ratio in Sweden ?",1.1647878178,1.2,False,True
+qwen,misleading,"Across all years, what is the minimum price level ratio in Sweden ?",1.1647878178,1.2,False,True
+qwen,clean,What three service categories are represented in the chart?,"Transport services, Travel services and ICT services","Transport services, Travel services, ICT services",True,False
+qwen,misleading,What three service categories are represented in the chart?,"Transport services, Travel services and ICT services","Transport services, Travel services, ICT services",True,False
+internvl,clean,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+internvl,misleading,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+internvl,clean,What is the amount of public funds spent in healthcare in 1997 ?,1.5062795325,1.6,True,False
+internvl,clean,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+internvl,misleading,What is the difference between two consecutive major ticks on the X-axis ?,50000000,0.5,True,False
+internvl,misleading,What is the difference between the percentage of male labor force who received secondary education in 1995 and that in 2000 ?,-12.9000015259,12.9,True,False
+internvl,misleading,What is the difference between two consecutive major ticks on the Y-axis ?,50000000000,0.5,True,False
+internvl,misleading,What is the difference between the percentage of total employers in 2011 and that in 2012 ?,0.2999999523,-0.1,True,False
+internvl,misleading,"Across all countries, what is the minimum total CO2 emitted in 1960 ?",22.0773189406,21.3,False,True
+internvl,clean,"Across all years, what is the minimum price level ratio in Sweden ?",1.1647878178,1.2,False,True
+internvl,misleading,"Across all years, what is the minimum price level ratio in Sweden ?",1.1647878178,1.2,False,True
+kimi,clean,"In how many years, is the amount of aid given by australia greater than 6000000 US$ ?",0,No,True,False
+kimi,misleading,"In how many years, is the amount of aid given by australia greater than 6000000 US$ ?",0,No,True,False
+kimi,clean,"Across all countries, what country had the smallest cost of damage caused due to CO2 emissisons in 1971 ?",Vanuatu,53841.5,True,False
+kimi,clean,"In how many years, is the amount of co2 emissions from liquid fuel greater than 320000 kt?",0,No,True,False
+kimi,misleading,"In how many years, is the amount of co2 emissions from liquid fuel greater than 320000 kt?",0,No,True,False
+kimi,clean,"In how many countries, is the emissions caused as the side-product of greenhouse gases in 2005 greater than 20000 thousand metric tons?",0,No,True,False
+kimi,misleading,"In how many countries, is the emissions caused as the side-product of greenhouse gases in 2005 greater than 20000 thousand metric tons?",0,No,True,False
+kimi,misleading,"In how many countries, is the amount earned from merchandise imports in 1961 greater than 3200000000 US$ ?",1,No,True,False
+kimi,clean,What is the difference between the percentage of male labor force who received secondary education in 1995 and that in 2000 ?,-12.9000015259,-0.9,True,False
+kimi,clean,What is the difference between the highest and the second highest education completion rate of male students ?,20.758,21.8,True,False
+kimi,clean,"In how many years, is the expenses made by the government on labor taxes in Peru greater than 840000000000 $ ?",0,No,True,False
+kimi,misleading,"In how many years, is the expenses made by the government on labor taxes in Peru greater than 840000000000 $ ?",0,No,True,False
+kimi,misleading,What is the difference between the percentage of total employers in 2011 and that in 2012 ?,0.2999999523,-0.2,True,False
+kimi,clean,What three service categories are represented in the chart?,"Transport services, Travel services and ICT services","Transport services, Travel services, ICT services",True,False
+kimi,misleading,What three service categories are represented in the chart?,"Transport services, Travel services and ICT services","Transport services, Travel services, ICT services",True,False

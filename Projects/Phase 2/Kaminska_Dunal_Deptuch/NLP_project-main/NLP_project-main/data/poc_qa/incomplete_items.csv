@@ -1,0 +1,33 @@
+﻿sample_id,misleader,question_class,reason,flag_reason
+q0002,inappropriate_use_of_log_scale,min_max,main question flagged,can't be answered from the chart
+q0004,inappropriate_use_of_line,data_retrieval,main question flagged; no accepted irrelevant question,question ambiguous or badly worded
+q0014,inappropriate_use_of_line,min_max,main question flagged,can't be answered from the chart
+q0015,inappropriate_use_of_log_scale,arithmetic,main question flagged,question ambiguous or badly worded
+q0018,inappropriate_axis_range,compound,no accepted irrelevant question,
+q0023,misrepresentation,data_retrieval,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0025,inappropriate_use_of_line,arithmetic,main question flagged,can't be answered from the chart | wrong gold answer
+q0027,3d,min_max,main question flagged,wrong gold answer
+q0032,truncated_axis,min_max,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0038,inappropriate_item_order,min_max,no accepted irrelevant question,
+q0041,inappropriate_use_of_stacked,arithmetic,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0042,inappropriate_use_of_line,data_retrieval,main question flagged; no accepted irrelevant question,question ambiguous or badly worded
+q0043,dual_axis,min_max,main question flagged; no accepted irrelevant question,wrong gold answer
+q0051,ineffective_color_scheme,min_max,main question flagged; no accepted irrelevant question,can't be answered from the chart
+q0053,misrepresentation,data_retrieval,main question flagged; no accepted irrelevant question,can't be answered from the chart
+q0055,truncated_axis,arithmetic,main question flagged; no accepted irrelevant question,question ambiguous or badly worded
+q0056,3d,data_retrieval,main question flagged; no accepted irrelevant question,wrong gold answer
+q0058,inappropriate_use_of_log_scale,data_retrieval,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0063,inappropriate_axis_range,arithmetic,main question flagged; no accepted irrelevant question,can't be answered from the chart
+q0065,inappropriate_use_of_stacked,min_max,main question flagged; no accepted irrelevant question,can't be answered from the chart
+q0066,inappropriate_item_order,data_retrieval,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0070,inappropriate_use_of_line,compound,main question flagged,can't be answered from the chart
+q0072,inappropriate_use_of_log_scale,arithmetic,main question flagged,question ambiguous or badly worded
+q0075,3d,data_retrieval,main question flagged,can't be answered from the chart | wrong gold answer
+q0078,misrepresentation,data_retrieval,main question flagged,can't be answered from the chart
+q0082,inappropriate_use_of_line,arithmetic,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0083,inappropriate_use_of_log_scale,comparison,main question flagged,question ambiguous or badly worded
+q0085,dual_axis,arithmetic,main question flagged; no accepted irrelevant question,wrong gold answer
+q0089,inverted_axis,data_retrieval,main question flagged,can't be answered from the chart
+q0091,inappropriate_use_of_log_scale,data_retrieval,main question flagged; no accepted irrelevant question,not really affected by this misleader
+q0093,inappropriate_item_order,arithmetic,main question flagged,question ambiguous or badly worded
+q0099,inappropriate_use_of_stacked,comparison,main question flagged; no accepted irrelevant question,can't be answered from the chart

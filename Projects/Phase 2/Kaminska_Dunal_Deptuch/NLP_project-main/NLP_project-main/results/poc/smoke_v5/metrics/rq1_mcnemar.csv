@@ -1,0 +1,5 @@
+contrast,a_only_correct,b_only_correct,acc_a,acc_b,p_value,p_holm,significant_0.05
+M1 vs M0,0,0,0.5,0.5,1.0,1.0,False
+M2 vs M1,1,0,0.75,0.5,1.0,1.0,False
+M3 vs M1,2,1,0.75,0.5,1.0,1.0,False
+M3 vs M4,1,1,0.75,0.75,1.0,1.0,False

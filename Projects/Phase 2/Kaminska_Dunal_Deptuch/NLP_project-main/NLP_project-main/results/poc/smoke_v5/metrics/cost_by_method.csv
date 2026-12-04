@@ -1,0 +1,8 @@
+model,method,n_calls,generate_s,gpu_seconds,s_per_call,prompt_tokens,output_tokens,mean_output_tokens,relevance_method,macro_f1_per_gpu_hour
+internvl,qa,8,139.7,279.3,17.458,7520,42,5.2,,
+judge,judge,16,18.6,37.3,1.165,2644,51,3.2,,
+qwen,m0_detect,2,10.7,21.4,5.344,2653,9,4.5,M0,84.11214953271029
+qwen,m1_plain,4,1.4,2.7,0.343,3962,8,2.0,M1,666.6666666666666
+qwen,m2_defect_aware,4,1.5,3.0,0.379,4102,8,2.0,M2,880.0
+qwen,m3_cot,4,166.2,332.4,41.549,5770,3072,768.0,M3,7.942238267148016
+qwen,qa,8,10.0,20.1,1.253,8300,43,5.4,,

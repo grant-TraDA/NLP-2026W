@@ -1,0 +1,5 @@
+sample_id,label,M0,M1,M2,M3,M4
+q0071,affected,0,0,0,1,0
+q0071,unaffected,1,1,1,0,1
+q0077,affected,1,1,1,1,1
+q0077,unaffected,0,0,1,1,1

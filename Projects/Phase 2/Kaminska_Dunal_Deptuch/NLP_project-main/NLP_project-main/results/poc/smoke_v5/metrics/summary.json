@@ -1,0 +1,378 @@
+{
+  "rq1": [
+    {
+      "method": "M0",
+      "name": "M0 detection-only",
+      "n": 4,
+      "accuracy": 0.5,
+      "macro_f1": 0.5,
+      "mcc": 0.0,
+      "pair_accuracy": 0.0,
+      "predicted_relevant_rate": 0.5,
+      "coverage": 1.0,
+      "parse_error_rate": 0.0,
+      "precision_relevant": 0.5,
+      "recall_relevant": 0.5,
+      "f1_relevant": 0.5,
+      "precision_irrelevant": 0.5,
+      "recall_irrelevant": 0.5,
+      "f1_irrelevant": 0.5,
+      "macro_f1_covered_only": 0.5,
+      "accuracy_ci": [
+        0.5,
+        0.5
+      ],
+      "macro_f1_ci": [
+        0.3333333333333333,
+        0.5
+      ],
+      "pair_accuracy_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "method": "M1",
+      "name": "M1 plain (EX1)",
+      "n": 4,
+      "accuracy": 0.5,
+      "macro_f1": 0.5,
+      "mcc": 0.0,
+      "pair_accuracy": 0.0,
+      "predicted_relevant_rate": 0.5,
+      "coverage": 1.0,
+      "parse_error_rate": 0.0,
+      "precision_relevant": 0.5,
+      "recall_relevant": 0.5,
+      "f1_relevant": 0.5,
+      "precision_irrelevant": 0.5,
+      "recall_irrelevant": 0.5,
+      "f1_irrelevant": 0.5,
+      "macro_f1_covered_only": 0.5,
+      "accuracy_ci": [
+        0.5,
+        0.5
+      ],
+      "macro_f1_ci": [
+        0.3333333333333333,
+        0.5
+      ],
+      "pair_accuracy_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "method": "M2",
+      "name": "M2 defect-aware (EX2)",
+      "n": 4,
+      "accuracy": 0.75,
+      "macro_f1": 0.7333333333333334,
+      "mcc": 0.5773502691896258,
+      "pair_accuracy": 0.5,
+      "predicted_relevant_rate": 0.25,
+      "coverage": 1.0,
+      "parse_error_rate": 0.0,
+      "precision_relevant": 1.0,
+      "recall_relevant": 0.5,
+      "f1_relevant": 0.6666666666666666,
+      "precision_irrelevant": 0.6666666666666666,
+      "recall_irrelevant": 1.0,
+      "f1_irrelevant": 0.8,
+      "macro_f1_covered_only": 0.7333333333333334,
+      "accuracy_ci": [
+        0.5,
+        1.0
+      ],
+      "macro_f1_ci": [
+        0.3333333333333333,
+        1.0
+      ],
+      "pair_accuracy_ci": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "method": "M3",
+      "name": "M3 self-reflective CoT (EX3)",
+      "n": 4,
+      "accuracy": 0.75,
+      "macro_f1": 0.7333333333333334,
+      "mcc": 0.5773502691896258,
+      "pair_accuracy": 0.5,
+      "predicted_relevant_rate": 0.75,
+      "coverage": 1.0,
+      "parse_error_rate": 0.0,
+      "precision_relevant": 0.6666666666666666,
+      "recall_relevant": 1.0,
+      "f1_relevant": 0.8,
+      "precision_irrelevant": 1.0,
+      "recall_irrelevant": 0.5,
+      "f1_irrelevant": 0.6666666666666666,
+      "macro_f1_covered_only": 0.7333333333333334,
+      "accuracy_ci": [
+        0.5,
+        1.0
+      ],
+      "macro_f1_ci": [
+        0.3333333333333333,
+        1.0
+      ],
+      "pair_accuracy_ci": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "method": "M4",
+      "name": "M4 committee vote",
+      "n": 4,
+      "accuracy": 0.75,
+      "macro_f1": 0.8333333333333333,
+      "mcc": 0.6708203932499369,
+      "pair_accuracy": 0.5,
+      "predicted_relevant_rate": 0.25,
+      "coverage": 0.75,
+      "parse_error_rate": 0.0,
+      "precision_relevant": 1.0,
+      "recall_relevant": 0.5,
+      "f1_relevant": 0.6666666666666666,
+      "precision_irrelevant": 1.0,
+      "recall_irrelevant": 1.0,
+      "f1_irrelevant": 1.0,
+      "macro_f1_covered_only": 1.0,
+      "accuracy_ci": [
+        0.5,
+        1.0
+      ],
+      "macro_f1_ci": [
+        0.5,
+        1.0
+      ],
+      "pair_accuracy_ci": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "method": "TP",
+      "name": "type-prior baseline",
+      "n": 4,
+      "accuracy": 0.5,
+      "macro_f1": 0.5,
+      "mcc": 0.0,
+      "pair_accuracy": 0.0,
+      "predicted_relevant_rate": 0.5,
+      "coverage": 1.0,
+      "parse_error_rate": 0.0,
+      "precision_relevant": 0.5,
+      "recall_relevant": 0.5,
+      "f1_relevant": 0.5,
+      "precision_irrelevant": 0.5,
+      "recall_irrelevant": 0.5,
+      "f1_irrelevant": 0.5,
+      "macro_f1_covered_only": 0.5,
+      "accuracy_ci": [
+        0.5,
+        0.5
+      ],
+      "macro_f1_ci": [
+        0.3333333333333333,
+        0.5
+      ],
+      "pair_accuracy_ci": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "mcnemar": [
+    {
+      "contrast": "M1 vs M0",
+      "a_only_correct": 0,
+      "b_only_correct": 0,
+      "acc_a": 0.5,
+      "acc_b": 0.5,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    },
+    {
+      "contrast": "M2 vs M1",
+      "a_only_correct": 1,
+      "b_only_correct": 0,
+      "acc_a": 0.75,
+      "acc_b": 0.5,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    },
+    {
+      "contrast": "M3 vs M1",
+      "a_only_correct": 2,
+      "b_only_correct": 1,
+      "acc_a": 0.75,
+      "acc_b": 0.5,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    },
+    {
+      "contrast": "M3 vs M4",
+      "a_only_correct": 1,
+      "b_only_correct": 1,
+      "acc_a": 0.75,
+      "acc_b": 0.75,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    }
+  ],
+  "rq2": [
+    {
+      "method": "M0",
+      "target": "flip_qwen",
+      "relation": "self",
+      "n": 4,
+      "kappa": 0.0,
+      "mcc": 0.0,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.5,
+      "flip_rate_difference": 0.0
+    },
+    {
+      "method": "M0",
+      "target": "flip_internvl",
+      "relation": "peer",
+      "n": 4,
+      "kappa": 0.5,
+      "mcc": 0.5773502691896258,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.5
+    },
+    {
+      "method": "M0",
+      "target": "majority_flip(M4)",
+      "relation": "majority",
+      "n": 3,
+      "kappa": 0.3999999999999999,
+      "mcc": 0.5,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.5
+    },
+    {
+      "method": "M1",
+      "target": "flip_qwen",
+      "relation": "self",
+      "n": 4,
+      "kappa": 0.0,
+      "mcc": 0.0,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.5,
+      "flip_rate_difference": 0.0
+    },
+    {
+      "method": "M1",
+      "target": "flip_internvl",
+      "relation": "peer",
+      "n": 4,
+      "kappa": 0.5,
+      "mcc": 0.5773502691896258,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.5
+    },
+    {
+      "method": "M1",
+      "target": "majority_flip(M4)",
+      "relation": "majority",
+      "n": 3,
+      "kappa": 0.3999999999999999,
+      "mcc": 0.5,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.5
+    },
+    {
+      "method": "M2",
+      "target": "flip_qwen",
+      "relation": "self",
+      "n": 4,
+      "kappa": 0.5,
+      "mcc": 0.5773502691896258,
+      "p_flip_given_rel": 1.0,
+      "p_flip_given_irr": 0.3333333333333333,
+      "flip_rate_difference": 0.6666666666666667
+    },
+    {
+      "method": "M2",
+      "target": "flip_internvl",
+      "relation": "peer",
+      "n": 4,
+      "kappa": 1.0,
+      "mcc": 1.0,
+      "p_flip_given_rel": 1.0,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 1.0
+    },
+    {
+      "method": "M2",
+      "target": "majority_flip(M4)",
+      "relation": "majority",
+      "n": 3,
+      "kappa": 1.0,
+      "mcc": 1.0,
+      "p_flip_given_rel": 1.0,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 1.0
+    },
+    {
+      "method": "M3",
+      "target": "flip_qwen",
+      "relation": "self",
+      "n": 4,
+      "kappa": 0.5,
+      "mcc": 0.5773502691896258,
+      "p_flip_given_rel": 0.6666666666666666,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.6666666666666666
+    },
+    {
+      "method": "M3",
+      "target": "flip_internvl",
+      "relation": "peer",
+      "n": 4,
+      "kappa": 0.19999999999999996,
+      "mcc": 0.3333333333333333,
+      "p_flip_given_rel": 0.3333333333333333,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.3333333333333333
+    },
+    {
+      "method": "M3",
+      "target": "majority_flip(M4)",
+      "relation": "majority",
+      "n": 3,
+      "kappa": 0.3999999999999999,
+      "mcc": 0.5,
+      "p_flip_given_rel": 0.5,
+      "p_flip_given_irr": 0.0,
+      "flip_rate_difference": 0.5
+    }
+  ],
+  "judge": {
+    "n": 16,
+    "agreement": 1.0,
+    "kappa": 1.0,
+    "judge_unparsed": 0
+  },
+  "common_mode": {
+    "questions_with_2plus_wrong": 1,
+    "share_identical_wrong": 1.0
+  },
+  "hard_core": [],
+  "question_length_auc": 0.375
+}

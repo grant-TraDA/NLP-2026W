@@ -1,0 +1,219 @@
+{
+  "run_id": "full",
+  "backend": "vllm",
+  "models": [
+    "qwen",
+    "internvl",
+    "kimi",
+    "judge"
+  ],
+  "git_commit": "bc9c2924d76872cfbf2e782b49f27d2463249b31",
+  "started": "2026-12-01T01:12:12+0000",
+  "seed": 0,
+  "qa_csv": "data/poc_qa/poc_qa.csv",
+  "qa_csv_sha256": "9842b7370502d9738ba403d2958e2a09886bb9103a254ac24f0a2db0e6611309",
+  "n_items": 68,
+  "n_questions": 136,
+  "items": [
+    "q0000",
+    "q0001",
+    "q0003",
+    "q0005",
+    "q0006",
+    "q0007",
+    "q0008",
+    "q0009",
+    "q0010",
+    "q0011",
+    "q0012",
+    "q0013",
+    "q0016",
+    "q0017",
+    "q0019",
+    "q0020",
+    "q0021",
+    "q0022",
+    "q0024",
+    "q0026",
+    "q0028",
+    "q0029",
+    "q0030",
+    "q0031",
+    "q0033",
+    "q0034",
+    "q0035",
+    "q0036",
+    "q0037",
+    "q0039",
+    "q0040",
+    "q0044",
+    "q0045",
+    "q0046",
+    "q0047",
+    "q0048",
+    "q0049",
+    "q0050",
+    "q0052",
+    "q0054",
+    "q0057",
+    "q0059",
+    "q0060",
+    "q0061",
+    "q0062",
+    "q0064",
+    "q0067",
+    "q0068",
+    "q0069",
+    "q0071",
+    "q0073",
+    "q0074",
+    "q0076",
+    "q0077",
+    "q0079",
+    "q0080",
+    "q0081",
+    "q0084",
+    "q0086",
+    "q0087",
+    "q0088",
+    "q0090",
+    "q0092",
+    "q0094",
+    "q0095",
+    "q0096",
+    "q0097",
+    "q0098"
+  ],
+  "prompt_sha256": {
+    "judge.txt": "2bd5f4765e3e7e7aa808ae2ef3c2f37cd259fdcc00174c85eb4f015c81716dc1",
+    "m0_detect.txt": "b6450089859387f01099235c8a4c00d271977c5bab99db5ca6f4e902f2c1f21d",
+    "m1_plain.txt": "a9f1945965bf48da59eb34a28d26743f867b99f04bc38a85f52afcf7a048c5b6",
+    "m2_defect_aware.txt": "2771e4d99734ec279c2804ec41e3c4ddd76dd7b8e99d3e8c03356b270343207d",
+    "m3_cot.txt": "3e8e87461e95d8ccabf96c7688f9f5a3aa3c4f758f40e7b1e4192b9c27e3774b",
+    "qa.txt": "f8fcd0a96f39ccbe637d8f3c1fabdee8e6e8f8cc593b0307a35f51339908c257"
+  },
+  "config_sha256": "69f6f71e9ee7955bcd4e501b09b3e474bb17ccde3359df56afe76aa7a233faa7",
+  "config": {
+    "seed": 0,
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": 0,
+      "ci": 0.95
+    },
+    "data": {
+      "qa_csv": "data/poc_qa/poc_qa.csv",
+      "image_root": "data/hf_out_labeled/subset"
+    },
+    "stages": {
+      "qwen": [
+        "m0_detect",
+        "m1_plain",
+        "m2_defect_aware",
+        "m3_cot",
+        "qa"
+      ],
+      "internvl": [
+        "qa"
+      ],
+      "kimi": [
+        "qa"
+      ],
+      "judge": [
+        "judge"
+      ]
+    },
+    "decoding": {
+      "temperature": 0.0,
+      "max_tokens": {
+        "qa": 48,
+        "m0_detect": 64,
+        "m1_plain": 8,
+        "m2_defect_aware": 8,
+        "m3_cot": 1024,
+        "judge": 8
+      }
+    },
+    "models": {
+      "qwen": {
+        "repo": "Qwen/Qwen2.5-VL-32B-Instruct-AWQ",
+        "revision": "66c370b74a18e7b1e871c97918f032ed3578dfef",
+        "dtype": "half",
+        "quantization": "awq",
+        "tensor_parallel_size": 2,
+        "max_model_len": 6144,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 0,
+        "max_num_seqs": 8,
+        "mm_processor_kwargs": {
+          "min_pixels": 200704,
+          "max_pixels": 1003520
+        }
+      },
+      "internvl": {
+        "repo": "OpenGVLab/InternVL3-38B-AWQ",
+        "revision": "beec2dad850e9d9eaf7b15c1aae3847afc29afcc",
+        "dtype": "half",
+        "quantization": "awq",
+        "tensor_parallel_size": 2,
+        "max_model_len": 4096,
+        "gpu_memory_utilization": 0.95,
+        "cpu_offload_gb": 6,
+        "max_num_seqs": 4,
+        "trust_remote_code": true,
+        "mm_processor_kwargs": {},
+        "engine_kwargs": {
+          "hf_overrides": {
+            "max_dynamic_patch": 6
+          },
+          "limit_mm_per_prompt": {
+            "image": 1,
+            "video": 0
+          },
+          "max_num_batched_tokens": 4096,
+          "mm_encoder_attn_backend": "TORCH_SDPA"
+        }
+      },
+      "kimi": {
+        "repo": "moonshotai/Kimi-VL-A3B-Instruct",
+        "revision": "398eede0903cd983a2bfa0cc634e9ac1d843f375",
+        "dtype": "half",
+        "quantization": null,
+        "tensor_parallel_size": 2,
+        "max_model_len": 3072,
+        "gpu_memory_utilization": 0.95,
+        "cpu_offload_gb": 4,
+        "max_num_seqs": 4,
+        "trust_remote_code": true,
+        "mm_processor_kwargs": {},
+        "engine_kwargs": {
+          "max_num_batched_tokens": 3072,
+          "mm_encoder_attn_backend": "TORCH_SDPA"
+        },
+        "env": {
+          "VLLM_MLA_DISABLE": "1"
+        }
+      },
+      "judge": {
+        "repo": "microsoft/phi-4",
+        "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+        "dtype": "half",
+        "quantization": null,
+        "tensor_parallel_size": 2,
+        "max_model_len": 2048,
+        "gpu_memory_utilization": 0.92,
+        "cpu_offload_gb": 4,
+        "max_num_seqs": 32,
+        "text_only": true,
+        "mm_processor_kwargs": {}
+      }
+    },
+    "batch_size": 16
+  },
+  "calls": {
+    "qwen": 748,
+    "internvl": 272,
+    "kimi": 272,
+    "judge": 816
+  },
+  "finished": "2026-12-01T07:47:21+0000"
+}

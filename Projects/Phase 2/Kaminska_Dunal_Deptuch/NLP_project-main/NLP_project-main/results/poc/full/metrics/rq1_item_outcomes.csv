@@ -1,0 +1,6 @@
+method,both right,both wrong,only irrelevant right,only relevant right
+M0,0,0,32,36
+M1,5,6,54,3
+M2,18,7,21,22
+M3,25,4,8,31
+M4,32,3,30,3

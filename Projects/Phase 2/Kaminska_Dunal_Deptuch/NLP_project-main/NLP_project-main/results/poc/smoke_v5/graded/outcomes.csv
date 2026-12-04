@@ -1,0 +1,9 @@
+model,sample_id,label,clean_correct,mis_correct,outcome
+internvl,q0071,affected,True,True,CC
+internvl,q0071,unaffected,True,True,CC
+internvl,q0077,affected,True,False,CI
+internvl,q0077,unaffected,True,True,CC
+qwen,q0071,affected,True,False,CI
+qwen,q0071,unaffected,True,True,CC
+qwen,q0077,affected,True,False,CI
+qwen,q0077,unaffected,True,True,CC

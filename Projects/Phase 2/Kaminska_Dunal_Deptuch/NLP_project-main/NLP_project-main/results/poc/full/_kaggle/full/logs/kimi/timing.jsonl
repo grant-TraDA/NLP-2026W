@@ -1,0 +1,17 @@
+{"batch_id": 0, "method": "qa", "n": 16, "seconds": 546.684, "prompt_tokens": 16452, "output_tokens": 68, "truncated": 0, "t_done": "2026-12-01T04:59:22+0000"}
+{"batch_id": 1, "method": "qa", "n": 16, "seconds": 533.979, "prompt_tokens": 15632, "output_tokens": 55, "truncated": 0, "t_done": "2026-12-01T05:08:16+0000"}
+{"batch_id": 2, "method": "qa", "n": 16, "seconds": 516.797, "prompt_tokens": 15894, "output_tokens": 71, "truncated": 0, "t_done": "2026-12-01T05:16:53+0000"}
+{"batch_id": 3, "method": "qa", "n": 16, "seconds": 507.688, "prompt_tokens": 16342, "output_tokens": 88, "truncated": 0, "t_done": "2026-12-01T05:25:21+0000"}
+{"batch_id": 4, "method": "qa", "n": 16, "seconds": 524.699, "prompt_tokens": 17144, "output_tokens": 62, "truncated": 0, "t_done": "2026-12-01T05:34:05+0000"}
+{"batch_id": 5, "method": "qa", "n": 16, "seconds": 520.542, "prompt_tokens": 17022, "output_tokens": 72, "truncated": 0, "t_done": "2026-12-01T05:42:46+0000"}
+{"batch_id": 6, "method": "qa", "n": 16, "seconds": 526.839, "prompt_tokens": 16382, "output_tokens": 78, "truncated": 0, "t_done": "2026-12-01T05:51:33+0000"}
+{"batch_id": 7, "method": "qa", "n": 16, "seconds": 475.575, "prompt_tokens": 15398, "output_tokens": 62, "truncated": 0, "t_done": "2026-12-01T05:59:28+0000"}
+{"batch_id": 8, "method": "qa", "n": 16, "seconds": 511.896, "prompt_tokens": 15838, "output_tokens": 73, "truncated": 0, "t_done": "2026-12-01T06:08:00+0000"}
+{"batch_id": 9, "method": "qa", "n": 16, "seconds": 538.19, "prompt_tokens": 16996, "output_tokens": 73, "truncated": 0, "t_done": "2026-12-01T06:16:59+0000"}
+{"batch_id": 10, "method": "qa", "n": 16, "seconds": 499.393, "prompt_tokens": 16606, "output_tokens": 71, "truncated": 0, "t_done": "2026-12-01T06:25:18+0000"}
+{"batch_id": 11, "method": "qa", "n": 16, "seconds": 562.697, "prompt_tokens": 17076, "output_tokens": 58, "truncated": 0, "t_done": "2026-12-01T06:34:41+0000"}
+{"batch_id": 12, "method": "qa", "n": 16, "seconds": 501.352, "prompt_tokens": 15998, "output_tokens": 78, "truncated": 0, "t_done": "2026-12-01T06:43:02+0000"}
+{"batch_id": 13, "method": "qa", "n": 16, "seconds": 479.276, "prompt_tokens": 16306, "output_tokens": 69, "truncated": 0, "t_done": "2026-12-01T06:51:01+0000"}
+{"batch_id": 14, "method": "qa", "n": 16, "seconds": 544.517, "prompt_tokens": 16468, "output_tokens": 68, "truncated": 0, "t_done": "2026-12-01T07:00:06+0000"}
+{"batch_id": 15, "method": "qa", "n": 16, "seconds": 495.072, "prompt_tokens": 15212, "output_tokens": 68, "truncated": 0, "t_done": "2026-12-01T07:08:21+0000"}
+{"batch_id": 16, "method": "qa", "n": 16, "seconds": 514.916, "prompt_tokens": 16588, "output_tokens": 74, "truncated": 0, "t_done": "2026-12-01T07:16:56+0000"}
