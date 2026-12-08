@@ -1,0 +1,66 @@
+% Extended SOTA tables (Appendix B of the Phase 2 report), copied from sota_table.tex (tables (a)-(d)); verified in sota_verification.md.
+% Requires: booktabs, tabularx, xcolor (for \PHtodo).
+% Every figure was checked against the cited paper; source locations are listed in
+% docs/phase2/sota_verification.md. "derived" = percentage computed by us from the
+% counts printed in the paper.
+\providecommand{\PHtodo}[1]{\textcolor{red}{[#1]}}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Venue \& years & Unit; sample ($n$, subset) & Method & Published figures (subset on which each is computed) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(a) Reproducibility, evaluation and documentation audits}}\\
+\newcite{gundersen2018state} & IJCAI 2013, AAAI 2014, IJCAI 2016, AAAI 2016 & Papers; 100 random per edition, $n{=}400$ of 1,726 (325 empirical) & H & 0/400 document all variables; mean share documented R1D/R2D/R3D 0.24/0.25/0.26 (325 empirical); R1D 0.21 (2013--14) $\to$ 0.27 (2016) \\
+\newcite{wieling2018reproducibility} & ACL 2011, ACL 2016 & All full papers, $n{=}395$ (164/231); 10 reproduced & H & Code available (in paper or on request) 33.1\% (48/145 code-using, 2011) $\to$ 59.3\% (131/221, 2016); in-paper link 18.6\% $\to$ 36.2\%; data 75.8\% $\to$ 86.3\%; reproduced approximately 6/10, exactly 1/10 \\
+\newcite{dror2018hitchhiker} & ACL 2017 long, TACL 2017 & Experimental papers: 180 of 196 (ACL), 33 of 37 (TACL) & H & Significance test 63/180 ACL, 18/33 TACL; multiple-testing correction 3/110 ACL, 4/19 TACL multi-dataset papers \\
+\newcite{dodge2019show} & EMNLP 2018 & Random modelling papers, $n{=}50$ & H & 0/50 report all checklist items; data splits 92\%, best hyperparameters 74\%, code 30\%, validation score 24\%, computing infrastructure 18\%, search bounds 8\% \\
+\newcite{howcroft2020twenty} & INLG/ENLG 2000--2019 & 578 screened; 165 papers with human evaluation (478 evaluations) & H & Criterion undefined 279/478, prompt missing 311/478; 204 criterion names $\to$ 71 concepts; Krippendorff's $\alpha$ 0.08--0.73 across attributes (IAA on 10 ACL 2020 papers) \\
+\newcite{belz2021systematic} & ACL Anthology and other venues, to 2020 & 35 Anthology + 32 other papers; 513 score pairs & H & Identical scores 77/513 (paper reports 14.03\%, inconsistent with these counts); reproduction worse in 258 of the other 436 pairs \\
+\newcite{marie2021scientific} & ACL, NAACL, EACL, EMNLP, CoNLL, AACL 2010--2020 & MT papers comparing $\geq$2 systems, $n{=}769$ & H & BLEU 98.8\%; BLEU as sole evidence 74.3\% (all), 82.1\% (2019--20); significance testing $\leq$65.0\% in every year \\
+\newcite{pineau2021improving} & NeurIPS 2018--19, ICML 2019 & Accepted papers (6,743 NeurIPS 2019 submissions) & Stats & Code at camera-ready $<$50\% (NeurIPS 2018) $\to$ 74.4\% (NeurIPS 2019); code at submission 40\% (NeurIPS 2019, self-reported) \\
+\newcite{arvan2022reproducibility} & ACL, EMNLP, NAACL, LREC, COLING 2016--2021 & All Anthology papers; 8 random EMNLP 2021 papers with code & R + H & EMNLP 2021: 723 of $>$1,300 accepted papers link a code repository; 2/8 ran without issues \\
+\newcite{hershcovich2022towards} & ACL Anthology 2017--2022; EMNLP 2021 & Random EMNLP 2021 papers, $n{=}100$ (manual) & R + H & EMNLP 2021 ($n{=}100$, borderline = reported): training duration 28\%, public weights 13\%, compute location 3\%, energy 0\%, emissions 0\% \\
+\newcite{magnusson2023reproducibility} & EMNLP 2020--21, NAACL 2021, ACL 2021 & Checklist responses of submissions, $n{=}10{,}405$ of 13,655 & Stats & ``Link to code'' = Yes: 45.9\% overall, 47.0\% EMNLP 2020, 46.7\% EMNLP 2021; code-Yes: reviewer reproducibility score 8\% higher (relative; NAACL, ACL 2021) \\
+\newcite{ducel2022do} & LREC 2000--20, ACL 1979--2020 & 13,931 articles (6,669/7,262); manual 970 (550/420) & H + R + ML & Language named (manual): 90\% LREC, 55\% ACL; observed agreement 63--83\% (double-annotated subset); classifier macro-F 0.770 (LREC), 0.701 (ACL) \\
+\bottomrule
+\end{tabularx}
+\caption{Published figures from prior audits of reporting and reproducibility, part (a); parts (b)--(d) are in Table~\ref{tab:sota-b}. Each figure is quoted from the cited paper and holds only for the subset named in its row (venue, years, sample); rows differ in unit and denominator and are not directly comparable. Method: H = manual coding; Stats = descriptive statistics of programme or checklist records; R = rules, regular expressions or keyword search; ML = trained classifier; LLM = large language model. AAAI = Association for the Advancement of Artificial Intelligence; ACL = Association for Computational Linguistics; AACL/EACL/NAACL = its Asia-Pacific/European/North American chapters; BLEU = Bilingual Evaluation Understudy; CoNLL = Conference on Computational Natural Language Learning; COLING = International Conference on Computational Linguistics; EMNLP = Conference on Empirical Methods in Natural Language Processing; ENLG/INLG = European/International Natural Language Generation conference; IAA = inter-annotator agreement; ICML = International Conference on Machine Learning; IJCAI = International Joint Conference on Artificial Intelligence; LREC = Language Resources and Evaluation Conference; MT = machine translation; NeurIPS = Conference on Neural Information Processing Systems; NLP = natural language processing; R1D--R3D = share of variables documented for reproducibility degrees R1--R3; TACL = Transactions of the ACL.}
+\label{tab:sota-a}
+\end{table*}
+
+\begin{table*}[p]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.135\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Venue \& years & Unit; sample ($n$, subset) & Method & Published figures (subset on which each is computed) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(b) Ethics, limitations, checklists and disclosure statements}}\\
+\newcite{shmueli2021beyond} & ACL, EMNLP, NAACL 2015--2020 & 6,776 accepted papers (16 proceedings); 703 (10\%) use crowdsourcing & R + H & Payment mentioned 122/703 (17\%); ethics-board (IRB) review or exemption 14/703 (2\%) \\
+\newcite{benotti2022ethics} & ACL 2021 long (ACL 2022 long) & All 572 long papers; 90 with an ethics section & H & Ethics section present 90/572 (15.7\%) [ACL 2022: 141/604, 23.3\%]; within the 90: benefits 67 (74\%), harms 47 (52\%), vulnerable groups 21 (23\%) \\
+\newcite{ashurst2022ai} & NeurIPS 2020 & All 1,898 broader-impact statements; 361 statements of $\leq$60 words coded manually & R + H & Mean length 169 words; $\approx$10\% of papers effectively opt out (``not applicable'') \\
+\newcite{birhane2022values} & NeurIPS, ICML 2008, 2009, 2018, 2019 & 100 most-cited papers; 40\% double-annotated & H & Societal need justified 15\%; negative potential discussed 1\%; paired agreement 87.0\%, fuzzy Fleiss' $\kappa$ 0.45 (values) \\
+\newcite{karamolegkou2025ethical} & ACL Anthology 2022--2023 & 8,048 articles (3,357/4,691) $\to$ 1,580 ethics statements (480/1,100) & R+H+ LLM & Human Cohen's $\kappa$ 0.77; four open LLMs BERTScore-F1 0.81--0.83; 2023 statements ($n{=}1{,}100$): disclaimers 67.18\%, concerns 40.36\%, actions 36.64\% \\
+\textbf{\newcite{thaepprasit2026limits}} & ACL, EMNLP 2020--2025 & 16,067 Limitations sections (7,052 ACL, 9,015 EMNLP); 15,944 post-mandate papers; coding test 150 papers & R+H+ LLM & Section present $<$10\% before mandate (EMNLP 2020/21: 4.8/4.2\%; ACL 2020--22: 2.4--9.1\%) $\to$ 97.8\% EMNLP 2022, 98.9\% ACL 2023, 100\% EMNLP 2025; 136/15,944 flagged: 41 (0.26\%) extraction failures, 95 (0.60\%) no dedicated section (50 elsewhere, 45 none); LLM coder F1 0.801, $\alpha$ 0.647 vs.\ human-only 0.644 \\
+\newcite{jinnath2026checklist} (preprint) & EMNLP 2025 Main + Findings & 3,214 published checklists (1,809 Main, 1,405 Findings); 73,922 responses & R + H & Main: 44.9\% of ``No'' justifications brief or empty; 53\% dismiss risks; parent--child contradictions 281/1,809 (15.5\%; the abstract states 6\%); Findings 18.1\% \\
+\newcite{mohapatra2026expectations} & EMNLP 2025 (accepted), ICLR 2026 (submitted) & 3,216 EMNLP + 19,525 ICLR papers $\to$ 13,867 disclosures (1,290/12,577); validation 100 & LLM + H & Disclosure present 40\% EMNLP, 64\% ICLR; responsibility statement included 2\% EMNLP, 23\% ICLR; LLM vs.\ humans micro-F1 96.5 (details)/90.6 (tasks), human pairwise 94.3/88.8 \\
+\newcite{kunilovskaya2026who} & ACL, EMNLP, NAACL, EACL, AACL, TACL 2018--2025 & 1,603 papers/2,667 tasks (keyword sample); gold 41 papers/72 tasks & H + LLM & Human--human agreement 79.2\%, $\alpha$ 0.585; LLM--gold 79.9\%, $\alpha$ 0.606; tasks reporting recruitment 90.4\%, compensation 56\%, training 18.7\%; no substantial post-2022 level shift \\
+\newcite{pattnayak2026reporting} & *ACL, ICLR, NeurIPS, ICML, arXiv 2022--2025 & 55 LLM-pipeline papers; 20 reconstructed & H & Macro Cohen's $\kappa$ 0.78; randomness controls missing 75\%, traces 61\%; reconstruction 2/20 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(c) Documentation outside papers}}\\
+\newcite{yang2024navigating} & Hugging Face Hub, 16 Mar.\ 2023 & 24,065 dataset repositories; 7,433 (30.9\%) non-empty cards & R + ML + H & All suggested sections completed: 86.0\% (100 most downloaded), 7.9\% (no downloads) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(d) LLM-assisted content coding (non-paper corpora)}}\\
+\newcite{xiao2023supporting} & -- & 668 expert-coded French children's questions & LLM & GPT-3 vs.\ expert Cohen's $\kappa$ 0.61 (complexity), 0.38 (syntax); expert--expert 0.88/0.90 \\
+\newcite{gilardi2023chatgpt} & -- & Tweets and news articles, 4 datasets, $n{=}6{,}183$ & LLM vs.\ H & Zero-shot accuracy (vs.\ trained annotators) $\approx$25 percentage points above crowd workers (mean of 4 datasets); ChatGPT run-to-run agreement above crowd and trained-annotator agreement in all tasks \\
+\bottomrule
+\end{tabularx}
+\caption{Published figures from prior audits, parts (b)--(d). As in Table~\ref{tab:sota-a}, each figure is quoted from the cited paper and holds only for the named subset. Bold: main comparison point. Method codes as in Table~\ref{tab:sota-a}. Abbreviations: $\alpha$ = Krippendorff's alpha; $\kappa$ = Cohen's (or Fleiss') kappa; F1 = harmonic mean of precision and recall; ICLR = International Conference on Learning Representations; IRB = institutional review board; RRI = Reproducibility Risk Index (artifacts reported, 0--8); BERTScore-F1 = F1 of embedding similarity between model output and human labels; *ACL = ACL-family venues.}
+\label{tab:sota-b}
+\end{table*}
+

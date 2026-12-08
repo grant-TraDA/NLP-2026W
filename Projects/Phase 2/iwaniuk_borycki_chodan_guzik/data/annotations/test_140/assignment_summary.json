@@ -1,0 +1,133 @@
+{
+  "split": "test_140",
+  "deadline": "2027-01-05",
+  "assignment_seed": 2026,
+  "rule": "see src/emnlp_audit/annotation/sheets.py (all 6 pairs; balanced workload; pairs crossed with tracks and years)",
+  "paper_order_seed": 20261129,
+  "paper_order": "seeded shuffle of the id-sorted papers (annotation/sheets.py: paper_order)",
+  "blind_to_evaluator_predictions": true,
+  "n_papers": 140,
+  "n_annotations": 280,
+  "papers_per_annotator": {
+    "M. Iwaniuk": 70,
+    "B. Borycki": 70,
+    "M. Chodań": 70,
+    "M. Guzik": 70
+  },
+  "pairs": {
+    "P1": "M. Iwaniuk + B. Borycki",
+    "P2": "M. Iwaniuk + M. Chodań",
+    "P3": "M. Iwaniuk + M. Guzik",
+    "P4": "B. Borycki + M. Chodań",
+    "P5": "B. Borycki + M. Guzik",
+    "P6": "M. Chodań + M. Guzik"
+  },
+  "papers_per_pair": {
+    "P1": 23,
+    "P2": 24,
+    "P3": 23,
+    "P4": 23,
+    "P5": 24,
+    "P6": 23
+  },
+  "pair_x_track": {
+    "P1": {
+      "Main": 13,
+      "Findings": 10
+    },
+    "P2": {
+      "Main": 13,
+      "Findings": 11
+    },
+    "P3": {
+      "Main": 13,
+      "Findings": 10
+    },
+    "P4": {
+      "Main": 13,
+      "Findings": 10
+    },
+    "P5": {
+      "Main": 14,
+      "Findings": 10
+    },
+    "P6": {
+      "Main": 14,
+      "Findings": 9
+    }
+  },
+  "pair_x_year": {
+    "P1": {
+      "2020": 3,
+      "2021": 4,
+      "2022": 3,
+      "2023": 3,
+      "2024": 3,
+      "2025": 4,
+      "2026": 3
+    },
+    "P2": {
+      "2020": 3,
+      "2021": 3,
+      "2022": 4,
+      "2023": 3,
+      "2024": 4,
+      "2025": 3,
+      "2026": 4
+    },
+    "P3": {
+      "2020": 4,
+      "2021": 3,
+      "2022": 3,
+      "2023": 4,
+      "2024": 3,
+      "2025": 3,
+      "2026": 3
+    },
+    "P4": {
+      "2020": 4,
+      "2021": 3,
+      "2022": 3,
+      "2023": 4,
+      "2024": 3,
+      "2025": 3,
+      "2026": 3
+    },
+    "P5": {
+      "2020": 3,
+      "2021": 3,
+      "2022": 4,
+      "2023": 3,
+      "2024": 4,
+      "2025": 3,
+      "2026": 4
+    },
+    "P6": {
+      "2020": 3,
+      "2021": 4,
+      "2022": 3,
+      "2023": 3,
+      "2024": 3,
+      "2025": 4,
+      "2026": 3
+    }
+  },
+  "annotator_x_track": {
+    "M. Iwaniuk": {
+      "Main": 39,
+      "Findings": 31
+    },
+    "B. Borycki": {
+      "Main": 40,
+      "Findings": 30
+    },
+    "M. Chodań": {
+      "Main": 40,
+      "Findings": 30
+    },
+    "M. Guzik": {
+      "Main": 41,
+      "Findings": 29
+    }
+  }
+}

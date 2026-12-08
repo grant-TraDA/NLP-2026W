@@ -1,0 +1,122 @@
+{
+  "run_id": "2026-11-29_pilot_14_meta--muse-ember_rubric-v2.0.0_noexamples_anon_effort-medium_rep2",
+  "created": "2026-11-29T14:34:00",
+  "status": "complete",
+  "evaluator": "meta/muse-ember",
+  "evaluator_class": "prompted LLM (zero-shot rubric prompt; no fine-tuning, no training stage)",
+  "provider": "openrouter",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "model": "meta/muse-ember",
+  "model_checkpoint": "muse-ember-1.0 (released 2026-11-09)",
+  "models_returned_by_provider": [
+    "meta/muse-ember"
+  ],
+  "upstream_providers": [
+    "Google"
+  ],
+  "llm_config_file": "config/llm.toml",
+  "llm_config_sha256": "1fc3df0d9a84afc7eacef508be13fb3481767e25095db39456a1123efe158eec",
+  "prompt_file": "config/prompts/llm_eval_v2.txt",
+  "prompt_sha256": "35c449439cbabfa29cc0280c936f9b399b15df36f646c1f0d0040b1b59235f90",
+  "response_format": "json_schema",
+  "response_json_schema_sha256": "e533c8fc8257a6b8a25f7721ce0cae62cab3a3ff7c815c0d45afffa73f0fbb7b",
+  "rubric_version": "2.0.0_noexamples",
+  "rubric_file": "config/rubric/rubric_v2.0.0_noexamples.json",
+  "rubric_sha256": "2663a76cf43660ec95640d53d6ccb1cf029a013beb77a2aa357e2e540005e796",
+  "rubric_examples": "none",
+  "derived_from": {
+    "rubric_version": "2.0.0",
+    "source_file": "config/rubric/rubric_v2.0.0.json",
+    "source_sha256": "ba0502264187b972d698a88c759c2c1898133fbdb73e17f0875bf0c14f1a7af3",
+    "generator": "scripts/12_derive_rubric_variant.py (src/emnlp_audit/rubric_variants.py)",
+    "variant": "noexamples",
+    "removed_fields": [
+      "positive_examples",
+      "negative_examples",
+      "boundary_examples"
+    ],
+    "n_examples_removed_per_item": {
+      "I1_limitations_section": {
+        "positive_examples": 3,
+        "negative_examples": 3,
+        "boundary_examples": 1
+      },
+      "I2_specific_limitation": {
+        "positive_examples": 3,
+        "negative_examples": 3,
+        "boundary_examples": 1
+      },
+      "I3_ethical_risks": {
+        "positive_examples": 3,
+        "negative_examples": 3,
+        "boundary_examples": 1
+      },
+      "I4_computational_budget": {
+        "positive_examples": 3,
+        "negative_examples": 4,
+        "boundary_examples": 1
+      },
+      "I5_asset_licensing": {
+        "positive_examples": 4,
+        "negative_examples": 3,
+        "boundary_examples": 1
+      },
+      "I6_ai_assistance": {
+        "positive_examples": 3,
+        "negative_examples": 3,
+        "boundary_examples": 1
+      }
+    },
+    "scrub_substitutions": [
+      {
+        "item_id": "I5_asset_licensing",
+        "field": "decision_tree",
+        "removed": "'HCP Open Access Data Use Terms', ",
+        "replacement": ""
+      },
+      {
+        "item_id": "I5_asset_licensing",
+        "field": "decision_tree",
+        "removed": ", 'LLaMA Community License'",
+        "replacement": ""
+      }
+    ]
+  },
+  "parser": "PyMuPDF-2.1 (MuPDF-1.28.6)",
+  "temperature": 0.0,
+  "top_p": null,
+  "seed": 42,
+  "max_output_tokens": 16000,
+  "reasoning_effort": "medium",
+  "reasoning_exclude": true,
+  "provider_routing": {
+    "require_parameters": true,
+    "data_collection": "deny",
+    "zdr": true
+  },
+  "max_paper_chars": 600000,
+  "anonymize": true,
+  "repeat_index": 2,
+  "concurrency": 4,
+  "split": "pilot_14",
+  "sample_file": "data/samples/pilot_14.json",
+  "sample_sha256": "9042f806d6412a42e592b4cd2bde1161a022d3721dfe6ce3bc4281ec541e4887",
+  "sample_seed": 42,
+  "n_papers": 14,
+  "git_commit": "73d549980f2e5a107e948627ea229117cc4b1624",
+  "git_dirty": true,
+  "completed": "2026-11-29T14:34:25",
+  "system_fingerprints": [],
+  "n_calls": 14,
+  "n_skipped_no_text": 0,
+  "n_calls_retried": 0,
+  "n_invalid_json_after_retries": 0,
+  "n_items_missing_in_response": 0,
+  "n_items_quote_verification_failed": 0,
+  "n_prompts_over_long_threshold": 0,
+  "total_prompt_tokens": 324076,
+  "total_completion_tokens": 25314,
+  "total_reasoning_tokens": 15734,
+  "total_cost_usd": 0.014023,
+  "total_cost_usd_all_attempts": 0.014023
+}

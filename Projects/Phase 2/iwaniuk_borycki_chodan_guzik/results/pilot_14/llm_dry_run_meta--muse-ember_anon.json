@@ -1,0 +1,238 @@
+{
+  "split": "pilot_14",
+  "model": "meta/muse-ember",
+  "reasoning_effort": "medium",
+  "provider_routing": {
+    "require_parameters": true,
+    "data_collection": "deny",
+    "zdr": true
+  },
+  "anonymize": true,
+  "max_paper_chars": 600000,
+  "prompt_file": "llm_eval_v2.txt",
+  "rubric_version": "2.0.0",
+  "response_json_schema_sha256": "e533c8fc8257a6b8a25f7721ce0cae62cab3a3ff7c815c0d45afffa73f0fbb7b",
+  "n_papers": 14,
+  "n_prompts_built": 14,
+  "n_truncated": 0,
+  "token_estimate_method": {
+    "chars_per_token": 3.455,
+    "source": "measured on 2026-11-15_pilot_14_gemini-2.5-flash_rubric-v1.0.0 (Gemini tokenizer; other tokenizers differ by roughly +-15%)",
+    "n_papers": 14,
+    "v1_mean_output_plus_thinking_tokens": 3967.6
+  },
+  "assumed_output_tokens_per_paper": 3967.6,
+  "est_prompt_tokens_total": 441146,
+  "est_prompt_tokens_mean": 31510.4,
+  "est_prompt_tokens_max": 52469,
+  "cost_estimate_split": {
+    "meta/muse-ember": {
+      "est_cost_usd_split": 0.0719
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "est_cost_usd_split": 0.054
+    }
+  },
+  "cost_projection_full_corpus_one_run": {
+    "meta/muse-ember": {
+      "est_cost_usd_full_corpus": 86.0557,
+      "per_paper_usd": 0.00518
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "est_cost_usd_full_corpus": 64.4597,
+      "per_paper_usd": 0.00388
+    },
+    "_basis": {
+      "length_source_split": "eda_350",
+      "n_papers_with_text": 350,
+      "mean_prompt_tokens_by_year": {
+        "2020": 25479,
+        "2021": 25170,
+        "2022": 27704,
+        "2023": 29492,
+        "2024": 32625,
+        "2025": 32006,
+        "2026": 36894
+      },
+      "corpus_papers": 16618,
+      "est_prompt_tokens_full_corpus": 530889504,
+      "est_output_tokens_full_corpus": 65933577
+    }
+  },
+  "pricing_source": "config/llm.toml [pricing] (OpenRouter list prices, USD per token)",
+  "papers": [
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 65478,
+      "truncated": false,
+      "prompt_chars": 107057,
+      "est_prompt_tokens": 30986,
+      "prompt_sha256": "1d9bde095cea12d96cc043f1dc34fd432f09808e2f1a8289ee6368fa233af44f",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2020.findings-emnlp.58",
+      "year": 2020,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 47060,
+      "truncated": false,
+      "prompt_chars": 88643,
+      "est_prompt_tokens": 25656,
+      "prompt_sha256": "3edcd58b42f59aff0dd7cbfbe80beab9d0b060d898223e36f2fc825ea81ed4cb",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 63841,
+      "truncated": false,
+      "prompt_chars": 105420,
+      "est_prompt_tokens": 30512,
+      "prompt_sha256": "7686eb9aee4d24de2118a56297cb6a6dbea96dadd6e7f14e23f6fea0f8061c8b",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 56306,
+      "truncated": false,
+      "prompt_chars": 97889,
+      "est_prompt_tokens": 28333,
+      "prompt_sha256": "082b778c52d4201385068f290f6d054aefa3be92320d140f76f1f065f62d2cde",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2022.emnlp-main.282",
+      "year": 2022,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 39444,
+      "truncated": false,
+      "prompt_chars": 81023,
+      "est_prompt_tokens": 23451,
+      "prompt_sha256": "12f585cc1a5b807b8f8ab07de19d369e68059898e41351f9bb0c1fb813860338",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2022.findings-emnlp.251",
+      "year": 2022,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 53237,
+      "truncated": false,
+      "prompt_chars": 94820,
+      "est_prompt_tokens": 27444,
+      "prompt_sha256": "674d18183be31a1fd12a0dc3a2b536633f3f0150dc43445e42014b7ef20986f9",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2023.emnlp-main.458",
+      "year": 2023,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 39993,
+      "truncated": false,
+      "prompt_chars": 81572,
+      "est_prompt_tokens": 23610,
+      "prompt_sha256": "372f4b48d83eed54c249060f7aaf681dd918cfd53cb19c7f67c3fe3d9b4c3410",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2023.findings-emnlp.287",
+      "year": 2023,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 59858,
+      "truncated": false,
+      "prompt_chars": 101441,
+      "est_prompt_tokens": 29361,
+      "prompt_sha256": "74d6ae255cb0d4c760976ca0fea1b2e489bb8c730a7f06f634fbff504aa2d4bd",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2024.emnlp-main.210",
+      "year": 2024,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 73020,
+      "truncated": false,
+      "prompt_chars": 114599,
+      "est_prompt_tokens": 33169,
+      "prompt_sha256": "8ac49ea8b9435de5421c1f9fe5f6600fa217a820a61ad27bc7292ec76fb4962d",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2024.findings-emnlp.693",
+      "year": 2024,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 73623,
+      "truncated": false,
+      "prompt_chars": 115206,
+      "est_prompt_tokens": 33345,
+      "prompt_sha256": "68d0d4b016ff2a5037be68bfc8a516a4cb5d2d83ced9609ac9d1e387e5181110",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2025.emnlp-main.1517",
+      "year": 2025,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 139700,
+      "truncated": false,
+      "prompt_chars": 181279,
+      "est_prompt_tokens": 52469,
+      "prompt_sha256": "a183e50c740e1b11e78fc6404a3c7571cd17e45ba353ab1d3b1ff7fa3ad3e5cd",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2025.findings-emnlp.1117",
+      "year": 2025,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 100434,
+      "truncated": false,
+      "prompt_chars": 142017,
+      "est_prompt_tokens": 41105,
+      "prompt_sha256": "8daa7aba2670f149054b43b9a7185db618f9d31c29dbe22ef05548dcd5607a6f",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2026.emnlp-main.357",
+      "year": 2026,
+      "track": "Main",
+      "parse_flag": "ok",
+      "paper_chars": 64752,
+      "truncated": false,
+      "prompt_chars": 106331,
+      "est_prompt_tokens": 30776,
+      "prompt_sha256": "8ce38dc474c9c17d97719f77d5195b96e4cb5cc6c9523cb52aff5714d2a0b4d3",
+      "header_method": "abstract_heading"
+    },
+    {
+      "anthology_id": "2026.findings-emnlp.2419",
+      "year": 2026,
+      "track": "Findings",
+      "parse_flag": "ok",
+      "paper_chars": 65277,
+      "truncated": false,
+      "prompt_chars": 106860,
+      "est_prompt_tokens": 30929,
+      "prompt_sha256": "32d59da65af63d2a83e5c855085e354b521db014dbb8b1906322db21979c54ba",
+      "header_method": "abstract_heading"
+    }
+  ],
+  "runtime": {
+    "wall_time_sec": 0.11,
+    "cpu_time_sec": 0.11,
+    "peak_rss_mb": 65.7
+  }
+}

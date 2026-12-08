@@ -1,0 +1,116 @@
+{
+  "manifest_sha256": "5661c088a69b8699bb621be0e916765e85c78cc1edf58a1516fd5f473b2954a3",
+  "title_normalisation": "NFKD, accents removed, lower-case, non-alphanumeric runs -> one space",
+  "manifest": {
+    "n_papers": 16618,
+    "n_duplicate_anthology_ids": 0,
+    "n_duplicate_title_groups": 1,
+    "n_papers_in_duplicate_title_groups": 2,
+    "duplicate_title_groups_by_kind": {
+      "same_year_main_and_findings": 1
+    }
+  },
+  "split_overlap": {
+    "pairwise": {
+      "auto_1400__dev_70": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "auto_1400__pilot_14": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "auto_1400__test_140": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "dev_70__eda_350": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "dev_70__pilot_14": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "dev_70__test_140": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "eda_350__pilot_14": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "eda_350__test_140": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      },
+      "pilot_14__test_140": {
+        "shared_anthology_ids": [],
+        "shared_normalized_titles": []
+      }
+    },
+    "nested": {
+      "auto_1400__contains__eda_350": {
+        "n_subset": 350,
+        "n_contained": 350,
+        "fully_contained": true
+      }
+    },
+    "within_split": {
+      "auto_1400": {
+        "n_papers": 1400,
+        "duplicate_anthology_ids": [],
+        "duplicate_normalized_titles": []
+      },
+      "dev_70": {
+        "n_papers": 70,
+        "duplicate_anthology_ids": [],
+        "duplicate_normalized_titles": []
+      },
+      "eda_350": {
+        "n_papers": 350,
+        "duplicate_anthology_ids": [],
+        "duplicate_normalized_titles": []
+      },
+      "pilot_14": {
+        "n_papers": 14,
+        "duplicate_anthology_ids": [],
+        "duplicate_normalized_titles": []
+      },
+      "test_140": {
+        "n_papers": 140,
+        "duplicate_anthology_ids": [],
+        "duplicate_normalized_titles": []
+      }
+    },
+    "any_leakage": false,
+    "sample_papers_with_title_twins_in_manifest": {
+      "auto_1400": [],
+      "dev_70": [],
+      "eda_350": [],
+      "pilot_14": [],
+      "test_140": []
+    }
+  },
+  "manifest_duplicate_title_groups": [
+    {
+      "normalized_title": "improving distantly supervised named entity recognition with self collaborative denoising learning",
+      "kind": "same_year_main_and_findings",
+      "n": 2,
+      "papers": [
+        {
+          "anthology_id": "2021.emnlp-main.839",
+          "year": 2021,
+          "track": "Main",
+          "title": "Improving Distantly-Supervised Named Entity Recognition with Self-Collaborative Denoising Learning"
+        },
+        {
+          "anthology_id": "2021.findings-emnlp.131",
+          "year": 2021,
+          "track": "Findings",
+          "title": "Improving Distantly-Supervised Named Entity Recognition with Self-Collaborative Denoising Learning"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+% NLP course project report, Phase 2, Warsaw University of Technology.
+% Template prepared by Anna Wroblewska, adapted from ACL 2015 (final-report-structure template).
+% This report EXTENDS the Phase 1 proposal (docs/proposal/project-proposal.tex): same template,
+% author block and order, supervisor block.
+% Build: pdflatex phase2-report && bibtex phase2-report && pdflatex phase2-report && pdflatex phase2-report
+% Numbers: docs/phase2/notes/results.md and results_numbers.json; tables/ and figures/ are generated
+% by scripts/13_phase2_results.py. Open items: notes/writer_todo.md.
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[hyphens]{url}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+% Allow two rows of authors and a separate supervisor row (as in Phase 1).
+\setlength\titlebox{7.6cm}
+% hyperref restores bibliography labels; ACL's bibliography is unlabelled.
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+% Placeholder for missing numbers (red); none should remain in the submitted version.
+\newcommand{\PHtodo}[1]{\textcolor{red}{[TODO: #1]}}
+% Marker for sections that are new or substantially revised since Phase 1.
+\newcommand{\rev}{\texorpdfstring{\textsuperscript{\textdagger}}{}}
+\newcommand{\spl}[1]{\textsf{#1}}
+% The generated tables use natbib's \citet; acl2015 provides \newcite.
+\providecommand{\citet}[1]{\protect\newcite{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{From guidelines to practice: Do NLP papers follow reporting requirements?\\
+Project Report (Phase 2) for NLP Course, Winter 2026/27}
+% Author order is fixed for the whole semester (folder iwaniuk_borycki_chodan_guzik).
+\author{Michał Iwaniuk \\
+  327278 \\
+  {\tt michal.iwaniuk2.stud@pw.edu.pl} \\\And
+  Bartłomiej Borycki \\
+  327265 \\
+  {\tt 01180691@pw.edu.pl} \\ \AND
+  Miłosz Chodań \\
+  327266 \\
+  {\tt 01180692@pw.edu.pl} \\\And
+  Mikołaj Guzik \\
+  322853 \\
+  {\tt 01169563@pw.edu.pl} \\ \AND
+  supervisor: Filip Kucia\\
+  Warsaw University of Technology \\
+  {\tt filip.kucia.dokt@pw.edu.pl}}
+\date{}
+\begin{document}
+\maketitle
+
+{\small\em Template: Anna Wróblewska (Warsaw University of Technology), adapted from the ACL 2015 conference formatting template.}
+\vspace{4pt}
+
+\begin{abstract}
+We audit reporting in the Main and Findings papers of the Conference on Empirical Methods in Natural Language Processing (EMNLP) 2020--2026 (16,618 eligible papers) against a dated register of 32 policy documents and 34 reporting requirements. A versioned rubric codes six items (Limitations section, specific limitation, ethical risks, compute budget, asset licensing, disclosure of artificial-intelligence (AI) assistance) with five evidence statuses that keep \emph{not applicable}, \emph{not reported} and \emph{reported but inadequate} apart. Our proof of concept (PoC) runs end to end and reproducibly with a classical rule baseline and two prompted large language models (LLMs). On a 14-paper double-annotated development set (human Cohen's $\kappa$ 0.63--1.00 per item; not blind), the majority vote of three runs of Meta's Muse Ember reaches a mean all-labels macro-F1 (F1: harmonic mean of precision and recall) of 0.93 with the frozen no-examples prompt, selected on these same papers (few-shot prompt: 0.80); the open-weights DeepSeek-V4.1-Flash reaches 0.77 and the rules 0.46. In a random sample of 350 papers, a Limitations section appears in 4\% of 2020--2021 and 99\% of 2022--2026 papers, consistent with published EMNLP rates (7 of 8 comparisons within our 95\% confidence intervals); unvalidated LLM labels suggest that 63\% of pre-mandate papers already discussed limitations, with or without a dedicated section. Blind development (70) and test (140) samples are assigned, and the evaluator is frozen before their labels exist.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction and Scientific Goal\rev}
+\label{sec:intro}
+We study whether natural language processing (NLP) papers follow the reporting requirements of their venue: EMNLP, part of the Association for Computational Linguistics (ACL) conference family, whose 2020--2026 editions contain identifiable policy transitions. The unit is a paper--item pair. \emph{Compliance} means that an obligation that applied to the paper in its edition is satisfied by evidence in the paper or its ordinary appendices, not that the research is correct; \emph{adoption} means that the practice is present, required or not. This report extends the Phase~1 proposal with a working proof of concept (PoC) in which rules and LLMs label papers.
+
+\subsection{Division of Topic 4 between teams\rev}
+\label{sec:division}
+Three teams selected Topic~4, which has two slots. The teams agreed to divide it mainly by venue: we audit EMNLP 2020--2026 (Main and Findings); team aguilar\_abbadessa\_bernard audits NAACL (North American Chapter of the ACL); team Leong\_Momot\_Poltorak\_Tkaczyk audits ACL and EACL (European Chapter of the ACL) 2023--2026, comparing checklist declarations with evidence and attempting automated reproduction. The corpora are disjoint, so no paper is counted twice. The research questions overlap in part by design: a shared protocol (dated register, rubric items, evidence statuses), offered to both teams, keeps the venue series comparable. Our emphasis is the versioned policy register and the validity of automatic evaluators \emph{across years}. The supervisor, Filip Kucia, approved this division (mainly by conference; research questions may partially overlap) orally during the Phase~1 feedback discussion.
+
+\subsection{Research questions and primary metrics\rev}
+\label{sec:rq}
+Research questions (RQs) of Phase~1, each with one primary metric (Appendix~\ref{sec:stats}):
+\textbf{RQ1:} How does compliance vary by year and item? \emph{Metric:} resolved-case compliance rate from weighted held-out human labels (\spl{test\_140}) with a stratified finite-population 95\% confidence interval (CI).
+\textbf{RQ2:} How does adoption change after a requirement is introduced or strengthened? \emph{Metric:} percentage-point difference of a fixed adoption indicator between the last edition before and the first after a transition, Holm-adjusted over four prespecified transitions \cite{holm1979simple}.
+\textbf{RQ3:} How does reporting in 2023--2026 differ from 2020--2022? \emph{Metric:} era difference with a 95\% CI (descriptive).
+\textbf{H1:} Adoption of a fixed indicator increases after an explicit mandate. We compare a structural item (Limitations section, I1) with a substantive one (specific limitation, I2) on the same papers; because I2 is usually satisfied inside the section counted by I1, their difference describes how much structure comes with content and is not a second, independent test of H1. Null results are valid. \emph{Evaluator validity:} per-item macro-F1 over all labels against adjudicated human labels on \spl{test\_140}.
+
+\subsection{Success deliverables\rev}
+\label{sec:deliverables}
+\textbf{D1} Versioned policy register and rubric with coding rules (\emph{ready}). \textbf{D2} Adjudicated double-annotated sample (14 + 70 + 140 papers) with per-item $\kappa$ and evaluator-versus-human macro-F1 (\emph{pilot ready}; labels due 16 December 2026 and 5 January 2027). \textbf{D3} Annual compliance and adoption series with 95\% CIs and Holm-adjusted before/after tests (\emph{Phase~3}).
+
+\paragraph{Changes since Phase 1.} Sections marked \rev{} are new or substantially revised. Appendix~\ref{app:rebuttal} answers every point of the written review and every question of the meeting \#8 question-and-answer (Q\&A) session and names the place of each change.
+
+% =====================================================================
+\section{State of the Art\rev}
+\label{sec:sota}
+We describe 27 works; Table~\ref{tab:sota-main} sets the closest published figures next to ours, and Tables~\ref{tab:sota-a}--\ref{tab:sota-b} (Appendix~\ref{app:sota}) give venue, years, sample and method for every number.
+Paper-level audits find incomplete documentation in artificial-intelligence (AI) conferences (AAAI, Association for the Advancement of Artificial Intelligence; IJCAI, International Joint Conference on Artificial Intelligence) \cite{gundersen2018state}, ACL code availability \cite{wieling2018reproducibility}, significance testing \cite{dror2018hitchhiker}, machine-translation evaluation \cite{marie2021scientific}, hyperparameters \cite{dodge2019show}, human evaluation \cite{howcroft2020twenty}, reproductions \cite{belz2021systematic}, language naming \cite{ducel2022do}, dataset cards \cite{yang2024navigating} and LLM pipelines \cite{pattnayak2026reporting}; for example, 74\% of 50 EMNLP 2018 papers reported the best hyperparameters, and 28\% of 100 EMNLP 2021 papers reported training time \cite{hershcovich2022towards}. Code release rose at NeurIPS (Conference on Neural Information Processing Systems) from under 50\% to 74.4\% \cite{pineau2021improving}; 723 of more than 1,300 EMNLP 2021 papers linked code \cite{arvan2022reproducibility}. The ACL Rolling Review (ARR) Responsible NLP checklist builds on \newcite{dodge2019show} and on \newcite{rogers2021just}, which defines the licensing questions behind our item I5 \cite{arrresponsible}. Checklist analyses rely on self-reports: ``link to code'' was answered \emph{Yes} for 47.0\% and 46.7\% of EMNLP 2020 and 2021 submissions \cite{magnusson2023reproducibility}, and 44.9\% of ``No'' justifications in EMNLP 2025 checklists were brief or empty \cite{jinnath2026checklist} (preprint). Ethics sections appeared in 15.7\% of ACL 2021 papers \cite{benotti2022ethics}, generic disclaimers in 67.18\% of the 2023 statements of the EthiCon corpus \cite{karamolegkou2025ethical}; payment, broader-impact and negative-potential reporting are rare \cite{shmueli2021beyond,ashurst2022ai,birhane2022values}; 40\% of EMNLP 2025 papers disclosed AI assistance \cite{mohapatra2026expectations}; annotation reporting did not shift after 2022 \cite{kunilovskaya2026who}. LLM coders reach human-level agreement in some settings \cite{xiao2023supporting,gilardi2023chatgpt,kunilovskaya2026who,mohapatra2026expectations}.
+
+\newcite{thaepprasit2026limits} are closest to our design: they extracted 16,067 Limitations sections from ACL and EMNLP 2020--2025, using the ACL OCL corpus (OCL: open science in computational linguistics; structured full text of Anthology papers up to September 2022; \newcite{rohatgi2023acl}) before EMNLP 2022 and the Docling parser afterwards; a section appeared in 4.8\% and 4.2\% of EMNLP 2020 and 2021 papers and in 97.8\% (2022) and 100\% (2025), and their LLM coder reached F1 0.801. The code rate of \newcite{magnusson2023reproducibility} is self-reported at submission; our code-link rule counts links in accepted papers, like \newcite{arvan2022reproducibility}. Most audits cover one item, one or two years, or self-reports; none codes several items per paper against the obligations in force at that paper's venue and year with validated evaluators. We measure association with policy changes, not causal effects.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{0.14\textwidth}Y L{0.47\textwidth}@{}}
+\toprule
+Measure & Closest published figure (study; venue, years; sample) & This work, Phase~2 PoC (split; $n$; method) \\
+\midrule
+Limitations section & 4.8\% / 4.2\% (EMNLP 2020 / 2021) $\to$ 97.8\% (2022), 100\% (2025) \cite{thaepprasit2026limits} & \spl{eda\_350}: heading rule 2.0\% (1/50), 6.1\% (3/49) $\to$ 100\% (48/48), 98.0\% (49/50); LLM I1 \emph{adequate} 5.1\% (2020--21) $\to$ 99.6\% (2022--26) \\
+Ethics or risk discussion & Ethics section 15.7\% (ACL 2021, $n{=}572$) \cite{benotti2022ethics}; disclaimer 67.18\% (2023) \cite{karamolegkou2025ethical} & \spl{pilot\_14}, human: adequate 11/14, not applicable 2/14; \spl{eda\_350}, LLM: adequate 142/350, not applicable 143/350 \\
+Compute budget & Infrastructure 18\% (EMNLP 2018, $n{=}50$) \cite{dodge2019show}; training time 28\% (EMNLP 2021, $n{=}100$) \cite{hershcovich2022towards} & \spl{pilot\_14}, human (hardware \emph{and} time): adequate 3/14; \spl{eda\_350}, LLM: adequate 129/350 \\
+AI disclosure & 40\% of 3,216 EMNLP 2025 papers \cite{mohapatra2026expectations} & \spl{pilot\_14}, human: 1/14; \spl{eda\_350}, LLM: 0\% (2020--23), 6\%, 12\%, 32\% (2024--26) \\
+Code link & Self-reported 47.0\% / 46.7\% (EMNLP 2020 / 2021 submissions) \cite{magnusson2023reproducibility}; 723 of $>$1,300 EMNLP 2021 papers \cite{arvan2022reproducibility} & \spl{eda\_350}, repository-URL rule (own or third-party): 70\% (2020), 52\% (2021); 61\% (2020--21) vs.\ 62\% (2022--26) \\
+Agreement & Human $\kappa$ 0.77 \cite{karamolegkou2025ethical}; LLM coder F1 0.801 \cite{thaepprasit2026limits} & \spl{pilot\_14} (development, not blind): human $\kappa$ 0.63--1.00; all-labels macro-F1 0.927 (Muse Ember), 0.768 (DeepSeek), 0.456 (rules) \\
+Extraction failures & 41 of 15,944 papers (0.26\%) \cite{thaepprasit2026limits} & \spl{eda\_350}: suspect parses 4/350 (1.1\%), body lost 2/350 \\
+\bottomrule
+\end{tabularx}
+\caption{Revised state-of-the-art comparison: closest published figure per measure next to our Phase~2 proof-of-concept (PoC) figure. Published figures hold only for the named subset (full tables: Appendix~\ref{app:sota}). \spl{pilot\_14} = 14 double-annotated, adjudicated development papers (not blind); \spl{eda\_350} = 50 random papers per year without human labels, so its rule and LLM rates are unvalidated (LLM: Muse Ember, no-examples rubric). Rows differ in unit and denominator.}
+\label{tab:sota-main}
+\end{table*}
+
+% =====================================================================
+\section{Data\rev}
+\label{sec:data}
+The corpus holds 16,618 eligible EMNLP Main and Findings papers, as portable document format (PDF) files with Extensible Markup Language (XML) metadata from the ACL Anthology (November 2026 snapshot; Creative Commons Attribution licence, CC BY 4.0). The policy register holds 32 documents (2019--2026), 30 of them as Internet Archive (Wayback Machine) captures with recorded timestamps and SHA-256 checksums (Secure Hash Algorithm); 362 inventory rows (requirement $\times$ year $\times$ document, with quotation and status), drafted by an LLM and each verified by a team member, define 34 requirements and one status per tracked item and year (Table~\ref{tab:policy}). Table~\ref{tab:cards} gives the dataset cards; counts per year and track, inclusion rules and register details are in Appendix~\ref{app:data}.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}L{0.24\textwidth}YL{0.25\textwidth}@{}}
+\toprule
+Dataset; status & Size & Labels; class balance; licence & Who; when \\
+\midrule
+EMNLP corpus; READY & 16,618 papers (9,254 Main, 7,364 Findings) & none; CC BY 4.0 & snapshot Nov.\ 2026 \\
+Policy register; READY & 32 documents; 34 requirements; 49 item $\times$ year cells (1 unverified) & 7 statuses (Table~\ref{tab:policy}); no open licence: Wayback captures kept for verification only (original terms, not relicensed) & all 362 rows human-verified, 15 Nov.\ 2026 \\
+\spl{pilot\_14}; READY & 14 papers $\times$ 6 items, 2 annotators & 5 statuses, Table~\ref{tab:balance}; labels CC BY 4.0 & Iwaniuk + Borycki, Chodań + Guzik; completed 16 Nov.\ 2026 \\
+\spl{dev\_70}; TO COLLECT & 70 papers (10/year), 840 item rows & as pilot; blind & all four, 35 papers each, 6 pairs; 16 Dec.\ 2026 \\
+\spl{test\_140}; TO COLLECT & 140 papers (20/year), 1,680 item rows & as pilot; blind, held out & all four, 70 papers each; 5 Jan.\ 2027 \\
+\spl{eda\_350}; READY & 350 papers (50/year) & rule and LLM labels only & seed 45; 29 Nov.\ 2026 \\
+\spl{auto\_1400}; drawn; outputs TO COLLECT & 1,400 papers (200/year) = \spl{eda\_350} + 1,050 & automatic labels only (descriptive series) & seed 46; download W2 (Borycki), LLM run W4 (Iwaniuk) \\
+\bottomrule
+\end{tabularx}
+\caption{Dataset cards. READY = available now; TO COLLECT = with size, deadline and named annotators; W2, W4 = weeks of the plan (Table~\ref{tab:plan}). Samples are drawn per year with Main/Findings allocated in proportion to the eligible counts; \spl{auto\_1400} contains \spl{eda\_350}, all other samples are pairwise disjoint (Appendix~\ref{app:splits}).}
+\label{tab:cards}
+\end{table*}
+
+\subsection{Labels and class balance}
+\label{sec:labels}
+Per paper and item, annotators and evaluators record practice applicability, one of five evidence statuses and a verbatim quotation. \emph{Not applicable}: the practice does not apply (e.g.\ compute in a paper without experiments). \emph{Not reported}: it applies and nothing is said. \emph{Explicitly reported, inadequate}: mentioned but failing the adequacy rule (e.g.\ a graphics processing unit (GPU) named without any duration). \emph{Adequately reported}: the decision tree is satisfied. \emph{Uncertain}: undecidable applicability, suspect parse or unverifiable quotation. Policy applicability comes from the register; derived compliance is \emph{Compliant}, \emph{Non-compliant}, \emph{Not applicable} or \emph{Uncertain}. The pilot balance (Table~\ref{tab:balance}) is skewed for I2 and I6 (13 of 14 in one class), so accuracy alone would be uninformative and $\kappa$ is unstable \cite{cohen1960coefficient}.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrcc@{}}
+\toprule
+Item & N/A & NR & Inad. & Adeq. & Unc. & $\kappa$ & Raw \\
+\midrule
+I1 Limitations & 0 & 2 & 2 & 10 & 0 & 1.00 & 1.00 \\
+I2 Specific limit. & 0 & 1 & 0 & 13 & 0 & 0.63 & 0.93 \\
+I3 Ethical risks & 2 & 1 & 0 & 11 & 0 & 0.80 & 0.93 \\
+I4 Compute & 1 & 5 & 5 & 3 & 0 & 0.79 & 0.86 \\
+I5 Licensing & 1 & 0 & 8 & 5 & 0 & 0.86 & 0.93 \\
+I6 AI assistance & 0 & 13 & 0 & 1 & 0 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Adjudicated reference labels on \spl{pilot\_14} ($n{=}14$ papers per item; development set, not blind) and agreement of the two annotators before adjudication (Cohen's $\kappa$, raw agreement). N/A = not applicable; NR = not reported; Inad./Adeq. = reported inadequate / adequate; Unc. = uncertain. Pooled raw agreement 79/84.}
+\label{tab:balance}
+\end{table}
+
+% =====================================================================
+\section{Exploratory Data Analysis\rev}
+\label{sec:eda}
+The exploratory data analysis (EDA; details in Appendix~\ref{app:eda}) shows that papers grow: median pages rise from 12 (Main) in 2020 to 21 in 2026, and median words in \spl{eda\_350} from 7,199 to 11,934, which can change evaluator error by year. Suspect parses are rare: 0/14 (\spl{pilot\_14}), 2/70 (\spl{dev\_70}) and 4/350 in \spl{eda\_350} (1.1\%, Wilson 95\% CI 0.5--2.9\% \cite{wilson1927probable}), with no year trend; two 2022 papers store their body as images (true silent failures). Suspect parses turn \emph{not reported} into \emph{uncertain}. The manifest has no duplicate identifiers and one duplicate-title pair (in no sample); the samples share 0 identifiers and 0 normalised titles, except \spl{eda\_350} $\subset$ \spl{auto\_1400} by design. A second leakage path runs from the pilot into the rubric (Section~\ref{sec:results}).
+
+\paragraph{Comparison with other datasets.} Figure~\ref{fig:limits} compares our rates with \newcite{thaepprasit2026limits}. All four LLM comparisons and three of four rule comparisons fall inside our Wilson intervals; the exception is the rule heading rate for 2025 (98.0\%, 89.5--99.6\%, vs.\ their 100\%). Their measure (a paper has a Limitations section) corresponds to our heading rule; their EMNLP counts probably include Findings; their figures are a census, ours a sample of 50 per year. We did not use ACL OCL \cite{rohatgi2023acl} as input: it ends in September 2022, and switching from it to a PDF parser at the 2022 mandate would put a parser change exactly on the breakpoint of RQ2.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/f1_limitations_by_year.pdf}
+\caption{Share of EMNLP papers per year in \spl{eda\_350} (50 random papers per year, no human labels; Wilson 95\% intervals) with a Limitations heading (rule, suspect parses excluded), with an \emph{adequate} Limitations section (I1) and with a specific limitation statement (I2) according to Muse Ember (no-examples rubric, unvalidated), and the rates of Thaepprasit et al.\ \protect\shortcite{thaepprasit2026limits}. The section became mandatory at EMNLP 2022.}
+\label{fig:limits}
+\end{figure}
+
+% =====================================================================
+\section{Method and Experimental Setting\rev}
+\label{sec:method}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figures/pipeline.pdf}
+\caption{Pipeline. The parsed corpus is labelled by two method classes (rules; prompted LLMs), which are validated against double human annotation per item and per period. Three LLM repeats were run on \spl{pilot\_14} only; blind sheets apply to \spl{dev\_70} and \spl{test\_140}; the longitudinal estimates are planned for Phase~3.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Parsing, register and rubric}
+\label{sec:parsing}
+All PDFs are parsed by one versioned parser, PyMuPDF 2.1 \cite{pymupdf2026} (already named in Phase~1; Docling appeared only in an earlier draft), which keeps appendices and page markers. Appended Responsible NLP checklists are removed, because checklists were published only from EMNLP 2025 \cite{arrpublic2025}; e-mail addresses are redacted. LLM input is anonymised: the block before the \emph{Abstract} line (title, authors, affiliations), the proceedings footer and all occurrences of author names, title and identifier are removed (432 of 434 parsed papers cut at the Abstract line; the other two are the image-only papers).
+
+\label{sec:register}
+The register aims to recover the rules in force for each edition; some captures postdate submission, including camera-ready sources. Only I1 and I2 (mandatory from 2022) and I3 (conditionally mandatory, for human subjects, sensitive data or tasks) carry obligations; I4 and I5 are checklist questions or recommendations (ARR checklist questions A2 risks, B2 licences, C1 compute \cite{arrresponsible}) and I6 is descriptive, so for them we measure adoption (Table~\ref{tab:policy}).
+
+\label{sec:rubric}
+Rubric v2.0.0 gives each item a definition, an applicability rule, an ordered decision tree and permitted locations. \emph{Not applicable} requires that the practice does not apply, \emph{not reported} that it applies and nothing is said; a missing obligation never yields non-compliance. \emph{Inadequate} records presence without adequacy: limitations inside the conclusion without a heading (I1), generic disclaimers (I2), an ethics statement asserting there are no issues (I3), hardware without time (I4), a URL or ``publicly available'' without a licence (I5). \emph{Partial disclosure} is coded by coverage: I5 is adequate if the licence of the primary released or reused artifacts is named (or stated as unspecified); a planned v2.1 coding note will make licences named only for secondary assets \emph{inadequate}. I1 requires the heading before the references; I2--I6 accept appendices. The \emph{no-examples} variant removes all 44 examples, each citing a pilot paper; the decision trees still encode pilot adjudications (e.g.\ the end-user-licence and public-domain cases of I5).
+
+\subsection{Evaluators: two method classes}
+\label{sec:evaluators}
+The \textbf{classical baseline} (rules v1.1) applies the rubric's regular expressions; it has no parameters and never predicts \emph{not applicable}. The \textbf{prompted LLMs} receive one paper per request (anonymised full text plus rubric) and return a JSON (JavaScript Object Notation) object per item with applicability, status, verbatim quotation, location and justification; there is no fine-tuning. Unverifiable quotations, missing items and invalid output become \emph{uncertain}. The primary model, Meta's Muse Ember (November 2026) \cite{meta2026museember}, matches Claude Haiku 5.5 at a third of the cost per task on an independent index, with a lower hallucination rate \cite{aa2026museember,anthropic2026haiku55} (Appendix~\ref{app:settings}), and is served by a zero-data-retention (ZDR) endpoint that honours the seed. The robustness model is the open-weights DeepSeek-V4.1-Flash \cite{deepseek2026v41flash} from another developer. Gemini 2.5 Flash (Phase~1) was dropped: its application programming interface (API) shuts down on 1 December 2026 \cite{google2026geminideprecations}, and it has no ZDR endpoint. Settings: temperature 0, seed 42, medium reasoning effort, strict JSON schema, input up to 600,000 characters (none truncated); full list, model-choice sources and ablations in Appendix~\ref{app:settings}.
+
+\paragraph{Frozen protocol.} Fixed on 29 November 2026, before any \spl{dev\_70} label exists: Muse Ember, anonymised, medium effort, no-examples rubric (SHA-256 \texttt{2663a76c\ldots}), three repeats with majority vote; DeepSeek with the no-examples rubric as robustness model. The no-examples rubric contains no labelled pilot example (its decision trees still encode pilot adjudications, Section~\ref{sec:rubric}) and is not worse on the pilot.
+
+\subsection{Annotation, splits and metrics}
+\label{sec:annotation}
+Two annotators label every sampled paper independently; sheets contain no evaluator output; the \spl{dev\_70} and \spl{test\_140} sheets have a \texttt{minutes\_spent} time-log column. For \spl{dev\_70} and \spl{test\_140} all six pairs of the four annotators are crossed with tracks and years, and sheets list papers in a seeded random order (this removes order drift, not year awareness: the PDF shows the year). A team member outside the pair adjudicates. In the pilot, 3 of 5 adjudications were made by one of the two annotators, the annotators had partly seen the Phase~1 Gemini outputs, and the decision trees were written from these papers: \spl{pilot\_14} is a development set, and all pilot figures are development-set figures. Splits (Appendix~\ref{app:splits}): \spl{pilot\_14} development; \spl{dev\_70} first blind validation; \spl{test\_140} held-out validity and RQ1--RQ3; \spl{eda\_350} EDA; \spl{auto\_1400} descriptive automatic series.
+
+\label{sec:metrics}
+Metrics were fixed before any \spl{dev\_70} or \spl{test\_140} label. \textbf{Primary:} per-item F1 (harmonic mean of precision and recall) macro-averaged over all labels in the reference \emph{or} the predictions (spurious predicted classes count), against adjudicated labels; feasibility target $\geq0.80$. \textbf{Secondary:} macro-F1 over reference labels, raw agreement, Cohen's $\kappa$, per-class precision/recall/F1, abstention rate. \textbf{Uncertainty:} unstratified paper-level (cluster) bootstrap (2,000 replicates, seed 42), year-stratified as sensitivity; comparisons of prompt variants by discordant units with exact McNemar and paper-level permutation tests; Wilson intervals for proportions. \textbf{Temporal validity:} error rate by period (2020--2021 vs.\ 2022--2026) and error direction on \emph{not reported} $<$ \emph{inadequate} $<$ \emph{adequate}. \textbf{Stability:} flip rate and Fleiss' $\kappa$ \cite{fleiss1971measuring} over three repeats. Because positives are rare, accuracy alone is never reported. RQ1--RQ2 estimates use weighted human test labels; score intervals and exact tests replace Wald (normal-approximation) methods in sparse cells (Appendix~\ref{sec:stats}).
+
+% =====================================================================
+\section{Proof-of-Concept Results\rev}
+\label{sec:results}
+The pipeline runs end to end on real data: \texttt{make reproduce-pilot-rules} downloads the 14 pilot PDFs (checksums match), parses them, reproduces the archived rule run record for record and validates it in about 30\,s without an API key (Appendix~\ref{app:repro}). All pilot figures below are development-set figures.
+
+\input{tables/t1_evaluator_comparison}
+
+\paragraph{Evaluator comparison.} The prompted LLMs agree with the adjudicated labels far better than the rules (Table~\ref{tab:evaluators}): the Muse Ember majority vote with the no-examples rubric reaches a mean all-labels macro-F1 of 0.927 [0.854, 0.967] and raw agreement 0.940 [0.881, 0.988], against 0.456 [0.406, 0.641] and 0.726 for the rules (19 vs.\ 1 discordant units, exact McNemar $p<0.001$). DeepSeek reaches 0.768 [0.693, 0.852] with raw agreement 0.869; it errs on I3 applicability and on I5 (Table~\ref{tab:per-item}). I5 is hardest for every evaluator: the models code a licence-free URL as \emph{not reported}, the annotators as \emph{inadequate}. With 14 papers the intervals are descriptive, and all-labels macro-F1 is volatile on near-single-class items (one wrong label can move an item's F1 by up to 0.5).
+
+\paragraph{In-sample check and ablations.} Removing the 44 pilot examples did not significantly change agreement (Muse Ember majority 0.893 $\to$ 0.940: 4 vs.\ 0 discordant units from 3 papers, exact McNemar $p=0.125$, paper-level permutation $p=0.25$; DeepSeek 0.881 $\to$ 0.869). Three of the four units are ones whose adjudication was written into rubric v2, so this shows that the examples are not the source of the high pilot agreement, not that removing them improves the evaluator. The cited-versus-uncited gap persists without examples (1.00 vs.\ 0.89, Fisher $p=0.06$), so it is not caused by examples in the prompt; easier cited cases and decision trees written around these papers cannot be separated here. Non-anonymised input (2 vs.\ 0 discordant units, $p=0.5$) and low reasoning effort (1 vs.\ 1) show no effect at this size; a small memory effect cannot be excluded.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Evaluator & 2020--21 & 2022--26 & Low/high \\
+\midrule
+Rules & .46 [.28, .65] & .20 [.12, .32] & 18 / 1 \\
+Muse, no ex., maj. & .04 [.01, .20] & .07 [.03, .16] & 4 / 0 \\
+Muse, few-shot, maj. & .12 [.04, .31] & .10 [.05, .20] & 6 / 1 \\
+DeepSeek, no ex. & .12 [.04, .31] & .13 [.07, .24] & 4 / 3 \\
+\bottomrule
+\end{tabular}
+\caption{Error rate (evaluator $\neq$ adjudicated label, pooled over six items) by period on \spl{pilot\_14} (development set; 24 and 60 paper--item units from 4 and 10 papers; Wilson 95\% intervals, too narrow because they ignore clustering in papers). Low/high: errors where the evaluator's status is lower / higher than the reference on not reported $<$ inadequate $<$ adequate. Muse = Muse Ember; maj.\ = majority of 3 repeats. Full table: Table~\ref{tab:error-period}.}
+\label{tab:period}
+\end{table}
+
+\paragraph{Errors across years.} The rules err on 46\% of 2020--2021 units but 20\% of 2022--2026 units, almost always too low (18 of 19 ordinal errors), so they would \emph{exaggerate} a 2022 jump (Table~\ref{tab:period}). The LLMs show no visible period difference ($\pm0.025$ for Muse Ember); four pre-mandate papers cannot establish equal error rates, which \spl{dev\_70} and \spl{test\_140} must test.
+
+\paragraph{Stability.} Over three repeats, 4 of 84 units flip with the few-shot rubric (Fleiss' $\kappa$ 0.95) and 8 of 84 with the no-examples rubric (0.90), mostly between adjacent levels; I4 flips most often (4 of 28 units over both rubrics) and the two largest jumps concern I3 applicability (Table~\ref{tab:stability}); the majority of three is therefore our production label. At temperature 0 repeats measure serving non-determinism, and repeats 2--3 were served from the provider's prompt cache (99.7\% of prompt tokens), so these flip rates are a lower bound. Quotations were found verbatim in 163 of 164 cases, and in the low-effort run 92.2\% of Muse Ember quotations overlapped a human evidence span (rules: 73.8\%); whether they support the label will be audited by humans.
+
+\paragraph{Yearly series.} On \spl{eda\_350}, Muse Ember (no-examples rubric; few-shot as sensitivity, Table~\ref{tab:eda-prompt-sensitivity}) agrees with the heading rule on all 236 headed papers, and both track the published EMNLP rates (Figure~\ref{fig:limits}): an adequate section in 5.1\% (5/99) of 2020--2021 and 99.6\% (234/235) of 2022--2026 papers. Yet 63\% [53, 72] of pre-mandate papers already discussed limitations, with or without a dedicated section (few-shot: 70\%), and LLM-coded specific limitation statements rose from 71\% [61, 79] to 99\%: at the mandate, mainly \emph{where} limitations are written changed (an association, not a causal estimate), but unvalidated I2 labels cannot yet show whether their substance changed. The code-link rate is flat (61\% vs.\ 62\%, rules). AI disclosure rises after 2023 in both automatic measures, which disagree on which papers disclose (10 of 39 flagged papers shared, $\kappa=0.36$). These series are unvalidated (Table~\ref{tab:eda-yearly}).
+
+\paragraph{Conclusions of the PoC.} The pipeline runs end to end on real data and reproducibly. On the development set the LLMs agree with adjudicated labels far better than the rules (19 vs.\ 1 discordant units), whose errors concentrate in pre-mandate papers. In a random sample, Limitations-section presence jumps from about 4\% to 99\% at the 2022 mandate, consistent with published EMNLP rates. We cannot yet claim a validated per-item accuracy for any evaluator, or equal error rates across years (four pre-mandate pilot papers); the blind \spl{dev\_70} and \spl{test\_140} labels must settle both. Nor can we claim a causal effect of the mandate, or trends for items other than I1 beyond description.
+
+% =====================================================================
+\section{Runtime and Memory\rev}
+\label{sec:runtime}
+Measured on an Apple M4 laptop (10 cores, 16\,GB random-access memory; no training stage, no GPU) for \spl{eda\_350} (350 papers): download 879\,s (1\,s pause per PDF); parsing 27.3\,s wall, 25.9\,s central processing unit (CPU) time, 166\,MiB peak memory; rules 2.7\,s, 61\,MiB; one Muse Ember pass (remote inference, 4 papers in parallel) 523\,s, 5.9\,s mean latency, 22.2k prompt and 1.8k output tokens and US\$0.0026 per paper, 70--85\,MiB local memory. DeepSeek needs 20.3\,s and US\$0.0077 per paper (Table~\ref{tab:runtime}). One \spl{auto\_1400} pass costs about US\$3.7 (cap US\$5--10, Section~\ref{sec:plan}); a full-corpus pass is only a projection (Muse Ember 6.9\,h, US\$46.7), which we do not run: 200 papers per year bound each annual 95\% interval at about $\pm$7 percentage points, comparable to evaluator error. We send one paper per request (reasons in Appendix~\ref{app:settings}).
+
+% =====================================================================
+\section{Work Plan to Phase 3\rev}
+\label{sec:plan}
+Table~\ref{tab:plan} lists the weekly tasks with named owners. Development pairs: P1 Iwaniuk + Borycki (12 papers), P2 Iwaniuk + Chodań (11), P3 Iwaniuk + Guzik (12), P4 Borycki + Chodań (12), P5 Borycki + Guzik (11), P6 Chodań + Guzik (12). Evaluator outputs on \spl{dev\_70} stay hidden until all labels are in; any change after \spl{dev\_70} gets a new version identifier, and \spl{test\_140} is evaluated only with the version tagged before its first run.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{0.105\textwidth}YL{0.25\textwidth}@{}}
+\toprule
+Week & Task (output, deadline) & Owner(s) \\
+\midrule
+W1, 3--9 Dec. & Start \spl{dev\_70} annotation; v2.1 coding notes (I5 partial disclosure, quotation-support audit form) & all four (P1--P6); Chodań \\
+W2, 10--16 Dec. & Finish \spl{dev\_70} (16 Dec.); frozen protocol on \spl{dev\_70}, hidden; download and parse the 1,050 new \spl{auto\_1400} papers & P1--P6; Iwaniuk; Borycki \\
+W3, 17--23 Dec. & Adjudicate \spl{dev\_70} (19 Dec.; P1, P3, P5 $\to$ Chodań; P2, P6 $\to$ Borycki; P4 $\to$ Guzik); validation per item and period, quotation audit; tag evaluator (23 Dec.) & Chodań, Borycki, Guzik; Chodań, Iwaniuk; Iwaniuk \\
+W4, 24--30 Dec. & \spl{test\_140}, first 35 papers each; frozen evaluator on \spl{auto\_1400} (US\$3.7; total cap US\$5--10) & all four; Iwaniuk \\
+W5, 31 Dec.--6 Jan. & Finish \spl{test\_140} (5 Jan.); adjudicate (6 Jan.) & all four; Chodań, Borycki, Guzik \\
+W6, 7--13 Jan. & Test evaluation (8 Jan.); RQ1--RQ3 estimates (8--10 Jan.); error analysis, $\geq$20 examples (10 Jan.); final report, rebuttal, video (13 Jan.) & Iwaniuk; Guzik, Chodań; Guzik, Borycki; Iwaniuk, Borycki \\
+\bottomrule
+\end{tabularx}
+\caption{Week-by-week plan, 3 December 2026 -- 13 January 2027, with named owners (listed in task order). W4--W5 overlap the winter break; the team has scheduled annotation in this period.}
+\label{tab:plan}
+\end{table*}
+
+\paragraph{Risks and fallbacks.} (i) If test annotation is behind on 2 January, a seeded random 15 of 20 papers per year is annotated (still a probability sample). (ii) An item below macro-F1 0.80 on \spl{dev\_70} is estimated from human labels only. (iii) LLM spend is capped at US\$5--10; there is no full-corpus run. (iv) If Muse Ember's single eligible endpoint is down for 48\,h, DeepSeek becomes primary.
+
+% =====================================================================
+\section{Limitations\rev}
+\label{sec:limits}
+(i) \textbf{Pilot evidence is development-only}: 14 non-blind papers that shaped the rubric cannot support validity claims. (ii) \textbf{Small cells}: 20 test papers per year give wide intervals; year $\times$ track comparisons stay descriptive. (iii) \textbf{No causal identification}: mandates coincide with the ChatGPT era, ARR adoption and longer papers. (iv) \textbf{Accepted papers only}: rates mix author behaviour with enforcement in review. (v) \textbf{PDF evidence only}: checklists and separate supplements are excluded, so compute and licence adoption may be under-estimated. (vi) \textbf{Register gaps}: two documents have no stored capture, and some stored captures postdate submission and the 2022--2023 submission route is unknown; affected cells are \emph{uncertain}, never non-compliant. (vii) \textbf{Automatic series are unvalidated} until development and test labels exist.
+
+% =====================================================================
+\section{Data Statement\rev}
+\label{sec:datastatement}
+\textbf{Sources:} ACL Anthology papers and metadata; official EMNLP, ARR and ACL policy pages via Wayback captures. \textbf{Licences:} Anthology material from 2016 onward is CC BY 4.0 \cite{anthologycopyright}; PDFs are downloaded on demand, not redistributed. Policy pages carry no open licence. The repository contains their Wayback captures (\texttt{data/policy\_sources/}) solely to make the register verifiable, each with source web address (URL), capture timestamp and SHA-256 checksum; they keep their original terms, are not relicensed and will be removed on request. \textbf{Personal data:} papers contain author names, affiliations and e-mail addresses. E-mails are redacted in every parse; LLM input is anonymised by the rule of Section~\ref{sec:parsing}, whose measured failures are the two image-only papers and residual surname citations, footnote affiliations and URLs. \textbf{Re-identification:} human paper-level labels are released under CC BY 4.0 only for the 224 annotated papers, with Anthology identifiers and short quotations; they describe reporting under a dated rule, not research quality. Per-paper automatic outputs in \texttt{runs/} (\spl{pilot\_14}, \spl{eda\_350}) are run and validation artefacts documenting what the evaluator produced, not assessments of papers or authors; findings are reported only in aggregate. We do not aggregate by author, rank authors or detect AI authorship. \textbf{Third-party API:} texts go through OpenRouter, which stores no prompts or responses unless the user opts in (we did not), except content flagged for abuse review and requests to its safety-retention endpoints \cite{openrouter2026datacollection}. Requests use \texttt{data\_collection=deny} and ZDR endpoints only \cite{openrouter2026routing,openrouter2026zdr}: Muse Ember was served by Google Vertex in all logged calls (no training on customer data without permission; Meta does not receive the content) \cite{google2026vertexdatagov,meta2026modelapiterms}; DeepSeek ran on ZDR endpoints with 8-bit or bfloat16 weights. The provider is logged per call. The Phase~1 Gemini pilot sent non-anonymised text (e-mails redacted) to Google AI Studio under paid-service terms.
+
+% =====================================================================
+\section{Contribution Table}
+\label{sec:contrib}
+Table~\ref{tab:contributions} lists the Phase~2 tasks and hours of each member.
+\begin{table}[!ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}L{0.19\columnwidth}Yr@{}}
+\toprule
+Member & Phase 2 contribution & Hours \\
+\midrule
+M. Iwaniuk & Phase~2 coordination; migration of the LLM evaluator to OpenRouter and LLM experiments; rebuttal and report; pilot annotation (8 papers) and 1 adjudication; requirement-inventory verification (68 rows) & 22 \\
+B. Borycki & Code refactor for reproducibility; policy-source and requirement-inventory pipeline; mid-term presentation and video; pilot annotation (8 papers) and adjudication; requirement-inventory verification (79 rows) & 25 \\
+M. Chodań & PoC pipeline (manifest, parsing, rules, LLM evaluator); state-of-the-art draft; requirement-inventory verification (132 rows); rubric v2; validation; pilot annotation (6 papers) and 2 adjudications & 26 \\
+M. Guzik & Pilot annotation (6 papers); 1 adjudication; requirement-inventory verification (83 rows); reproducibility verification; report and rebuttal review and corrections. & 18 \\
+\bottomrule
+\end{tabularx}
+\caption{Contributions to Phase~2 (5 November -- 2 December 2026) and hours spent.}
+\label{tab:contributions}
+\end{table}
+
+% =====================================================================
+\section{Declaration of LLM Use\rev}
+\label{sec:llm}
+\textbf{Claude (Anthropic; Claude Opus 5.5 through Claude Code):} literature search and verification support; code refactoring and analysis scripts; drafting and language editing of this report and rebuttal; first draft of the requirement inventory and its self-audit, all verified by team members. \textbf{Research instruments, not writing aids:} \texttt{meta/muse-ember} and \texttt{deepseek/deepseek-v4.1-flash} through OpenRouter as evaluated annotators; Gemini 2.5 Flash in the Phase~1 pilot. The ``NLP course platform assistant'' of Phase~1 was not used in Phase~2. All methodological decisions were made by the team members.
+
+\FloatBarrier
+\bibliographystyle{acl}
+\bibliography{phase2-report,phase2-extra}
+
+% =====================================================================
+\clearpage
+\onecolumn
+\appendix
+
+\section{Rebuttal to Reviews and Q\&A Questions}
+\label{app:rebuttal}
+\input{rebuttal}
+
+% No \clearpage here: the heading and its paragraph follow the rebuttal, and the two full-page tables
+% come next (with \clearpage the heading stood alone on a nearly empty page).
+\bigskip
+\section{Extended State-of-the-Art Tables}
+\label{app:sota}
+Tables~\ref{tab:sota-a} and \ref{tab:sota-b} list the 25 tabulated studies with every published figure and the subset on which it is computed. Two further works are described in Section~\ref{sec:sota} only: \newcite{rogers2021just} (a position paper without corpus figures) and \newcite{rohatgi2023acl} (a corpus resource). All figures were verified against the full texts (\texttt{docs/phase2/sota\_verification.md}). One reference (Jinnath and Zhao) is a preprint without a published version.
+\input{appendix_sota_tables}
+\FloatBarrier
+
+\clearpage
+\section{Data, EDA and Method Details}
+\label{app:details}
+\input{appendix_details}
+\FloatBarrier
+
+\clearpage
+\section{Reproducibility}
+\label{app:repro}
+\input{appendix_repro}
+\FloatBarrier
+
+\clearpage
+\section{Additional Results}
+\label{app:results}
+\input{appendix_results}
+
+\end{document}

@@ -1,0 +1,285 @@
+{
+  "rules_run": "2026-11-16_pilot_14_rule-baseline-v1_rubric-v2.0.0",
+  "llm_run": "2026-11-29_pilot_14_deepseek--deepseek-v4.1-flash_rubric-v2.0.0_noexamples_anon_effort-medium_rep1",
+  "pilot_papers_count": 14,
+  "total_evaluations": 84,
+  "n_records_with_quote": 55,
+  "n_quotes_verified_verbatim": 53,
+  "verbatim_quote_verification_rate": 0.9636,
+  "rule_vs_llm_status_agreement": 0.7024,
+  "rule_vs_llm_compliance_agreement": 0.881,
+  "per_item_evidence_status_counts": {
+    "I1_limitations_section": {
+      "explicitly_reported_inadequate": 3,
+      "not_reported": 1,
+      "adequately_reported": 10
+    },
+    "I2_specific_limitation": {
+      "adequately_reported": 13,
+      "not_reported": 1
+    },
+    "I3_ethical_risks": {
+      "uncertain": 1,
+      "not_applicable": 4,
+      "adequately_reported": 9
+    },
+    "I4_computational_budget": {
+      "not_reported": 5,
+      "explicitly_reported_inadequate": 5,
+      "not_applicable": 1,
+      "adequately_reported": 3
+    },
+    "I5_asset_licensing": {
+      "explicitly_reported_inadequate": 4,
+      "not_applicable": 1,
+      "adequately_reported": 5,
+      "not_reported": 3,
+      "uncertain": 1
+    },
+    "I6_ai_assistance": {
+      "not_reported": 13,
+      "adequately_reported": 1
+    }
+  },
+  "per_item_derived_compliance_counts": {
+    "I1_limitations_section": {
+      "Not applicable": 4,
+      "Compliant": 10
+    },
+    "I2_specific_limitation": {
+      "Not applicable": 4,
+      "Compliant": 10
+    },
+    "I3_ethical_risks": {
+      "Uncertain": 1,
+      "Not applicable": 6,
+      "Compliant": 7
+    },
+    "I4_computational_budget": {
+      "Not applicable": 14
+    },
+    "I5_asset_licensing": {
+      "Not applicable": 13,
+      "Uncertain": 1
+    },
+    "I6_ai_assistance": {
+      "Not applicable": 14
+    }
+  },
+  "pre_vs_post_2022_status_counts": {
+    "I1_limitations_section": {
+      "2020-2021 (Pre-mandate)": {
+        "explicitly_reported_inadequate": 3,
+        "not_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "adequately_reported": 10
+      }
+    },
+    "I2_specific_limitation": {
+      "2020-2021 (Pre-mandate)": {
+        "adequately_reported": 3,
+        "not_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "adequately_reported": 10
+      }
+    },
+    "I3_ethical_risks": {
+      "2020-2021 (Pre-mandate)": {
+        "uncertain": 1,
+        "not_applicable": 2,
+        "adequately_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_applicable": 2,
+        "adequately_reported": 8
+      }
+    },
+    "I4_computational_budget": {
+      "2020-2021 (Pre-mandate)": {
+        "not_reported": 1,
+        "explicitly_reported_inadequate": 1,
+        "not_applicable": 1,
+        "adequately_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_reported": 4,
+        "explicitly_reported_inadequate": 4,
+        "adequately_reported": 2
+      }
+    },
+    "I5_asset_licensing": {
+      "2020-2021 (Pre-mandate)": {
+        "explicitly_reported_inadequate": 2,
+        "not_applicable": 1,
+        "adequately_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_reported": 3,
+        "adequately_reported": 4,
+        "uncertain": 1,
+        "explicitly_reported_inadequate": 2
+      }
+    },
+    "I6_ai_assistance": {
+      "2020-2021 (Pre-mandate)": {
+        "not_reported": 4
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_reported": 9,
+        "adequately_reported": 1
+      }
+    }
+  },
+  "workload_and_cost_estimates": {
+    "total_pilot_prompt_tokens": 331678,
+    "total_pilot_output_tokens_incl_reasoning": 67520,
+    "total_pilot_reasoning_tokens": 57306,
+    "mean_prompt_tokens_per_paper": 23691.3,
+    "mean_output_tokens_per_paper": 4822.9,
+    "total_pilot_latency_sec": 284.64,
+    "mean_latency_sec_per_paper": 20.33,
+    "pilot_cost_usd": 0.1074,
+    "pilot_cost_source": "provider-reported usage.cost",
+    "total_eligible_corpus_papers_2020_2026": 16618,
+    "projected_full_corpus_cost_usd": 127.53
+  },
+  "notable_rule_vs_llm_disagreements": [
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "item_id": "I1_limitations_section",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "The gendered word lists used may not be comprehensive (Zhao et al., 2018a,b; Hoyle et al., 2019). For example, they do not include hag or we",
+      "llm_justification": "There is no standalone 'Limitations' heading in the main body or before References; limitations are discussed only in an Appendix subsection after References, so the structural requirement is inadequate."
+    },
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "item_id": "I2_specific_limitation",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "While CDA is somewhat eﬀective strategy for mitigating bias in word embeddings, this method has several pitfalls: it may result in ungrammat",
+      "llm_justification": "The paper states a concrete limitation of CDA (ungrammatical sentences and reliance on incomplete lists) and its consequence for the method's reliability, satisfying the substantive limitation requirement."
+    },
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "uncertain",
+      "llm_quote": "As real-world use-cases for dialogue agents, such as in interactive assistants, are rapidly developing, bias in dialogue models has the very",
+      "llm_justification": "The paper involves human annotators/crowdworkers and sensitive bias/offensive-content issues, and it explicitly identifies a societal risk of gender bias propagating into downstream systems and exacerbating social biases. [Quote verification failed or missing quote -> uncertain]"
+    },
+    {
+      "anthology_id": "2020.findings-emnlp.58",
+      "year": 2020,
+      "item_id": "I1_limitations_section",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "We haven’t ﬁgured out the exact issues and also did not ﬁnd other successful Chinese XLNet in the community. We will investigate the issue a",
+      "llm_justification": "The paper has no dedicated Limitations heading in the main body or before References; limitations are only discussed inline/appendix, so the structural requirement is inadequately met."
+    },
+    {
+      "anthology_id": "2020.findings-emnlp.58",
+      "year": 2020,
+      "item_id": "I2_specific_limitation",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "but the XLNet-mid could only gives near 74% on the test set, while the BERT-base could reach an accuracy of 77.8%. We haven’t ﬁgured out the",
+      "llm_justification": "The paper identifies a concrete empirical failure mode for its XLNet experiments and states the consequence that XLNet-mid underperforms BERT on XNLI, with unresolved causes."
+    },
+    {
+      "anthology_id": "2020.findings-emnlp.58",
+      "year": 2020,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "The work uses standard Chinese NLP benchmarks and pretraining data without human subjects, sensitive personal data, or a sensitive/dual-use task, and it contains no ethics or risk discussion."
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "This is a low-risk position/theory paper that collects no human annotations, processes no sensitive personal data, and builds/evaluates no high-risk or dual-use system; it contains no dedicated Ethics/Risks discussion. With practice_applies = false and no explicit ethics/risk statement, the decision tree yields not_applicable."
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "item_id": "I4_computational_budget",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "The paper is a position paper that runs no computational experiments (no training, fine-tuning, or inference/evaluation). Per the applicability rule, practice_applies = false and the item is not_applicable."
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "item_id": "I5_asset_licensing",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "The paper neither uses, adapts, nor releases any dataset, pretrained model, or code artifact; the datasets/models it mentions are only cited related work. With no artifacts used or created, practice_applies = false and the item is not_applicable."
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "item_id": "I1_limitations_section",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "Our dataset is collected from the licensed website, which is not a fully representative source. Therefore, we also need to understand biases",
+      "llm_justification": "The paper has no standalone heading titled 'Limitations'; it discusses limitations only inline in the Broader Impact section, so the dedicated-section requirement is not met."
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "item_id": "I2_specific_limitation",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "Our dataset is collected from the licensed website, which is not a fully representative source. Therefore, we also need to understand biases",
+      "llm_justification": "The paper states a concrete scope restriction, namely that the dataset is collected from a licensed website and is not fully representative, and links it to the consequence that biases may exist in the corpus."
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "item_id": "I4_computational_budget",
+      "rule_status": "explicitly_reported_inadequate",
+      "llm_status": "adequately_reported",
+      "llm_quote": "We trained MAGIC 30 epochs with batch size 32 on each GPU using a machine with 4xV100 32G GPUs and the learning rate was 5e −5. Total traini",
+      "llm_justification": "The paper reports both the computing hardware (4xV100 32G GPUs) and a quantitative compute time (about 7 days total training time)."
+    },
+    {
+      "anthology_id": "2022.emnlp-main.282",
+      "year": 2022,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "The work performs low-risk core NLP relation triple extraction on standard non-sensitive benchmarks (NYT and WebNLG) with no human subjects or sensitive/dual-use tasks, and it contains no ethics or risk discussion."
+    },
+    {
+      "anthology_id": "2022.emnlp-main.282",
+      "year": 2022,
+      "item_id": "I5_asset_licensing",
+      "rule_status": "explicitly_reported_inadequate",
+      "llm_status": "not_reported",
+      "llm_quote": "",
+      "llm_justification": "The paper uses datasets and pretrained models but does not name any licence, terms of use, or distribution terms for the reused artifacts."
+    },
+    {
+      "anthology_id": "2022.findings-emnlp.251",
+      "year": 2022,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "Further, by training directly with the user feedback, we circumvent the necessity of saving and distributing the user data for crowd-source ",
+      "llm_justification": "The paper involves human evaluations and discusses a concrete privacy risk from crowd-sourcing private user data, along with a mitigation (not saving/distributing user data)."
+    }
+  ]
+}

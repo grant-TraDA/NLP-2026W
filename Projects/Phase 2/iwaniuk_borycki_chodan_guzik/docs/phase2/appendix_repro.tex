@@ -1,0 +1,35 @@
+% Appendix C of phase2-report.tex: reproducibility details (one-column).
+\paragraph{Repository and environment.} Code, configuration, samples, annotations, runs and results are in the project repository (\url{https://github.com/iwaniukmichal/nlp-papers-guidelines-following}; to be submitted as a merge request to the course repository). Measured environment: Apple M4 (10 cores), 16\,GB RAM, macOS 26.6.2, Python 3.14.7, uv 0.12.17, PyMuPDF 2.1 (MuPDF 1.28.6); all Python dependencies are pinned in \texttt{uv.lock} (Python $\geq$3.11). The test suite has 75 tests (\texttt{uv run pytest -q}, a few seconds).
+
+\paragraph{Commands.} One result without an API key (expected output: mean item macro-F1 0.4781, raw agreement 0.7262, $\kappa$ 0.578, all-labels macro-F1 0.4562, then \texttt{Headline check vs README: MATCH}):
+{\scriptsize\begin{verbatim}
+git clone https://github.com/iwaniukmichal/nlp-papers-guidelines-following.git
+cd nlp-papers-guidelines-following
+uv sync && uv run pytest -q
+make reproduce-pilot-rules   # pilot_14: download, parse, rules, validate (~30 s)
+make eda                     # eda_350: Limitations-heading rate per year (~20 min fresh)
+\end{verbatim}}
+LLM runs of Table~\ref{tab:evaluators} (need \texttt{OPENROUTER\_API\_KEY} in \texttt{.env}; \texttt{--dry-run} works without a key; all on 29 Nov.\ 2026):
+{\scriptsize\begin{verbatim}
+uv run python scripts/12_derive_rubric_variant.py   # no-examples rubric
+uv run python scripts/05_run_llm.py --split pilot_14 --model meta/muse-ember --repeats 3
+uv run python scripts/05_run_llm.py --split pilot_14 --model meta/muse-ember \
+    --rubric-examples none --repeats 3   # frozen protocol
+uv run python scripts/05_run_llm.py --split pilot_14 --model deepseek/deepseek-v4.1-flash
+uv run python scripts/05_run_llm.py --split pilot_14 --model deepseek/deepseek-v4.1-flash \
+    --rubric-examples none
+uv run python scripts/05_run_llm.py --split pilot_14 --model meta/muse-ember --no-anonymize
+uv run python scripts/05_run_llm.py --split eda_350  --model meta/muse-ember
+uv run python scripts/07_validate.py  --split pilot_14 --run <run_id>
+uv run python scripts/10_stability.py --split pilot_14 --prefix <run id without _rep<k>>
+uv run python scripts/11_runtime_summary.py
+uv run python scripts/13_phase2_results.py   # tables and figures
+\end{verbatim}}
+
+\paragraph{Versions and hashes.} Each run folder stores its resolved configuration (model id requested and returned, serving provider, prompt file and SHA-256, JSON-schema hash, rubric and parser version, temperature, seed, effort, routing, maximum characters, anonymisation flag, repeat index, git commit), per-call usage (tokens, cost, latency, attempts, provider) and the raw responses. File hashes (first 16 hex digits of SHA-256): prompt \texttt{llm\_eval\_v2.txt} \texttt{35c449439cbabfa2}; rubric \texttt{rubric\_v2.0.0.json} \texttt{ba0502264187b972}; derived no-examples rubric \texttt{2663a76cf43660ec}; \texttt{llm.toml} (version 1.2.0) \texttt{1fc3df0d9a84afc7}; policy statuses \texttt{requirements.csv} \texttt{be5a6beb2f3e1ece}; manifest \texttt{eligible\_manifest.csv} \texttt{5661c088a69b8699}. Sampling seeds: \spl{pilot\_14} 42, \spl{dev\_70} 43, \spl{test\_140} 44, \spl{eda\_350} 45; annotator assignment 2026; bootstrap 42. PDF checksums per split are in \texttt{data/samples/pdf\_checksums/}.
+
+
+\paragraph{Prompt and output.} One prompt per paper contains the instructions, the metadata fields (identifier and title replaced by \texttt{[REDACTED]}; year and track kept), the six rubric items with definitions, decision trees, permitted locations and, in the few-shot variant, examples, and the parsed text with \texttt{--- [PAGE k] ---} markers. The response must follow a strict JSON (JavaScript Object Notation) schema with one object per item: \texttt{item\_id} (enumeration of the six ids), \texttt{practice\_applies} (true, false, uncertain), \texttt{evidence\_status} (five values), \texttt{evidence\_quote} (verbatim, at most 300 characters), \texttt{location} and \texttt{justification}. Post-processing: an unverifiable quotation, a missing item or invalid JSON gives \emph{uncertain}; \emph{not reported} on a truncated text or a suspect parse gives \emph{uncertain}. The no-examples ablation uses the derived rubric \texttt{2.0.0\_noexamples}, which removes all 44 examples (each cites a pilot paper) and two licence names copied from example quotations, and is otherwise identical.
+
+\paragraph{Parse diagnostics.} A parse is \emph{suspect} if it has fewer than 8,000 characters or 1,500 characters per page, more than 0.1\% replacement characters, more than 25\% non-alphanumeric characters, fewer than 50\% word-like tokens or 10\% stop words, at least three near-empty pages ($<$100 characters) forming at least 15\% of the pages, or no References heading. Flags are ordered \emph{failed} $>$ \emph{suspect\_low\_text} $>$ \emph{suspect\_garbled} $>$ \emph{suspect\_partial} $>$ \emph{missing\_references} $>$ \emph{missing\_abstract} $>$ \emph{ok}.
+
