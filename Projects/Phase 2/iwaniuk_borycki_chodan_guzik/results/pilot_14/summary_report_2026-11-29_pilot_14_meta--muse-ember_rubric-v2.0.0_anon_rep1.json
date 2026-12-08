@@ -1,0 +1,292 @@
+{
+  "rules_run": "2026-11-16_pilot_14_rule-baseline-v1_rubric-v2.0.0",
+  "llm_run": "2026-11-29_pilot_14_meta--muse-ember_rubric-v2.0.0_anon_rep1",
+  "pilot_papers_count": 14,
+  "total_evaluations": 84,
+  "n_records_with_quote": 51,
+  "n_quotes_verified_verbatim": 51,
+  "verbatim_quote_verification_rate": 1.0,
+  "rule_vs_llm_status_agreement": 0.7619,
+  "rule_vs_llm_compliance_agreement": 0.8452,
+  "per_item_evidence_status_counts": {
+    "I1_limitations_section": {
+      "explicitly_reported_inadequate": 2,
+      "not_reported": 2,
+      "adequately_reported": 10
+    },
+    "I2_specific_limitation": {
+      "adequately_reported": 10,
+      "not_reported": 2,
+      "explicitly_reported_inadequate": 2
+    },
+    "I3_ethical_risks": {
+      "adequately_reported": 9,
+      "not_reported": 3,
+      "not_applicable": 2
+    },
+    "I4_computational_budget": {
+      "not_reported": 6,
+      "explicitly_reported_inadequate": 4,
+      "not_applicable": 1,
+      "adequately_reported": 3
+    },
+    "I5_asset_licensing": {
+      "explicitly_reported_inadequate": 5,
+      "not_applicable": 1,
+      "adequately_reported": 5,
+      "not_reported": 3
+    },
+    "I6_ai_assistance": {
+      "not_reported": 13,
+      "adequately_reported": 1
+    }
+  },
+  "per_item_derived_compliance_counts": {
+    "I1_limitations_section": {
+      "Not applicable": 3,
+      "Uncertain": 1,
+      "Compliant": 10
+    },
+    "I2_specific_limitation": {
+      "Not applicable": 3,
+      "Uncertain": 1,
+      "Compliant": 8,
+      "Non-compliant": 2
+    },
+    "I3_ethical_risks": {
+      "Compliant": 7,
+      "Non-compliant": 3,
+      "Not applicable": 3,
+      "Uncertain": 1
+    },
+    "I4_computational_budget": {
+      "Not applicable": 13,
+      "Uncertain": 1
+    },
+    "I5_asset_licensing": {
+      "Not applicable": 13,
+      "Uncertain": 1
+    },
+    "I6_ai_assistance": {
+      "Not applicable": 13,
+      "Uncertain": 1
+    }
+  },
+  "pre_vs_post_2022_status_counts": {
+    "I1_limitations_section": {
+      "2020-2021 (Pre-mandate)": {
+        "explicitly_reported_inadequate": 2,
+        "not_reported": 2
+      },
+      "2022-2026 (Post-mandate)": {
+        "adequately_reported": 10
+      }
+    },
+    "I2_specific_limitation": {
+      "2020-2021 (Pre-mandate)": {
+        "adequately_reported": 2,
+        "not_reported": 2
+      },
+      "2022-2026 (Post-mandate)": {
+        "adequately_reported": 8,
+        "explicitly_reported_inadequate": 2
+      }
+    },
+    "I3_ethical_risks": {
+      "2020-2021 (Pre-mandate)": {
+        "adequately_reported": 2,
+        "not_reported": 1,
+        "not_applicable": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_applicable": 1,
+        "not_reported": 2,
+        "adequately_reported": 7
+      }
+    },
+    "I4_computational_budget": {
+      "2020-2021 (Pre-mandate)": {
+        "not_reported": 1,
+        "explicitly_reported_inadequate": 1,
+        "not_applicable": 1,
+        "adequately_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_reported": 5,
+        "explicitly_reported_inadequate": 3,
+        "adequately_reported": 2
+      }
+    },
+    "I5_asset_licensing": {
+      "2020-2021 (Pre-mandate)": {
+        "explicitly_reported_inadequate": 2,
+        "not_applicable": 1,
+        "adequately_reported": 1
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_reported": 3,
+        "explicitly_reported_inadequate": 3,
+        "adequately_reported": 4
+      }
+    },
+    "I6_ai_assistance": {
+      "2020-2021 (Pre-mandate)": {
+        "not_reported": 4
+      },
+      "2022-2026 (Post-mandate)": {
+        "not_reported": 9,
+        "adequately_reported": 1
+      }
+    }
+  },
+  "workload_and_cost_estimates": {
+    "total_pilot_prompt_tokens": 389330,
+    "total_pilot_output_tokens_incl_reasoning": 17870,
+    "total_pilot_reasoning_tokens": 7982,
+    "mean_prompt_tokens_per_paper": 27809.3,
+    "mean_output_tokens_per_paper": 1276.4,
+    "total_pilot_latency_sec": 76.8,
+    "mean_latency_sec_per_paper": 5.49,
+    "pilot_cost_usd": 0.0479,
+    "pilot_cost_source": "provider-reported usage.cost",
+    "total_eligible_corpus_papers_2020_2026": 16618,
+    "projected_full_corpus_cost_usd": 56.82
+  },
+  "notable_rule_vs_llm_disagreements": [
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "item_id": "I1_limitations_section",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "Generality of Gendered Words. The gendered word lists used may not be comprehensive (Zhao et al., 2018a,b; Hoyle et al., 2019).",
+      "llm_justification": "No 'Limitations' heading exists before References; limitations are discussed only in Appendix A.1 after References, which the decision tree codes as explicitly_reported_inadequate."
+    },
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "item_id": "I2_specific_limitation",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "it may result in ungrammatical sentences, and it relies on existing (and perhaps incomplete) lists to determine and swap gender.",
+      "llm_justification": "States a concrete limitation of CDA (reliance on incomplete word lists) and its consequence (ungrammatical sentences), satisfying the concrete assumption/failure mode plus consequence branch."
+    },
+    {
+      "anthology_id": "2020.emnlp-main.656",
+      "year": 2020,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "bias in dialogue models has the very real potential to invade downstream systems and exacerbate existing social biases.",
+      "llm_justification": "Paper involves crowdsourced human annotation and a sensitive gender-bias task (practice_applies=true) and identifies the concrete societal risk of exacerbating social biases, discussing mitigation via debiasing and safety evaluation."
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "The paper involves no human subjects/annotators, sensitive personal data, or building/evaluating a high-risk dual-use system; it is a theoretical position paper, and it contains no explicit ethics/risk discussion, so practice_applies is false."
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "item_id": "I4_computational_budget",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "This is a position paper with zero computational experiments (no training, fine-tuning, or inference benchmarking), so practice_applies is false and no hardware or compute time is expected."
+    },
+    {
+      "anthology_id": "2021.emnlp-main.26",
+      "year": 2021,
+      "item_id": "I5_asset_licensing",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "The paper neither uses, adapts, nor releases any dataset, pretrained model, or code artifact of its own; it only cites prior work in a literature review, so practice_applies is false."
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "item_id": "I1_limitations_section",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "we acknowledge that they can be abused (e.g., fake comment generation) and countermeasures may need to be developed.",
+      "llm_justification": "No standalone 'Limitations' heading exists before References; limitations are discussed only inline in Conclusion and Future Work / Broader Impact, which the decision tree codes as explicitly_reported_inadequate."
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "item_id": "I2_specific_limitation",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "Our dataset is collected from the licensed website, which is not a fully representative source. Therefore, we also need to understand biases",
+      "llm_justification": "States a concrete scope restriction (single licensed website, not fully representative) and its consequence (biases in the corpus), satisfying the concrete limitation plus consequence branch."
+    },
+    {
+      "anthology_id": "2021.findings-emnlp.380",
+      "year": 2021,
+      "item_id": "I4_computational_budget",
+      "rule_status": "explicitly_reported_inadequate",
+      "llm_status": "adequately_reported",
+      "llm_quote": "We trained MAGIC 30 epochs with batch size 32 on each GPU using a machine with 4xV100 32G GPUs and the learning rate was 5e −5. Total traini",
+      "llm_justification": "Reports both hardware infrastructure (4xV100 32G GPUs) and quantitative compute time (about 7 days), meeting the BOTH branch for adequately_reported."
+    },
+    {
+      "anthology_id": "2022.emnlp-main.282",
+      "year": 2022,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "not_applicable",
+      "llm_quote": "",
+      "llm_justification": "Work is relational triple extraction on standard NYT/WebNLG benchmarks with no human subjects, sensitive/personal data, or dual-use task, so practice_applies=false and no ethics discussion is required."
+    },
+    {
+      "anthology_id": "2022.emnlp-main.282",
+      "year": 2022,
+      "item_id": "I5_asset_licensing",
+      "rule_status": "explicitly_reported_inadequate",
+      "llm_status": "not_reported",
+      "llm_quote": "",
+      "llm_justification": "Paper uses datasets (NYT, WebNLG) and pretrained models (BERT/RoBERTa) but names no licence or terms of use for any reused or released artifact."
+    },
+    {
+      "anthology_id": "2023.emnlp-main.458",
+      "year": 2023,
+      "item_id": "I3_ethical_risks",
+      "rule_status": "not_reported",
+      "llm_status": "adequately_reported",
+      "llm_quote": "Such memorization may facilitate redistribution and thereby infringe intellectual property rights. Is that really fair? ... We have taken me",
+      "llm_justification": "Paper involves dual-use copyright redistribution risk (practice_applies=true) and Ethics section identifies concrete IP infringement risk and responsible-use measures."
+    },
+    {
+      "anthology_id": "2023.emnlp-main.458",
+      "year": 2023,
+      "item_id": "I5_asset_licensing",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "Code is at https://github.com/ coastalcph/CopyrightLLMs.",
+      "llm_justification": "Paper uses/reuses datasets and models and provides a bare GitHub URL for code without naming any licence or terms of use for released/reused artifacts."
+    },
+    {
+      "anthology_id": "2023.findings-emnlp.287",
+      "year": 2023,
+      "item_id": "I2_specific_limitation",
+      "rule_status": "adequately_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "The domain of our dataset is rather limited. It only contains English data, and the data came from two US states (i.e., Tennessee and Idaho)",
+      "llm_justification": "The paper states scope restrictions (English only, two states, subset evaluation) but does not explain a consequence for validity, performance, or generalisation, matching the borderline inadequate case in the rubric."
+    },
+    {
+      "anthology_id": "2024.findings-emnlp.693",
+      "year": 2024,
+      "item_id": "I4_computational_budget",
+      "rule_status": "not_reported",
+      "llm_status": "explicitly_reported_inadequate",
+      "llm_quote": "we utilize GPT-3.5 (gpt-3.5-turbo-1106) from Ope- nAI3, GLM-4 (Du et al., 2022) from ZhipuAI4, and Gemini (gemini-1.0-pro-001) from Google5.",
+      "llm_justification": "Paper runs API inference experiments and names API models/services, but reports no quantitative compute time, latency, GPU-hours, FLOPs or energy, so only infrastructure without time/budget is given."
+    }
+  ]
+}

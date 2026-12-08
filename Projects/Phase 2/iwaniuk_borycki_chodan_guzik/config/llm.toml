@@ -1,0 +1,83 @@
+# LLM evaluator settings (versioned; every run copies this file's SHA-256 and the resolved values
+# into runs/<run_id>/config.json). CLI flags of scripts/05_run_llm.py override single values,
+# e.g. --model, --repeats, --no-anonymize, --max-paper-chars.
+config_version = "1.2.0"   # 1.1.0: per-model effort + routing; 1.2.0: gemini-2.5-flash removed from Phase 2
+
+provider = "openrouter"
+endpoint = "https://openrouter.ai/api/v1/chat/completions"
+api_key_env = "OPENROUTER_API_KEY"   # read from the environment / repo-root .env, never stored
+
+# Primary evaluator and the single robustness-check model (OpenRouter model ids). The Phase 1 pilot
+# run with gemini-2.5-flash (runs/2026-11-15_..., Gemini API) is archived only; Gemini is not used in Phase 2.
+default_model = "meta/muse-ember"
+secondary_models = ["deepseek/deepseek-v4.1-flash"]
+
+prompt_file = "llm_eval_v2.txt"      # in config/prompts/
+rubric_version = "2.0.0"
+
+[generation]
+# Temperature 0 for every model (comparability across models and repeats). Note: DeepSeek recommends
+# temperature 1.0 and reports its benchmarks at 1.0; 0 is a deliberate deviation.
+temperature = 0.0
+seed = 42                            # sent as `seed`; best-effort determinism (not guaranteed)
+max_output_tokens = 16000            # includes (billed, hidden) reasoning tokens
+# top_p is not sent (provider default 1.0), so it does not narrow the eligible providers.
+# Reasoning: OpenRouter's unified `reasoning` parameter; default effort, overridden per model below
+# and by --reasoning-effort (ablation: low | medium | high). Reasoning text is excluded from the
+# response, but its tokens are billed and recorded (usage.reasoning_tokens). "none" omits the parameter.
+reasoning_effort = "medium"
+reasoning_exclude = true
+# Structured outputs: response_format = json_schema (strict) built from the rubric item ids.
+# Supported by both models (OpenRouter `structured_outputs`); "json_object" is a fallback.
+response_format = "json_schema"
+
+# Default OpenRouter provider preferences (sent as the request's `provider` object; per-model `routing` replaces it). We only send
+# parameters we need (temperature, seed, max_tokens, reasoning, response_format), so
+# require_parameters = true excludes exactly the endpoints that would silently ignore seed or the
+# JSON schema. data_collection = "deny" excludes providers that may store/train on prompts;
+# zdr = true restricts to zero-data-retention endpoints.
+[routing]
+require_parameters = true
+data_collection = "deny"
+zdr = true
+
+# Per-model settings (merged over [generation] / [routing]; CLI flags win).
+[models."meta/muse-ember"]
+checkpoint = "muse-ember-1.0 (released 2026-11-09)"
+reasoning_effort = "medium"          # vendor benchmarks are at max effort; "low" degrades markedly
+# With seed + ZDR the only eligible endpoint is Google Vertex (the Meta endpoint lists no seed and
+# is not ZDR). Meta's direct price list is 3x for prompts > 200K tokens: such calls are flagged.
+routing = { require_parameters = true, data_collection = "deny", zdr = true }
+
+[models."deepseek/deepseek-v4.1-flash"]
+checkpoint = "DeepSeek-V4.1-Flash, September 2026 checkpoint (HF deepseek-ai/DeepSeek-V4.1-Flash); the -1017 checkpoint is a separate slug and is NOT used"
+reasoning_effort = "medium"
+# Pin quantisation: the cheapest endpoints are 4-bit (fp4/mxfp4) and would otherwise be chosen.
+routing = { require_parameters = true, data_collection = "deny", zdr = true, quantizations = ["fp8", "bf16"] }
+
+[input]
+# Both models have ~1M-token context. 600k characters (~150k tokens) is above every
+# paper seen so far (see results/eda/eda_summary.json, max parsed length) and bounds the cost of a
+# pathological parse. Longer texts are truncated; `not_reported` on a truncated text -> `uncertain`.
+max_paper_chars = 600000
+long_prompt_flag_tokens = 200000     # calls above this are flagged (Meta tiered pricing > 200K)
+# Remove title, authors, affiliations, anthology id and the proceedings footer from the LLM input
+# (rule: src/emnlp_audit/parsing/anonymize.py). Default ON for new runs (parametric-memory guard).
+anonymize = true
+
+[request]
+timeout_sec = 300
+max_retries = 4                      # on HTTP 408/429/5xx, timeouts and invalid JSON responses
+backoff_initial_sec = 5.0
+backoff_factor = 2.0
+concurrency = 4                      # parallel papers per run (threads)
+
+# OpenRouter list prices (USD per token), used only for dry-run estimates; actual cost is taken from
+# the `usage.cost` field OpenRouter returns for every call.
+[pricing."meta/muse-ember"]
+input = 1.0e-7
+output = 5.0e-7
+
+[pricing."deepseek/deepseek-v4.1-flash"]
+input = 5.1e-8
+output = 5.67e-7

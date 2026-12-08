@@ -1,0 +1,35 @@
+{
+  "split": "eda_350",
+  "parser": "PyMuPDF-2.1 (MuPDF-1.28.6)",
+  "n_papers": 350,
+  "parse_flag_counts": {
+    "ok": 346,
+    "suspect_partial": 2,
+    "suspect_low_text": 2
+  },
+  "n_suspect": 4,
+  "thresholds": {
+    "MIN_CHARS": 8000,
+    "MIN_CHARS_PER_PAGE": 1500,
+    "MAX_REPLACEMENT_FRAC": 0.001,
+    "MAX_NON_ALNUM_FRAC": 0.25,
+    "MIN_WORDLIKE_FRAC": 0.5,
+    "MIN_STOPWORD_FRAC": 0.1,
+    "NEAR_EMPTY_PAGE_CHARS": 100,
+    "MIN_NEAR_EMPTY_PAGES": 3,
+    "MIN_NEAR_EMPTY_SHARE": 0.15
+  },
+  "suspect_flags_propagated_as_uncertain": [
+    "failed",
+    "missing_references",
+    "suspect_garbled",
+    "suspect_low_text",
+    "suspect_partial"
+  ],
+  "runtime": {
+    "wall_time_sec": 27.309,
+    "cpu_time_sec": 25.858,
+    "peak_rss_mb": 166.1,
+    "wall_time_per_item_sec": 0.078
+  }
+}

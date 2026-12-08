@@ -1,0 +1,7 @@
+This run was started unintentionally on 2026-11-29 while testing the missing-key error message of
+scripts/05_run_llm.py (a key had just been added to .env). Settings: meta/muse-ember via OpenRouter
+(upstream provider Google Vertex), anonymised input, temperature 0, seed 42, reasoning_effort = "low"
+(config v1.0.0; the current default is "medium"), provider routing = require_parameters only (no
+explicit zdr / data_collection flags). Cost: $0.048 for 14 papers. Treat it as a smoke test /
+the "low" arm of the reasoning-effort ablation, not as one of the planned medium-effort repeats.
+Run ids of later runs include _effort-<effort>_ so they cannot collide with this folder.

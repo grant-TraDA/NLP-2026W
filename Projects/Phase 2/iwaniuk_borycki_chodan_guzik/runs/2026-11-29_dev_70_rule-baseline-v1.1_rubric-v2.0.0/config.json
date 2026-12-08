@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-11-29_dev_70_rule-baseline-v1.1_rubric-v2.0.0",
+  "created": "2026-11-29T14:05:45",
+  "evaluator": "rule_baseline_v1.1",
+  "evaluator_class": "classical (deterministic regex/heading rules; no training, no hyperparameters)",
+  "split": "dev_70",
+  "sample_file": "data/samples/dev_70.json",
+  "sample_sha256": "3b4b6f9da4ae7385bbabe6b442d3836f95300dd3f66963e01c284380dcd2ffbd",
+  "sample_seed": 43,
+  "n_papers": 70,
+  "rubric_version": "2.0.0",
+  "parser": [
+    "PyMuPDF-2.1 (MuPDF-1.28.6)"
+  ],
+  "suspect_parse_guard": true,
+  "git_commit": "73d549980f2e5a107e948627ea229117cc4b1624",
+  "git_dirty": true
+}

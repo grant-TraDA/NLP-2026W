@@ -1,0 +1,28 @@
+[project]
+name = "emnlp-audit"
+version = "0.1.0"
+description = "Reporting-compliance audit of EMNLP 2020-2026 papers (NLP course project, WUT)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.8",
+    "pymupdf>=1.24",
+    "truststore>=0.10.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "emnlp_audit"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Python >= 3.13 on macOS skips "hidden" .pth files, which can break the editable install;
+# putting src/ on the path keeps the tests importable regardless.
+pythonpath = ["src"]

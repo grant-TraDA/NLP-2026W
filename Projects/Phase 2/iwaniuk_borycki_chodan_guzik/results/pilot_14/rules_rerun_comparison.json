@@ -1,0 +1,19 @@
+{
+  "n_compared": 98,
+  "n_different": 0,
+  "n_status_different": 0,
+  "identical": true,
+  "fields_compared": [
+    "evidence_status",
+    "derived_compliance",
+    "evidence_quote",
+    "location"
+  ],
+  "differences": [],
+  "reference_run": "2026-11-16_pilot_14_rule-baseline-v1_rubric-v2.0.0",
+  "new_evaluator": "rule_baseline_v1.1",
+  "new_parser": [
+    "PyMuPDF-2.1 (MuPDF-1.28.6)"
+  ],
+  "compared_on": "2026-11-29"
+}

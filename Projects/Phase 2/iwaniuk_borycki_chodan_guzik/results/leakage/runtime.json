@@ -1,0 +1,24 @@
+{
+  "stage": "leakage_check",
+  "split": "auto_1400+dev_70+eda_350+pilot_14+test_140",
+  "n_items": 16618,
+  "status": "ok",
+  "started": "2026-11-29T15:14:04",
+  "wall_time_sec": 0.182,
+  "cpu_time_sec": 0.182,
+  "peak_rss_mb": 50.8,
+  "peak_rss_children_mb": 0.0,
+  "wall_time_per_item_sec": 0.0,
+  "hardware": {
+    "cpu_model": "Apple M4",
+    "logical_cores": 10,
+    "physical_cores": 10,
+    "ram_gb": 16.0,
+    "os": "Darwin 25.6.0 (arm64)",
+    "os_version": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "gpu": "none used (no training stage; LLM inference runs remotely via OpenRouter)"
+  },
+  "git_commit": "73d549980f2e5a107e948627ea229117cc4b1624",
+  "git_dirty": true
+}

@@ -1,0 +1,4132 @@
+{
+  "inputs": {
+    "manifest": "data/manifest/eligible_manifest.csv",
+    "eda_sample": "data/samples/eda_350.json",
+    "rules_run_eda_350": "2026-11-29_eda_350_rule-baseline-v1.1_rubric-v2.0.0"
+  },
+  "corpus": {
+    "by_year": [
+      {
+        "year": 2020,
+        "Main": 751,
+        "Findings": 447,
+        "Total": 1198,
+        "findings_share": 0.373
+      },
+      {
+        "year": 2021,
+        "Main": 847,
+        "Findings": 424,
+        "Total": 1271,
+        "findings_share": 0.334
+      },
+      {
+        "year": 2022,
+        "Main": 828,
+        "Findings": 548,
+        "Total": 1376,
+        "findings_share": 0.398
+      },
+      {
+        "year": 2023,
+        "Main": 1047,
+        "Findings": 1059,
+        "Total": 2106,
+        "findings_share": 0.503
+      },
+      {
+        "year": 2024,
+        "Main": 1268,
+        "Findings": 1003,
+        "Total": 2271,
+        "findings_share": 0.442
+      },
+      {
+        "year": 2025,
+        "Main": 1809,
+        "Findings": 1405,
+        "Total": 3214,
+        "findings_share": 0.437
+      },
+      {
+        "year": 2026,
+        "Main": 2704,
+        "Findings": 2478,
+        "Total": 5182,
+        "findings_share": 0.478
+      }
+    ],
+    "total": 16618
+  },
+  "manifest_page_counts": {
+    "by_year_track": [
+      {
+        "year": 2020,
+        "track": "Main",
+        "n": 751,
+        "mean": 12.5,
+        "median": 12,
+        "p10": 7.0,
+        "p25": 10.0,
+        "p75": 14.0,
+        "p90": 18.0,
+        "min": 5,
+        "max": 45,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2020,
+        "track": "Findings",
+        "n": 447,
+        "mean": 11.1,
+        "median": 11,
+        "p10": 7.0,
+        "p25": 9.0,
+        "p75": 13.0,
+        "p90": 16.0,
+        "min": 5,
+        "max": 23,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2021,
+        "track": "Main",
+        "n": 847,
+        "mean": 12.8,
+        "median": 12,
+        "p10": 8.0,
+        "p25": 10.0,
+        "p75": 15.0,
+        "p90": 18.0,
+        "min": 5,
+        "max": 53,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2021,
+        "track": "Findings",
+        "n": 424,
+        "mean": 11.7,
+        "median": 11.0,
+        "p10": 7.0,
+        "p25": 9.0,
+        "p75": 13.0,
+        "p90": 16.0,
+        "min": 5,
+        "max": 39,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2022,
+        "track": "Main",
+        "n": 828,
+        "mean": 14.6,
+        "median": 14.0,
+        "p10": 10.0,
+        "p25": 12.0,
+        "p75": 16.0,
+        "p90": 20.0,
+        "min": 6,
+        "max": 87,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2022,
+        "track": "Findings",
+        "n": 548,
+        "mean": 13.6,
+        "median": 13.0,
+        "p10": 9.0,
+        "p25": 11.0,
+        "p75": 15.0,
+        "p90": 19.0,
+        "min": 6,
+        "max": 29,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2023,
+        "track": "Main",
+        "n": 1047,
+        "mean": 16.1,
+        "median": 15,
+        "p10": 10.0,
+        "p25": 12.0,
+        "p75": 18.0,
+        "p90": 23.0,
+        "min": 5,
+        "max": 55,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2023,
+        "track": "Findings",
+        "n": 1059,
+        "mean": 14.9,
+        "median": 14,
+        "p10": 10.0,
+        "p25": 12.0,
+        "p75": 17.0,
+        "p90": 21.0,
+        "min": 5,
+        "max": 88,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2024,
+        "track": "Main",
+        "n": 1268,
+        "mean": 18.0,
+        "median": 17.0,
+        "p10": 12.0,
+        "p25": 14.0,
+        "p75": 21.0,
+        "p90": 26.0,
+        "min": 5,
+        "max": 62,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2024,
+        "track": "Findings",
+        "n": 1003,
+        "mean": 17.2,
+        "median": 16,
+        "p10": 11.0,
+        "p25": 13.0,
+        "p75": 20.0,
+        "p90": 25.0,
+        "min": 6,
+        "max": 110,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2025,
+        "track": "Main",
+        "n": 1809,
+        "mean": 19.8,
+        "median": 18,
+        "p10": 13.0,
+        "p25": 15.0,
+        "p75": 23.0,
+        "p90": 28.2,
+        "min": 6,
+        "max": 126,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2025,
+        "track": "Findings",
+        "n": 1405,
+        "mean": 18.4,
+        "median": 17,
+        "p10": 11.0,
+        "p25": 14.0,
+        "p75": 22.0,
+        "p90": 27.0,
+        "min": 7,
+        "max": 67,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2026,
+        "track": "Main",
+        "n": 2704,
+        "mean": 22.8,
+        "median": 21.0,
+        "p10": 15.0,
+        "p25": 17.0,
+        "p75": 26.0,
+        "p90": 33.0,
+        "min": 7,
+        "max": 85,
+        "n_missing_pages": 0
+      },
+      {
+        "year": 2026,
+        "track": "Findings",
+        "n": 2478,
+        "mean": 21.5,
+        "median": 20.0,
+        "p10": 14.0,
+        "p25": 16.0,
+        "p75": 24.8,
+        "p90": 31.0,
+        "min": 6,
+        "max": 106,
+        "n_missing_pages": 0
+      }
+    ],
+    "n_missing_or_unparseable": 0,
+    "note": "page count = last - first page of the Anthology `pages` range (includes appendices printed in the proceedings PDF)"
+  },
+  "eda350_parsed_length": {
+    "by_year": [
+      {
+        "year": 2020,
+        "metric": "chars",
+        "n": 50,
+        "mean": 46646.8,
+        "median": 45105.5,
+        "p10": 28160.5,
+        "p25": 38181.2,
+        "p75": 53923.5,
+        "p90": 65646.4,
+        "min": 23022,
+        "max": 83773
+      },
+      {
+        "year": 2020,
+        "metric": "words",
+        "n": 50,
+        "mean": 7378.8,
+        "median": 7199.0,
+        "p10": 4321.8,
+        "p25": 5869.0,
+        "p75": 8442.2,
+        "p90": 10487.4,
+        "min": 3575,
+        "max": 13375
+      },
+      {
+        "year": 2020,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 12.0,
+        "median": 11.5,
+        "p10": 7.0,
+        "p25": 10.0,
+        "p75": 13.0,
+        "p90": 17.0,
+        "min": 6,
+        "max": 26
+      },
+      {
+        "year": 2021,
+        "metric": "chars",
+        "n": 50,
+        "mean": 45588.9,
+        "median": 45019.5,
+        "p10": 26185.1,
+        "p25": 31449.8,
+        "p75": 53643.5,
+        "p90": 65938.4,
+        "min": 23734,
+        "max": 88574
+      },
+      {
+        "year": 2021,
+        "metric": "words",
+        "n": 50,
+        "mean": 7120.7,
+        "median": 7177.0,
+        "p10": 4206.8,
+        "p25": 4813.2,
+        "p75": 8441.8,
+        "p90": 10005.2,
+        "min": 3620,
+        "max": 14052
+      },
+      {
+        "year": 2021,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 11.9,
+        "median": 11.5,
+        "p10": 7.0,
+        "p25": 8.0,
+        "p75": 14.0,
+        "p90": 17.2,
+        "min": 6,
+        "max": 24
+      },
+      {
+        "year": 2022,
+        "metric": "chars",
+        "n": 50,
+        "mean": 54314.1,
+        "median": 52245.0,
+        "p10": 38966.9,
+        "p25": 46153.2,
+        "p75": 66676.5,
+        "p90": 74793.0,
+        "min": 2347,
+        "max": 114854
+      },
+      {
+        "year": 2022,
+        "metric": "words",
+        "n": 50,
+        "mean": 8472.4,
+        "median": 8239.5,
+        "p10": 6008.3,
+        "p25": 7076.0,
+        "p75": 10459.5,
+        "p90": 11641.2,
+        "min": 355,
+        "max": 17180
+      },
+      {
+        "year": 2022,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 14.2,
+        "median": 14.0,
+        "p10": 11.0,
+        "p25": 12.0,
+        "p75": 16.0,
+        "p90": 18.1,
+        "min": 7,
+        "max": 25
+      },
+      {
+        "year": 2023,
+        "metric": "chars",
+        "n": 50,
+        "mean": 60442.1,
+        "median": 58626.0,
+        "p10": 39404.1,
+        "p25": 50204.0,
+        "p75": 67637.0,
+        "p90": 85295.7,
+        "min": 24968,
+        "max": 105833
+      },
+      {
+        "year": 2023,
+        "metric": "words",
+        "n": 50,
+        "mean": 9438.7,
+        "median": 9286.5,
+        "p10": 6008.5,
+        "p25": 7820.2,
+        "p75": 10490.5,
+        "p90": 13768.6,
+        "min": 3757,
+        "max": 16719
+      },
+      {
+        "year": 2023,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 15.8,
+        "median": 15.0,
+        "p10": 10.0,
+        "p25": 12.2,
+        "p75": 17.0,
+        "p90": 23.1,
+        "min": 6,
+        "max": 35
+      },
+      {
+        "year": 2024,
+        "metric": "chars",
+        "n": 50,
+        "mean": 71216.4,
+        "median": 69600.0,
+        "p10": 46126.5,
+        "p25": 55542.2,
+        "p75": 84212.8,
+        "p90": 100328.8,
+        "min": 35860,
+        "max": 131737
+      },
+      {
+        "year": 2024,
+        "metric": "words",
+        "n": 50,
+        "mean": 10994.2,
+        "median": 10757.5,
+        "p10": 6870.4,
+        "p25": 8500.8,
+        "p75": 12847.5,
+        "p90": 15235.6,
+        "min": 5421,
+        "max": 20622
+      },
+      {
+        "year": 2024,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 19.1,
+        "median": 17.5,
+        "p10": 12.0,
+        "p25": 14.0,
+        "p75": 22.8,
+        "p90": 26.2,
+        "min": 8,
+        "max": 53
+      },
+      {
+        "year": 2025,
+        "metric": "chars",
+        "n": 50,
+        "mean": 69095.7,
+        "median": 62595.5,
+        "p10": 41274.9,
+        "p25": 52935.8,
+        "p75": 80020.8,
+        "p90": 90597.0,
+        "min": 34594,
+        "max": 195295
+      },
+      {
+        "year": 2025,
+        "metric": "words",
+        "n": 50,
+        "mean": 10456.0,
+        "median": 9567.5,
+        "p10": 6193.9,
+        "p25": 7983.8,
+        "p75": 12178.5,
+        "p90": 14685.0,
+        "min": 5231,
+        "max": 28239
+      },
+      {
+        "year": 2025,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 19.2,
+        "median": 16.0,
+        "p10": 11.0,
+        "p25": 14.0,
+        "p75": 23.8,
+        "p90": 29.1,
+        "min": 9,
+        "max": 48
+      },
+      {
+        "year": 2026,
+        "metric": "chars",
+        "n": 50,
+        "mean": 85897.7,
+        "median": 81290.5,
+        "p10": 55091.3,
+        "p25": 65496.2,
+        "p75": 98241.2,
+        "p90": 126436.1,
+        "min": 45650,
+        "max": 173835
+      },
+      {
+        "year": 2026,
+        "metric": "words",
+        "n": 50,
+        "mean": 12788.2,
+        "median": 11933.5,
+        "p10": 8157.2,
+        "p25": 9828.8,
+        "p75": 14529.2,
+        "p90": 18722.2,
+        "min": 6676,
+        "max": 27025
+      },
+      {
+        "year": 2026,
+        "metric": "pages_pdf",
+        "n": 50,
+        "mean": 22.8,
+        "median": 21.0,
+        "p10": 14.9,
+        "p25": 16.2,
+        "p75": 25.8,
+        "p90": 35.1,
+        "min": 12,
+        "max": 50
+      }
+    ],
+    "overall": {
+      "chars": {
+        "n": 350,
+        "mean": 61886.0,
+        "median": 57293.0,
+        "p10": 36298.3,
+        "p25": 46213.2,
+        "p75": 73199.5,
+        "p90": 90759.0,
+        "min": 2347,
+        "max": 195295
+      },
+      "words": {
+        "n": 350,
+        "mean": 9521.3,
+        "median": 8846.0,
+        "p10": 5646.3,
+        "p25": 7127.8,
+        "p75": 11099.5,
+        "p90": 14341.8,
+        "min": 355,
+        "max": 28239
+      },
+      "pages_pdf": {
+        "n": 350,
+        "mean": 16.4,
+        "median": 15.0,
+        "p10": 10.0,
+        "p25": 12.0,
+        "p75": 19.0,
+        "p90": 25.0,
+        "min": 6,
+        "max": 53
+      }
+    }
+  },
+  "parse_flags": {
+    "eda_350": {
+      "overall": {
+        "n": 350,
+        "flags": {
+          "ok": 346,
+          "suspect_low_text": 2,
+          "suspect_partial": 2
+        },
+        "suspect": {
+          "k": 4,
+          "n": 350,
+          "rate": 0.0114,
+          "ci95_low": 0.0045,
+          "ci95_high": 0.029,
+          "ci_method": "Wilson score"
+        },
+        "any_warning": {
+          "k": 4,
+          "n": 350,
+          "rate": 0.0114,
+          "ci95_low": 0.0045,
+          "ci95_high": 0.029,
+          "ci_method": "Wilson score"
+        }
+      },
+      "by_year": {
+        "2020": {
+          "n": 50,
+          "flags": {
+            "ok": 50,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021": {
+          "n": 50,
+          "flags": {
+            "ok": 49,
+            "suspect_low_text": 0,
+            "suspect_partial": 1
+          },
+          "suspect": {
+            "k": 1,
+            "n": 50,
+            "rate": 0.02,
+            "ci95_low": 0.0035,
+            "ci95_high": 0.105,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 1,
+            "n": 50,
+            "rate": 0.02,
+            "ci95_low": 0.0035,
+            "ci95_high": 0.105,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022": {
+          "n": 50,
+          "flags": {
+            "ok": 48,
+            "suspect_low_text": 2,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 2,
+            "n": 50,
+            "rate": 0.04,
+            "ci95_low": 0.011,
+            "ci95_high": 0.1346,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 2,
+            "n": 50,
+            "rate": 0.04,
+            "ci95_low": 0.011,
+            "ci95_high": 0.1346,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023": {
+          "n": 50,
+          "flags": {
+            "ok": 50,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024": {
+          "n": 50,
+          "flags": {
+            "ok": 50,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025": {
+          "n": 50,
+          "flags": {
+            "ok": 50,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 50,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0713,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026": {
+          "n": 50,
+          "flags": {
+            "ok": 49,
+            "suspect_low_text": 0,
+            "suspect_partial": 1
+          },
+          "suspect": {
+            "k": 1,
+            "n": 50,
+            "rate": 0.02,
+            "ci95_low": 0.0035,
+            "ci95_high": 0.105,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 1,
+            "n": 50,
+            "rate": 0.02,
+            "ci95_low": 0.0035,
+            "ci95_high": 0.105,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "by_year_track": {
+        "2020_Findings": {
+          "n": 19,
+          "flags": {
+            "ok": 19,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 19,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1682,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 19,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1682,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2020_Main": {
+          "n": 31,
+          "flags": {
+            "ok": 31,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 31,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1103,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 31,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1103,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021_Findings": {
+          "n": 17,
+          "flags": {
+            "ok": 17,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 17,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1843,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 17,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1843,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021_Main": {
+          "n": 33,
+          "flags": {
+            "ok": 32,
+            "suspect_low_text": 0,
+            "suspect_partial": 1
+          },
+          "suspect": {
+            "k": 1,
+            "n": 33,
+            "rate": 0.0303,
+            "ci95_low": 0.0054,
+            "ci95_high": 0.1532,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 1,
+            "n": 33,
+            "rate": 0.0303,
+            "ci95_low": 0.0054,
+            "ci95_high": 0.1532,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022_Findings": {
+          "n": 20,
+          "flags": {
+            "ok": 20,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1611,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1611,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022_Main": {
+          "n": 30,
+          "flags": {
+            "ok": 28,
+            "suspect_low_text": 2,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 2,
+            "n": 30,
+            "rate": 0.0667,
+            "ci95_low": 0.0185,
+            "ci95_high": 0.2132,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 2,
+            "n": 30,
+            "rate": 0.0667,
+            "ci95_low": 0.0185,
+            "ci95_high": 0.2132,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023_Findings": {
+          "n": 25,
+          "flags": {
+            "ok": 25,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1332,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1332,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023_Main": {
+          "n": 25,
+          "flags": {
+            "ok": 25,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1332,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 25,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1332,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024_Findings": {
+          "n": 22,
+          "flags": {
+            "ok": 22,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 22,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1487,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 22,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1487,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024_Main": {
+          "n": 28,
+          "flags": {
+            "ok": 28,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 28,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1206,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 28,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1206,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025_Findings": {
+          "n": 22,
+          "flags": {
+            "ok": 22,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 22,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1487,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 22,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1487,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025_Main": {
+          "n": 28,
+          "flags": {
+            "ok": 28,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 28,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1206,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 28,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1206,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026_Findings": {
+          "n": 24,
+          "flags": {
+            "ok": 24,
+            "suspect_low_text": 0,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 24,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.138,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 24,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.138,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026_Main": {
+          "n": 26,
+          "flags": {
+            "ok": 25,
+            "suspect_low_text": 0,
+            "suspect_partial": 1
+          },
+          "suspect": {
+            "k": 1,
+            "n": 26,
+            "rate": 0.0385,
+            "ci95_low": 0.0068,
+            "ci95_high": 0.1889,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 1,
+            "n": 26,
+            "rate": 0.0385,
+            "ci95_low": 0.0068,
+            "ci95_high": 0.1889,
+            "ci_method": "Wilson score"
+          }
+        }
+      }
+    },
+    "dev_70": {
+      "overall": {
+        "n": 70,
+        "flags": {
+          "ok": 68,
+          "suspect_partial": 2
+        },
+        "suspect": {
+          "k": 2,
+          "n": 70,
+          "rate": 0.0286,
+          "ci95_low": 0.0079,
+          "ci95_high": 0.0983,
+          "ci_method": "Wilson score"
+        },
+        "any_warning": {
+          "k": 2,
+          "n": 70,
+          "rate": 0.0286,
+          "ci95_low": 0.0079,
+          "ci95_high": 0.0983,
+          "ci_method": "Wilson score"
+        }
+      },
+      "by_year": {
+        "2020": {
+          "n": 10,
+          "flags": {
+            "ok": 10,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021": {
+          "n": 10,
+          "flags": {
+            "ok": 10,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022": {
+          "n": 10,
+          "flags": {
+            "ok": 10,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023": {
+          "n": 10,
+          "flags": {
+            "ok": 10,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024": {
+          "n": 10,
+          "flags": {
+            "ok": 10,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025": {
+          "n": 10,
+          "flags": {
+            "ok": 10,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 10,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.2775,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026": {
+          "n": 10,
+          "flags": {
+            "ok": 8,
+            "suspect_partial": 2
+          },
+          "suspect": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "ci95_low": 0.0567,
+            "ci95_high": 0.5098,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 2,
+            "n": 10,
+            "rate": 0.2,
+            "ci95_low": 0.0567,
+            "ci95_high": 0.5098,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "by_year_track": {
+        "2020_Findings": {
+          "n": 4,
+          "flags": {
+            "ok": 4,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2020_Main": {
+          "n": 6,
+          "flags": {
+            "ok": 6,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021_Findings": {
+          "n": 3,
+          "flags": {
+            "ok": 3,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.5615,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.5615,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021_Main": {
+          "n": 7,
+          "flags": {
+            "ok": 7,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 7,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3543,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 7,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3543,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022_Findings": {
+          "n": 4,
+          "flags": {
+            "ok": 4,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022_Main": {
+          "n": 6,
+          "flags": {
+            "ok": 6,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023_Findings": {
+          "n": 5,
+          "flags": {
+            "ok": 5,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4345,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4345,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023_Main": {
+          "n": 5,
+          "flags": {
+            "ok": 5,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4345,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4345,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024_Findings": {
+          "n": 4,
+          "flags": {
+            "ok": 4,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024_Main": {
+          "n": 6,
+          "flags": {
+            "ok": 6,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025_Findings": {
+          "n": 4,
+          "flags": {
+            "ok": 4,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4899,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025_Main": {
+          "n": 6,
+          "flags": {
+            "ok": 6,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 6,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.3903,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026_Findings": {
+          "n": 5,
+          "flags": {
+            "ok": 5,
+            "suspect_partial": 0
+          },
+          "suspect": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4345,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.4345,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026_Main": {
+          "n": 5,
+          "flags": {
+            "ok": 3,
+            "suspect_partial": 2
+          },
+          "suspect": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95_low": 0.1176,
+            "ci95_high": 0.7693,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci95_low": 0.1176,
+            "ci95_high": 0.7693,
+            "ci_method": "Wilson score"
+          }
+        }
+      }
+    },
+    "pilot_14": {
+      "overall": {
+        "n": 14,
+        "flags": {
+          "ok": 14
+        },
+        "suspect": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.2153,
+          "ci_method": "Wilson score"
+        },
+        "any_warning": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.2153,
+          "ci_method": "Wilson score"
+        }
+      },
+      "by_year": {
+        "2020": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026": {
+          "n": 2,
+          "flags": {
+            "ok": 2
+          },
+          "suspect": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.6576,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "by_year_track": {
+        "2020_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2020_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2021_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2022_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2023_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2024_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2025_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026_Findings": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        },
+        "2026_Main": {
+          "n": 1,
+          "flags": {
+            "ok": 1
+          },
+          "suspect": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          },
+          "any_warning": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.7935,
+            "ci_method": "Wilson score"
+          }
+        }
+      }
+    }
+  },
+  "eda350_limitations_heading": {
+    "definition": "parse diagnostics `has_limitations_heading`: a line consisting of 'Limitation(s)' (optionally numbered, optionally 'and ...'), anywhere in the parsed text incl. appendix; papers with a suspect parse (parse_suspect) are excluded from numerator and denominator",
+    "n_sampled_per_year": 50,
+    "ci_method": "Wilson score 95%",
+    "by_year": {
+      "2020": {
+        "k": 1,
+        "n": 50,
+        "rate": 0.02,
+        "ci95_low": 0.0035,
+        "ci95_high": 0.105,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 0,
+        "design_weighted_rate": 0.0196,
+        "by_track": {
+          "Main": {
+            "k": 0,
+            "n": 31,
+            "rate": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1103,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 1,
+            "n": 19,
+            "rate": 0.0526,
+            "ci95_low": 0.0094,
+            "ci95_high": 0.2464,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "2021": {
+        "k": 3,
+        "n": 49,
+        "rate": 0.0612,
+        "ci95_low": 0.021,
+        "ci95_high": 0.1652,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 1,
+        "design_weighted_rate": 0.0612,
+        "by_track": {
+          "Main": {
+            "k": 2,
+            "n": 32,
+            "rate": 0.0625,
+            "ci95_low": 0.0173,
+            "ci95_high": 0.2015,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 1,
+            "n": 17,
+            "rate": 0.0588,
+            "ci95_low": 0.0105,
+            "ci95_high": 0.2698,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "2022": {
+        "k": 48,
+        "n": 48,
+        "rate": 1.0,
+        "ci95_low": 0.9259,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 2,
+        "design_weighted_rate": 1.0,
+        "by_track": {
+          "Main": {
+            "k": 28,
+            "n": 28,
+            "rate": 1.0,
+            "ci95_low": 0.8794,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95_low": 0.8389,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "2023": {
+        "k": 48,
+        "n": 50,
+        "rate": 0.96,
+        "ci95_low": 0.8654,
+        "ci95_high": 0.989,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 0,
+        "design_weighted_rate": 0.96,
+        "by_track": {
+          "Main": {
+            "k": 24,
+            "n": 25,
+            "rate": 0.96,
+            "ci95_low": 0.8046,
+            "ci95_high": 0.9929,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 24,
+            "n": 25,
+            "rate": 0.96,
+            "ci95_low": 0.8046,
+            "ci95_high": 0.9929,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "2024": {
+        "k": 50,
+        "n": 50,
+        "rate": 1.0,
+        "ci95_low": 0.9287,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 0,
+        "design_weighted_rate": 1.0,
+        "by_track": {
+          "Main": {
+            "k": 28,
+            "n": 28,
+            "rate": 1.0,
+            "ci95_low": 0.8794,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 22,
+            "n": 22,
+            "rate": 1.0,
+            "ci95_low": 0.8513,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "2025": {
+        "k": 49,
+        "n": 50,
+        "rate": 0.98,
+        "ci95_low": 0.895,
+        "ci95_high": 0.9965,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 0,
+        "design_weighted_rate": 0.9799,
+        "by_track": {
+          "Main": {
+            "k": 27,
+            "n": 28,
+            "rate": 0.9643,
+            "ci95_low": 0.8229,
+            "ci95_high": 0.9937,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 22,
+            "n": 22,
+            "rate": 1.0,
+            "ci95_low": 0.8513,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          }
+        }
+      },
+      "2026": {
+        "k": 49,
+        "n": 49,
+        "rate": 1.0,
+        "ci95_low": 0.9273,
+        "ci95_high": 1.0,
+        "ci_method": "Wilson score",
+        "n_suspect_parses_excluded": 1,
+        "design_weighted_rate": 1.0,
+        "by_track": {
+          "Main": {
+            "k": 25,
+            "n": 25,
+            "rate": 1.0,
+            "ci95_low": 0.8668,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          },
+          "Findings": {
+            "k": 24,
+            "n": 24,
+            "rate": 1.0,
+            "ci95_low": 0.862,
+            "ci95_high": 1.0,
+            "ci_method": "Wilson score"
+          }
+        }
+      }
+    },
+    "period_2020_2021": {
+      "k": 4,
+      "n": 99,
+      "rate": 0.0404,
+      "ci95_low": 0.0158,
+      "ci95_high": 0.0993,
+      "ci_method": "Wilson score"
+    },
+    "period_2022_2026": {
+      "k": 244,
+      "n": 247,
+      "rate": 0.9879,
+      "ci95_low": 0.9649,
+      "ci95_high": 0.9959,
+      "ci_method": "Wilson score"
+    }
+  },
+  "pilot14_reference_labels": {
+    "by_item": [
+      {
+        "item": "I1_limitations_section",
+        "not_applicable": 0,
+        "not_reported": 2,
+        "explicitly_reported_inadequate": 2,
+        "adequately_reported": 10,
+        "uncertain": 0,
+        "n": 14
+      },
+      {
+        "item": "I2_specific_limitation",
+        "not_applicable": 0,
+        "not_reported": 1,
+        "explicitly_reported_inadequate": 0,
+        "adequately_reported": 13,
+        "uncertain": 0,
+        "n": 14
+      },
+      {
+        "item": "I3_ethical_risks",
+        "not_applicable": 2,
+        "not_reported": 1,
+        "explicitly_reported_inadequate": 0,
+        "adequately_reported": 11,
+        "uncertain": 0,
+        "n": 14
+      },
+      {
+        "item": "I4_computational_budget",
+        "not_applicable": 1,
+        "not_reported": 5,
+        "explicitly_reported_inadequate": 5,
+        "adequately_reported": 3,
+        "uncertain": 0,
+        "n": 14
+      },
+      {
+        "item": "I5_asset_licensing",
+        "not_applicable": 1,
+        "not_reported": 0,
+        "explicitly_reported_inadequate": 8,
+        "adequately_reported": 5,
+        "uncertain": 0,
+        "n": 14
+      },
+      {
+        "item": "I6_ai_assistance",
+        "not_applicable": 0,
+        "not_reported": 13,
+        "explicitly_reported_inadequate": 0,
+        "adequately_reported": 1,
+        "uncertain": 0,
+        "n": 14
+      }
+    ],
+    "n_unresolved": {}
+  },
+  "eda350_rules_status_distribution": {
+    "A1_code_link": {
+      "2020": {
+        "not_reported": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 35,
+          "n": 50,
+          "rate": 0.7,
+          "ci95_low": 0.5625,
+          "ci95_high": 0.809,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 24,
+          "n": 50,
+          "rate": 0.48,
+          "ci95_low": 0.348,
+          "ci95_high": 0.6149,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 26,
+          "n": 50,
+          "rate": 0.52,
+          "ci95_low": 0.3851,
+          "ci95_high": 0.652,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci95_low": 0.1587,
+          "ci95_high": 0.3955,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 35,
+          "n": 50,
+          "rate": 0.7,
+          "ci95_low": 0.5625,
+          "ci95_high": 0.809,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 16,
+          "n": 50,
+          "rate": 0.32,
+          "ci95_low": 0.2076,
+          "ci95_high": 0.4581,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 34,
+          "n": 50,
+          "rate": 0.68,
+          "ci95_low": 0.5419,
+          "ci95_high": 0.7924,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 20,
+          "n": 50,
+          "rate": 0.4,
+          "ci95_low": 0.2761,
+          "ci95_high": 0.5382,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 30,
+          "n": 50,
+          "rate": 0.6,
+          "ci95_low": 0.4618,
+          "ci95_high": 0.7239,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 22,
+          "n": 50,
+          "rate": 0.44,
+          "ci95_low": 0.3116,
+          "ci95_high": 0.5769,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 28,
+          "n": 50,
+          "rate": 0.56,
+          "ci95_low": 0.4231,
+          "ci95_high": 0.6884,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 22,
+          "n": 50,
+          "rate": 0.44,
+          "ci95_low": 0.3116,
+          "ci95_high": 0.5769,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 27,
+          "n": 50,
+          "rate": 0.54,
+          "ci95_low": 0.404,
+          "ci95_high": 0.6703,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      }
+    },
+    "I1_limitations_section": {
+      "2020": {
+        "not_reported": {
+          "k": 31,
+          "n": 50,
+          "rate": 0.62,
+          "ci95_low": 0.4815,
+          "ci95_high": 0.7414,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 18,
+          "n": 50,
+          "rate": 0.36,
+          "ci95_low": 0.2414,
+          "ci95_high": 0.4986,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 32,
+          "n": 50,
+          "rate": 0.64,
+          "ci95_low": 0.5014,
+          "ci95_high": 0.7586,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 45,
+          "n": 50,
+          "rate": 0.9,
+          "ci95_low": 0.7864,
+          "ci95_high": 0.9565,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1,
+          "ci95_low": 0.0435,
+          "ci95_high": 0.2136,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 45,
+          "n": 50,
+          "rate": 0.9,
+          "ci95_low": 0.7864,
+          "ci95_high": 0.9565,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 47,
+          "n": 50,
+          "rate": 0.94,
+          "ci95_low": 0.8378,
+          "ci95_high": 0.9794,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 7,
+          "n": 50,
+          "rate": 0.14,
+          "ci95_low": 0.0695,
+          "ci95_high": 0.2619,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 43,
+          "n": 50,
+          "rate": 0.86,
+          "ci95_low": 0.7381,
+          "ci95_high": 0.9305,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 4,
+          "n": 50,
+          "rate": 0.08,
+          "ci95_low": 0.0315,
+          "ci95_high": 0.1884,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 46,
+          "n": 50,
+          "rate": 0.92,
+          "ci95_low": 0.8116,
+          "ci95_high": 0.9685,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      }
+    },
+    "I2_specific_limitation": {
+      "2020": {
+        "not_reported": {
+          "k": 31,
+          "n": 50,
+          "rate": 0.62,
+          "ci95_low": 0.4815,
+          "ci95_high": 0.7414,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 18,
+          "n": 50,
+          "rate": 0.36,
+          "ci95_low": 0.2414,
+          "ci95_high": 0.4986,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 32,
+          "n": 50,
+          "rate": 0.64,
+          "ci95_low": 0.5014,
+          "ci95_high": 0.7586,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 45,
+          "n": 50,
+          "rate": 0.9,
+          "ci95_low": 0.7864,
+          "ci95_high": 0.9565,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1,
+          "ci95_low": 0.0435,
+          "ci95_high": 0.2136,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 45,
+          "n": 50,
+          "rate": 0.9,
+          "ci95_low": 0.7864,
+          "ci95_high": 0.9565,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 47,
+          "n": 50,
+          "rate": 0.94,
+          "ci95_low": 0.8378,
+          "ci95_high": 0.9794,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 7,
+          "n": 50,
+          "rate": 0.14,
+          "ci95_low": 0.0695,
+          "ci95_high": 0.2619,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 43,
+          "n": 50,
+          "rate": 0.86,
+          "ci95_low": 0.7381,
+          "ci95_high": 0.9305,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 4,
+          "n": 50,
+          "rate": 0.08,
+          "ci95_low": 0.0315,
+          "ci95_high": 0.1884,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 46,
+          "n": 50,
+          "rate": 0.92,
+          "ci95_low": 0.8116,
+          "ci95_high": 0.9685,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      }
+    },
+    "I3_ethical_risks": {
+      "2020": {
+        "not_reported": {
+          "k": 49,
+          "n": 50,
+          "rate": 0.98,
+          "ci95_low": 0.895,
+          "ci95_high": 0.9965,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 38,
+          "n": 50,
+          "rate": 0.76,
+          "ci95_low": 0.6259,
+          "ci95_high": 0.857,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci95_low": 0.1275,
+          "ci95_high": 0.3524,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 34,
+          "n": 50,
+          "rate": 0.68,
+          "ci95_low": 0.5419,
+          "ci95_high": 0.7924,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 14,
+          "n": 50,
+          "rate": 0.28,
+          "ci95_low": 0.1747,
+          "ci95_high": 0.4167,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 33,
+          "n": 50,
+          "rate": 0.66,
+          "ci95_low": 0.5215,
+          "ci95_high": 0.7756,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 16,
+          "n": 50,
+          "rate": 0.32,
+          "ci95_low": 0.2076,
+          "ci95_high": 0.4581,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 34,
+          "n": 50,
+          "rate": 0.68,
+          "ci95_low": 0.5419,
+          "ci95_high": 0.7924,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 16,
+          "n": 50,
+          "rate": 0.32,
+          "ci95_low": 0.2076,
+          "ci95_high": 0.4581,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 37,
+          "n": 50,
+          "rate": 0.74,
+          "ci95_low": 0.6045,
+          "ci95_high": 0.8413,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci95_low": 0.1587,
+          "ci95_high": 0.3955,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 31,
+          "n": 50,
+          "rate": 0.62,
+          "ci95_low": 0.4815,
+          "ci95_high": 0.7414,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 18,
+          "n": 50,
+          "rate": 0.36,
+          "ci95_low": 0.2414,
+          "ci95_high": 0.4986,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      }
+    },
+    "I4_computational_budget": {
+      "2020": {
+        "not_reported": {
+          "k": 42,
+          "n": 50,
+          "rate": 0.84,
+          "ci95_low": 0.7149,
+          "ci95_high": 0.9166,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 8,
+          "n": 50,
+          "rate": 0.16,
+          "ci95_low": 0.0834,
+          "ci95_high": 0.2851,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 42,
+          "n": 50,
+          "rate": 0.84,
+          "ci95_low": 0.7149,
+          "ci95_high": 0.9166,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 7,
+          "n": 50,
+          "rate": 0.14,
+          "ci95_low": 0.0695,
+          "ci95_high": 0.2619,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 37,
+          "n": 50,
+          "rate": 0.74,
+          "ci95_low": 0.6045,
+          "ci95_high": 0.8413,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 10,
+          "n": 50,
+          "rate": 0.2,
+          "ci95_low": 0.1124,
+          "ci95_high": 0.3304,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 39,
+          "n": 50,
+          "rate": 0.78,
+          "ci95_low": 0.6476,
+          "ci95_high": 0.8725,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 10,
+          "n": 50,
+          "rate": 0.2,
+          "ci95_low": 0.1124,
+          "ci95_high": 0.3304,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 33,
+          "n": 50,
+          "rate": 0.66,
+          "ci95_low": 0.5215,
+          "ci95_high": 0.7756,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci95_low": 0.1587,
+          "ci95_high": 0.3955,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 4,
+          "n": 50,
+          "rate": 0.08,
+          "ci95_low": 0.0315,
+          "ci95_high": 0.1884,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 32,
+          "n": 50,
+          "rate": 0.64,
+          "ci95_low": 0.5014,
+          "ci95_high": 0.7586,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 32,
+          "n": 50,
+          "rate": 0.64,
+          "ci95_low": 0.5014,
+          "ci95_high": 0.7586,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 12,
+          "n": 50,
+          "rate": 0.24,
+          "ci95_low": 0.143,
+          "ci95_high": 0.3741,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1,
+          "ci95_low": 0.0435,
+          "ci95_high": 0.2136,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      }
+    },
+    "I5_asset_licensing": {
+      "2020": {
+        "not_reported": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 34,
+          "n": 50,
+          "rate": 0.68,
+          "ci95_low": 0.5419,
+          "ci95_high": 0.7924,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 24,
+          "n": 50,
+          "rate": 0.48,
+          "ci95_low": 0.348,
+          "ci95_high": 0.6149,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 25,
+          "n": 50,
+          "rate": 0.5,
+          "ci95_low": 0.3664,
+          "ci95_high": 0.6336,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci95_low": 0.1275,
+          "ci95_high": 0.3524,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 34,
+          "n": 50,
+          "rate": 0.68,
+          "ci95_low": 0.5419,
+          "ci95_high": 0.7924,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 29,
+          "n": 50,
+          "rate": 0.58,
+          "ci95_low": 0.4423,
+          "ci95_high": 0.7062,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 6,
+          "n": 50,
+          "rate": 0.12,
+          "ci95_low": 0.0562,
+          "ci95_high": 0.238,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 17,
+          "n": 50,
+          "rate": 0.34,
+          "ci95_low": 0.2244,
+          "ci95_high": 0.4785,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 22,
+          "n": 50,
+          "rate": 0.44,
+          "ci95_low": 0.3116,
+          "ci95_high": 0.5769,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci95_low": 0.1275,
+          "ci95_high": 0.3524,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 17,
+          "n": 50,
+          "rate": 0.34,
+          "ci95_low": 0.2244,
+          "ci95_high": 0.4785,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 24,
+          "n": 50,
+          "rate": 0.48,
+          "ci95_low": 0.348,
+          "ci95_high": 0.6149,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 9,
+          "n": 50,
+          "rate": 0.18,
+          "ci95_low": 0.0977,
+          "ci95_high": 0.308,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 15,
+          "n": 50,
+          "rate": 0.3,
+          "ci95_low": 0.191,
+          "ci95_high": 0.4375,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 23,
+          "n": 50,
+          "rate": 0.46,
+          "ci95_low": 0.3297,
+          "ci95_high": 0.596,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 12,
+          "n": 50,
+          "rate": 0.24,
+          "ci95_low": 0.143,
+          "ci95_high": 0.3741,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      }
+    },
+    "I6_ai_assistance": {
+      "2020": {
+        "not_reported": {
+          "k": 50,
+          "n": 50,
+          "rate": 1.0,
+          "ci95_low": 0.9287,
+          "ci95_high": 1.0,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2021": {
+        "not_reported": {
+          "k": 49,
+          "n": 50,
+          "rate": 0.98,
+          "ci95_low": 0.895,
+          "ci95_high": 0.9965,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci95_low": 0.0035,
+          "ci95_high": 0.105,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2022": {
+        "not_reported": {
+          "k": 48,
+          "n": 50,
+          "rate": 0.96,
+          "ci95_low": 0.8654,
+          "ci95_high": 0.989,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci95_low": 0.011,
+          "ci95_high": 0.1346,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2023": {
+        "not_reported": {
+          "k": 47,
+          "n": 50,
+          "rate": 0.94,
+          "ci95_low": 0.8378,
+          "ci95_high": 0.9794,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci95_low": 0.0206,
+          "ci95_high": 0.1622,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2024": {
+        "not_reported": {
+          "k": 45,
+          "n": 50,
+          "rate": 0.9,
+          "ci95_low": 0.7864,
+          "ci95_high": 0.9565,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1,
+          "ci95_low": 0.0435,
+          "ci95_high": 0.2136,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2025": {
+        "not_reported": {
+          "k": 45,
+          "n": 50,
+          "rate": 0.9,
+          "ci95_low": 0.7864,
+          "ci95_high": 0.9565,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 5,
+          "n": 50,
+          "rate": 0.1,
+          "ci95_low": 0.0435,
+          "ci95_high": 0.2136,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      },
+      "2026": {
+        "not_reported": {
+          "k": 39,
+          "n": 50,
+          "rate": 0.78,
+          "ci95_low": 0.6476,
+          "ci95_high": 0.8725,
+          "ci_method": "Wilson score"
+        },
+        "explicitly_reported_inadequate": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        },
+        "adequately_reported": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci95_low": 0.1275,
+          "ci95_high": 0.3524,
+          "ci_method": "Wilson score"
+        },
+        "uncertain": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0713,
+          "ci_method": "Wilson score"
+        }
+      }
+    }
+  },
+  "duplicates_and_leakage": {
+    "manifest": {
+      "n_papers": 16618,
+      "n_duplicate_anthology_ids": 0,
+      "n_duplicate_title_groups": 1,
+      "n_papers_in_duplicate_title_groups": 2,
+      "duplicate_title_groups_by_kind": {
+        "same_year_main_and_findings": 1
+      }
+    },
+    "any_leakage_between_or_within_splits": false,
+    "pairwise": {
+      "dev_70__eda_350": {
+        "shared_anthology_ids": 0,
+        "shared_normalized_titles": 0
+      },
+      "dev_70__pilot_14": {
+        "shared_anthology_ids": 0,
+        "shared_normalized_titles": 0
+      },
+      "dev_70__test_140": {
+        "shared_anthology_ids": 0,
+        "shared_normalized_titles": 0
+      },
+      "eda_350__pilot_14": {
+        "shared_anthology_ids": 0,
+        "shared_normalized_titles": 0
+      },
+      "eda_350__test_140": {
+        "shared_anthology_ids": 0,
+        "shared_normalized_titles": 0
+      },
+      "pilot_14__test_140": {
+        "shared_anthology_ids": 0,
+        "shared_normalized_titles": 0
+      }
+    },
+    "manifest_duplicate_title_groups": [
+      {
+        "normalized_title": "improving distantly supervised named entity recognition with self collaborative denoising learning",
+        "kind": "same_year_main_and_findings",
+        "n": 2,
+        "papers": [
+          {
+            "anthology_id": "2021.emnlp-main.839",
+            "year": 2021,
+            "track": "Main",
+            "title": "Improving Distantly-Supervised Named Entity Recognition with Self-Collaborative Denoising Learning"
+          },
+          {
+            "anthology_id": "2021.findings-emnlp.131",
+            "year": 2021,
+            "track": "Findings",
+            "title": "Improving Distantly-Supervised Named Entity Recognition with Self-Collaborative Denoising Learning"
+          }
+        ]
+      }
+    ]
+  }
+}

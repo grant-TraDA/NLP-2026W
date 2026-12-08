@@ -1,0 +1,94 @@
+% Appendix C of phase2-report.tex: data, EDA and method details moved from the main text (one-column).
+\subsection{Corpus and policy register}
+\label{app:data}
+\paragraph{Corpus.} The manifest (ACL Anthology, November 2026 snapshot; SHA-256 \texttt{5661c088\ldots}) holds 16,618 eligible papers, 9,254 Main and 7,364 Findings; per year (Main/Findings): 2020 751/447, 2021 847/424, 2022 828/548, 2023 1,047/1,059, 2024 1,268/1,003, 2025 1,809/1,405, 2026 2,704/2,478. We include Main long and short papers and Findings papers, one published version per Anthology identifier, and exclude workshops, demonstrations, industry tracks, tutorials, front matter and journal presentations. Papers from special theme tracks are included only when they appear in the Main or Findings volumes, because they then follow the same call for papers and the same reporting rules.
+
+\paragraph{Policy register.} The 32 documents (17 EMNLP, 11 ARR, 4 ACL; 2019--2026) are calls for papers, camera-ready instructions, checklists, ethics and AI policies. For 30 we store a Wayback capture, which may postdate the edition's submission deadline, with its timestamp and SHA-256 checksum; two (the EMNLP 2023 ethics FAQ, i.e.\ frequently asked questions, and the 2021 ARR checklist) have no pre-deadline capture and stay unresolved. An LLM drafted the 362 inventory rows; team members verified every row against the source text (Chodań 132, Guzik 83, Borycki 79, Iwaniuk 68). Requirements are coded by track and route (stage is not a separate inventory field): in 2022--2023 papers could be submitted directly or through ARR, and both route statuses are kept. Statuses of the 49 item $\times$ year cells: mandatory in the paper 10, conditionally mandatory 8, checklist question 12, recommended or reviewer criterion 9, none 9, unverified 1 (Table~\ref{tab:policy}). The register holds metadata, URLs, timestamps, checksums and quotations under 50 words; the repository also contains the Wayback captures (\texttt{data/\allowbreak policy\_sources/}), kept solely to make the register verifiable; they keep their original terms, are not relicensed and will be removed on request. Table~\ref{tab:policy} is derived from the 362 verified inventory rows (file \texttt{config/\allowbreak policy\_register/\allowbreak requirements.csv}).
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}YYYYYYY@{}}
+\toprule
+Item & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & 2026 \\
+\midrule
+I1 Limitations section & none & none & \textbf{mandatory} & \textbf{mandatory} & \textbf{mandatory} & \textbf{mandatory} & \textbf{mandatory} \\
+I2 Specific limitation & none & none & \textbf{mandatory} & \textbf{mandatory} & \textbf{mandatory} & \textbf{mandatory} & \textbf{mandatory} \\
+I3 Ethical risks & \textbf{cond.} & \textbf{cond.} & \textbf{cond.} & \textbf{cond.} & \textbf{cond.} + A2 & \textbf{cond.} + A2 & \textbf{cond.} + A2 \\
+I4 Compute budget & checklist & checklist & dir.: reviewer; ARR: rec. & dir.: reviewer; ARR: rec. & checklist C1 & checklist C1 & checklist C1 \\
+I5 Asset licensing & none & none & dir.: none; ARR: rec. & dir.: none; ARR: rec. & checklist B2 & checklist B2 & checklist B2 \\
+I6 AI assistance (descriptive) & none & none & none & unverified & checklist & cond.\ (not tested) & checklist \\
+A1 Code link (automatic) & checklist & checklist & dir.: reviewer; ARR: rec. & dir.: reviewer; ARR: rec. & rec. & rec. & rec. \\
+\bottomrule
+\end{tabularx}
+\caption{Policy status of each tracked item per EMNLP edition (policy register, 49 cells). Bold = obligation used for compliance (policy applicability true): mandatory = mandatory in the paper; cond.\ = conditionally mandatory (papers with human subjects, sensitive data or sensitive tasks). checklist = question of the reproducibility checklist (2020--2021) or of the ARR Responsible NLP checklist (A2 risks, B2 licences, C1 compute; 2024--2026); rec.\ = recommended; reviewer = reviewer criterion; dir./ARR = direct submission vs.\ ACL Rolling Review route (2022--2023). For 2021 the ARR route has no document and is unverified. I6 is never used for compliance because undisclosed use cannot be observed.}
+\label{tab:policy}
+\end{table}
+
+\paragraph{Anonymisation.} The rule removes, from the parsed text sent to an LLM, the first-page block before the line starting with \emph{Abstract} (fallback: the Introduction heading, then the first 15 lines), the proceedings footer, every whole-string occurrence of the authors' full names, the title and the Anthology identifier; year and track stay. On all 434 parsed papers of \spl{pilot\_14}, \spl{dev\_70} and \spl{eda\_350}, 432 headers were cut at the Abstract line, 431 footers were removed (3 papers have none in the text layer), and no author full name or footer remained in the first 4,000 characters; the two fallback cases are the image-only 2022 papers. Surname-only citations, affiliations in footnotes and repository URLs remain.
+
+\subsection{Extended exploratory data analysis}
+\label{app:eda}
+\paragraph{Length.} Median pages (Anthology page range, appendices included) rise from 12/11 (Main/Findings) in 2020 to 21/20 in 2026. In \spl{eda\_350}, median words per paper are 7,199, 7,177, 8,240, 9,286, 10,758, 9,568 and 11,934 for 2020--2026; overall median 8,846 (interquartile range 7,128--11,100) (Table~\ref{tab:eda-corpus}).
+
+\paragraph{Label distribution.} Pilot human labels are in Table~\ref{tab:balance}. On \spl{eda\_350} (Table~\ref{tab:label-dist}), Muse Ember labels I3 \emph{not applicable} for 143 of 350 papers and I5 \emph{inadequate} for 246; the rules, which never predict \emph{not applicable}, label I3 \emph{not reported} for 256.
+
+\paragraph{Parse quality.} Each parse receives diagnostics (characters per page; shares of replacement, non-alphanumeric, word-like and stop-word tokens; near-empty pages; Abstract and References headings) and a flag (thresholds in Appendix~\ref{app:repro}). Suspect parses by year in \spl{eda\_350}: 0, 1, 2, 0, 0, 0, 1 for 2020--2026. Two 2022 papers store the whole body as vector outlines or images, so only the footer is extracted (true silent failures); one 2021 paper has three empty pages including the References heading; three 2026 papers (one in \spl{eda\_350}, two in \spl{dev\_70}) end with image-only appendix pages.
+
+\paragraph{Duplicates and leakage.} The manifest has 0 duplicate identifiers and one duplicate-title group (a 2021 paper in both Main and Findings), which no sample contains. Between any two of \spl{pilot\_14}, \spl{dev\_70}, \spl{test\_140} and \spl{eda\_350} (and \spl{auto\_1400} apart from its \spl{eda\_350} part) there are 0 shared identifiers and 0 shared normalised titles (accents, case and punctuation removed); matching is exact, so renamed near-duplicates could be missed.
+
+\paragraph{Code links.} The repository-URL rule gives 52\% (26/50; 39--65\%) for 2021, close to the at most 55.6\% (723 of more than 1,300 papers) of \newcite{arvan2022reproducibility}, and well above the 46.7\% self-reported at submission \cite{magnusson2023reproducibility}, because our rule also counts links to third-party repositories.
+
+\subsection{Splits and the automatic sample}
+\label{app:splits}
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Split & $n$ & Per year & Seed & Role \\
+\midrule
+\spl{pilot\_14} & 14 & 2 (1 Main + 1 Findings) & 42 & development (not blind) \\
+\spl{dev\_70} & 70 & 10 & 43 & first blind validation \\
+\spl{test\_140} & 140 & 20 & 44 & held-out validity; RQ1--RQ3 \\
+\spl{eda\_350} & 350 & 50 & 45 & EDA; automatic series \\
+\spl{auto\_1400} & 1,400 & 200 & 46 (\spl{eda\_350} part: 45) & descriptive automatic series (Phase~3) \\
+\bottomrule
+\end{tabular}
+\caption{Splits. Within a year, papers are allocated to Main and Findings in proportion to eligible counts (largest remainder, at least one per track) and drawn by simple random sampling; inclusion probabilities $n/N$ per year $\times$ track are stored (e.g.\ \spl{test\_140}: 13/7 in 2020, 10/10 in 2026). \spl{auto\_1400} contains \spl{eda\_350}; all other splits are pairwise disjoint.}
+\label{tab:splits}
+\end{table}
+\spl{auto\_1400} replaces a full-corpus LLM run (budget decision). In each year $\times$ track stratum $h$ it contains the \spl{eda\_350} papers plus a simple random sample of further papers that are in no other frozen sample (1,050 new papers in total), so it is a simple random sample of $n_h$ papers per stratum; the inclusion probability $\pi_h = n_h/N_h$ falls from 0.167 (2020) to 0.0385 (2026), so pooled estimates are weighted by $N_h/n_h$. The file is \texttt{data/samples/auto\_1400.json}; PDFs are downloaded in W2.
+
+\subsection{Settings and model choice}
+\label{app:settings}
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}Y@{}}
+\toprule
+Setting & Value \\
+\midrule
+Models & Muse Ember (\texttt{meta/muse-ember}); DeepSeek-V4.1-Flash (\texttt{deepseek/deepseek-v4.1-flash}, September 2026 checkpoint); via OpenRouter; runs on 29 Nov.\ 2026 \\
+Decoding & temperature 0 (DeepSeek recommends 1.0: deliberate deviation for comparability); seed 42 (best effort); medium reasoning effort, reasoning text excluded but billed \\
+Output & strict JSON schema; at most 16,000 tokens including reasoning; quotation at most 300 characters \\
+Input & anonymised full text with page markers, at most 600,000 characters (none truncated); prompt v2; rubric v2.0.0 with or without examples \\
+Routing & parameters required; \texttt{data\_collection=deny}; ZDR endpoints only; DeepSeek only with 8-bit floating-point (fp8) or bfloat16 (bf16) weights \\
+Requests & timeout 300\,s; at most 4 retries; back-off 5\,s $\times$2; 4 papers in parallel; one paper per request \\
+Repeats & 3 for Muse Ember (both rubric variants), majority vote; 1 otherwise \\
+Ablations & no examples; raw (non-anonymised) input; low reasoning effort \\
+Rules & v1.1, regular expressions from the rubric, no parameters \\
+Bootstrap & paper level, unstratified (primary) and year $\times$ track stratified (sensitivity), $B{=}2{,}000$, seed 42 \\
+\bottomrule
+\end{tabularx}
+\caption{Evaluator and analysis settings (\texttt{config/llm.toml} version 1.2.0; hashes in Appendix~\ref{app:repro}). ZDR = zero data retention. No model is trained.}
+\label{tab:settings}
+\end{table}
+
+\paragraph{Model choice (sources retrieved 29 November 2026).} Muse Ember (\texttt{muse-ember-1.0}, Meta, released 9 November 2026; proprietary weights, no published parameter count) has a 1,048,576-token context window and costs US\$0.10/0.50 per million input/output tokens on OpenRouter \cite{meta2026museember}. On the independent Artificial Analysis Intelligence Index v5.0.2 at maximum effort it scores 36.1 against 36.5 for Claude Haiku 5.5 and 27.9 for GPT-6 Luna, two models at the same list price \cite{anthropic2026haiku55,openai2026gpt6}, at a cost per index task of US\$0.14 against 0.41 and 0.15 \cite{aa2026museember}. On the version-independent Progress Index it scores 325 against 226 for Gemini 2.5 Flash (reasoning variant), the Phase~1 model \cite{aa2026progressindex}. Its AA-Omniscience hallucination rate is 17.4\% (Haiku 5.5: 34.2\%; GPT-6 Luna: 79.3\%). On MLCR-AA, a long medical-record reasoning benchmark, it trails Haiku 5.5 and GPT-6 Luna (18.3\% vs.\ 35.0\% and 26.1\%) \cite{aa2026mlcr}. Of its two OpenRouter endpoints only Google Vertex supports the seed parameter and zero data retention, so with our routing every call went to Vertex. DeepSeek-V4.1-Flash (September 2026 checkpoint; the later \texttt{-1017} checkpoint is a separate identifier and was not used) is an MIT-licensed mixture-of-experts model with a 1M-token context \cite{deepseek2026v41flash,aa2026deepseekv41flash}; DeepSeek reports its benchmarks at temperature 1.0, while we use 0 for comparability across models and repeats. All public benchmarks were run at maximum effort and do not measure our task, so they only motivated the choice; validity is measured against human labels. Gemini 2.5 Flash is not used in Phase~2: its API is shut down on 1 December 2026 and requests are then re-routed to another model \cite{google2026geminideprecations}, and OpenRouter offers no zero-data-retention endpoint for it.
+
+\paragraph{Full LLM settings.} \texttt{config/llm.toml} version 1.2.0: temperature 0; seed 42 (best effort; determinism is not guaranteed by providers); reasoning effort medium with the reasoning text excluded but billed; at most 16,000 output tokens including reasoning; strict JSON-schema output; \texttt{top\_p} not sent; input limit 600,000 characters (none of our papers reached it; calls above 200,000 prompt tokens are flagged; \texttt{config/llm.toml} governs, and the 120,000-character limit mentioned in the rubric v2 text is outdated); request timeout 300\,s; at most 4 retries with exponential back-off from 5\,s (factor 2) on rate limits, server errors and invalid JSON; 4 papers in parallel, one paper per request (the shared prefix is already cached in 340 of 350 calls, 10-paper requests would cross Meta's 200k-token price tier, mixed contexts risk cross-paper quotation errors, and batching would change the validated evaluator); routing with required parameters, \texttt{data\_collection=deny} and ZDR endpoints only, and for DeepSeek only fp8 or bf16 endpoints. Repeats are sent minutes apart, so the provider may serve the shared prompt prefix from its cache (Section~\ref{sec:results}).
+
+\subsection{Statistical analysis plan (Phase 3)}
+\label{sec:stats}
+For item $r$ and year $t$, the resolved-case compliance rate is $\widehat{p}_{rt}=C_{rt}/(C_{rt}+N_{rt})$, with $C$ and $N$ the inverse-inclusion-weighted numbers of compliant and non-compliant papers under an applicable obligation; not applicable, uncertain and failed cases accompany every rate, and unresolved cases get best- and worst-case bounds. Intervals are stratified by track with a finite-population correction. When a cell has few resolved cases or a rate of 0\% or 100\%, normal-approximation (Wald) intervals and tests are unreliable, so we use score-based intervals and exact tests, which are conservative. The RQ2 family has four transitions: I1 and I2 (none $\to$ mandatory, 2021 $\to$ 2022), I3 and I5 (new checklist questions A2 and B2, 2023 $\to$ 2024); Holm adjustment covers these four tests, and pooled periods are a sensitivity analysis. Because a jump can continue a trend, we report the pre-mandate change (2020 vs.\ 2021) and non-mandated comparison series (A1 code link, I4, I6) as descriptive context. RQ3 compares 2020--2022 with 2023--2026 descriptively. Primary RQ1 and RQ2 estimates come from the weighted held-out human labels; the automatic series comes from \spl{auto\_1400}, labelled by the frozen evaluator and reported descriptively with the evaluator's measured per-period error rates. With 200 papers per year, the 95\% interval of an annual rate is at most about $\pm$7 percentage points (finite-population corrected), comparable to the evaluator's error, so a full-corpus run would add little precision. No result is read as causal: policy and era changes overlap, and accepted papers reflect selection in review.

@@ -1,0 +1,18 @@
+{
+  "run_id": "2026-11-29_eda_350_rule-baseline-v1.1_rubric-v2.0.0",
+  "created": "2026-11-29T14:05:48",
+  "evaluator": "rule_baseline_v1.1",
+  "evaluator_class": "classical (deterministic regex/heading rules; no training, no hyperparameters)",
+  "split": "eda_350",
+  "sample_file": "data/samples/eda_350.json",
+  "sample_sha256": "298f41e3f1d6a93ce612edd2306673e6841829ca29469eaf6da28ac1b94368ee",
+  "sample_seed": 45,
+  "n_papers": 350,
+  "rubric_version": "2.0.0",
+  "parser": [
+    "PyMuPDF-2.1 (MuPDF-1.28.6)"
+  ],
+  "suspect_parse_guard": true,
+  "git_commit": "73d549980f2e5a107e948627ea229117cc4b1624",
+  "git_dirty": true
+}

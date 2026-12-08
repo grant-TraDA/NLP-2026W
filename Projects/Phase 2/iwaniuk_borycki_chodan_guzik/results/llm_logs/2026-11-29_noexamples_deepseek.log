@@ -1,0 +1,18 @@
+=== 2026-11-29T14:33:33+01:00 no-examples ablation: deepseek x1
+=== 2026-11-29_pilot_14_deepseek--deepseek-v4.1-flash_rubric-v2.0.0_noexamples_anon_effort-medium_rep1: deepseek/deepseek-v4.1-flash via OpenRouter, anonymize=True, reasoning=medium, routing={'require_parameters': True, 'data_collection': 'deny', 'zdr': True, 'quantizations': ['fp8', 'bf16']}, repeat 1
+[1/14] 2021.emnlp-main.26 (Main 2021): 9.29s, 21498 in / 2553 out, $0.009513, Parasail
+[2/14] 2022.emnlp-main.282 (Main 2022): 14.218s, 16290 in / 2739 out, $0.00326047, InferenceNet
+[3/14] 2021.findings-emnlp.380 (Findings 2021): 23.69s, 20088 in / 4776 out, $0.004934664, InferenceNet
+[4/14] 2020.emnlp-main.656 (Main 2020): 27.325s, 22774 in / 5498 out, $0.005644522, InferenceNet
+[5/14] 2020.findings-emnlp.58 (Findings 2020): 32.954s, 19575 in / 6458 out, $0.005891025, InferenceNet
+[6/14] 2023.emnlp-main.458 (Main 2023): 17.925s, 16711 in / 4757 out, $0.006398265, Cohere
+[7/14] 2024.emnlp-main.210 (Main 2024): 18.671s, 26064 in / 4708 out, $0.00818976, Cohere
+[8/14] 2022.findings-emnlp.251 (Findings 2022): 30.976s, 20452 in / 8104 out, $0.00933678, Cohere
+[9/14] 2025.emnlp-main.1517 (Main 2025): 6.297s, 45715 in / 1805 out, $0.0127044, Nebius
+[10/14] 2023.findings-emnlp.287 (Findings 2023): 33.698s, 20719 in / 9608 out, $0.010381485, Cohere
+[11/14] 2026.emnlp-main.357 (Main 2026): 5.38s, 21448 in / 1908 out, $0.008724, Parasail
+[12/14] 2025.findings-emnlp.1117 (Findings 2025): 15.894s, 30881 in / 4069 out, $0.008707335, Cohere
+[13/14] 2024.findings-emnlp.693 (Findings 2024): 31.68s, 26709 in / 6457 out, $0.006625227, InferenceNet
+[14/14] 2026.findings-emnlp.2419 (Findings 2026): 16.647s, 22754 in / 4080 out, $0.00712983, Cohere
+Completed 84 LLM evaluations -> /Users/michaliwaniuk/Desktop/nlp/runs/2026-11-29_pilot_14_deepseek--deepseek-v4.1-flash_rubric-v2.0.0_noexamples_anon_effort-medium_rep1 (cost $0.107441)
+    repeat 1 took 78s

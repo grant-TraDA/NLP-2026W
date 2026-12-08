@@ -1,0 +1,7 @@
+item,not_applicable,not_reported,explicitly_reported_inadequate,adequately_reported,uncertain,n
+I1_limitations_section,0,2,2,10,0,14
+I2_specific_limitation,0,1,0,13,0,14
+I3_ethical_risks,2,1,0,11,0,14
+I4_computational_budget,1,5,5,3,0,14
+I5_asset_licensing,1,0,8,5,0,14
+I6_ai_assistance,0,13,0,1,0,14

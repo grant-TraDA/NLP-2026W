@@ -1,0 +1,58 @@
+% Pipeline overview, single-column width (7.7 cm = ACL column). Build:
+%   cd docs/phase2/figures && pdflatex pipeline.tex     -> pipeline.pdf
+% Include in the report with \includegraphics[width=\columnwidth]{figures/pipeline.pdf}.
+\documentclass[10pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit}
+\definecolor{cdata}{HTML}{D6E9F5}   % sky blue (Okabe-Ito #56B4E9, light)
+\definecolor{cproc}{HTML}{FBE7C0}   % orange (#E69F00, light)
+\definecolor{chum}{HTML}{CDEBDD}    % bluish green (#009E73, light)
+\definecolor{cout}{HTML}{F3D9C9}    % vermillion (#D55E00, light)
+\definecolor{cedge}{HTML}{404040}
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{7.5}{8.6}\selectfont,
+  box/.style={draw=cedge, line width=0.5pt, rounded corners=1.5pt, align=center, inner sep=2.6pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  full/.style={box, text width=7.35cm},
+  half/.style={box, text width=3.55cm},
+  third/.style={box, text width=2.25cm, minimum height=1.55cm},
+  arr/.style={-{Stealth[length=3.2pt,width=3pt]}, line width=0.55pt, draw=cedge},
+  node distance=2.6mm]
+
+\node[full, fill=cdata] (corpus) {\textbf{ACL Anthology snapshot}: EMNLP Main + Findings 2020--2026,
+  \textbf{16,618} papers $\rightarrow$ disjoint seeded samples pilot\_14 / dev\_70 / test\_140 / eda\_350};
+
+\node[half, fill=cproc, below=of corpus.south west, anchor=north west, minimum height=1.35cm] (parse)
+  {\textbf{PDF parsing} (PyMuPDF): checklist strip, e-mail redaction, parse-quality flags (suspect $\rightarrow$ \emph{uncertain})};
+\node[half, fill=cdata, below=of corpus.south east, anchor=north east, minimum height=1.35cm] (policy)
+  {\textbf{Policy register} (dated obligations per venue-year) + \textbf{rubric v2} (I1--I6, A1)};
+
+\node[third, fill=cproc, below=4.2mm of parse.south west, anchor=north west] (rules)
+  {\textbf{Rule baseline}\\ regex + heading detector\\ (classical, no training)};
+\node[third, fill=cproc, below=4.2mm of $(parse.south)!0.5!(policy.south)$, anchor=north] (llm)
+  {\textbf{LLM evaluator}\\ OpenRouter: muse-ember; DeepSeek (robustness); anonymised, $T{=}0$, 3 repeats};
+\node[third, fill=chum, below=4.2mm of policy.south east, anchor=north east] (human)
+  {\textbf{Human double annotation} + adjudication (pilot / dev / test; blind sheets)};
+
+\node[full, fill=chum, below=4.2mm of llm.south, anchor=north] (valid)
+  {\textbf{Validation} vs adjudicated labels: Cohen's $\kappa$, macro-F1, bootstrap CIs, error by year,
+  label stability (flip rate, Fleiss $\kappa$)};
+\node[full, fill=cout, below=of valid] (trend)
+  {\textbf{Longitudinal estimates}: yearly reporting rates with CIs, before vs after the 2022 mandate, compliance with
+  the obligations in force};
+
+\draw[arr] (corpus.south -| parse.north) -- (parse.north);
+\draw[arr] (corpus.south -| policy.north) -- (policy.north);
+\draw[arr] (parse.south -| rules.north) -- (rules.north);
+\draw[arr] ($(parse.south east)!0.25!(parse.south)$) -- ($(llm.north west)!0.35!(llm.north)$);
+\draw[arr] ($(policy.south west)!0.25!(policy.south)$) -- ($(llm.north east)!0.35!(llm.north)$);
+\draw[arr] (policy.south -| human.north) -- (human.north);
+\draw[arr] (rules.south) -- (rules.south |- valid.north);
+\draw[arr] (llm.south) -- (valid.north);
+\draw[arr] (human.south) -- (human.south |- valid.north);
+\draw[arr] (valid) -- (trend);
+\end{tikzpicture}
+\end{document}

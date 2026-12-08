@@ -1,0 +1,15 @@
+anthology_id,year,track,parse_flag,parse_suspect,parse_warnings,parse_status,parser,pages_pdf,pages_kept,chars,words,chars_per_page,n_near_empty_pages,frac_replacement_char,frac_non_alnum,frac_wordlike_tokens,frac_stopword_tokens,has_abstract,has_references,n_section_headings,has_limitations_heading,has_appendix,checklist_stripped,checklist_start_page,checklist_chars_removed
+2020.emnlp-main.656,2020,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),16,16,65663,10306,4103.9,0,0.0,0.0613,0.8253,0.2442,True,True,29,False,True,False,,0
+2020.findings-emnlp.58,2020,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),12,12,47424,7422,3952.0,0,0.0,0.0819,0.7606,0.2409,True,True,34,False,True,False,,0
+2021.emnlp-main.26,2021,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),14,14,64079,9430,4577.1,0,0.0,0.0552,0.8451,0.272,True,True,19,False,True,False,,0
+2021.findings-emnlp.380,2021,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),17,17,56425,8782,3319.1,1,0.0,0.0611,0.8294,0.2909,True,True,22,False,True,False,,0
+2022.emnlp-main.282,2022,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),10,10,39702,6212,3970.2,0,0.0,0.0613,0.7967,0.2448,True,True,39,True,True,False,,0
+2022.findings-emnlp.251,2022,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),13,13,53540,8174,4118.5,0,0.0,0.0678,0.7973,0.2682,True,True,39,True,True,False,,0
+2023.emnlp-main.458,2023,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),10,10,40298,6085,4029.8,0,0.0,0.0603,0.7974,0.2547,True,True,47,True,True,False,,0
+2023.findings-emnlp.287,2023,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),18,18,60179,9786,3343.3,0,0.0,0.0615,0.8362,0.301,True,True,121,True,True,False,,0
+2024.emnlp-main.210,2024,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),25,25,73117,10676,2924.7,0,0.0,0.0623,0.8049,0.235,True,True,110,True,True,False,,0
+2024.findings-emnlp.693,2024,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),18,18,73870,11680,4103.9,0,0.0,0.0736,0.7604,0.2474,True,True,53,True,True,False,,0
+2025.emnlp-main.1517,2025,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),38,38,140046,21783,3685.4,2,0.0,0.0689,0.8222,0.2615,True,True,102,True,True,False,,0
+2025.findings-emnlp.1117,2025,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),22,22,100595,14682,4572.5,0,0.0,0.0594,0.8196,0.2525,True,True,37,True,True,False,,0
+2026.emnlp-main.357,2026,Main,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),15,15,64807,9280,4320.5,0,0.0,0.0554,0.8184,0.2255,True,True,52,True,True,False,,0
+2026.findings-emnlp.2419,2026,Findings,ok,False,,ok,PyMuPDF-2.1 (MuPDF-1.28.6),18,18,65318,9569,3628.8,0,0.0,0.0679,0.7924,0.1992,True,True,43,True,True,False,,0
