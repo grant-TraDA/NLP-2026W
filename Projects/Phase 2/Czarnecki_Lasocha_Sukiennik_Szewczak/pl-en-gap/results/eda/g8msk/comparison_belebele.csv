@@ -1,0 +1,5 @@
+dataset,items,answer_or_passage_words_mean,question_words_mean,pl_en_char_ratio_mean
+GSM8K sample EN,500,52.524,45.83,
+GSM8K sample PL (machine translation),500,46.002,39.31,1.019
+Belebele EN,900,79.074,12.854,
+Belebele PL (human translation),900,70.719,10.313,1.064

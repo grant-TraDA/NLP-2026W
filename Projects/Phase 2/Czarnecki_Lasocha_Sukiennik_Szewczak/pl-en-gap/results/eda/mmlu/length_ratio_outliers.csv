@@ -1,0 +1,5 @@
+id,question_en,question_pl,choices_char_ratio,question_char_ratio
+mmlu-02286,"Keri spent 3 hours on her homework. She spent equal amounts of time on all subjects. If Keri spent 1 over 2 hour on science, how many subjects did she study?","Keri spędziła 3 godziny na odrabianiu lekcji, a równą ilość czasu poświęciła na wszystkie przedmioty. Jeśli Keri spędziła 1 godzinę i 20 minut na nauce przedmiotów ścisłych, to ile przedmiotów się uczyła?",0.6744186046511628,1.2993630573248407
+mmlu-03899,The government measures inflation using the,Rząd mierzy inflację za pomocą,1.0,0.6976744186046512
+mmlu-03910,The domestic purchasing power of a currency,Krajowa siła nabywcza waluty,1.2611464968152866,0.6511627906976745
+mmlu-07744,How many eyes does a Giraffe have?,Ile oczu ma żyrafa?,1.1666666666666667,0.5588235294117647

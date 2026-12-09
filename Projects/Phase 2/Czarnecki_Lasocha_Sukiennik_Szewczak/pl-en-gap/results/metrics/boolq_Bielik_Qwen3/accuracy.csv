@@ -1,0 +1,5 @@
+model,lang,accuracy,valid_share,pred_true_share
+bielik-1.5b,en,0.692,1.0,0.372
+bielik-1.5b,pl,0.754,0.998,0.648
+qwen3-1.7b,en,0.718,1.0,0.818
+qwen3-1.7b,pl,0.656,1.0,0.436

@@ -1,0 +1,11 @@
+machine,task,first_id,last_id,items,segments,truncated,seconds
+kaggle-t4,boolq,boolq-00002,boolq-00283,50,277,1,589.1
+kaggle-t4,boolq,boolq-00284,boolq-00571,50,224,1,473.0
+kaggle-t4,boolq,boolq-00574,boolq-00899,50,246,2,550.4
+kaggle-t4,boolq,boolq-00902,boolq-01138,50,249,3,531.8
+kaggle-t4,boolq,boolq-01139,boolq-01531,50,240,1,479.8
+kaggle-t4,boolq,boolq-01550,boolq-01894,50,249,4,571.8
+kaggle-t4,boolq,boolq-01912,boolq-02263,50,264,1,549.4
+kaggle-t4,boolq,boolq-02266,boolq-02603,50,264,0,546.3
+kaggle-t4,boolq,boolq-02609,boolq-02944,50,232,0,489.4
+kaggle-t4,boolq,boolq-02947,boolq-03268,50,225,4,483.9

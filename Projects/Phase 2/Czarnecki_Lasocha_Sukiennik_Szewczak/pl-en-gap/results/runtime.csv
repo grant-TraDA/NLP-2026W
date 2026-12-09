@@ -1,0 +1,2 @@
+machine,model,task,lang,n_items,wall_time_seconds,seconds_per_item,peak_rss_memory_mb,device,cpu,finished_at
+Emil,tfidf_logreg,boolq_train,en,9427,3.3,0.0003,521.4,cpu,"AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",2026-12-07T23:11:11+00:00

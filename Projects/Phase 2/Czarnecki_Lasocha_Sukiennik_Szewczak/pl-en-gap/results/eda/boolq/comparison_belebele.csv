@@ -1,0 +1,5 @@
+dataset,items,passage_words_mean,question_words_mean,pl_en_char_ratio_mean
+BoolQ sample EN,500,85.622,8.73,
+BoolQ sample PL (machine translation),500,76.714,8.034,1.037
+Belebele EN,900,79.074,12.854,
+Belebele PL (human translation),900,70.719,10.313,1.064

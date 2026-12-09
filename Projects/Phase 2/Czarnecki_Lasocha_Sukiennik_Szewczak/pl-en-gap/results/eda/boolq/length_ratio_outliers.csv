@@ -1,0 +1,6 @@
+id,question_en,question_pl,passage_char_ratio,question_char_ratio
+boolq-00666,Are they gonna make a season 5 of the 100?,Czy zrobią 5 sezon?,1.0728476821192052,0.4523809523809524
+boolq-00784,Is there a sequel to oz the great and powerful?,Czy jest sequel do Oz wielki i potężny?,0.6809744779582366,0.8297872340425532
+boolq-01327,Will there be another season of the affiar?,Czy będzie kolejny sezon?,1.0966057441253263,0.5813953488372093
+boolq-02442,Does the nile river still flood every year?,Czy Nil nadal wylewa co roku?,0.9087719298245615,0.6744186046511628
+boolq-02574,Is there going to be fauda season 3?,Czy będzie fauda sezon 3?,1.1557377049180328,0.6944444444444444

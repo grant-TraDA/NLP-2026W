@@ -1,0 +1,725 @@
+{
+  "train_split_size": 9427,
+  "evaluation_items": 500,
+  "exact_question_matches": 0,
+  "evaluation_passages_also_in_train": 140,
+  "near_duplicates_question_plus_passage": 143,
+  "threshold": 0.9,
+  "near_duplicate_pairs": [
+    {
+      "id": "boolq-00014",
+      "train_row": 3901,
+      "cosine": 0.9777
+    },
+    {
+      "id": "boolq-00039",
+      "train_row": 6855,
+      "cosine": 0.967
+    },
+    {
+      "id": "boolq-00207",
+      "train_row": 800,
+      "cosine": 0.9234
+    },
+    {
+      "id": "boolq-00208",
+      "train_row": 2790,
+      "cosine": 0.981
+    },
+    {
+      "id": "boolq-00239",
+      "train_row": 1056,
+      "cosine": 0.9795
+    },
+    {
+      "id": "boolq-00240",
+      "train_row": 1605,
+      "cosine": 0.9222
+    },
+    {
+      "id": "boolq-00248",
+      "train_row": 2005,
+      "cosine": 0.9561
+    },
+    {
+      "id": "boolq-00262",
+      "train_row": 5156,
+      "cosine": 0.9864
+    },
+    {
+      "id": "boolq-00280",
+      "train_row": 3799,
+      "cosine": 0.9623
+    },
+    {
+      "id": "boolq-00292",
+      "train_row": 25,
+      "cosine": 0.9669
+    },
+    {
+      "id": "boolq-00322",
+      "train_row": 4045,
+      "cosine": 0.9829
+    },
+    {
+      "id": "boolq-00335",
+      "train_row": 7817,
+      "cosine": 0.9848
+    },
+    {
+      "id": "boolq-00383",
+      "train_row": 9132,
+      "cosine": 0.9127
+    },
+    {
+      "id": "boolq-00396",
+      "train_row": 4958,
+      "cosine": 0.9635
+    },
+    {
+      "id": "boolq-00397",
+      "train_row": 8680,
+      "cosine": 0.9558
+    },
+    {
+      "id": "boolq-00403",
+      "train_row": 6228,
+      "cosine": 0.9842
+    },
+    {
+      "id": "boolq-00419",
+      "train_row": 4937,
+      "cosine": 0.9498
+    },
+    {
+      "id": "boolq-00438",
+      "train_row": 8525,
+      "cosine": 0.9301
+    },
+    {
+      "id": "boolq-00442",
+      "train_row": 3,
+      "cosine": 0.9596
+    },
+    {
+      "id": "boolq-00456",
+      "train_row": 2378,
+      "cosine": 0.9445
+    },
+    {
+      "id": "boolq-00491",
+      "train_row": 3683,
+      "cosine": 0.9815
+    },
+    {
+      "id": "boolq-00495",
+      "train_row": 6112,
+      "cosine": 0.9766
+    },
+    {
+      "id": "boolq-00536",
+      "train_row": 9361,
+      "cosine": 0.9767
+    },
+    {
+      "id": "boolq-00550",
+      "train_row": 5166,
+      "cosine": 0.9169
+    },
+    {
+      "id": "boolq-00574",
+      "train_row": 5030,
+      "cosine": 0.9732
+    },
+    {
+      "id": "boolq-00634",
+      "train_row": 6897,
+      "cosine": 0.9856
+    },
+    {
+      "id": "boolq-00636",
+      "train_row": 6887,
+      "cosine": 0.9884
+    },
+    {
+      "id": "boolq-00644",
+      "train_row": 6316,
+      "cosine": 0.9772
+    },
+    {
+      "id": "boolq-00661",
+      "train_row": 6206,
+      "cosine": 0.9189
+    },
+    {
+      "id": "boolq-00665",
+      "train_row": 5905,
+      "cosine": 0.9919
+    },
+    {
+      "id": "boolq-00734",
+      "train_row": 8921,
+      "cosine": 0.9615
+    },
+    {
+      "id": "boolq-00761",
+      "train_row": 3668,
+      "cosine": 0.9626
+    },
+    {
+      "id": "boolq-00814",
+      "train_row": 3584,
+      "cosine": 0.9345
+    },
+    {
+      "id": "boolq-00823",
+      "train_row": 5016,
+      "cosine": 0.9418
+    },
+    {
+      "id": "boolq-00833",
+      "train_row": 1692,
+      "cosine": 0.9747
+    },
+    {
+      "id": "boolq-00858",
+      "train_row": 1702,
+      "cosine": 0.9777
+    },
+    {
+      "id": "boolq-00862",
+      "train_row": 2054,
+      "cosine": 0.9697
+    },
+    {
+      "id": "boolq-00891",
+      "train_row": 3143,
+      "cosine": 0.9573
+    },
+    {
+      "id": "boolq-00898",
+      "train_row": 7979,
+      "cosine": 0.9026
+    },
+    {
+      "id": "boolq-00913",
+      "train_row": 6612,
+      "cosine": 0.9859
+    },
+    {
+      "id": "boolq-00933",
+      "train_row": 8801,
+      "cosine": 0.9585
+    },
+    {
+      "id": "boolq-00952",
+      "train_row": 3314,
+      "cosine": 0.9863
+    },
+    {
+      "id": "boolq-00974",
+      "train_row": 4040,
+      "cosine": 0.9726
+    },
+    {
+      "id": "boolq-00977",
+      "train_row": 2739,
+      "cosine": 0.9694
+    },
+    {
+      "id": "boolq-00986",
+      "train_row": 2353,
+      "cosine": 0.9939
+    },
+    {
+      "id": "boolq-00995",
+      "train_row": 2566,
+      "cosine": 0.9312
+    },
+    {
+      "id": "boolq-01000",
+      "train_row": 8681,
+      "cosine": 0.9657
+    },
+    {
+      "id": "boolq-01015",
+      "train_row": 9216,
+      "cosine": 0.9524
+    },
+    {
+      "id": "boolq-01018",
+      "train_row": 3415,
+      "cosine": 0.9919
+    },
+    {
+      "id": "boolq-01029",
+      "train_row": 154,
+      "cosine": 0.9822
+    },
+    {
+      "id": "boolq-01068",
+      "train_row": 7788,
+      "cosine": 0.9417
+    },
+    {
+      "id": "boolq-01076",
+      "train_row": 3687,
+      "cosine": 0.9179
+    },
+    {
+      "id": "boolq-01086",
+      "train_row": 3904,
+      "cosine": 0.9618
+    },
+    {
+      "id": "boolq-01092",
+      "train_row": 4789,
+      "cosine": 0.9549
+    },
+    {
+      "id": "boolq-01139",
+      "train_row": 423,
+      "cosine": 0.9399
+    },
+    {
+      "id": "boolq-01140",
+      "train_row": 3710,
+      "cosine": 0.9775
+    },
+    {
+      "id": "boolq-01185",
+      "train_row": 475,
+      "cosine": 0.9905
+    },
+    {
+      "id": "boolq-01215",
+      "train_row": 7274,
+      "cosine": 0.9839
+    },
+    {
+      "id": "boolq-01228",
+      "train_row": 1775,
+      "cosine": 0.9979
+    },
+    {
+      "id": "boolq-01250",
+      "train_row": 5354,
+      "cosine": 0.9578
+    },
+    {
+      "id": "boolq-01262",
+      "train_row": 7343,
+      "cosine": 0.9841
+    },
+    {
+      "id": "boolq-01276",
+      "train_row": 6631,
+      "cosine": 0.9237
+    },
+    {
+      "id": "boolq-01295",
+      "train_row": 3796,
+      "cosine": 0.954
+    },
+    {
+      "id": "boolq-01384",
+      "train_row": 508,
+      "cosine": 0.9343
+    },
+    {
+      "id": "boolq-01393",
+      "train_row": 734,
+      "cosine": 0.9242
+    },
+    {
+      "id": "boolq-01404",
+      "train_row": 113,
+      "cosine": 0.9786
+    },
+    {
+      "id": "boolq-01448",
+      "train_row": 7390,
+      "cosine": 0.9906
+    },
+    {
+      "id": "boolq-01470",
+      "train_row": 2085,
+      "cosine": 0.9487
+    },
+    {
+      "id": "boolq-01482",
+      "train_row": 4557,
+      "cosine": 0.9463
+    },
+    {
+      "id": "boolq-01493",
+      "train_row": 7348,
+      "cosine": 0.9794
+    },
+    {
+      "id": "boolq-01513",
+      "train_row": 2904,
+      "cosine": 0.9297
+    },
+    {
+      "id": "boolq-01552",
+      "train_row": 5686,
+      "cosine": 0.9813
+    },
+    {
+      "id": "boolq-01554",
+      "train_row": 8358,
+      "cosine": 0.9752
+    },
+    {
+      "id": "boolq-01563",
+      "train_row": 6371,
+      "cosine": 0.9866
+    },
+    {
+      "id": "boolq-01621",
+      "train_row": 1092,
+      "cosine": 0.9086
+    },
+    {
+      "id": "boolq-01643",
+      "train_row": 8098,
+      "cosine": 0.989
+    },
+    {
+      "id": "boolq-01649",
+      "train_row": 6381,
+      "cosine": 0.9697
+    },
+    {
+      "id": "boolq-01664",
+      "train_row": 200,
+      "cosine": 0.9758
+    },
+    {
+      "id": "boolq-01688",
+      "train_row": 7459,
+      "cosine": 0.9381
+    },
+    {
+      "id": "boolq-01728",
+      "train_row": 6988,
+      "cosine": 0.9008
+    },
+    {
+      "id": "boolq-01732",
+      "train_row": 8156,
+      "cosine": 0.9847
+    },
+    {
+      "id": "boolq-01734",
+      "train_row": 4539,
+      "cosine": 0.952
+    },
+    {
+      "id": "boolq-01751",
+      "train_row": 1300,
+      "cosine": 0.962
+    },
+    {
+      "id": "boolq-01765",
+      "train_row": 3313,
+      "cosine": 0.9835
+    },
+    {
+      "id": "boolq-01794",
+      "train_row": 5879,
+      "cosine": 0.9942
+    },
+    {
+      "id": "boolq-01815",
+      "train_row": 4050,
+      "cosine": 0.9119
+    },
+    {
+      "id": "boolq-01837",
+      "train_row": 530,
+      "cosine": 0.9609
+    },
+    {
+      "id": "boolq-01863",
+      "train_row": 8162,
+      "cosine": 0.9608
+    },
+    {
+      "id": "boolq-01881",
+      "train_row": 37,
+      "cosine": 0.9463
+    },
+    {
+      "id": "boolq-01912",
+      "train_row": 3430,
+      "cosine": 0.9887
+    },
+    {
+      "id": "boolq-01917",
+      "train_row": 9060,
+      "cosine": 0.9746
+    },
+    {
+      "id": "boolq-01946",
+      "train_row": 2396,
+      "cosine": 0.9551
+    },
+    {
+      "id": "boolq-01952",
+      "train_row": 4610,
+      "cosine": 0.9042
+    },
+    {
+      "id": "boolq-01971",
+      "train_row": 6897,
+      "cosine": 0.9827
+    },
+    {
+      "id": "boolq-01990",
+      "train_row": 861,
+      "cosine": 0.97
+    },
+    {
+      "id": "boolq-02021",
+      "train_row": 2136,
+      "cosine": 0.9377
+    },
+    {
+      "id": "boolq-02050",
+      "train_row": 8747,
+      "cosine": 0.9838
+    },
+    {
+      "id": "boolq-02059",
+      "train_row": 8522,
+      "cosine": 0.9393
+    },
+    {
+      "id": "boolq-02087",
+      "train_row": 4091,
+      "cosine": 0.9931
+    },
+    {
+      "id": "boolq-02105",
+      "train_row": 8276,
+      "cosine": 0.9922
+    },
+    {
+      "id": "boolq-02167",
+      "train_row": 6705,
+      "cosine": 0.9487
+    },
+    {
+      "id": "boolq-02181",
+      "train_row": 7308,
+      "cosine": 0.9099
+    },
+    {
+      "id": "boolq-02187",
+      "train_row": 2107,
+      "cosine": 0.9715
+    },
+    {
+      "id": "boolq-02233",
+      "train_row": 8801,
+      "cosine": 0.947
+    },
+    {
+      "id": "boolq-02251",
+      "train_row": 3171,
+      "cosine": 0.9872
+    },
+    {
+      "id": "boolq-02254",
+      "train_row": 5958,
+      "cosine": 0.9743
+    },
+    {
+      "id": "boolq-02268",
+      "train_row": 5027,
+      "cosine": 0.9895
+    },
+    {
+      "id": "boolq-02298",
+      "train_row": 2150,
+      "cosine": 0.9322
+    },
+    {
+      "id": "boolq-02299",
+      "train_row": 9411,
+      "cosine": 0.9829
+    },
+    {
+      "id": "boolq-02323",
+      "train_row": 2815,
+      "cosine": 0.9856
+    },
+    {
+      "id": "boolq-02371",
+      "train_row": 5705,
+      "cosine": 0.9913
+    },
+    {
+      "id": "boolq-02437",
+      "train_row": 1644,
+      "cosine": 0.9332
+    },
+    {
+      "id": "boolq-02440",
+      "train_row": 317,
+      "cosine": 0.9532
+    },
+    {
+      "id": "boolq-02453",
+      "train_row": 5717,
+      "cosine": 0.9905
+    },
+    {
+      "id": "boolq-02495",
+      "train_row": 6919,
+      "cosine": 0.9389
+    },
+    {
+      "id": "boolq-02597",
+      "train_row": 7361,
+      "cosine": 0.9446
+    },
+    {
+      "id": "boolq-02621",
+      "train_row": 6564,
+      "cosine": 0.9583
+    },
+    {
+      "id": "boolq-02625",
+      "train_row": 2876,
+      "cosine": 0.9827
+    },
+    {
+      "id": "boolq-02671",
+      "train_row": 1713,
+      "cosine": 0.9582
+    },
+    {
+      "id": "boolq-02678",
+      "train_row": 7901,
+      "cosine": 0.9807
+    },
+    {
+      "id": "boolq-02692",
+      "train_row": 1923,
+      "cosine": 0.9395
+    },
+    {
+      "id": "boolq-02702",
+      "train_row": 8284,
+      "cosine": 0.948
+    },
+    {
+      "id": "boolq-02740",
+      "train_row": 9127,
+      "cosine": 0.9444
+    },
+    {
+      "id": "boolq-02751",
+      "train_row": 6221,
+      "cosine": 0.9915
+    },
+    {
+      "id": "boolq-02853",
+      "train_row": 2050,
+      "cosine": 0.9932
+    },
+    {
+      "id": "boolq-02874",
+      "train_row": 8431,
+      "cosine": 0.9585
+    },
+    {
+      "id": "boolq-02944",
+      "train_row": 4539,
+      "cosine": 0.9516
+    },
+    {
+      "id": "boolq-02947",
+      "train_row": 5197,
+      "cosine": 0.9458
+    },
+    {
+      "id": "boolq-02965",
+      "train_row": 7124,
+      "cosine": 0.9845
+    },
+    {
+      "id": "boolq-02988",
+      "train_row": 4539,
+      "cosine": 0.9527
+    },
+    {
+      "id": "boolq-03018",
+      "train_row": 35,
+      "cosine": 0.9526
+    },
+    {
+      "id": "boolq-03036",
+      "train_row": 5709,
+      "cosine": 0.9913
+    },
+    {
+      "id": "boolq-03069",
+      "train_row": 6526,
+      "cosine": 0.9853
+    },
+    {
+      "id": "boolq-03100",
+      "train_row": 2604,
+      "cosine": 0.9766
+    },
+    {
+      "id": "boolq-03108",
+      "train_row": 9207,
+      "cosine": 0.9832
+    },
+    {
+      "id": "boolq-03147",
+      "train_row": 4707,
+      "cosine": 0.9578
+    },
+    {
+      "id": "boolq-03151",
+      "train_row": 8098,
+      "cosine": 0.9762
+    },
+    {
+      "id": "boolq-03227",
+      "train_row": 7721,
+      "cosine": 0.9579
+    },
+    {
+      "id": "boolq-03228",
+      "train_row": 285,
+      "cosine": 0.9827
+    },
+    {
+      "id": "boolq-03238",
+      "train_row": 3312,
+      "cosine": 0.9784
+    },
+    {
+      "id": "boolq-03254",
+      "train_row": 8798,
+      "cosine": 0.9638
+    },
+    {
+      "id": "boolq-03262",
+      "train_row": 7706,
+      "cosine": 0.9654
+    },
+    {
+      "id": "boolq-03268",
+      "train_row": 9262,
+      "cosine": 0.9442
+    }
+  ]
+}

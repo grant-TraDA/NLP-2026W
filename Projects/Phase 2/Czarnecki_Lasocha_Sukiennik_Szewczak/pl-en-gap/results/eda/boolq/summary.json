@@ -1,0 +1,152 @@
+{
+  "items": 500,
+  "labels": {
+    "true": 310,
+    "false": 190,
+    "true_share": 0.62,
+    "majority_level": 0.62
+  },
+  "lengths": {
+    "question_words_en": {
+      "mean": 8.73,
+      "std": 1.22,
+      "min": 6.0,
+      "50%": 8.0,
+      "max": 17.0
+    },
+    "question_words_pl": {
+      "mean": 8.03,
+      "std": 1.57,
+      "min": 4.0,
+      "50%": 8.0,
+      "max": 14.0
+    },
+    "passage_words_en": {
+      "mean": 85.62,
+      "std": 47.89,
+      "min": 9.0,
+      "50%": 78.0,
+      "max": 427.0
+    },
+    "passage_words_pl": {
+      "mean": 76.71,
+      "std": 42.78,
+      "min": 9.0,
+      "50%": 71.0,
+      "max": 363.0
+    },
+    "passage_chars_en": {
+      "mean": 522.14,
+      "std": 291.34,
+      "min": 52.0,
+      "50%": 468.5,
+      "max": 2437.0
+    },
+    "passage_chars_pl": {
+      "mean": 540.12,
+      "std": 298.98,
+      "min": 65.0,
+      "50%": 490.0,
+      "max": 2366.0
+    },
+    "passage_word_ratio": {
+      "mean": 0.9,
+      "std": 0.08,
+      "min": 0.56,
+      "50%": 0.89,
+      "max": 1.23
+    },
+    "passage_char_ratio": {
+      "mean": 1.04,
+      "std": 0.08,
+      "min": 0.68,
+      "50%": 1.04,
+      "max": 1.36
+    }
+  },
+  "lengths_by_label": {
+    "False": {
+      "question_words_en": 8.75,
+      "passage_words_en": 86.88,
+      "passage_words_pl": 77.65
+    },
+    "True": {
+      "question_words_en": 8.72,
+      "passage_words_en": 84.85,
+      "passage_words_pl": 76.14
+    }
+  },
+  "translation_completeness": {
+    "empty": 0,
+    "ratio_outside_range": 5,
+    "ratio_range": [
+      0.7,
+      2.0
+    ],
+    "left_untranslated": 0
+  },
+  "duplicates": {
+    "exact_duplicate_questions_en": 0,
+    "exact_duplicate_items_en": 0,
+    "items_sharing_a_passage_within_sample": 34,
+    "near_duplicate_pairs": 18,
+    "polish_questions_merging_different_english_questions": 0
+  },
+  "leakage": {
+    "train_split": "google/boolq train (9427 items)",
+    "exact_question_matches": 0,
+    "items_with_passage_in_train": 140,
+    "share_with_passage_in_train": 0.28,
+    "same_answer_as_a_train_item_with_that_passage": 0.7929,
+    "near_duplicates_question_plus_passage": 143,
+    "threshold": 0.9
+  },
+  "comparison_belebele": {
+    "table": [
+      {
+        "dataset": "BoolQ sample EN",
+        "items": 500,
+        "passage_words_mean": 85.622,
+        "question_words_mean": 8.73,
+        "pl_en_char_ratio_mean": NaN
+      },
+      {
+        "dataset": "BoolQ sample PL (machine translation)",
+        "items": 500,
+        "passage_words_mean": 76.714,
+        "question_words_mean": 8.034,
+        "pl_en_char_ratio_mean": 1.037
+      },
+      {
+        "dataset": "Belebele EN",
+        "items": 900,
+        "passage_words_mean": 79.074,
+        "question_words_mean": 12.854,
+        "pl_en_char_ratio_mean": NaN
+      },
+      {
+        "dataset": "Belebele PL (human translation)",
+        "items": 900,
+        "passage_words_mean": 70.719,
+        "question_words_mean": 10.313,
+        "pl_en_char_ratio_mean": 1.064
+      }
+    ],
+    "belebele_answer_distribution": {
+      "1": 0.2289,
+      "2": 0.2789,
+      "3": 0.2733,
+      "4": 0.2189
+    },
+    "belebele_answer_format": "4 options (chance 25%)",
+    "boolq_answer_format": "yes/no"
+  },
+  "manual_fixes_applied": [
+    "boolq-00633 question",
+    "boolq-00666 question",
+    "boolq-01072 passage",
+    "boolq-01259 question",
+    "boolq-01327 question",
+    "boolq-01667 question"
+  ]
+}

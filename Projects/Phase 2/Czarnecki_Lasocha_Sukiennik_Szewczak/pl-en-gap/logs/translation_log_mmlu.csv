@@ -1,0 +1,11 @@
+machine,task,first_id,last_id,items,segments,units,clipped,retried,truncated,seconds
+kaggle-t4,mmlu,mmlu-00009,mmlu-01188,50,250,217,0,1,0,198.5
+kaggle-t4,mmlu,mmlu-01200,mmlu-02442,50,250,211,0,0,0,149.0
+kaggle-t4,mmlu,mmlu-02504,mmlu-03752,50,250,265,0,1,0,265.8
+kaggle-t4,mmlu,mmlu-03770,mmlu-04889,50,250,192,0,0,0,182.6
+kaggle-t4,mmlu,mmlu-04905,mmlu-06615,50,250,331,0,1,0,379.7
+kaggle-t4,mmlu,mmlu-06658,mmlu-08280,50,250,229,0,0,0,150.7
+kaggle-t4,mmlu,mmlu-08288,mmlu-09489,50,250,99,0,0,0,220.9
+kaggle-t4,mmlu,mmlu-09560,mmlu-10844,50,250,253,0,0,0,323.1
+kaggle-t4,mmlu,mmlu-10868,mmlu-12205,50,250,324,0,1,0,631.7
+kaggle-t4,mmlu,mmlu-12239,mmlu-14024,50,250,262,0,0,0,295.0

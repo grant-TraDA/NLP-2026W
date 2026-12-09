@@ -1,0 +1,5 @@
+model,lang,items,seconds,peak_gpu_gb,gpu
+qwen3-1.7b,en,500,29.3,3.94,Tesla T4
+qwen3-1.7b,pl,500,50.3,4.32,Tesla T4
+bielik-1.5b,en,500,56.9,3.65,Tesla T4
+bielik-1.5b,pl,500,42.5,3.44,Tesla T4

@@ -1,0 +1,40 @@
+[project]
+name = "pl-en-gap"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "emilook86", email = "emil.lasocha9@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "datasets>=5.2.0",
+    "kaggle>=2.2.5",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "pyyaml>=6.0.4",
+    "sacrebleu>=2.6.0",
+    "sacremoses>=0.2.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "sentencepiece>=0.2.3",
+    "statsmodels>=0.15.0",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+    "transformers>=5.24.1",
+]
+
+[project.scripts]
+pl-en-gap = "pl_en_gap:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "ruff>=0.17.6",
+]

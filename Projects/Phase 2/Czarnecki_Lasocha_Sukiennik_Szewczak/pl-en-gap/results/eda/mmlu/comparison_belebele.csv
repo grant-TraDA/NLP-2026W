@@ -1,0 +1,5 @@
+dataset,items,options_words_mean,question_words_mean,pl_en_char_ratio_mean
+MMLU sample EN,500,26.764,45.032,
+MMLU sample PL (machine translation),500,23.842,37.552,1.047
+Belebele EN,900,16.771,12.854,
+Belebele PL (human translation),900,14.591,10.313,1.05

@@ -1,0 +1,9 @@
+,mean,std,min,50%,max
+question_words_en,8.73,1.22,6.0,8.0,17.0
+question_words_pl,8.03,1.57,4.0,8.0,14.0
+passage_words_en,85.62,47.89,9.0,78.0,427.0
+passage_words_pl,76.71,42.78,9.0,71.0,363.0
+passage_chars_en,522.14,291.34,52.0,468.5,2437.0
+passage_chars_pl,540.12,298.98,65.0,490.0,2366.0
+passage_word_ratio,0.9,0.08,0.56,0.89,1.23
+passage_char_ratio,1.04,0.08,0.68,1.04,1.36

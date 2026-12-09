@@ -1,0 +1,251 @@
+{
+  "items": 500,
+  "labels": {
+    "counts": {
+      "0": 111,
+      "1": 133,
+      "2": 121,
+      "3": 135
+    },
+    "shares": {
+      "0": 0.222,
+      "1": 0.266,
+      "2": 0.242,
+      "3": 0.27
+    },
+    "majority_level": 0.27
+  },
+  "subjects": {
+    "distinct": 57,
+    "min_items": 1,
+    "max_items": 59,
+    "median_items": 7.0,
+    "counts": {
+      "professional_law": 59,
+      "moral_scenarios": 40,
+      "miscellaneous": 24,
+      "high_school_macroeconomics": 17,
+      "professional_psychology": 16,
+      "high_school_mathematics": 15,
+      "high_school_psychology": 15,
+      "high_school_geography": 14,
+      "conceptual_physics": 13,
+      "professional_accounting": 13,
+      "elementary_mathematics": 12,
+      "nutrition": 12,
+      "philosophy": 12,
+      "moral_disputes": 11,
+      "college_mathematics": 10,
+      "high_school_microeconomics": 10,
+      "human_aging": 9,
+      "professional_medicine": 9,
+      "security_studies": 9,
+      "clinical_knowledge": 8,
+      "college_chemistry": 8,
+      "college_medicine": 8,
+      "global_facts": 8,
+      "high_school_government_and_politics": 8,
+      "high_school_statistics": 8,
+      "machine_learning": 8,
+      "high_school_chemistry": 7,
+      "high_school_world_history": 7,
+      "prehistory": 7,
+      "world_religions": 7,
+      "anatomy": 6,
+      "computer_security": 6,
+      "high_school_biology": 6,
+      "jurisprudence": 6,
+      "marketing": 6,
+      "college_biology": 5,
+      "econometrics": 5,
+      "abstract_algebra": 4,
+      "college_computer_science": 4,
+      "electrical_engineering": 4,
+      "formal_logic": 4,
+      "high_school_european_history": 4,
+      "high_school_physics": 4,
+      "international_law": 4,
+      "us_foreign_policy": 4,
+      "astronomy": 3,
+      "high_school_us_history": 3,
+      "virology": 3,
+      "business_ethics": 2,
+      "college_physics": 2,
+      "high_school_computer_science": 2,
+      "management": 2,
+      "medical_genetics": 2,
+      "sociology": 2,
+      "human_sexuality": 1,
+      "logical_fallacies": 1,
+      "public_relations": 1
+    }
+  },
+  "lengths": {
+    "question_words_en": {
+      "mean": 45.03,
+      "std": 56.74,
+      "min": 3.0,
+      "50%": 23.0,
+      "max": 384.0
+    },
+    "question_words_pl": {
+      "mean": 37.55,
+      "std": 47.41,
+      "min": 3.0,
+      "50%": 20.0,
+      "max": 355.0
+    },
+    "choices_words_en": {
+      "mean": 26.76,
+      "std": 30.88,
+      "min": 4.0,
+      "50%": 14.0,
+      "max": 329.0
+    },
+    "choices_words_pl": {
+      "mean": 23.84,
+      "std": 25.35,
+      "min": 4.0,
+      "50%": 16.0,
+      "max": 259.0
+    },
+    "choices_chars_en": {
+      "mean": 167.62,
+      "std": 191.44,
+      "min": 7.0,
+      "50%": 87.5,
+      "max": 1870.0
+    },
+    "choices_chars_pl": {
+      "mean": 172.98,
+      "std": 192.43,
+      "min": 7.0,
+      "50%": 95.0,
+      "max": 1808.0
+    },
+    "choices_word_ratio": {
+      "mean": 0.97,
+      "std": 0.17,
+      "min": 0.55,
+      "50%": 1.0,
+      "max": 1.75
+    },
+    "choices_char_ratio": {
+      "mean": 1.05,
+      "std": 0.12,
+      "min": 0.67,
+      "50%": 1.02,
+      "max": 1.56
+    }
+  },
+  "translation_completeness": {
+    "empty": 0,
+    "ratio_outside_range": 4,
+    "ratio_range": [
+      0.7,
+      2.0
+    ],
+    "question_left_untranslated": 0,
+    "options_identical_to_english": 58
+  },
+  "duplicates": {
+    "exact_duplicate_questions_en": 1,
+    "near_duplicate_pairs": 1,
+    "threshold": 0.9
+  },
+  "comparison_belebele": {
+    "table": [
+      {
+        "dataset": "MMLU sample EN",
+        "items": 500,
+        "options_words_mean": 26.764,
+        "question_words_mean": 45.032,
+        "pl_en_char_ratio_mean": null
+      },
+      {
+        "dataset": "MMLU sample PL (machine translation)",
+        "items": 500,
+        "options_words_mean": 23.842,
+        "question_words_mean": 37.552,
+        "pl_en_char_ratio_mean": 1.047
+      },
+      {
+        "dataset": "Belebele EN",
+        "items": 900,
+        "options_words_mean": 16.771,
+        "question_words_mean": 12.854,
+        "pl_en_char_ratio_mean": null
+      },
+      {
+        "dataset": "Belebele PL (human translation)",
+        "items": 900,
+        "options_words_mean": 14.591,
+        "question_words_mean": 10.313,
+        "pl_en_char_ratio_mean": 1.05
+      }
+    ],
+    "belebele_choices_distribution": {
+      "1": 0.2289,
+      "2": 0.2789,
+      "3": 0.2733,
+      "4": 0.2189
+    },
+    "belebele_choices_format": "4 options (chance 25%)",
+    "mmlu_choices_format": "4 options (A-D, chance 25%)"
+  },
+  "label_options_fixed": [
+    "mmlu-00053",
+    "mmlu-00058",
+    "mmlu-06912",
+    "mmlu-06916",
+    "mmlu-06924",
+    "mmlu-06939",
+    "mmlu-08565",
+    "mmlu-08645",
+    "mmlu-08666",
+    "mmlu-08669",
+    "mmlu-08689",
+    "mmlu-08701",
+    "mmlu-08727",
+    "mmlu-08751",
+    "mmlu-08785",
+    "mmlu-08786",
+    "mmlu-08797",
+    "mmlu-08808",
+    "mmlu-08830",
+    "mmlu-08834",
+    "mmlu-08835",
+    "mmlu-08837",
+    "mmlu-08856",
+    "mmlu-08883",
+    "mmlu-08900",
+    "mmlu-08928",
+    "mmlu-08935",
+    "mmlu-08938",
+    "mmlu-09007",
+    "mmlu-09016",
+    "mmlu-09038",
+    "mmlu-09044",
+    "mmlu-09064",
+    "mmlu-09075",
+    "mmlu-09086",
+    "mmlu-09105",
+    "mmlu-09125",
+    "mmlu-09189",
+    "mmlu-09195",
+    "mmlu-09197",
+    "mmlu-09224",
+    "mmlu-09260",
+    "mmlu-09292",
+    "mmlu-09295",
+    "mmlu-09333",
+    "mmlu-09355"
+  ],
+  "manual_fixes_applied": [
+    "mmlu-02286 question",
+    "mmlu-02286 choices.0",
+    "mmlu-02286 choices.1",
+    "mmlu-02286 choices.2",
+    "mmlu-02286 choices.3"
+  ]
+}

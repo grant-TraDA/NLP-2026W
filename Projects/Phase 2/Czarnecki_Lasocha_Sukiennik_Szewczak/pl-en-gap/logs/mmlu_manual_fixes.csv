@@ -1,0 +1,6 @@
+id,field,reason,old,new
+mmlu-02286,question,number mistranslated: '1 over 2 hour' became '1 godzinę i 20 minut',"Keri spędziła 3 godziny na odrabianiu lekcji, a równą ilość czasu poświęciła na wszystkie przedmioty. Jeśli Keri spędziła 1 godzinę i 20 minut na nauce przedmiotów ścisłych, to ile przedmiotów się uczyła?","Keri spędziła 3 godziny na odrabianiu lekcji. Każdemu przedmiotowi poświęciła tyle samo czasu. Jeśli na naukę przedmiotów ścisłych poświęciła 1/2 godziny, to ilu przedmiotów się uczyła?"
+mmlu-02286,choices.0,wrong noun: 'subjects' became 'osoby' (people),4 osoby,4 przedmioty
+mmlu-02286,choices.1,wrong noun: 'subjects' became 'osoby' (people),2 osoby,2 przedmioty
+mmlu-02286,choices.2,wrong noun: 'subjects' became 'osoby' (people),6 osób,6 przedmiotów
+mmlu-02286,choices.3,wrong noun: 'subjects' became 'osoby' (people),5 osób,5 przedmiotów

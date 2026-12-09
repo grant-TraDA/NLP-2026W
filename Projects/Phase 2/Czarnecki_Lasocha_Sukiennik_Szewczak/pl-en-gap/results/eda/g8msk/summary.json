@@ -1,0 +1,170 @@
+{
+  "items": 500,
+  "answers": {
+    "not_a_number": 0,
+    "integer_share": 1.0,
+    "negative": 0,
+    "min": 1.0,
+    "median": 40.0,
+    "max": 2880000.0,
+    "solution_steps": {
+      "mean": 3.61,
+      "min": 2,
+      "max": 8
+    },
+    "final_answer_changed_by_translation": 0
+  },
+  "lengths": {
+    "question_words_en": {
+      "mean": 45.83,
+      "std": 17.96,
+      "min": 15.0,
+      "50%": 43.0,
+      "max": 110.0
+    },
+    "question_words_pl": {
+      "mean": 39.31,
+      "std": 15.24,
+      "min": 12.0,
+      "50%": 37.0,
+      "max": 102.0
+    },
+    "answer_words_en": {
+      "mean": 52.52,
+      "std": 26.22,
+      "min": 6.0,
+      "50%": 48.5,
+      "max": 173.0
+    },
+    "answer_words_pl": {
+      "mean": 46.0,
+      "std": 22.61,
+      "min": 9.0,
+      "50%": 42.0,
+      "max": 156.0
+    },
+    "answer_chars_en": {
+      "mean": 293.37,
+      "std": 143.79,
+      "min": 48.0,
+      "50%": 276.0,
+      "max": 1070.0
+    },
+    "answer_chars_pl": {
+      "mean": 298.88,
+      "std": 148.06,
+      "min": 55.0,
+      "50%": 279.0,
+      "max": 1159.0
+    },
+    "answer_word_ratio": {
+      "mean": 0.89,
+      "std": 0.1,
+      "min": 0.64,
+      "50%": 0.87,
+      "max": 1.67
+    },
+    "answer_char_ratio": {
+      "mean": 1.02,
+      "std": 0.08,
+      "min": 0.83,
+      "50%": 1.02,
+      "max": 1.29
+    }
+  },
+  "translation_completeness": {
+    "empty": 0,
+    "ratio_outside_range": 0,
+    "ratio_range": [
+      0.7,
+      2.0
+    ],
+    "left_untranslated": 0,
+    "text_added_after_question_mark": 14,
+    "questions_with_different_numbers": 38,
+    "dollar_questions": 158,
+    "dollars_changed_to_zloty": 25
+  },
+  "duplicates": {
+    "exact_duplicate_questions_en": 0,
+    "near_duplicate_pairs": 0,
+    "threshold": 0.9
+  },
+  "comparison_belebele": {
+    "table": [
+      {
+        "dataset": "GSM8K sample EN",
+        "items": 500,
+        "answer_or_passage_words_mean": 52.524,
+        "question_words_mean": 45.83,
+        "pl_en_char_ratio_mean": null
+      },
+      {
+        "dataset": "GSM8K sample PL (machine translation)",
+        "items": 500,
+        "answer_or_passage_words_mean": 46.002,
+        "question_words_mean": 39.31,
+        "pl_en_char_ratio_mean": 1.019
+      },
+      {
+        "dataset": "Belebele EN",
+        "items": 900,
+        "answer_or_passage_words_mean": 79.074,
+        "question_words_mean": 12.854,
+        "pl_en_char_ratio_mean": null
+      },
+      {
+        "dataset": "Belebele PL (human translation)",
+        "items": 900,
+        "answer_or_passage_words_mean": 70.719,
+        "question_words_mean": 10.313,
+        "pl_en_char_ratio_mean": 1.064
+      }
+    ],
+    "belebele_answer_distribution": {
+      "1": 0.2289,
+      "2": 0.2789,
+      "3": 0.2733,
+      "4": 0.2189
+    },
+    "belebele_answer_format": "4 options (chance 25%)",
+    "gsm8k_answer_format": "open-ended numeric (#### answer)"
+  },
+  "text_after_question_mark_removed": [
+    "gsm8k_16",
+    "gsm8k_45",
+    "gsm8k_85",
+    "gsm8k_97",
+    "gsm8k_144",
+    "gsm8k_168",
+    "gsm8k_190",
+    "gsm8k_207",
+    "gsm8k_260",
+    "gsm8k_266",
+    "gsm8k_327",
+    "gsm8k_331",
+    "gsm8k_341",
+    "gsm8k_372"
+  ],
+  "manual_fixes_applied": [
+    "gsm8k_1 question",
+    "gsm8k_7 question",
+    "gsm8k_32 question",
+    "gsm8k_113 question",
+    "gsm8k_118 question",
+    "gsm8k_136 question",
+    "gsm8k_137 question",
+    "gsm8k_138 question",
+    "gsm8k_152 question",
+    "gsm8k_239 question",
+    "gsm8k_260 question",
+    "gsm8k_266 question",
+    "gsm8k_287 question",
+    "gsm8k_376 question",
+    "gsm8k_399 question",
+    "gsm8k_400 question",
+    "gsm8k_415 question",
+    "gsm8k_432 question",
+    "gsm8k_485 question"
+  ]
+}

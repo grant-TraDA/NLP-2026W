@@ -1,0 +1,43 @@
+{
+  "tfidf_logreg": {
+    "method": "TF-IDF + logistic regression",
+    "train": "BoolQ train (English, 9427 items)",
+    "eval": "500-item BoolQ validation sample",
+    "settings": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 50000,
+      "sublinear_tf": true,
+      "C": 1.0
+    },
+    "dataset_revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+    "majority_level": 0.62,
+    "acc_en": 0.696,
+    "acc_en_ci": [
+      0.656,
+      0.736
+    ],
+    "acc_pl": 0.576,
+    "acc_pl_ci": [
+      0.532,
+      0.62
+    ],
+    "delta": 0.12,
+    "delta_ci": [
+      0.076,
+      0.164
+    ],
+    "mcnemar_p": 1.84e-07,
+    "en_only_correct": 94,
+    "pl_only_correct": 34,
+    "yes_rate_en": 0.832,
+    "yes_rate_pl": 0.848,
+    "vocabulary_coverage_en": 0.9349,
+    "vocabulary_coverage_pl": 0.182,
+    "acc_en_no_shared_passage": 0.6528,
+    "acc_pl_no_shared_passage": 0.5694,
+    "n_no_shared_passage": 360
+  }
+}
