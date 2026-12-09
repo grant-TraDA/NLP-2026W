@@ -1,0 +1,127 @@
+\begin{thebibliography}{}
+
+\bibitem[Chen et~al., 2023]{chen2023pot}
+Chen, W., Ma, X., Wang, X., and Cohen, W.~W. (2023).
+\newblock Program of thoughts prompting: Disentangling computation from
+  reasoning for numerical reasoning tasks.
+\newblock {\em Transactions on Machine Learning Research}.
+
+\bibitem[Dhuliawala et~al., 2024]{dhuliawala2024cove}
+Dhuliawala, S., Komeili, M., Xu, J., Raileanu, R., Li, X., Celikyilmaz, A., and
+  Weston, J. (2024).
+\newblock Chain-of-verification reduces hallucination in large language models.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  ACL 2024}, pages 3563--3578.
+
+\bibitem[{Gemma Team}, 2026]{gemmateam2026gemma4}
+{Gemma Team} (2026).
+\newblock Gemma 4 technical report.
+
+\bibitem[Hegde et~al., 2026]{hegde2026chartqax}
+Hegde, S., Fazli, P., and Seifi, H. (2026).
+\newblock {ChartQA-X}: Generating explanations for visual chart reasoning.
+\newblock In {\em Proceedings of the IEEE/CVF Winter Conference on Applications
+  of Computer Vision}, pages 6453--6463.
+
+\bibitem[Liu et~al., 2023]{liu2023deplot}
+Liu, F., Eisenschlos, J., Piccinno, F., Krichene, S., Pang, C., Lee, K., Joshi,
+  M., Chen, W., Collier, N., and Altun, Y. (2023).
+\newblock {DePlot}: One-shot visual language reasoning by plot-to-table
+  translation.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  ACL 2023}, pages 10381--10399.
+
+\bibitem[Lyu et~al., 2023]{lyu2023faithful}
+Lyu, Q., Havaldar, S., Stein, A., Zhang, L., Rao, D., Wong, E., Apidianaki, M.,
+  and Callison-Burch, C. (2023).
+\newblock Faithful chain-of-thought reasoning.
+\newblock In {\em Proceedings of the 13th International Joint Conference on
+  Natural Language Processing and the 3rd Conference of the Asia-Pacific
+  Chapter of the Association for Computational Linguistics}, pages 305--329.
+
+\bibitem[Mai et~al., 2026]{mai2026faithchart}
+Mai, X.~T., Tran, H.~T., and Tran, T.~A. (2026).
+\newblock {FaithChart}: Measuring and improving the visual grounding of chart
+  explanations in vision-language models.
+\newblock SSRN preprint.
+
+\bibitem[Masry et~al., 2022]{masry2022chartqa}
+Masry, A., Do, X.~L., Tan, J.~Q., Joty, S., and Hoque, E. (2022).
+\newblock {ChartQA}: A benchmark for question answering about charts with
+  visual and logical reasoning.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  ACL 2022}, pages 2263--2279.
+
+\bibitem[Masry et~al., 2025]{masry2025chartqapro}
+Masry, A., Islam, M.~S., Ahmed, M., Bajaj, A., Kabir, F., Kartha, A., Laskar,
+  M. T.~R., Rahman, M., Rahman, S., Shahmohammadi, M., Thakkar, M., Parvez,
+  M.~R., Hoque, E., and Joty, S. (2025).
+\newblock {ChartQAPro}: A more diverse and challenging benchmark for chart
+  question answering.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  ACL 2025}, pages 19123--19151.
+
+\bibitem[Obaid Ul~Islam et~al., 2023]{islam2023chart}
+Obaid Ul~Islam, S., {\v{S}}krjanec, I., Du{\v{s}}ek, O., and Demberg, V.
+  (2023).
+\newblock Tackling hallucinations in neural chart summarization.
+\newblock In {\em Proceedings of the 16th International Natural Language
+  Generation Conference}, pages 414--423.
+
+\bibitem[{Qwen Team}, 2026]{qwen3.5}
+{Qwen Team} (2026).
+\newblock {Qwen3.5}: Towards native multimodal agents.
+
+\bibitem[Turpin et~al., 2023]{turpin2023unfaithful}
+Turpin, M., Michael, J., Perez, E., and Bowman, S. (2023).
+\newblock Language models don't always say what they think: Unfaithful
+  explanations in chain-of-thought prompting.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~36.
+
+\bibitem[Wang et~al., 2025]{wang2025chartinsighter}
+Wang, F., Wang, B., Shu, X., Liu, Z., Shao, Z., Liu, C., and Chen, S. (2025).
+\newblock {ChartInsighter}: An approach for mitigating hallucination in
+  time-series chart summary generation with a benchmark dataset.
+\newblock {\em IEEE Transactions on Visualization and Computer Graphics}.
+
+\bibitem[Wang et~al., 2026]{wang2025charthal}
+Wang, X., Cui, Y., Yao, X., Wang, S., Hu, G., and Qin, X. (2026).
+\newblock {ChartHal}: A fine-grained framework evaluating hallucination of
+  large vision-language models in chart understanding.
+\newblock In {\em Findings of the Association for Computational Linguistics:
+  AACL 2026}.
+\newblock ACL Anthology 2026.findings-aacl.88; arXiv:2509.17481.
+
+\bibitem[Wang et~al., 2023]{wang2023selfconsistency}
+Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A.,
+  and Zhou, D. (2023).
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Wang et~al., 2024]{wang2024charxiv}
+Wang, Z., Xia, M., He, L., Chen, H., Liu, Y., Zhu, R., Liang, K., Wu, X., Liu,
+  H., Malladi, S., Chevalier, A., Arora, S., and Chen, D. (2024).
+\newblock {CharXiv}: Charting gaps in realistic chart understanding in
+  multimodal {LLMs}.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~37.
+
+\bibitem[Wei et~al., 2022]{wei2022cot}
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le,
+  Q.~V., and Zhou, D. (2022).
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\newblock In {\em Advances in Neural Information Processing Systems},
+  volume~35.
+
+\bibitem[Zhang et~al., 2024]{zhang2024tinychart}
+Zhang, L., Hu, A., Xu, H., Yan, M., Xu, Y., Jin, Q., Zhang, J., and Huang, F.
+  (2024).
+\newblock {TinyChart}: Efficient chart understanding with program-of-thoughts
+  learning and visual token merging.
+\newblock In {\em Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 1789--1804.
+
+\end{thebibliography}
