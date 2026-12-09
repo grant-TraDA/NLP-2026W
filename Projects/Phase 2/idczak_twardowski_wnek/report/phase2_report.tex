@@ -1,0 +1,884 @@
+%
+% File main.tex
+%
+% NLP course final-report-structure template, Warsaw University of Technology.
+% Prepared by Anna Wróblewska, adapted from the ACL 2015 conference
+% formatting template (acl2015.sty), originally by the ACL 2015
+% organizers and earlier ACL/EACL format authors (see acl2015.pdf
+% for the full credits chain).
+
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage{times}
+\usepackage{caption}
+\usepackage{url}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx,ragged2e}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\usetikzlibrary{arrows.meta,positioning}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newlength{\annotationwidth}
+\newcommand{\qref}[1]{\hyperlink{qa:#1}{{\footnotesize\texttt{[#1]}}}}
+\newcommand{\qtarget}[1]{\hypertarget{qa:#1}{\textbf{#1}}}
+\newcommand{\unit}[1]{\textsf{\footnotesize #1}}
+\newcommand{\metric}[1]{\textbf{#1}}
+
+\title{
+Is LLM self-consistency a usable signal for routing annotation work?\\
+Phase-2 Report: Revised Review, Proof of Concept, and EDA}
+% https://www.overleaf.com/project/63440c16442dba647b52a1ae
+\author{Mikołaj Twardowski \\
+  320585 \\
+  {\tt 01171182@pw.edu.pl} \\
+  \And
+  Aleksandra Idczak \\
+  327185 \\
+  {\tt 01180604@pw.edu.pl} \\
+  \And
+  Kacper Wnęk \\
+  320669 \\
+  {\tt 01171276@pw.edu.pl} \\
+  }
+
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) can reduce manual annotation costs, but reliable allocation of work between models and humans requires confidence signals that predict annotation correctness. This project investigates whether self-consistency, defined as agreement across repeated stochastic model outputs, provides such a signal for Polish multi-label annotation of persuasion and manipulation techniques. Although consistency-based annotation has shown promise in other settings, repeated agreement may reinforce systematic errors, particularly for rare labels and predominantly negative decisions. We evaluate Bielik-11B-v3.0-Instruct, PLLuM-12B-instruct-2412, and Gemma-3-12B-it on the Polish subset of SemEval-2023 Task~3 and the Manipulation and Intention in Polish Disinformation (MIPD) corpus, comparing self-consistency against decision-token log-probability, verbalised confidence, cross-prompt agreement, cross-model agreement, a calibration label prior, and random routing, alongside a classical TF-IDF + Logistic Regression baseline. On stratified 200-item calibration runs (43,200 total generations across six prompt variants), self-consistency outperforms random routing (AUROC 0.521-0.758 across models and datasets) but consistently underperforms decision-token log-probability (0.593-0.852) and cross-model agreement (0.651-0.888), with severe degradation on gold-positive instances.
+\end{abstract}
+
+\section{Introduction}
+
+\noindent\textbf{Background.}
+Manual text annotation in natural language processing (NLP) requires time, domain knowledge, and consistent application of annotation guidelines, making it costly to scale. Identifying persuasion and manipulation techniques is particularly demanding because labels depend on context and multiple techniques may co-occur. Large language models (LLMs) offer a way to reduce this workload by assigning labels from natural-language instructions. However, their errors motivate human-LLM collaboration, in which selected model annotations are accepted automatically and others receive human review \cite{coannotating-uncertainty}.
+
+\smallskip
+\noindent\textbf{Problem statement.}
+The central question is whether agreement across repeated LLM outputs predicts label correctness well enough to support selective work allocation. We define self-consistency as the proportion of outputs supporting the majority decision for an item-label pair. Agreement does not guarantee correctness: repeated outputs may reproduce the same error. Although consistency-based annotation has been demonstrated for factual claim detection \cite{afacta-assist}, its usefulness relative to other confidence signals requires evaluation in our setting: Polish multi-label detection of persuasion and manipulation techniques. Rare labels and frequent negative decisions make aggregate agreement insufficient to establish reliable annotation.
+
+\smallskip
+\noindent\textbf{Research hypotheses.}
+We test two main hypotheses:
+\begin{itemize}
+    \item \textbf{H1 (Within-prompt and cross-prompt consistency):} Higher self-consistency within a prompting configuration is associated with higher annotation correctness, and agreement across distinct prompting configurations provides additional predictive signal about correctness.
+    \item \textbf{H2 (Complementary predictive value):} Self-consistency provides complementary predictive information beyond alternative confidence signals, improving error detection when combined with them in a supervised meta-classifier.
+\end{itemize}
+
+\smallskip
+\noindent\textbf{Project contributions.}
+We compare self-consistency against decision-token log-probability, verbalised confidence, cross-prompt agreement, cross-model agreement, a calibration label prior, and random routing using three 11-12B instruction-tuned models on Polish SemEval-2023 Task~3 and MIPD \cite{2023-semeval,mipd-2024}, benchmarked against a classical TF-IDF + Logistic Regression baseline. Our contributions are:
+(1) a direct evaluation of how confidence signals predict decision correctness across models, datasets, and positive versus negative gold labels;
+(2) an analysis of within-prompt sampling variability, cross-prompt sensitivity, and the effect of translating technique names and definitions from English to Polish;
+(3) simulated routing curves relating hybrid annotation quality to conservative item-level review workload, with measured GPU runtime and memory costs;
+(4) a planned supervised signal combiner (logistic regression or gradient-boosted trees) integrating all collected signals for correctness prediction in Phase~3.
+
+Methodological questions raised during the Milestone~1 Q\&A session are indexed in Appendix~\ref{app:qa} and cross-referenced inline as \texttt{[Q1]}--\texttt{[Q18]}; a point-by-point rebuttal to the Phase~1 written reviews and Q\&A session is provided in Appendix~\ref{app:rebuttal}.
+
+\section{Related Work and State of the Art}
+\noindent\textbf{LLMs as annotators.}
+Early studies showed that model-generated labels can lower training-data costs \cite{want-to-reduce-gpt3} and that zero-shot ChatGPT outperforms Amazon Mechanical Turk (MTurk) crowd workers on selected relevance, stance, topic, and framing tasks \cite{chat-gpt-outperform-crowd}. A broad zero-shot computational social science (CSS) benchmark finds that LLMs rarely outperform fine-tuned RoBERTa classifiers but reach fair agreement with humans \cite{can-llm-transform-css}. However, evaluations across non-public CSS datasets show uneven performance \cite{keeping-humans-annot}, and task-specific comparisons demonstrate that strong results do not generalise uniformly and can suffer severe recall drops on specific tasks \cite{are-chatbots-reliab}. LLM labels are also unstable: repeating an identical input or slightly rewording the prompt can change ChatGPT's output \cite{reiss-testing-reliab}, so rerun variability itself is already well documented. The practical challenge is therefore identifying which individual labels can be accepted reliably.
+
+\smallskip
+\noindent\textbf{Confidence signals and selective annotation.}
+Several frameworks route uncertain instances from LLMs to humans. CoAnnotating allocates work using response entropy across different prompts or self-reported confidence and evaluates downstream RoBERTa classifiers \cite{coannotating-uncertainty}. AFaCTA accepts factual-claim annotations only when three chain-of-thought (CoT) reasoning paths agree \cite{afacta-assist}, while \newcite{can-uncofindent-lln} combine verbalised confidence routing with statistically valid estimation. Sampling-based consistency has also been studied for reasoning \cite{self-consistency-imrpov} and for detecting hallucinations in free-form generation \cite{selfcheckgpt}. Semantic entropy computes entropy over meaning clusters of sampled answers and predicts incorrect answers with a higher area under the ROC curve (AUROC) than token-level baselines \cite{semantic-entropy}. For a binary label decision it reduces to the entropy of the vote distribution, which ranks decisions identically to majority-fraction consistency within one prompt. We therefore compute label entropy only across prompt variants. Confidence-elicitation research compares verbalised confidence against consistency across $K=5$ sampled answers \cite{can-llm-expre}, and for models tuned with reinforcement learning from human feedback (RLHF), verbalised confidence is often better calibrated than token probabilities \cite{just-ask-calib}, which motivates comparing both signals. In multi-label classification, \newcite{large-lang-mod-do-multi} showed that raw initial token probabilities can misrepresent the full predicted label set, while on structured relation extraction \newcite{consistency-accuracy-correl} observed only weak correlation between five-run consistency and F1.
+
+\smallskip
+\noindent\textbf{Position of this project.}
+We extend uncertainty-guided annotation evaluation to Polish multi-label persuasion and manipulation detection, scoring confidence signals directly against human gold labels rather than downstream classifiers. Our setup isolates signal quality on identical majority-vote decisions, compares self-consistency directly against decision-token log-probabilities and cross-prompt/cross-model signals, tests English versus Polish label translation, and translates decision-level deferral into conservative whole-item review workload. As a supervised reference for the Polish persuasion subtask, the best SemEval-2023 system reaches micro-F1 0.430 on the official Polish test set \cite{kinitveraai}. It was trained on the development set we evaluate on, so it indicates task difficulty rather than a directly comparable baseline. Our proof-of-concept (PoC) results in Section~\ref{sec:poc} reinforce the cautionary findings of \newcite{consistency-accuracy-correl} and \newcite{are-chatbots-reliab}: in imbalanced Polish multi-label coding, five-run self-consistency consistently trails decision-token log-probabilities and fails to flag confident false negatives, while verbalised confidence exhibits severe miscalibration in Polish-tuned models, contrasting with the RLHF calibration advantage reported on English QA benchmarks \cite{just-ask-calib}. Table~\ref{tab:annotation} summarises the reviewed state of the art (SOTA).
+
+\begin{table*}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Summary of related work on LLM annotation and confidence estimation. Each result specifies its dataset and evaluation split; values come from distinct tasks and are not directly comparable.}
+\label{tab:annotation}
+
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\centering
+\textit{Units:}
+\unit{A} article \quad
+\unit{P} paragraph \quad
+\unit{S} sentence \quad
+\unit{T} tweet \quad
+\unit{Q} question \quad
+\unit{D} document \quad
+\unit{QP} query-clarification pair \quad
+\unit{C} comment
+\end{minipage}
+\vspace{3pt}
+
+\begin{tabularx}{\textwidth}{@{}
+    P{0.13\textwidth}
+    P{0.25\textwidth}
+    P{0.23\textwidth}
+    X
+@{}}
+\toprule
+\textbf{Study} &
+\textbf{Method / aim} &
+\textbf{Dataset, unit \& split} &
+\textbf{Published result} \\
+\midrule
+
+\cite{keeping-humans-annot} &
+GPT-4 replicates human annotation; instructions iteratively refined on recurring errors. &
+27 tasks, 11 non-public CSS datasets ($\sim$75k items); 250 tuning, 1,000 held-out/task. &
+Median accuracy \metric{0.850}, median F1 \metric{0.707}; 9 of 27 tasks below 0.50 precision or recall. \\
+
+\cite{mipd-2024} & Fine-tuned Polish encoders (HerBERT, PL-RoBERTa; base/large) for multi-label manipulation-technique classification. & MIPD (Polish); official test split (1,521 \unit{A}); mean $\pm$ SD over 5 seeds. & Weighted F1: HerBERT-L 0.47, PL-RoBERTa-L 0.47. Per-label F1 ranges from 0.00 (Quote Mining, Leading Questions) to 0.67 (Exaggeration). \\
+\cite{kinitveraai} &
+Fine-tuned multilingual XLM-RoBERTa-large detecting 23 persuasion techniques; one model for all languages. &
+SemEval-2023 Task 3 subtask 3, Polish \unit{P}; official test split; trained on train+dev. &
+Polish micro-F1 \metric{0.430}, rank 1 (1st in 6 of 9 languages). Not comparable with our dev-set results. \\
+
+\cite{eval-decis-2026} (preprint) &
+Zero-shot comparison of a typed-label decision model with 19 LLMs; low-confidence items escalated. &
+18 CSS tasks (7,977 items, $\leq$500/task); class-stratified test splits. &
+At confidence $\geq$0.9 on median task (acc./cov.): decision model \metric{81.5\%/37.6\%}; Opus~5 \metric{86.2\%/25.9\%}; Fable~5.1 \metric{95.3\%/19.2\%}; Sonnet~5 \metric{94.2\%/9.5\%}. \\
+
+\cite{chat-gpt-outperform-crowd} &
+Zero-shot ChatGPT annotation of relevance, stance, topics, and frames vs.\ trained humans and MTurk. &
+6,183 texts (\unit{T}, \unit{A}); evaluated on items where both trained annotators agreed. &
+Inter-annotator agreement: MTurk 0.56, trained humans $\approx$0.79, GPT-3.5 0.91--0.97; accuracy $\approx$25 pp above MTurk. \\
+
+\cite{can-llm-transform-css} &
+Zero-shot benchmark of 13 LLMs as CSS annotators vs.\ fine-tuned RoBERTa; temperature 0, paraphrased prompts. &
+20 CSS classification tasks at utterance, conversation and document level. &
+Utterance-level persuasion macro-F1: GPT-4 \metric{56.4} vs.\ RoBERTa \metric{52.0}; overall LLMs rarely beat fine-tuned baselines. \\
+
+\cite{reiss-testing-reliab} (preprint) &
+Tests gpt-3.5-turbo label stability across 2 temperatures, 10 prompt wordings and 10 repeated runs. &
+234 German website \unit{D}, news vs.\ not news; 46,800 inputs, no train/test split. &
+Krippendorff's $\alpha$ across temperatures: \metric{0.75} single run vs.\ \metric{0.91} majority of 10; across prompt wordings mean \metric{0.43} (0.24--0.70). \\
+
+\cite{large-lang-mod-do-multi} &
+Evaluates token probabilities for multi-label confidence; proposes max probability across steps. &
+GoEmotions (7 emotions) \& Moral Foundations Reddit Corpus (MFRC, 6 foundations), Reddit \unit{C}; 200 items/set, 10-shot. &
+Llama-3.3-70B example-F1 (hard vs.\ max-over-gen): \metric{0.59 vs.\ 0.63} on MFRC; \metric{0.39 vs.\ 0.39} on GoEmotions. \\
+
+\cite{consistency-accuracy-correl} &
+Correlates five-run consistency (Fleiss' $\kappa$) with relation-extraction F1 against gold labels. &
+EPOP-DocRE (165 plant-health \unit{D}, 1,652 relations); whole-document, 5 runs. &
+Weak correlation across four LLMs: Spearman $\rho$ = \metric{0.20--0.28}. \\
+
+\cite{want-to-reduce-gpt3} &
+Few-shot GPT-3 labels training data; low-confidence items deferred to humans. &
+9 NLP tasks ($\leq$5,120 train items/set); top-10\% GPT-3 logit subset. &
+Agreement with gold labels on top-10\% logits: TREC \metric{0.95}, AGNews \metric{0.90}, DBpedia \metric{0.95}. \\
+
+\cite{coannotating-uncertainty} &
+Routes ChatGPT vs.\ human annotation using entropy across different prompts or verbal confidence. &
+6 datasets (incl.\ AG News, Microsoft Research Paraphrase Corpus (MRPC); $\sim$1k train items); 60\% LLM / 40\% human, separate test. &
+RoBERTa macro-F1 on AG News: human-only \metric{0.88}; prompt-entropy routing \metric{0.87}; random allocation \metric{0.80}. \\
+
+\cite{the-altern-annot} &
+Alternative annotator test (Alt-test) statistically testing whether LLMs can replace human coders. &
+10 datasets incl.\ Word Association (WAX, 246 items) and MT-Bench (120 items); full zero-shot evaluation. &
+Accuracy vs.\ human majority: WAX (Gemini-Pro) \metric{0.39}, MT-Bench (GPT-4o) \metric{0.68}; Alt-test win rate \metric{0.50 / 0.00}. \\
+
+\cite{afacta-assist} &
+GPT-4 labels sentences along three reasoning paths (direct, fact-extraction CoT, debate). &
+PoliClaim (US speeches, 816 test \unit{S}); split by whole speech. &
+GPT-4 test accuracy \metric{0.86} (experts 0.93); on fully consistent items GPT-4 reaches \metric{0.98} (experts 0.95). \\
+
+\cite{reliable-annot} &
+Four LLMs score search clarifications with verbalised confidence; uncertain items routed to humans. &
+MIMICS-Duo (1,034 \unit{QP}); 10\% threshold tuning, 90\% evaluation split. &
+Weighted $\kappa$ vs.\ crowd (best single LLM vs.\ ensemble): preference \metric{0.33 vs.\ 0.76}; quality \metric{0.26 vs.\ 0.78}. \\
+
+\cite{can-llm-expre} &
+Compares verbalised confidence, $K=5$ sampling consistency, and hybrids without logits. &
+5 reasoning benchmarks (GSM8K, StrategyQA, etc., \unit{Q}); benchmark test splits, GPT-3.5. &
+Mean AUROC: verbalised Top-K \metric{65.9\%}, CoT \metric{56.4\%}, self-consistency \metric{73.0\%}, hybrid \metric{74.5\%} (GSM8K: 54.8\% vs.\ 92.7\%). \\
+
+\cite{semantic-entropy} &
+Entropy over meaning clusters of 10 sampled answers as a predictor of incorrect answers. &
+TriviaQA, SQuAD 1.1, BioASQ, NQ-Open, SVAMP (\unit{Q}); 6 open LLMs, 30 task--model pairs. &
+Mean AUROC: semantic entropy \metric{0.790}, P(True) 0.698, naive entropy 0.691. \\
+
+\cite{just-ask-calib} &
+Compares verbalised confidence with token probabilities in RLHF-tuned LLMs. &
+TriviaQA, SciQ, TruthfulQA (\unit{Q}); ChatGPT, GPT-4, Claude. &
+Verbalised confidence typically better calibrated, often reducing expected calibration error by \metric{$\sim$50\%} relative. \\
+
+\cite{self-consistency-imrpov} &
+Samples 40 CoT paths and selects majority answer; agreement across paths serves as signal. &
+5 reasoning benchmarks (incl.\ GSM8K \unit{Q}); PaLM-540B few-shot test split. &
+GSM8K accuracy: greedy CoT \metric{56.5\%} vs.\ self-consistency \metric{74.4\%}. \\
+
+\cite{are-chatbots-reliab} &
+Compares ChatGPT, open-source LLMs, and supervised DistilBERT on binary news-tweet coding. &
+US news-media \unit{T} (2 tasks, 1,000 \unit{T}/task); fixed 200-tweet LLM sample, 5-fold CV supervised. &
+Zero-shot exemplar recall: Llama-3.1-8B \metric{0.64}, GPT-3.5 \metric{0.70}, GPT-4 \metric{0.10} (human $\alpha = 0.84$--$0.85$). \\
+
+\cite{can-uncofindent-lln} &
+GPT-4o verbalised confidence selects items for human coding while preserving valid inference CIs. &
+Politeness (5,480), stance (2,300), political leaning; adaptive human sampling. &
+Over \metric{25\%} fewer human annotations for comparable statistical estimation precision. \\
+
+\cite{selfcheckgpt} & Detects hallucinated sentences by consistency with $N{=}20$ resampled outputs; no logits needed. & WikiBio GPT-3 passages (238; 1,908 annotated \unit{S}); evaluation only. & Non-factual detection AUC-PR: GPT-3 avg.\ $-\log p$ 83.21 vs.\ SelfCheckGPT-Prompt 93.42 (random 72.96). \\
+
+\bottomrule
+\end{tabularx}
+\vspace{-5mm}
+\end{table*}
+
+\section{Datasets and Exploratory Data Analysis}
+
+The project uses two Polish multi-label datasets annotated for persuasion or manipulation techniques: the Polish subset of SemEval-2023 Task~3 \cite{2023-semeval} and MIPD \cite{mipd-2024}. In both datasets, a single text may carry several labels or none. Comparing the two corpora  highlights differences in text length (short news paragraphs versus full web articles) and overlapping techniques (\textit{Whataboutism}, \textit{Straw Man}/\textit{Strawman}, and \textit{Exaggeration}) \qref{Q7}. Table~\ref{tab:data} summarises their properties.
+
+\subsection{SemEval-2023 Task 3 (Polish subset)}
+
+We use the Polish paragraph-level persuasion technique subtask 3 \cite{2023-semeval}. The training and development splits contain 3,110 labelled paragraphs from 194 news articles (2,310 training paragraphs from 145 articles and 800 development paragraphs from 49 articles). The official test split has no public gold labels and is excluded. During exploratory data analysis (EDA), we identified 16 malformed lines in the Polish training template where an article's final paragraph was concatenated with the subsequent article's identifier and opening paragraph. Our data loader splits these 16 merged lines back into correct position before indexing.
+
+Each paragraph is annotated for 23 official techniques: \textit{Name Calling or Labeling}; \textit{Guilt by Association}; \textit{Doubt}; \textit{Appeal to Hypocrisy}; \textit{Questioning the Reputation}; \textit{Flag Waving}; \textit{Appeal to Authority}; \textit{Appeal to Popularity}; \textit{Appeal to Values}; \textit{Appeal to Fear, Prejudice}; \textit{Straw Man}; \textit{Red Herring}; \textit{Whataboutism}; \textit{Causal Oversimplification}; \textit{False Dilemma or No Choice}; \textit{Consequential Oversimplification}; \textit{Slogans}; \textit{Conversation Killer}; \textit{Appeal to Time}; \textit{Loaded Language}; \textit{Obfuscation, Intentional Vagueness, Confusion}; \textit{Exaggeration or Minimisation}; and \textit{Repetition}.
+
+Nearly half of all paragraphs carry no technique (46.7\% in training, 47.1\% in development), and 25.4\% of training paragraphs carry two or more labels. Exact counts per split are given in Table~\ref{tab:semeval-labels}. The most frequent training labels are \textit{Name Calling or Labeling} (20.6\%), \textit{Loaded Language} (13.4\%), and \textit{Doubt} (12.8\%), whereas seven techniques occur in at most 15 training paragraphs each ($<$1\%). Label proportions shift across splits (e.g.\ \textit{Name Calling or Labeling} drops to 13.9\% in development). Paragraph lengths are compact (training mean 46.3 words, max 615, development median 38, max 456). Pairwise label correlations are small. The pair with highest correlation is \textit{Questioning the Reputation} and \textit{Loaded Language} (0.163). A text-level duplicate check (after whitespace and case normalisation) found 9 exact duplicate paragraphs within the training split (2,301 unique of 2,310, with 0 label conflicts), 0 duplicates in development (800 unique), and 2 unique paragraphs shared between the full training and development splits.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}P{0.26\columnwidth}P{0.31\columnwidth}P{0.31\columnwidth}@{}}
+\toprule
+ & SemEval-2023 Task 3 (Polish) & MIPD \\
+\midrule
+Unit of annotation & paragraph & article \\
+Technique labels & 23 persuasion techniques & 11 manipulation techniques \\
+Splits with gold labels & train 2,310 (145 articles), & train 10,749, val 3,086, \\
+ & dev 800 (49 articles) & test 1,521 \\
+Items with no label & 46.7\% / 47.1\% & 75.8\% / 76.5\% / 75.5\% \\
+Mean labels per item & 0.95 / 0.98 & 0.55 / 0.53 / 0.56 \\
+Length in words (train) & median 39, max 615 & median 544, max 25,018 \\
+Licence & organisers' terms of use & CC BY-NC-ND 4.0 \\
+Status & RESTRICTED & READY \\
+\bottomrule
+\end{tabular}
+\caption{Overview of the two datasets. Shares are given per split; length statistics refer to the training split.}
+\label{tab:data}
+\end{table}
+
+\subsection{MIPD}
+MIPD contains 15,356 Polish web articles from more than 400 sources~\cite{mipd-2024} (10,749 training, 3,086 validation, 1,521 test). Of the dataset's annotation layers, we use only manipulation techniques.
+
+Each article is labelled with any of 11 techniques defined in the authors' annotation guidelines: \textit{Cherry Picking}, \textit{Quote Mining}, \textit{Anecdote}, \textit{Whataboutism}, \textit{Strawman}, \textit{Leading Questions}, \textit{Appeal to Emotion}, \textit{False Cause}, \textit{Exaggeration}, \textit{Reference Error}, and \textit{Misleading Clickbait}.
+
+About 76\% of articles carry no technique (75.8\% train, 76.5\% validation, 75.5\% test). This share is largely structural: the authors annotate techniques only in disinformative articles, and 10,359 of the articles are credible~\cite{mipd-2024}. At least 1,295 of the 4,997 disinformative articles also carry no technique. Exact counts appear in Table~\ref{tab:mipd-labels}. Label shares are stable across splits. 
+The most frequent label is \textit{Exaggeration} (14.1\% of training articles), whereas \textit{Misleading Clickbait} (1.1\%), \textit{Leading Questions} (0.9\%), and \textit{Quote Mining} (0.8\%) each occur very rarely.
+
+Article lengths have a heavy right tail (training mean 764.5 words, median 544.0, max 25,018; validation median 554.5, max 17,884; test median 526.0, max 10,956).
+Label correlation is stronger than in SemEval, led by \textit{Cherry Picking} with \textit{Exaggeration} (0.372), \textit{Appeal to Emotion} with \textit{Exaggeration} (0.334), and \textit{Cherry Picking} with \textit{False Cause} (0.316). All remaining pairs have correlation below 0.3. A text-level duplicate check confirmed 0 exact duplicates within any split and 0 shared articles across any pair of splits.
+
+\subsection{Data Preparation and Calibration Split EDA}
+\label{sec:eda-calib}
+To prevent evaluating models on truncated inputs against labels assigned to the full text, we remove, rather than truncate, all texts longer than 6,000 tokens before sampling. Token counts are computed with each of the three model tokenizers, and the maximum is used \qref{Q7}. The SemEval calibration pool is the training split (2,310 paragraphs from 145 articles). Because the few-shot examples are drawn from 10 of these articles, we first exclude all 135 paragraphs of those articles, leaving 2,175 paragraphs from 135 articles. None of these exceeds 6,000 tokens. 
+For MIPD, the few-shot examples are drawn from the training split and the calibration pool is the validation split, so no articles need to be excluded. Of the 3,086 validation articles, 130 (4.21\%) exceed the limit and are removed, leaving 2,956 articles. Longer articles are somewhat more likely to contain manipulation techniques, so removal rates are higher for labelled instances (e.g.\ 10.5\% of \textit{Strawman}, 10.2\% of \textit{Cherry Picking}, 9.8\% of \textit{Whataboutism} and 9.3\% of \textit{False Cause}) than for unlabelled articles (3.8\%).
+
+From the filtered pools, we draw a stratified calibration sample of 200 items per dataset with a fixed random seed. Items are grouped by their rarest label (or \textit{none} if they have no label), and each group is represented in the sample in proportion to its size in the pool. Groups with fewer than two items are combined into one.
+For SemEval, we sample individual paragraphs rather than whole articles, so that the sample covers many articles - the 200 paragraphs come from 87 different articles. The SemEval sample has a median length of 39 words (maximum 311), 48.0\% of paragraphs have no label, and the mean is 0.87 labels per paragraph. The MIPD sample has a median length of 510 words (maximum 2,010), 77.0\% of articles have no label, and the mean is 0.48 labels per article. Because the model makes a separate yes/no decision for every label of every item, we also count positives at the level of item--label pairs \qref{Q15}. Only 174 of the 4,600 SemEval pairs (3.8\%) and 96 of the 2,200 MIPD pairs (4.4\%) are positive. A model that always answers ``no'' would therefore already be correct on 96.2\% and 95.6\% of decisions. Many labels are rare in the samples: 13 of the 23 SemEval labels have fewer than 5 positives, and \textit{Straw Man} has none. 4 of the 11 MIPD labels have fewer than 5 positives, and every MIPD label has at least one.
+
+Finally, we verified split separation across all experimental roles (few-shot demonstrations, calibration sample, and held-out evaluation split) both by item/article ID and by normalised text: all pairwise overlaps are 0 on both datasets, confirming that neither the 2 shared SemEval train--dev paragraphs nor any source articles leak between few-shot prompts, calibration, and evaluation.
+
+
+\section{Data Statement and Licensing}
+
+\noindent\textbf{Dataset access and terms.}
+SemEval-2023 Task 3 Polish subset is not distributed under an open licence. Access is granted by the task organisers upon request, after acceptance of their terms of use and receipt of a passcode. Under these terms, the data may contain content protected by third-party copyright, may be used only for scientific research in the context of the shared task, and may not be redistributed or shared, in part or in full, with any third party or unauthorised user. The dataset is therefore classified as RESTRICTED and was obtained via request to the task organisers.
+
+MIPD is released under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence (CC BY-NC-ND 4.0) and is obtained from the authors' repository (\url{github.com/ArkadiusDS/MIPD}). The licence permits non-commercial research use. The dataset is therefore classified as READY.
+
+% \smallskip
+% \noindent\textbf{Personal data.}
+% Both corpora consist of published news and web articles that naturally mention public figures (such as politicians and journalists). As documented in \newcite{mipd-2024}, MIPD contains no information uniquely identifying private individuals. For SemEval-2023 Task~3, the texts are published online news articles collected by the shared-task organisers; we do not collect, infer, or link any private personal data, and we never publish raw texts or identifiable excerpts.
+
+% \smallskip
+% \noindent\textbf{Handling of manipulative content and release scope.}
+% Because prompts contain real manipulative or disinformative articles and raw LLM completions could be misread as newly generated disinformation, all raw datasets, calibration split texts, raw model generations, and error-analysis exports with text are stored exclusively in private, git-ignored directories with restricted filesystem permissions on the computing cluster. Public repository releases are limited strictly to code, prompt templates (without dataset text), deterministic item-ID lists, and aggregate numerical results and plots.
+\smallskip
+\noindent\textbf{Personal data.}
+Both corpora consist of published news and web articles that mention public figures (e.g.\ politicians, journalists). MIPD contains no information uniquely identifying private individuals \cite{mipd-2024}. For both datasets, we do not collect, infer, or link any personal data.
+
+\smallskip
+\noindent\textbf{Manipulative content and release.}
+Prompts contain real manipulative articles, and raw completions could be mistaken for new disinformation. All source texts and model outputs are therefore kept in private, git-ignored directories. The public repository contains only code, prompt templates, item-ID lists, and aggregate results.
+
+\smallskip
+\noindent\textbf{Model licences.}
+We evaluate three open-weight models: \texttt{speakleash/Bielik-11B-v3.0-Instruct} (Apache~2.0 with SpeakLeash Terms of Use, gated on Hugging Face), \texttt{CYFRAGOVPL/PLLuM-12B-instruct-2412} (Apache~2.0, derived from Mistral-NeMo-Base-2407), and \texttt{google/gemma-3-12b-it} (Gemma Terms of Use and Prohibited Use Policy, gated on Hugging Face). Combining these model terms with MIPD's CC BY-NC-ND 4.0 licence and SemEval's non-redistribution clause permits our non-commercial academic evaluation while prohibiting redistribution of source texts or derivative text corpora.
+
+\section{Solution Concept and Experimental Plan}
+
+To test whether self-consistency supports selective annotation routing in Polish multi-label tasks, we implement the five-stage experimental pipeline in Figure~\ref{fig:pipeline}. The week-by-week project schedule is given in Table~\ref{tab:project-plan}.
+
+\begin{figure*}[t!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.32cm,
+    box/.style={
+        draw,
+        rounded corners=2pt,
+        align=center,
+        font=\scriptsize,
+        inner sep=4.5pt,
+        minimum height=1.25cm
+    },
+    arrow/.style={-{Stealth[length=1.8mm, width=1.3mm]}, thin}
+]
+\node[box] (n1) {Filtered items\\SemEval-PL ($\le$6k tok.)\\MIPD ($\le$6k tok.)};
+\node[box, right=of n1] (n2) {3 models $\times$ 6 calib.\\(3 held-out) prompts\\5 sampled ($T$=0.7) + 1 greedy};
+\node[box, right=of n2] (n3) {Signals per (item, label):\\consistency, log-prob,\\verbalised, prompt ent.,\\cross-model, prior, random};
+\node[box, right=of n3] (n4) {Primary: AUROC\\+ AURC, ECE, F1, $\rho$\\article-clustered bootstrap};
+\node[box, right=of n4] (n5) {Routing curve\\hybrid macro-F1 vs.\\item-level review workload};
+
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\draw[arrow] (n4) -- (n5);
+\end{tikzpicture}
+\caption{Five-stage experimental pipeline for calibration and held-out evaluation.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Experimental Setup}
+
+\noindent\textbf{Models and prior expectations.}
+We evaluate three instruction-tuned models loaded in bfloat16 via Hugging Face transformers: Bielik-11B-v3.0-Instruct, PLLuM-12B-instruct-2412, and Gemma-3-12B-it. Prior to running experiments, we expected the two Polish models (Bielik and PLLuM) to hold an advantage in recognising Polish rhetorical nuance and political context over multilingual Gemma-3-12B-it. How instruction tuning affects confidence calibration (AUROC) remained an open question \qref{Q16}. 
+To distinguish our work from that of the sibling team (Urban, Trojan, Nizwantowski), we made two main changes. First, we use the instruction-tuned PLLuM model (\texttt{PLLuM-12B-instruct-2412}) instead of the chat model, because instruction-tuned models are designed to follow task instructions and are therefore better suited to labelling. Second, we test whether translating label names and definitions into Polish affects the results.
+
+\smallskip
+\noindent\textbf{Classical supervised baseline.}
+% To benchmark prompted LLMs against a second method class, we implement a classical multi-label baseline (\texttt{notebooks/baseline\_comparison.ipynb}): TF-IDF word $(1,2)$-gram features (max 100,000 features) paired with a One-vs-Rest \texttt{LogisticRegression} classifier (\texttt{class\_weight="balanced"}, \texttt{max\_iter=1000}). The baseline is evaluated on the exact same 200 calibration item IDs and scored with the identical metric functions from \texttt{src/metrics.py} (using $\max(p, 1-p)$ from predicted class probabilities as the decision-level confidence signal). For MIPD, the classifier is trained on the official training split (10,749 articles, with learning-curve subsamples from 200 up to 10,749); for SemEval, all paragraphs belonging to the 87 calibration source articles are excluded from training to prevent article-level leakage, leaving 596 disjoint training paragraphs from 58 articles.
+
+To benchmark prompted LLMs against a second method class, we implement a classical multi-label baseline: TF-IDF word $(1,2)$-gram features (max 100,000 features) paired with a One-vs-Rest \texttt{LogisticRegression} classifier (\texttt{class\_weight="balanced"}, \texttt{max\_iter=1000}). The baseline is evaluated on the exact same 200 calibration item IDs and scored with the identical metric functions as the LLM results (using $\max(p, 1-p)$ from predicted class probabilities as the decision-level confidence signal). For MIPD, the classifier is trained on the official training split (10,749 articles, with learning-curve subsamples from 200 up to 10,749); for SemEval, all paragraphs belonging to the 87 calibration source articles are excluded from training to prevent article-level leakage, leaving 596 disjoint training paragraphs from 58 articles.
+
+\smallskip
+\noindent\textbf{Splits and leakage control.}
+Calibration uses the stratified 200-item splits described in Section~\ref{sec:eda-calib} (200 SemEval training paragraphs and 200 MIPD validation articles) for prompt selection and threshold calibration. Held-out evaluation will use the 800 SemEval development paragraphs and 1,000 MIPD test articles (both undergoing the same preparation as described in Section~\ref{sec:eda-calib}).
+
+\smallskip
+\noindent\textbf{Prompts and label-language design.}
+Extending our Phase~1 three-prompt plan, the calibration phase tests six prompts structured as three prompt types crossed with two label languages \qref{Q4}:
+\begin{itemize}
+    \item \textbf{Type A (names only):} Polish task instruction plus numbered technique names.
+    \item \textbf{Type B (names + definitions):} identical Polish instruction plus official annotation definitions from \newcite{2023-semeval} and \newcite{mipd-2024}.
+    \item \textbf{Type C (names + few-shot examples):} Polish instruction plus worked demonstrations (one unlabelled item, one single-label item per technique, and one two-label item: 25 examples for SemEval drawn from 10 excluded training articles, 13 for MIPD drawn from the training split). Demonstrations show gold binary decisions only, omitting confidence scores.
+\end{itemize}
+Each type is run in two variants: \texttt{v1} uses official English technique names (and English definitions in Type~B), while \texttt{v2} uses our Polish translations. All prompts are passed as a single user message. For every item, the model must return a single JSON object mapping each numeric technique ID to a pair \texttt{[decision, confidence]}, where \texttt{decision} $\in \{0, 1\}$ and \texttt{confidence} is an integer from 0 to 100 generated within the same prompt \qref{Q10}.
+
+\smallskip
+\noindent\textbf{Prompt selection rule.}
+After calibration, one variant (\texttt{v1} or \texttt{v2}) is selected per prompt type (yielding 3 prompts for held-out evaluation) using a pre-specified rule: choose the variant with higher majority-vote macro-F1 averaged equally over all three models and both datasets; if within 0.01, choose the lower parse-failure rate (ties default to \texttt{v1}). Selection never uses AUROC or any confidence-signal metric to avoid selection bias.
+
+\smallskip
+\noindent\textbf{Decoding and sampling parameters.}
+For each (model, prompt, item), we draw $K = 5$ sampled outputs in a single generation call (temperature $T = 0.7$, top-$p = 0.95$), plus one separate greedy output, with \texttt{max\_new\_tokens} $= 40 + 16 \times N_{\text{labels}}$ (408 for SemEval, 216 for MIPD) \qref{Q13}. The random seed depends only on the item ID, so it is the same across models and prompts. The number of samples, $K = 5$, is set by the project specification. With the greedy output, this gives 14,400 generations per model in the calibration phase (400 items $\times$ 6 prompts $\times$ 6 outputs) \qref{Q8}. The greedy output is never combined with the five sampled outputs and is used only as a separate reference for classification quality \qref{Q1}.
+
+\subsection{Confidence Signals}
+
+For each (model, prompt, item, label), the predicted decision is the majority vote over the outputs that contain the label. If a malformed output leaves a label out, that output is skipped for this label rather than counted as 0. Ties (possible only when some outputs are skipped) go to 0. Pairs with no valid output are excluded from all metrics and their number is reported \qref{Q8}. Every signal is scaled so that a higher value means the majority decision is more likely to be correct, and every signal is evaluated on the same target: whether this majority decision equals the gold label (\texttt{correct} $= \mathbb{I}[\text{majority} = \text{gold}]$) \qref{Q14}. This way, all signals are compared on exactly the same decisions.
+
+We compare seven signals:
+\begin{enumerate}
+    \item Self-consistency (\texttt{consistency}): the share of valid sampled outputs that agree with the majority decision. With five valid outputs, it takes the values $0.6$, $0.8$ or $1.0$; when some outputs are skipped, other values are possible (e.g.\ $0.5$ for a tie) \qref{Q8}.
+    \item Decision-token probability (\texttt{logprob}): at the position of the \texttt{0}/\texttt{1} decision token (not the JSON syntax or the confidence number), we take the raw logits before temperature and top-$p$, compute $p_1 = \exp(\ell_1) / (\exp(\ell_1) + \exp(\ell_0))$, and average the probability of the majority decision over the valid sampled outputs. Outputs in which the digit is merged with another character into one token give no value and are skipped \qref{Q9,Q10}.
+    \item Verbalised confidence (\texttt{verbal}): each output's confidence $c \in [0, 100]$ is converted to $p_1 = c/100$ if the decision is 1 and $p_1 = 1 - c/100$ if it is 0. We then average the probability of the majority decision over the valid sampled outputs \qref{Q9,Q10}.
+    \item Cross-prompt agreement (\texttt{prompt\_entropy}): $1 - H_2(\bar{m})$, where $\bar{m}$ is the share of prompts whose majority decision is 1 (same model, item and label) and $H_2$ is binary entropy in bits. A value of 1 means all prompts agree, 0 means an even split. In calibration it is computed over all six prompts (and also over the three selected prompts as \texttt{prompt\_entropy\_sel}), and for held-out evaluation over the three selected prompts \qref{Q4,Q12}.
+    \item Cross-model agreement (\texttt{cross\_model}): the share of the other two models whose majority decision (same prompt, item and label) matches this model's decision \qref{Q12}.
+    \item Label prior (\texttt{label\_prior}): the accuracy of the majority decision for this label (per model and prompt), estimated with 5-fold cross-fitting over source articles, so that a pair's own correctness is never used to score it \qref{Q12}.
+    \item Random baseline (\texttt{random}): uniform random scores with a fixed seed.
+\end{enumerate}
+
+\subsection{Evaluation Protocol, Primary Metric, and Routing}
+
+\noindent\textbf{Primary metric and decision rule.}
+Our primary metric is the AUROC of each signal for predicting whether a decision is correct (\texttt{correct}), where pairs with tied scores count as one half. With 200 calibration items, many rare techniques have fewer than five positives (and \textit{Straw Man} in SemEval has none), so we pool AUROC over all labels \qref{Q15}. We also report it separately for gold-positive and gold-negative decisions, because with so few positives a signal could look good overall while missing confident false negatives \qref{Q12,Q15}. We consider self-consistency useful on its own only if its AUROC is higher than that of the decision-token probability and the 95\% confidence interval of the difference lies entirely above zero. Otherwise we report a negative result. A higher AUROC does not guarantee that a signal saves more human review in practice (e.g.\ because consistency takes only a few distinct values), so we also compare signals on the routing curve and discuss any disagreement between the two \qref{Q6}.
+
+\smallskip
+\noindent\textbf{Secondary metrics and uncertainty.}
+We also report macro-F1, micro-F1 and per-label F1 for the majority vote, the mean ($\pm$ SD) single-run macro-F1 across the five individual stochastic runs, and the greedy macro-F1, together with the share of outputs that did not contain a valid answer for every label. Macro-F1 is averaged over the labels for which F1 is defined, that is labels with at least one gold or predicted positive. For each signal we report the area under the risk-coverage curve (AURC), where risk is the error rate among accepted decisions, and, for the two probability-based signals (\texttt{logprob} and \texttt{verbal}), the expected calibration error (ECE) with 10 equal-width bins. Because a human reviews whole texts, we also check whether consistency is informative at the item level: we report Spearman's $\rho$ between an item's mean label consistency and its F1 (set to 1 when both the predicted and the gold label sets are empty). Labels of the same text, and paragraphs of the same SemEval article, are not independent, so confidence intervals are computed with a bootstrap that resamples whole source articles (1,000 resamples; 87 articles in the SemEval calibration sample, 200 in MIPD) \qref{Q17}. We report 95\% intervals for macro-F1 of the majority vote, AUROC, AURC and Spearman's $\rho$.
+
+\smallskip
+\noindent\textbf{Routing simulation and workload.}
+We simulate a setting in which the model's most confident decisions are accepted and the rest are checked by a human. All decisions are ranked by their signal score, using one ranking for all labels. We do not set a separate threshold for each technique, because the rare techniques have too few examples to fit one reliably \qref{Q2,Q15}. We then accept the top share $c$ of decisions, for $c = 0, 0.05, \dots, 1$, and replace all other decisions with the gold label, which simulates a perfect human annotator. Decisions with equal scores are ordered randomly with a fixed seed. Human effort is counted per item --- a reader has to read the whole text, so a paragraph (SemEval) or article (MIPD) needs review if any of its labels is sent to the human \qref{Q11}. For each $c$, we report the macro-F1 of the combined result and the number and share of items needing review. For operating-point selection in Phase~3, we define the target operating point as the maximum decision coverage $c$ that maintains hybrid macro-F1 $\ge 0.80$ (and report the corresponding item-level review share). We also report the error rate among accepted ``technique present'' decisions and among accepted ``no technique'' decisions; the second shows how many real techniques are missed in the part handled by the model \qref{Q12,Q15}. Finally, we measure the GPU time of generation, so that the saved review effort can be compared with the compute \qref{Q18}.
+
+\smallskip
+\noindent\textbf{Deferred Phase~3 analyses.}
+The supervised signal combiner (H2) and qualitative error inspection of low-consistency items \qref{Q3} and confident-but-wrong cases \qref{Q5}, together with converting item-level review savings into estimated human annotation hours under explicit reading-time assumptions, are scheduled for Phase~3 on the held-out splits.
+
+\section{Proof of Concept and First Calibration Results}
+\label{sec:poc}
+
+We executed the complete proof-of-concept (PoC) calibration pipeline end to end on real data across all three models, both datasets (200 items each), all six prompt variants, and six generations per item (5 sampled + 1 greedy), totalling 43,200 generations (14,400 per model). All code, configurations, prompt templates, deterministic split IDs, and aggregate result tables are in the \href{https://github.com/Sernoth/llm-annotation-reliability}{GitHub} repository so that an external reader can reproduce results from the README instructions.
+
+\subsection{Sampling Variability and Formatting Reliability}
+
+Self-consistency can only be useful if the five outputs at $T=0.7$ sometimes disagree \qref{Q13}. Table~\ref{tab:variability} shows how often they do. For single labels, agreement is high: mean consistency is 0.964--0.990 on SemEval and 0.867--0.983 on MIPD. For whole outputs, it is much lower: all five outputs give the same decisions for every label in only 52.9\% (Bielik), 55.1\% (Gemma) and 19.2\% (PLLuM) of SemEval cases, and in 40.0\%, 54.8\% and 5.3\% of MIPD cases. Gemma produced a valid answer for every label in all 14,400 of its outputs. Bielik failed to do so in 0.43\% (SemEval) and 0.19\% (MIPD) of outputs, and PLLuM in 2.15\% and 1.29\%. Most of PLLuM's failures (1.79\% and 1.11\% of outputs) were caused by reaching the output token limit \qref{Q16}. For PLLuM on SemEval, 23 item--label pairs had no valid answer in any of the five outputs and are excluded from all metrics.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Model} & \textbf{Mean cons.} & \textbf{Unan. (\%)} & \textbf{All labels same (\%)} & \textbf{Fail (\%)} \\
+\midrule
+SemEval & Bielik & 0.978 & 92.2 & 52.9 & 0.43 \\
+        & PLLuM  & 0.964 & 86.3 & 19.2 & 2.15 \\
+        & Gemma  & 0.990 & 96.6 & 55.1 & 0.00 \\
+\midrule
+MIPD    & Bielik & 0.953 & 83.7 & 40.0 & 0.19 \\
+        & PLLuM  & 0.867 & 54.1 &  5.3 & 1.29 \\
+        & Gemma  & 0.983 & 94.0 & 54.8 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Output variability and parse failures on the 200-item calibration samples, pooled over the six prompts. \textit{Mean cons.} = average self-consistency across all items and labels; \textit{Unan.} = share of item--label pairs on which all valid outputs agree; \textit{All labels same} = share of (item, prompt) cases in which all five sampled outputs give the same decision for every label (a missing label counts as a difference); \textit{Fail} = share of all outputs (sampled and greedy) without a valid answer for every label caused by parse failure.}
+\label{tab:variability}
+\end{table}
+
+\subsection{Annotation Quality and Signal Comparison (Primary Result)}
+
+\noindent\textbf{Base annotation quality.}
+All models reach low macro-F1 (Table~\ref{tab:quality}), which shows how hard it is to detect 23 (SemEval) or 11 (MIPD) techniques in Polish text. On SemEval, Bielik and Gemma perform almost equally (majority macro-F1 0.157 and 0.155). On MIPD, Bielik is best (0.170), ahead of Gemma and PLLuM (both 0.116). The models do best on the most frequent label of each dataset; for Bielik, F1 is 0.488 for \textit{Name Calling or Labeling} in SemEval and 0.419 for \textit{Exaggeration} in MIPD. Comparing majority voting against both greedy decoding and the mean single stochastic run clarifies where gains come from \qref{Q1,Q16}: for PLLuM, the large jump over greedy decoding (0.076 vs.\ 0.043 on SemEval; 0.116 vs.\ 0.072 on MIPD) is driven primarily by sampling at $T=0.7$ rather than by majority aggregation itself, as a single sampled run already achieves 0.080 $\pm$ 0.011 on SemEval and 0.111 $\pm$ 0.011 on MIPD. For Bielik and Gemma, majority voting, single sampled runs, and greedy decoding yield very similar macro-F1 (with Gemma showing near-zero run-to-run SD of 0.001). At the item level, texts on which a model is more consistent also tend to be labelled better: Spearman's $\rho$ between mean consistency and item F1 is positive for all models, strongest for Bielik on MIPD ($\rho = 0.568$, 95\% CI [0.493, 0.631]). The exception is Gemma on MIPD, where the relation is close to zero ($\rho = 0.055$ [$-0.009$, 0.117]).
+
+\smallskip
+\noindent\textbf{Classical baseline comparison.}
+On MIPD, the supervised TF-IDF + Logistic Regression baseline trained on the official training split (10,749 articles) reaches macro-F1 0.304 [0.205, 0.385] and micro-F1 0.359 on the 200 calibration articles --- nearly double Bielik's zero/few-shot macro-F1 (0.170) --- and already matches Bielik at 2,000 training articles (macro-F1 0.168). Its decision-level confidence achieves AUROC 0.907 [0.882, 0.928] (AURC 0.013; \texttt{gold\_neg} 0.923, \texttt{gold\_pos} 0.547). On SemEval, restricting training to the 596 paragraphs from the 58 articles disjoint from the calibration sample yields low macro-F1 (0.050 [0.025, 0.089], micro-F1 0.199) due to extreme sparsity across 23 classes, yet its decision-level AUROC is 0.853 [0.824, 0.879] (AURC 0.011; \texttt{gold\_neg} 0.978, \texttt{gold\_pos} 0.135), reproducing the same collapse on rare gold-positive instances observed for the LLMs.
+
+\begin{table*}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption{Annotation quality on the 200-item calibration samples, with the decisions of all six prompts pooled. \textit{Majority macro-F1} and \textit{Micro-F1} are for the majority vote of the five sampled outputs; \textit{Single-run macro-F1} is the mean ($\pm$ SD) across the five individual sampled runs ($T=0.7$); \textit{Greedy macro-F1} is for the single greedy output. Spearman's $\rho$ is between an item's mean label consistency and its F1, over all (item, prompt) cases (1,200 per model). 95\% CIs are from a bootstrap over source articles.}
+\label{tab:quality}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Model} & \textbf{Majority macro-F1 [95\% CI]} & \textbf{Micro-F1} & \textbf{Single-run macro-F1} & \textbf{Greedy macro-F1} & \textbf{Spearman $\rho$ [95\% CI]} \\
+\midrule
+SemEval & Bielik & 0.157 [0.097, 0.188] & 0.238 & 0.150 $\pm$ 0.006 & 0.145 & 0.367 [0.266, 0.446] \\
+        & PLLuM  & 0.076 [0.045, 0.094] & 0.145 & 0.080 $\pm$ 0.011 & 0.043 & 0.272 [0.184, 0.352] \\
+        & Gemma  & 0.155 [0.118, 0.175] & 0.203 & 0.154 $\pm$ 0.001 & 0.157 & 0.180 [0.083, 0.272] \\
+\midrule
+MIPD    & Bielik & 0.170 [0.131, 0.204] & 0.198 & 0.168 $\pm$ 0.005 & 0.171 & 0.568 [0.493, 0.631] \\
+        & PLLuM  & 0.116 [0.083, 0.141] & 0.132 & 0.111 $\pm$ 0.011 & 0.072 & 0.459 [0.390, 0.517] \\
+        & Gemma  & 0.116 [0.083, 0.146] & 0.134 & 0.117 $\pm$ 0.001 & 0.116 & 0.055 [$-$0.009, 0.117] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent\textbf{Primary AUROC comparison.}
+Table~\ref{tab:auroc} shows our main result: for each signal, the AUROC for predicting whether a decision is correct (with 95\% CIs) and the AURC. For every model and both datasets, self-consistency is better than random (AUROC 0.521--0.758 vs.\ about 0.50), but clearly worse than the decision-token probability (0.593--0.852); the confidence intervals of the two do not overlap in any of the six cases. For example, for Bielik on SemEval, the AUROC is 0.852 [0.833, 0.869] for \texttt{logprob} and 0.662 [0.649, 0.675] for \texttt{consistency} (AURC 0.020 vs.\ 0.056). Self-consistency is weakest for Gemma (0.555 on SemEval, 0.521 on MIPD): 94--97\% of its decisions are unanimous across the five outputs, so most decisions get the same score and the signal cannot tell them apart \qref{Q8}. Verbal confidence is even worse than random for Bielik on SemEval (0.430) and for PLLuM on both datasets (0.333 and 0.310): these models state higher confidence for wrong decisions than for correct ones. The best signal for Gemma is agreement with the other two models (AUROC 0.888 on SemEval, 0.861 on MIPD), and it is second best for Bielik (0.827 and 0.745). This signal, however, requires running all three models.
+
+\begin{table*}[t!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\caption{AUROC [95\% CI] of each signal for predicting whether the majority decision is correct, and AURC (lower is better), on the 200-item calibration samples with all six prompts pooled. CIs are from a bootstrap over source articles. AURC also depends on the model's accuracy, so it is comparable between signals of the same model, but not between models. Bold: best value per column.}
+\label{tab:auroc}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Bielik}} & \multicolumn{2}{c}{\textbf{PLLuM}} & \multicolumn{2}{c}{\textbf{Gemma}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Signal} & \textbf{AUROC [95\% CI]} & \textbf{AURC} & \textbf{AUROC [95\% CI]} & \textbf{AURC} & \textbf{AUROC [95\% CI]} & \textbf{AURC} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{SemEval-2023 (Polish) — 200 paragraphs (27,600 item--label decisions per model; 27,577 for PLLuM)}} \\
+\texttt{consistency}    & 0.662 [0.649, 0.675] & 0.056 & 0.683 [0.652, 0.712] & 0.032 & 0.555 [0.546, 0.563] & 0.104 \\
+\texttt{logprob}        & \metric{0.852} [0.833, 0.869] & \metric{0.020} & \metric{0.802} [0.768, 0.829] & \metric{0.016} & 0.798 [0.776, 0.819] & 0.040 \\
+\texttt{verbal}         & 0.430 [0.409, 0.454] & 0.078 & 0.333 [0.300, 0.368] & 0.083 & 0.663 [0.623, 0.702] & 0.061 \\
+\texttt{prompt\_entropy}& 0.773 [0.713, 0.834] & 0.038 & 0.695 [0.658, 0.733] & 0.031 & 0.743 [0.704, 0.784] & 0.065 \\
+\texttt{cross\_model}   & 0.827 [0.798, 0.852] & 0.031 & 0.726 [0.703, 0.751] & 0.028 & \metric{0.888} [0.870, 0.906] & \metric{0.034} \\
+\texttt{label\_prior}   & 0.720 [0.681, 0.766] & 0.039 & 0.759 [0.724, 0.801] & 0.021 & 0.772 [0.756, 0.792] & 0.046 \\
+\texttt{random}         & 0.510 [0.500, 0.519] & 0.078 & 0.502 [0.489, 0.516] & 0.049 & 0.498 [0.487, 0.508] & 0.115 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{MIPD — 200 articles (13,200 item--label decisions per model)}} \\
+\texttt{consistency}    & 0.619 [0.599, 0.641] & 0.176 & 0.758 [0.737, 0.780] & 0.076 & 0.521 [0.516, 0.527] & 0.325 \\
+\texttt{logprob}        & \metric{0.774} [0.742, 0.804] & \metric{0.090} & \metric{0.849} [0.827, 0.870] & \metric{0.041} & 0.593 [0.570, 0.617] & 0.289 \\
+\texttt{verbal}         & 0.642 [0.609, 0.675] & 0.133 & 0.310 [0.273, 0.343] & 0.198 & 0.648 [0.626, 0.670] & 0.221 \\
+\texttt{prompt\_entropy}& 0.634 [0.592, 0.677] & 0.179 & 0.838 [0.815, 0.860] & 0.052 & 0.595 [0.572, 0.619] & 0.314 \\
+\texttt{cross\_model}   & 0.745 [0.727, 0.762] & 0.131 & 0.651 [0.616, 0.682] & 0.105 & \metric{0.861} [0.837, 0.882] & 0.161 \\
+\texttt{label\_prior}   & 0.699 [0.677, 0.724] & 0.122 & 0.741 [0.719, 0.761] & 0.068 & 0.836 [0.819, 0.853] & \metric{0.140} \\
+\texttt{random}         & 0.496 [0.484, 0.508] & 0.223 & 0.508 [0.495, 0.522] & 0.141 & 0.496 [0.486, 0.505] & 0.340 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\noindent\textbf{Gold-positive vs.\ gold-negative decisions, and calibration.}
+Because almost all decisions are negative, the pooled AUROC mostly reflects the negative cases. We therefore also compute it separately for gold-negative and gold-positive decisions \qref{Q12,Q15}. On SemEval, gold-negative decisions make up 96.2\% of all decisions. Here, \texttt{logprob} separates correct decisions from false positives well (AUROC 0.838--0.981), and \texttt{consistency} does so less reliably (0.566--0.899). On the 3.8\% of gold-positive decisions, both signals are at or below chance for all models: 0.429 (Bielik), 0.211 (PLLuM) and 0.486 (Gemma) for \texttt{consistency}, and 0.307, 0.092 and 0.423 for \texttt{logprob}. This means that when a technique is present, the models are often \emph{more} confident when they miss it than when they find it. On MIPD, \texttt{logprob} stays above chance on gold-positive decisions for Bielik (0.644) and Gemma (0.692), but not for PLLuM (0.203).
+
+Verbal confidence is poorly calibrated for the two Polish models: its expected calibration error (ECE) is 0.386 (SemEval) and 0.162 (MIPD) for Bielik and 0.675 and 0.408 for PLLuM, compared with 0.112 and 0.185 for Gemma. \texttt{logprob} is well calibrated on SemEval (ECE 0.021--0.098), but less so on MIPD (0.078--0.304), where it is overconfident; for Gemma it is even worse calibrated than verbal confidence (0.304 vs.\ 0.185). The inverted verbal AUROC of PLLuM (0.940 on gold-positive vs.\ 0.051 on gold-negative decisions) has a simple likely cause: when PLLuM answers ``no technique'', it often gives confidence 0 (69.5\% of such answers on SemEval, 47.9\% on MIPD), which suggests that it reads the second number as the probability that the technique is present rather than as confidence in its answer. Bielik does the same in 37.9\% of its negative answers on SemEval, which explains its below-chance verbal AUROC there (0.430) \qref{Q10}.
+
+\subsection{Cross-Prompt Sensitivity, Label Translation, and Prompt Selection}
+
+Agreement across all six prompts (\texttt{prompt\_entropy}) has a higher AUROC than self-consistency within one prompt for all six model--dataset pairs (Table~\ref{tab:auroc}), which supports the second half of H1 \qref{Q4}. The gain is large for Gemma (0.743 vs.\ 0.555 on SemEval) but small for PLLuM on SemEval (0.695 vs.\ 0.683) and Bielik on MIPD (0.634 vs.\ 0.619), and this signal requires running six prompts instead of one. When restricted to only the three prompts selected for held-out evaluation (\texttt{prompt\_entropy\_sel}), AUROC drops noticeably across all pairs (SemEval: 0.701 Bielik, 0.648 PLLuM, 0.687 Gemma; MIPD: 0.499, 0.809, 0.531). The prompts mostly agree with each other: averaged over the 15 prompt pairs, their majority decisions match in 93.7\% (Bielik), 90.5\% (Gemma) and 97.1\% (PLLuM) of SemEval decisions, and less often on the longer MIPD articles (85.0\%, 74.5\% and 83.7\%).
+
+Using Polish instead of English label names and definitions (\texttt{v2} vs.\ \texttt{v1}, same instruction text) has mixed effects that depend on the model. Of 36 comparisons (3 models $\times$ 3 prompt types $\times$ 2 datasets $\times$ 2 metrics), six have a 95\% CI that excludes zero. Polish labels improve Bielik's macro-F1 for SemEval type~B (+0.034 [0.013, 0.058]) and MIPD type~A (+0.035 [0.007, 0.060]). English labels give higher macro-F1 for SemEval type~B for Gemma ($-0.043$ [$-0.069$, $-0.001$]) and PLLuM ($-0.028$ [$-0.046$, $-0.006$]), and a higher self-consistency AUROC for PLLuM on SemEval types~A ($-0.071$ [$-0.109$, $-0.029$]) and~B ($-0.096$ [$-0.148$, $-0.054$]). With 36 tests, about two such results are expected by chance, so these effects should be read with caution. Averaged over models and datasets, prompts with definitions (type~B) give the highest macro-F1 (0.148 for \texttt{B\_v1}, 0.141 for \texttt{B\_v2}), followed by names only (type~A; 0.127 and 0.132); few-shot prompts (type~C) are the weakest (0.093 and 0.109). Applying our pre-specified selection rule (\texttt{prompts/selected.txt}) selects \texttt{A\_v1} (parse-failure tie-breaker: 0.07\% vs.\ 1.82\%), \texttt{B\_v2} (0.07\% vs.\ 0.10\%), and \texttt{C\_v2} (higher macro-F1: 0.109 vs.\ 0.093) for Phase~3 held-out evaluation.
+
+\subsection{Simulated Routing and Item-Level Workload}
+
+The routing simulation shows a large gap between the share of decisions accepted from the model and the share of texts a human still has to read \qref{Q11}. Figure~\ref{fig:routing-bielik} in Appendix~\ref{app:tables} shows the routing curves for Bielik on both datasets, averaged over the three selected prompts (\texttt{A\_v1}, \texttt{B\_v2}, \texttt{C\_v2}); Figure~\ref{fig:routing-others} shows PLLuM and Gemma.
+
+For Bielik on SemEval (averaged over the three selected prompts), accepting the 50\% most confident decisions by \texttt{logprob} keeps a combined macro-F1 of 0.826 (0.626 for \texttt{consistency}, 0.463 for \texttt{random}). However, 99.2\% of paragraphs still have at least one label sent to the human, so almost every paragraph must be read. The number of paragraphs to review drops only at 80--90\% coverage (75.5\% and 56.7\% of paragraphs with \texttt{logprob}; 97.2\% and 64.0\% with \texttt{consistency}), and by then macro-F1 has fallen to 0.531 and 0.324 (\texttt{logprob}) or 0.392 and 0.286 (\texttt{consistency}). With only 11 labels per item, MIPD saves review effort earlier: at 80\% coverage, Bielik with \texttt{logprob} needs 70.0\% of articles reviewed (macro-F1 0.330), compared with 76.8\% for \texttt{consistency} (0.312) and 91.0\% for \texttt{random} (0.221). Accepted positive decisions are often wrong: at 80\% coverage with \texttt{logprob}, 55.6\% (SemEval) and 85.9\% (MIPD) of Bielik's accepted ``technique present'' decisions are incorrect. Accepted negative decisions are rarely wrong (1.7\% and 1.3\%), but mainly because most labels are absent anyway \qref{Q15}.
+
+\subsection{Measured Runtime, Hardware, and Compute Budget}
+\label{sec:runtime}
+
+All generation ran on single-GPU nodes of the faculty Slurm cluster (Eden), each with one NVIDIA RTX PRO 6000 Blackwell Server Edition GPU (96\,GB memory), CUDA 12.8, Python 3.12.3, PyTorch 2.11.0+cu128 and Hugging Face \texttt{transformers} 5.24.1, in \texttt{bfloat16}. The evaluation itself runs on a CPU (about 12 minutes for all models, including 1,000 bootstrap resamples). Table~\ref{tab:runtime} in Appendix~\ref{app:tables} reports the measured runtime, throughput, peak GPU memory and peak RAM, and an extrapolation to the held-out sets (800 SemEval paragraphs, 1,000 MIPD articles) \qref{Q18}.
+
+The measured GPU time for the calibration phase was 6.86\,h for Bielik, 7.11\,h for PLLuM and 13.11\,h for Gemma (27.08\,h in total, including short three-item test runs). SemEval takes longer per item than MIPD although its inputs are shorter, because with 23 labels the answers are about twice as long (236--298 vs.\ 112--142 output tokens on average), and generation time depends mostly on output length. Peak allocated GPU memory was 34.7--44.8\,GB (up to 90.4\,GB reserved, on long MIPD articles). The held-out evaluation uses only the three selected prompts (\texttt{A\_v1}, \texttt{B\_v2}, \texttt{C\_v2}), which halves the cost per item compared with calibration; extrapolating from the measured time per item gives 15.00\,h for Bielik (8.67\,h SemEval + 6.33\,h MIPD), 15.29\,h for PLLuM (8.96\,h + 6.33\,h) and 28.58\,h for Gemma (16.54\,h + 12.04\,h). Because runs can be resumed, they can be split over several jobs if needed. If more speed is required, several items could be processed in one batch.
+
+
+\FloatBarrier
+\section{Contributions and AI declaration}
+Table~\ref{tab:contrib} presents the contributions of each team member
+during Phase~2 of the project.
+
+\noindent
+{\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{center}
+\begin{tabular}{@{}l
+  >{\raggedright\arraybackslash}p{0.58\columnwidth}@{}}
+\toprule
+\textbf{Author} & \textbf{Contribution (Phase~2)} \\
+\midrule
+Mikołaj Twardowski & Expanded SOTA review and comparison table, cluster setup and GPU inference runs (Bielik, PLLuM, Gemma), runtime/memory profiling, and reproducibility verification (22\,h)\\
+Aleksandra Idczak & Full EDA, data preparation and 6k-token filtering, ID and text-level duplicate/leakage checks, classical TF-IDF + Logistic Regression baseline, and Data Statement revision (22\,h)\\
+Kacper Wnęk & Prompt design (EN/PL variants), output parsing and evaluation pipeline (\texttt{evaluate.py}, \texttt{metrics.py}), routing simulation, rebuttal tables, and report editing (22\,h)\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Team contribution table for Phase~2.}
+\label{tab:contrib}
+\end{center}
+}
+
+\smallskip
+\noindent\textbf{AI declaration.}
+During Phase~2, we used Anthropic Claude (Claude Sonnet 5.5 / Opus 5.5) and Google Gemini (Gemini Neon) as assistive tools. The models were used for code review, debugging, and refactoring of Python scripts and Slurm job configurations, for checking statistical methodology and formatting LaTeX tables, for language editing of the report, and as an aid in searching and summarising related scientific literature. All experimental design decisions, data analyses, numerical results, and final claims in the report were independently verified and are owned by the authors.
+
+\bibliographystyle{acl}
+\bibliography{references.bib}
+
+\appendix
+\onecolumn
+
+\section{Additional Tables and Figures}
+\label{app:tables}
+
+% ------------------------------------------------
+% TABLE: Measured runtime and memory
+% ------------------------------------------------
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Model} & \textbf{Load (s)} & \textbf{Wall (h)} & \textbf{s / (item, pr.)} & \textbf{In / Out tok/s} & \textbf{VRAM alloc / res (GB)} & \textbf{RAM (GB)} & \textbf{Extrap. 3p (h)} \\
+\midrule
+SemEval & Bielik & 154.8 & 4.33 & 12.90 & 414.2 / 115.7 & 35.19 / 59.59 & 22.71 &  8.67 \\
+        & PLLuM  &  98.7 & 4.58 & 13.64 & 352.2 / 115.0 & 34.65 / 56.02 & 24.89 &  8.96 \\
+        & Gemma  & 130.3 & 8.28 & 24.68 & 196.9 /  73.5 & 42.14 / 70.96 & 24.92 & 16.54 \\
+\midrule
+MIPD    & Bielik & 154.8 & 2.53 &  7.55 & 964.3 /  93.0 & 39.79 / 90.36 & 22.71 &  6.33 \\
+        & PLLuM  &  98.7 & 2.53 &  7.55 & 772.5 /  98.9 & 36.82 / 73.76 & 24.89 &  6.33 \\
+        & Gemma  & 130.3 & 4.83 & 14.42 & 386.4 /  59.7 & 44.81 / 88.76 & 24.92 & 12.04 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Measured calibration runtime, throughput, and peak memory on 1$\times$ NVIDIA RTX PRO 6000 Blackwell (96\,GB), plus held-out extrapolation (800 SemEval / 1,000 MIPD items across the 3 selected prompts: \texttt{A\_v1}, \texttt{B\_v2}, \texttt{C\_v2}). Calibration totals 400 items $\times$ 6 prompts $\times$ 6 outputs = 14,400 generations per model (27.08 total GPU-hours across three models).}
+\label{tab:runtime}
+\end{center}
+
+\vspace{1em}
+
+% ------------------------------------------------
+% FIGURE: Bielik routing curves
+% ------------------------------------------------
+
+\begin{center}
+\includegraphics[width=0.82\textwidth]{img/routing_semeval_bielik.png}\\[4pt]
+\includegraphics[width=0.82\textwidth]{img/routing_mipd_bielik.png}
+\captionof{figure}{Simulated calibration routing curves for Bielik-11B-v3.0-Instruct on SemEval-2023 (top) and MIPD (bottom), averaged across the three selected prompts (\texttt{A\_v1}, \texttt{B\_v2}, \texttt{C\_v2}). Left panels show hybrid macro-F1 versus decision-level coverage; right panels show conservative item-level review workload (share of paragraphs/articles with at least one deferred label).}
+\label{fig:routing-bielik}
+\end{center}
+
+\clearpage
+
+% ------------------------------------------------
+% FIGURE: PLLuM and Gemma routing curves
+% ------------------------------------------------
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{img/routing_semeval_pllum.png}\\[3pt]
+\includegraphics[width=0.72\textwidth]{img/routing_mipd_pllum.png}\\[6pt]
+\includegraphics[width=0.72\textwidth]{img/routing_semeval_gemma.png}\\[3pt]
+\includegraphics[width=0.72\textwidth]{img/routing_mipd_gemma.png}
+\captionof{figure}{Simulated calibration routing curves (averaged over the three selected prompts: \texttt{A\_v1}, \texttt{B\_v2}, \texttt{C\_v2}) for PLLuM-12B (top two rows: SemEval-2023, MIPD) and Gemma-3-12B-it (bottom two rows: SemEval-2023, MIPD).}
+\label{fig:routing-others}
+\end{center}
+
+\clearpage
+
+% ------------------------------------------------
+% TABLE: MIPD label distribution
+% ------------------------------------------------
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{0.35\textwidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+@{}}
+\toprule
+Label & train & val & test \\
+\midrule
+Exaggeration & 1514 (14.1\%) & 405 (13.1\%) & 234 (15.4\%) \\
+Cherry Picking & 1082 (10.1\%) & 295 (9.6\%) & 149 (9.8\%) \\
+Reference Error & 762 (7.1\%) & 227 (7.4\%) & 119 (7.8\%) \\
+Appeal to Emotion & 635 (5.9\%) & 182 (5.9\%) & 92 (6.0\%) \\
+False Cause & 627 (5.8\%) & 193 (6.3\%) & 95 (6.2\%) \\
+Strawman & 321 (3.0\%) & 76 (2.5\%) & 37 (2.4\%) \\
+Anecdote & 310 (2.9\%) & 88 (2.9\%) & 44 (2.9\%) \\
+Whataboutism & 307 (2.9\%) & 82 (2.7\%) & 37 (2.4\%) \\
+Misleading Clickbait & 123 (1.1\%) & 41 (1.3\%) & 13 (0.9\%) \\
+Leading Questions & 92 (0.9\%) & 20 (0.6\%) & 15 (1.0\%) \\
+Quote Mining & 88 (0.8\%) & 23 (0.7\%) & 14 (0.9\%) \\
+\midrule
+(no label) & 8146 (75.8\%) & 2360 (76.5\%) & 1148 (75.5\%) \\
+\textit{Total articles} & \textit{10749} & \textit{3086} & \textit{1521} \\
+\bottomrule
+\end{tabularx}
+
+\captionof{table}{MIPD: label distribution per split. Shares add up to more than 100\% because an article can carry several labels.}
+\label{tab:mipd-labels}
+\end{center}
+
+\vspace{1em}
+
+% ------------------------------------------------
+% TABLE: SemEval label distribution
+% ------------------------------------------------
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{0.52\textwidth}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+@{}}
+\toprule
+Label & train & dev \\
+\midrule
+Name Calling or Labeling & 475 (20.6\%) & 111 (13.9\%) \\
+Loaded Language & 310 (13.4\%) & 93 (11.6\%) \\
+Doubt & 295 (12.8\%) & 96 (12.0\%) \\
+Questioning the Reputation & 164 (7.1\%) & 57 (7.1\%) \\
+Appeal to Hypocrisy & 162 (7.0\%) & 76 (9.5\%) \\
+Exaggeration or Minimisation & 111 (4.8\%) & 40 (5.0\%) \\
+Appeal to Fear, Prejudice & 108 (4.7\%) & 36 (4.5\%) \\
+Appeal to Values & 101 (4.4\%) & 50 (6.2\%) \\
+Guilt by Association & 94 (4.1\%) & 30 (3.8\%) \\
+Flag Waving & 68 (2.9\%) & 28 (3.5\%) \\
+Conversation Killer & 50 (2.2\%) & 40 (5.0\%) \\
+Appeal to Authority & 41 (1.8\%) & 40 (5.0\%) \\
+Obfuscation, Intentional Vagueness, Confusion & 36 (1.6\%) & 11 (1.4\%) \\
+Slogans & 36 (1.6\%) & 7 (0.9\%) \\
+Appeal to Popularity & 30 (1.3\%) & 22 (2.8\%) \\
+Consequential Oversimplification & 24 (1.0\%) & 8 (1.0\%) \\
+Straw Man & 15 (0.6\%) & 3 (0.4\%) \\
+Appeal to Time & 14 (0.6\%) & 5 (0.6\%) \\
+Repetition & 13 (0.6\%) & 10 (1.2\%) \\
+False Dilemma or No Choice & 12 (0.5\%) & 8 (1.0\%) \\
+Red Herring & 12 (0.5\%) & 7 (0.9\%) \\
+Causal Oversimplification & 12 (0.5\%) & 5 (0.6\%) \\
+Whataboutism & 8 (0.3\%) & 3 (0.4\%) \\
+\midrule
+(no label) & 1078 (46.7\%) & 377 (47.1\%) \\
+\textit{Total paragraphs} & \textit{2310} & \textit{800} \\
+\bottomrule
+\end{tabularx}
+
+\captionof{table}{SemEval-2023 Task 3 (Polish): label distribution per split. Shares add up to more than 100\% because a paragraph can carry several labels.}
+\label{tab:semeval-labels}
+\end{center}
+
+\vspace{1em}
+
+% ------------------------------------------------
+% TABLE: Project plan
+% ------------------------------------------------
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}
+l
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X
+@{}}
+\toprule
+\textbf{Week} & \textbf{Aleksandra} & \textbf{Mikołaj} & \textbf{Kacper} \\
+\midrule
+4--11.11 & EDA of both datasets & Repository and model access & Prompt variants and first end-to-end PoC run \\
+11--18.11 & Dataset comparison; mid-term video & Rerun logging; mid-term video & Mid-term slides and video \\
+\midrule
+18--25.11 & Prepare Q\&A presentation & Runtime and memory measurements & Classical TF-IDF + LR baseline \\
+25.11--2.12 & PoC code and EDA section of the report & PoC code and literature section of the report & PoC code and write README \\
+\midrule
+2--9.12 & Evaluation code for consistency and correctness & Start full model reruns & Extract log-probability and verbalised-confidence signals \\
+9--16.12 & First AUC results with confidence intervals & Finish model reruns; reproducibility: seeds, configs and commands & Random-routing baseline and signal comparison; first routing curve \\
+16--23.12 & Per-model and per-label analysis; error analysis; report draft & Fix any failed runs; final code clean-up & Final routing curve and operating point; results and discussion sections \\
+24.12--5.01 & \multicolumn{3}{c}{\textit{Winter break}} \\
+6--13.01 & Final video and final report polishing & Final video and final report polishing & Final video and final report polishing \\
+\bottomrule
+\end{tabularx}
+
+\captionof{table}{Week-by-week project plan showing the tasks owned by each team member.}
+\label{tab:project-plan}
+\end{center}
+
+\clearpage
+\section{Index of Questions from Meeting \#8}
+\label{app:qa}
+
+Table~\ref{tab:qa-index} lists the methodological questions raised during the Milestone~1 Q\&A session. Throughout the report, sections and experimental results addressing a given question are marked with tags \texttt{[Q1]}--\texttt{[Q18]}.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{@{}p{0.07\textwidth} P{0.90\textwidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Question} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Question} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\caption{Methodological questions from the Milestone~1 Q\&A session.}
+\label{tab:qa-index}
+\endlastfoot
+
+\qtarget{Q1}  & How are self-consistency across the five sampled runs and the single greedy run combined (if at all) when evaluating positive and negative labels separately for rare techniques ($<$1\%)? \\
+\qtarget{Q2}  & Will routing thresholds be set separately for each technique or shared globally? \\
+\qtarget{Q3}  & For subtle labels, does low self-consistency flag genuinely ambiguous texts rather than simple model mistakes? \\
+\qtarget{Q4}  & Is agreement also measured across the multiple prompt variants tested per model? \\
+\qtarget{Q5}  & Given the subjectivity of persuasion and manipulation annotation, what is the human inter-annotator agreement (IAA) of SemEval-2023 Task~3 (PL) and MIPD, and will a sample of ``confident but wrong'' cases be inspected to separate model errors from debatable gold labels? \\
+\qtarget{Q6}  & If self-consistency achieves a higher AUROC than token log-probability but saves fewer human annotation hours at the chosen operating point, which outcome takes precedence? \\
+\qtarget{Q7}  & Because SemEval uses paragraphs whereas MIPD uses full articles, how can performance differences between datasets be attributed to text length versus technique type? \\
+\qtarget{Q8}  & Since five binary runs yield only three discrete self-consistency values (60\%, 80\%, 100\%) compared to continuous token log-probabilities, do ties penalise self-consistency in AUROC, and why was $K=5$ chosen? \\
+\qtarget{Q9}  & Are token log-probability and verbalised confidence computed from the single greedy run or averaged across the five sampled runs? \\
+\qtarget{Q10} & In what format is verbalised confidence elicited (numeric vs.\ verbal), and is it generated within the same prompt as the binary yes/no decision? \\
+\qtarget{Q11} & Does human review operate per technique or per whole text (paragraph/article), and how is actual time saved estimated when an annotator still needs to read the whole text to verify one uncertain label? \\
+\qtarget{Q12} & When a model produces the same incorrect answer across all five runs, how can calibrated confidence be distinguished from systematic mistakes? \\
+\qtarget{Q13} & How is the sampling temperature chosen, and how sensitive are self-consistency and AUROC to temperature settings? \\
+\qtarget{Q14} & When the five-run majority vote and the greedy run disagree, which prediction defines correctness for the AUROC comparison? \\
+\qtarget{Q15} & With 200 calibration texts and techniques appearing in $<$1\% of items, how can one determine whether five unanimous ``no'' votes are safe to accept without human review? \\
+\qtarget{Q16} & Which of the three evaluated models (Bielik-11B-v3.0, PLLuM-12B, Gemma-3-12B-it) is expected to perform best? \\
+\qtarget{Q17} & How do AUROC confidence intervals account for statistical dependence among multiple technique predictions coming from the same document? \\
+\qtarget{Q18} & Since self-consistency requires multiple inference calls, how is it determined whether reduced human annotation effort outweighs the additional computational cost? \\
+
+\end{longtable}
+\endgroup
+
+\clearpage
+\section{Point-by-Point Rebuttal to Phase~1 Reviews and Q\&A}
+\label{app:rebuttal}
+
+Tables~\ref{tab:rebuttal-reviews} and~\ref{tab:rebuttal-qa} summarise how each item from the Phase~1 written reviews and the Meeting~\#8 Q\&A session has been addressed or deferred, together with its location in the report.
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.05\textwidth} P{0.23\textwidth} p{0.10\textwidth} P{0.44\textwidth} P{0.12\textwidth}@{}}
+\caption{Point-by-point rebuttal to the Phase~1 written reviews (Criterion~2.4).}
+\label{tab:rebuttal-reviews} \\
+\toprule
+\textbf{ID} & \textbf{Review remark} & \textbf{Status} & \textbf{Concrete action / response} & \textbf{Location} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Review remark} & \textbf{Status} & \textbf{Concrete action / response} & \textbf{Location} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+R1  & SOTA table placement, Ibrahim \& Zaki and CoAnnotating inaccuracies, informal wording. & Fixed & Placed Table~\ref{tab:annotation} inside Section~2 with explicit dataset and split details; corrected Ibrahim \& Zaki to median task and added their decision model (81.5\%/37.6\%); corrected CoAnnotating to macro-F1, prompt entropy, and 0.80 random baseline; replaced informal phrasing and caption. & Sec.~2, Table~\ref{tab:annotation} \\
+R2  & Missing task-specific SOTA numbers and suggested Phase~2 references. & Fixed & Added the top SemEval-2023 Polish persuasion system (KInITVeraAI, micro-F1 0.430) and the suggested literature. & Sec.~2, Table~\ref{tab:annotation} \\
+R3  & Table~4 typo (``121'') and inconsistent label names across text and tables. & Fixed & Corrected MIPD from 121 to 1,521 in Table~\ref{tab:mipd-labels} and standardised official names across text and tables. & Sec.~3.1--3.2, Tables~\ref{tab:mipd-labels}--\ref{tab:semeval-labels} \\
+R4  & Long MIPD articles (truncation risk) and cross-corpus confounding (\textit{Rebuttal Q2}). & Fixed & Excluded items exceeding 6,000 tokens (max across all three tokenizers) prior to sampling rather than truncating; reported exact removal counts (130/3,086 MIPD = 4.21\%; 0/2,175 SemEval) and per-label removal shares. & Sec.~3.3, Sec.~5.1 \\
+R5  & No primary metric, no advance success/failure rule, vague deliverables (\textit{Rebuttal Q1}). & Fixed & Fixed pooled decision-level AUROC (with 95\% article-clustered CI) as the primary metric and required a statistically significant gain over decision-token log-probability (CI $>$ 0) for usability; reported first PoC results across all 7 signals. & Sec.~5.3, Sec.~6.2, Table~\ref{tab:auroc} \\
+R6  & Workload reported in items rather than estimated human hours saved. & Deferred & Workload is currently quantified conservatively as the share of whole paragraphs/articles requiring human review; converting item-level savings into estimated human hours under explicit reading-time assumptions is scheduled for Phase~3 alongside final operating-point evaluation. & Sec.~5.3, Sec.~6.4 \\
+R7  & ``Classical baseline'' in Table~6 not described in Section~5. & Fixed & Implemented a classical multi-label baseline (TF-IDF $(1,2)$-grams + One-vs-Rest Logistic Regression) in \texttt{notebooks/baseline\_comparison.ipynb} on the exact same 200 calibration IDs and shared metric functions, and reported its F1 and AUROC results alongside the LLMs. & Sec.~5.1, Sec.~6.2 \\
+R8  & Missing compute budget, GPU specification, throughput, and fallback plan. & Fixed & Documented cluster hardware (RTX PRO 6000 Blackwell 96\,GB, CUDA 12.8, \texttt{bfloat16}), exact calibration counts (14,400 calls/model), measured wall hours (27.08\,GPU-h), throughput, peak VRAM/RAM, 3-prompt held-out extrapolation, and fallback strategies. & Sec.~6.5, Table~\ref{tab:runtime} \\
+R9  & Undefined abbreviations, typos, incomplete ref.\ [14], BibTeX casing. & Fixed & Defined all abbreviations on first use (NLP, LLM, SOTA, EDA, PoC, CSS, CoT, AURC, ECE, AUROC, IAA, MTurk, MFRC, MRPC, WAX, Alt-test, VRAM, RSS) and fixed report typos. & Entire text, Table~\ref{tab:annotation} \\
+R10 & Incomplete Data Statement (personal data, manipulative outputs, release plan, model licences). & Fixed & Added personal-data statements for MIPD and SemEval, private storage rules for raw texts/outputs, public release scope, and verified licences for Bielik-11B-v3.0-Instruct (Apache~2.0 + Terms), PLLuM-12B-instruct-2412 (Apache~2.0), and Gemma-3-12B-it (Gemma Terms). & Sec.~4 \\
+R11 & Incomplete AI-use declaration (no tools or versions named). & Fixed & Named the specific AI models used (Claude Sonnet 5.5 / Opus 5.5 and Gemini 2.5 Pro Neon) and documented their scope of assistance (code review, refactoring, formatting, editing, and literature comprehension). & Sec.~7 \\
+R12 & Uncoordinated overlap with sibling team (\texttt{urban\_trojan\_nizwantowski}). & Fixed & Differentiated scope by adopting \texttt{PLLuM-12B-instruct-2412} (instead of the chat variant), evaluating English-to-Polish label translation (\texttt{v1} vs.\ \texttt{v2}), and saving deterministic calibration item IDs for cross-team comparability. & Sec.~5.1, Sec.~6.3 \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.05\textwidth} P{0.21\textwidth} p{0.11\textwidth} P{0.45\textwidth} P{0.12\textwidth}@{}}
+\caption{Point-by-point disposition of Meeting~\#8 Q\&A questions (full questions in Table~\ref{tab:qa-index}).}
+\label{tab:rebuttal-qa} \\
+\toprule
+\textbf{ID} & \textbf{Topic} & \textbf{Status} & \textbf{Concrete response} & \textbf{Location} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Topic} & \textbf{Status} & \textbf{Concrete response} & \textbf{Location} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\qref{Q1}  & Combining 5 runs with greedy & Answered & Majority vote and self-consistency use only the 5 stochastic runs; greedy output is never combined with them and is reported separately alongside mean single-run F1 (Table~\ref{tab:quality}). & Sec.~5.1--5.2, Sec.~6.2 \\
+\qref{Q2}  & Per-technique vs.\ global thresholds & Answered & Thresholds are shared globally across labels rather than fitted per technique, avoiding overfitting on rare classes in the 200-item calibration splits. & Sec.~5.3 \\
+\qref{Q3}  & Low consistency on ambiguous texts & Deferred & Qualitative inspection of low-consistency items to separate genuine textual ambiguity from model errors is scheduled for Phase~3 error analysis. & Sec.~5.3 \\
+\qref{Q4}  & Agreement across prompt variants & Answered & Cross-prompt agreement (\texttt{prompt\_entropy}) is included among the seven signals and outperforms within-prompt consistency across all six model--dataset pairs (AUROC 0.595--0.838); pairwise prompt agreement and 3-prompt \texttt{prompt\_entropy\_sel} are also reported. & Sec.~5.1--5.2, Sec.~6.3, Table~\ref{tab:auroc} \\
+\qref{Q5}  & Dataset IAA and audit of ``confident but wrong'' & Deferred & Manual inspection of a sample of confident-but-wrong cases to separate genuine model errors from debatable gold labels is scheduled for Phase~3 error analysis. & Sec.~5.3 \\
+\qref{Q6}  & AUROC vs.\ human hours saved & Answered & Decision-level AUROC is our primary diagnostic signal-ranking metric, while practical routing utility requires reducing item-level review workload at the operating point; divergences from discrete thresholds are reported explicitly. & Sec.~5.3, Sec.~6.4 \\
+\qref{Q7}  & Text length vs.\ technique type & Answered & Truncation confounding is eliminated via the 6,000-token filter prior to sampling; corpus differences are contextualised via overlapping techniques (\textit{Whataboutism}, \textit{Straw Man}, \textit{Exaggeration}) and within-corpus length distribution. & Sec.~3, Sec.~3.3, Sec.~5.1 \\
+\qref{Q8}  & Discrete scores (ties) and $K=5$ & Answered & Three-tier granularity ($0.6, 0.8, 1.0$) is treated as a real property of small-$K$ routing and empirically limits self-consistency AUROC (most starkly for Gemma at 94--97\% unanimity, AUROC 0.521--0.555). $K=5$ matches prior work and our compute budget (14,400 calibration calls/model). & Sec.~5.1--5.2, Sec.~6.1--6.2 \\
+\qref{Q9}  & Greedy vs.\ 5-run average for baselines & Answered & Both \texttt{logprob} and \texttt{verbal} are averaged across the 5 sampled runs on the majority decision; single-run greedy outputs are logged separately for classification comparison. & Sec.~5.2 \\
+\qref{Q10} & Format and placement of verbalised confidence & Answered & Elicited as an integer 0--100 inside the same prompt and JSON output immediately after the binary decision; decision log-probabilities are extracted strictly from raw pre-temperature logits of the \texttt{0}/\texttt{1} token. Calibration results also expose a negative-decision scoring inversion in PLLuM. & Sec.~5.1--5.2, Sec.~6.2 \\
+\qref{Q11} & Per-technique vs.\ whole-text review & Answered & Decision-level coverage is decoupled from conservative whole-item review workload (any deferred label sends the entire paragraph/article to a human). Calibration routing shows 99.2\% of SemEval paragraphs still need review at 50\% decision coverage for Bielik \texttt{logprob} (Figure~\ref{fig:routing-bielik}). & Sec.~5.3, Sec.~6.4, Fig.~\ref{fig:routing-bielik} \\
+\qref{Q12} & Distinguishing confidence from systematic 5/5 errors & Answered & Quantified directly via AUROC/AURC and stratified \texttt{gold\_pos} vs.\ \texttt{gold\_neg} AUROC, which exposes severe confident false negatives (SemEval \texttt{gold\_pos} AUROC 0.092--0.486), complemented by cross-prompt, cross-model, and cross-fitted label-prior signals. & Sec.~5.2--5.3, Sec.~6.2 \\
+\qref{Q13} & Sampling temperature choice and sensitivity & Answered & Fixed standard $T=0.7$, top-$p=0.95$; verified via exact 5/5 vector match (5.3\%--55.1\%) that $T=0.7$ induces substantial multi-label variance, though Gemma remains highly unanimous per label. & Sec.~5.1, Sec.~6.1, Table~\ref{tab:variability} \\
+\qref{Q14} & Target prediction when majority $\neq$ greedy & Answered & Every confidence signal scores the correctness of the identical five-run majority-vote decision (\texttt{majority == gold}), isolating error detection from base accuracy differences. & Sec.~5.2 \\
+\qref{Q15} & Rare techniques ($<$1\%) in 200-item calibration & Answered & Calibration uses rarest-label stratification, pools AUROC across labels (since 13/23 SemEval and 4/11 MIPD labels have $<$5 positives), applies global thresholds, and tracks accepted-negative error rates alongside hybrid macro-F1. & Sec.~3.3, Sec.~5.3, Sec.~6.2, Sec.~6.4 \\
+\qref{Q16} & Expected best-performing model & Answered & Prior expectation (Polish models for linguistic nuance vs.\ Gemma for formatting/length) compared against PoC results: Bielik leads macro-F1 (0.157/0.170), Gemma achieves 0.00\% parse failure but lowest consistency AUROC (0.521--0.555), and PLLuM achieves highest consistency AUROC (0.683--0.758). & Sec.~5.1, Sec.~6.1--6.2 \\
+\qref{Q17} & Non-independence within documents & Answered & All 95\% CIs use 1,000-resample article-level clustered bootstrapping (87 article clusters in SemEval calibration; 200 in MIPD). & Sec.~3.3, Sec.~5.3, Table~\ref{tab:auroc} \\
+\qref{Q18} & Human effort vs.\ $5\times$ compute cost & Answered & Evaluated jointly via the AUROC usability gate against \texttt{logprob} (which self-consistency fails on all six calibration model--dataset pairs) and measured GPU runtime (27.08\,GPU-h for calibration; 3-prompt held-out extrapolation in Table~\ref{tab:runtime}). & Sec.~5.3, Sec.~6.5, Table~\ref{tab:runtime} \\
+\end{longtable}
+\endgroup
+
+
+\end{document}
