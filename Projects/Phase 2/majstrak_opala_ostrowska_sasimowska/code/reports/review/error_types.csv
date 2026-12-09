@@ -1,0 +1,11 @@
+type,description,1918-39,1939-45,1945-89,1989-now
+junk,"not a headline (notice, advert, masthead, article text)",57,63,51,41
+subtitle,title needed its subtitle (B),80,22,18,0
+cut,"headline cut short; smaller lines below belong to it (C, F)",31,21,5,0
+block,only the whole OCR block was right (D),6,1,8,0
+kicker,kicker line above the title was missing (E),0,1,0,0
+split,headline split into separate OCR blocks (G),5,0,0,0
+ocr,"right boundaries, OCR errors fixed by hand (typed, CER < 0.3)",71,52,9,9
+retyped,"typed by hand, boundaries and text wrong (typed, CER >= 0.3)",76,55,46,13
+web_title,"link text cut or with labels; article title used (B-D, web)",0,0,0,85
+none,automatic text kept as it is,310,380,376,502

@@ -1,0 +1,7 @@
+model,setting,macro_f1,macro_f1_std,seconds
+TF-IDF + LR,"train interwar, test occupation",0.5824,,0.2608
+TF-IDF + LR,"train occupation, test interwar",0.5291,,0.2496
+TF-IDF + LR,"5-fold CV by issue, 1918-45",0.6236,0.0282,1.4207
+length only,"train interwar, test occupation",0.4572,,0.0254
+length only,"train occupation, test interwar",0.4364,,0.0343
+length only,"5-fold CV by issue, 1918-45",0.4852,0.0249,0.1508

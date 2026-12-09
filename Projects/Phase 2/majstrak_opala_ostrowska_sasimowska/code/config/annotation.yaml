@@ -1,0 +1,10 @@
+# Class session 18.11: 60 batches (about 50 people + spare), 100 headlines each.
+# Batches 1-3 share the same headlines, 4-6 the next ones, ...: hand them out in
+# order (1, 2, 3, ...). Every headline gets k = 3 labels; each batch has 25
+# headlines from each period. 20 groups x 100 = 2000 headlines = 500 per period.
+n_students: 60
+per_hour: 100         # headlines per batch
+k: 3                  # annotators per headline
+seed: 18112026
+labels: [clickbait]   # TAK / NIE for every headline; empty = not labelled
+flags: [nieczytelne]  # 1 = unreadable (OCR errors), skipped in agreement

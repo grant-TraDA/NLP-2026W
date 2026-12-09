@@ -1,0 +1,4 @@
+stage,items,unit,seconds,per_hour,rss_mb
+headline detection (ALTO pages),100,pages,1.29,278943,98
+OCR post-correction + confidence,1957,headlines,0.43,16241192,156
+annotation analysis + bootstrap,5700,labels,0.02,899715876,157

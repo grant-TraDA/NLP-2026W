@@ -1,0 +1,51 @@
+period,date,query_title,found,object_id,title,license,has_ocr_alto,institution
+interwar,1922-08-09,Kurjer Warszawski,2,4685d818-7038-419b-bad0-ab473561998a,"Kurjer Warszawski  R.102, nr 216 (9 sierpnia 1922) - wyd. poranne",Domena Publiczna,True,Biblioteka Narodowa
+interwar,1922-08-09,Ilustrowany Kuryer Codzienny,0,,,,,
+interwar,1922-08-09,Gazeta Polska,0,,,,,
+interwar,1923-01-28,Kurjer Warszawski,1,9ad6dc6b-fefb-455f-a2b9-33930e98198e,"Kurjer Warszawski  R.103, nr 28 (28 stycznia 1923) - wyd. wieczorne",Domena Publiczna,True,Biblioteka Narodowa
+interwar,1923-01-28,Ilustrowany Kuryer Codzienny,0,,,,,
+interwar,1923-01-28,Gazeta Polska,0,,,,,
+interwar,1925-12-15,Kurjer Warszawski,2,0058a78d-05e1-4500-9c63-c47727e91e60,"Kurjer Warszawski  R.105, nr 349 (15 grudnia 1925) - wyd. wieczorne",Domena Publiczna,True,Biblioteka Narodowa
+interwar,1925-12-15,Ilustrowany Kuryer Codzienny,0,,,,,
+interwar,1925-12-15,Gazeta Polska,0,,,,,
+interwar,1932-12-24,Kurjer Warszawski,2,75752916-d565-4473-ad33-dec307cfa3c3,"Kurjer Warszawski  R.112, nr 355 (24 grudnia 1932) + dod.",Domena Publiczna,True,Biblioteka Narodowa
+interwar,1932-12-24,Ilustrowany Kuryer Codzienny,1,63b88d4b-1c9d-4e8b-aa37-3e8415055ca0,"Ilustrowany Kuryer Codzienny  R. 23, nr 356 (24 grudnia 1932)",Zawartość chroniona - brak licencji,False,Biblioteka Narodowa
+interwar,1932-12-24,Gazeta Polska,1,79e88ca3-64d4-44ef-8261-d30f4876308a,"Gazeta Polska : pismo codzienne  R.4, nr 356 (24 grudnia 1932)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+interwar,1933-10-26,Kurjer Warszawski,2,aa5ba746-9593-460b-8ebf-37425b2201c6,"Kurjer Warszawski  R.113, nr 296 (26 października 1933) - wyd. wieczorne",Domena Publiczna,True,Biblioteka Narodowa
+interwar,1933-10-26,Ilustrowany Kuryer Codzienny,0,,,,,
+interwar,1933-10-26,Gazeta Polska,1,2bf3a09e-47d8-491c-89ab-a9f4de45d6cb,"Gazeta Polska : pismo codzienne  R.5, nr 296 (26 października 1933)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+occupation,1939-09-27,Nowy Kurier Warszawski,0,,,,,
+occupation,1939-09-27,Goniec Krakowski,0,,,,,
+occupation,1940-03-01,Nowy Kurier Warszawski,1,5f719a4c-a0a1-4722-96ab-d5affe30ac2b,"Nowy Kurier Warszawski  1940, nr 51 (1 marca)",Domena Publiczna,True,Biblioteka Narodowa
+occupation,1940-03-01,Goniec Krakowski,0,,,,,
+occupation,1941-06-21,Nowy Kurier Warszawski,1,15ad6eda-973d-4d43-979f-5cf3da159ffb,"Nowy Kurier Warszawski  1941, nr 145 (21-22 czerwca) + dod. nadzwyczajny",Domena Publiczna,True,Biblioteka Narodowa
+occupation,1941-06-21,Goniec Krakowski,0,,,,,
+occupation,1944-05-15,Nowy Kurier Warszawski,1,c7810bf5-786c-4445-bd5c-4430024b29ff,"Nowy Kurier Warszawski  R. 6, nr 115 (15 maja 1944)",Domena Publiczna,True,Biblioteka Narodowa
+occupation,1944-05-15,Goniec Krakowski,0,,,,,
+occupation,1944-09-24,Nowy Kurier Warszawski,1,2932bfd0-7743-464e-a50b-0ad409a58bcc,"Nowy Kurier Warszawski  R. 6, nr 224 (24 września 1944)",Domena Publiczna,True,Biblioteka Narodowa
+occupation,1944-09-24,Goniec Krakowski,0,,,,,
+prl,1948-12-20,Trybuna Ludu,1,d26cf1b8-004f-4df6-9811-eac248e1e6bd,"Trybuna Ludu : organ Komitetu Centralnego Polskiej Zjednoczonej Partii Robotniczej  R.1, nr 5 (20 grudnia 1948)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1948-12-20,Życie Warszawy,1,2e772c8d-fa15-48e3-a269-7ce6a77d2f6d,"Życie Warszawy : codzienne pismo dla wszystkich sfer  R.5, nr 350 (20 grudnia 1948) = nr 1493",Zawartość chroniona - brak licencji,False,Biblioteka Narodowa
+prl,1948-12-20,Express Wieczorny,1,37fe6f1f-d555-4661-8239-4424801367dd,"Express Wieczorny  R.3, nr 351 (20 grudnia 1948)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1963-09-15,Trybuna Ludu,1,8aa730f8-2d6b-4f75-81e5-9638179f9832,"Trybuna Ludu : organ Komitetu Centralnego Polskiej Zjednoczonej Partii Robotniczej  R. 16, nr 255 (15 września 1963) = nr 5284 - wyd. A",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1963-09-15,Życie Warszawy,1,3b91b6ed-99f3-44fc-91c2-bbfcf5763299,"Życie Warszawy : codzienne pismo dla wszystkich sfer  R.20, nr 221 (15-16 września 1963)",Zawartość chroniona - brak licencji,False,Biblioteka Narodowa
+prl,1963-09-15,Express Wieczorny,0,,,,,
+prl,1968-08-01,Trybuna Ludu,1,6bfc174a-81eb-48cd-a2e8-49b762812507,"Trybuna Ludu : organ Komitetu Centralnego Polskiej Zjednoczonej Partii Robotniczej  R. 21, nr 209 (1 sierpnia 1968) = nr 7036 - wyd. A",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1968-08-01,Życie Warszawy,1,595a1d80-bf12-48f8-b9d3-e24ac7f2bfe7,"Życie Warszawy : codzienne pismo dla wszystkich sfer  R.25, nr 184 (1 sierpnia 1968)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1968-08-01,Express Wieczorny,1,0bd3f369-502c-4e24-a794-ad7d656b255a,"Express Wieczorny  R.23, nr 183 (1 sierpnia 1968) - wyd. (A) A B C D",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1972-07-07,Trybuna Ludu,1,d21af942-ace4-42f5-b184-1d784a69c8bc,"Trybuna Ludu : organ Komitetu Centralnego Polskiej Zjednoczonej Partii Robotniczej  R. 24 [i.e. 25], nr 188 (7 lipca 1972) = nr 8568 - wyd. A",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1972-07-07,Życie Warszawy,1,1e74bba0-2d02-4d8f-9a14-7cac4c05e34b,"Życie Warszawy : codzienne pismo dla wszystkich sfer  R.29, nr 161 (7 lipca 1972) = nr 8934",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1972-07-07,Express Wieczorny,1,7bfea6d5-ba52-4b41-a36a-3e47bb0aa7be,"Express Wieczorny  R. 27, nr 160 (7 lipca 1972) = nr 8270 - wyd. DC",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+prl,1978-08-27,Trybuna Ludu,0,,,,,
+prl,1978-08-27,Życie Warszawy,0,,,,,
+prl,1978-08-27,Express Wieczorny,0,,,,,
+post1989,1990-08-29,Gazeta Wyborcza,1,6a6bb47e-0d70-4935-99b8-ff46af103764,"Gazeta Wyborcza : nie ma wolności bez Solidarności  1990, nr 200 (29 sierpnia)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+post1989,1990-08-29,Rzeczpospolita,0,,,,,
+post1989,1990-09-06,Gazeta Wyborcza,1,b81fa517-4f62-428b-8a89-f0a050485d2f,"Gazeta Wyborcza : nie ma wolności bez Solidarności  1990, nr 207 (6 września)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+post1989,1990-09-06,Rzeczpospolita,0,,,,,
+post1989,1996-02-16,Gazeta Wyborcza,1,58ed791e-9e6e-45f2-94a9-5dcda67801f7,"Gazeta Wyborcza : nie ma wolności bez Solidarności  1996, nr 40 (16 lutego)",Zawartość chroniona - brak licencji,True,Biblioteka Narodowa
+post1989,1996-02-16,Rzeczpospolita,0,,,,,
+post1989,2007-11-30,Gazeta Wyborcza,0,,,,,
+post1989,2007-11-30,Rzeczpospolita,0,,,,,
+post1989,2022-11-01,Gazeta Wyborcza,0,,,,,
+post1989,2022-11-01,Rzeczpospolita,0,,,,,

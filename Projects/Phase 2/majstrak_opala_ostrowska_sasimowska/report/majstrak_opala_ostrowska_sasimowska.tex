@@ -1,0 +1,705 @@
+%
+% File main.tex
+%
+% NLP course project-proposal template, Warsaw University of Technology.
+% Prepared by Anna Wróblewska, adapted from the ACL 2015 conference
+% formatting template (acl2015.sty), originally by the ACL 2015
+% organizers and earlier ACL/EACL format authors (see acl2015.pdf
+% for the full credits chain).
+
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage[T1]{fontenc} % polskie znaki (ą, ę, ł) w tekście
+\usepackage{times}
+\usepackage[hyphens]{url}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+
+% Jak w Phase 1: duże tabele na całą szerokość stają blisko miejsca w tekście.
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.5}
+\setcounter{dbltopnumber}{2}
+\raggedbottom
+
+% 3 autorów + promotor. Jeśli tytuł nachodzi na abstrakt, zwiększ.
+\setlength\titlebox{6.5cm}
+
+% ---------------------------------------------------------------------------
+% Znacznik roboczy: wszystko w \TODO{...} drukuje się na czerwono.
+% PRZED ODDANIEM: wyszukaj "\TODO" i upewnij się, że nic nie zostało w PDF-ie.
+% ---------------------------------------------------------------------------
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Phase 2: Proof of Concept and Exploratory Data Analysis\\Four press regimes, one century: Polish headlines from the interwar market to the feed}
+
+% FOLDER: w Milestone 1 był majstrak_opala_ostrowska_sasimowska; regulamin: kolejność "nie może się zmienić".
+% Zofia odeszła -> nazwę folderu potwierdzić mailem u prowadzącej i zachować odpowiedź.
+\author{Gabriela Majstrak \\
+  327204 \\
+  {\tt 01180624@pw.edu.pl} \\\And
+  Jan Opala \\
+  329823 \\
+  {\tt 01180728@pw.edu.pl} \\\And
+  Anna Ostrowska \\
+  327300 \\
+  {\tt 01180729@pw.edu.pl} \\ \AND
+  supervisor: Soveatin Kuntur\\
+  Warsaw University of Technology \\
+  {\tt soveatin.kuntur.dokt@pw.edu.pl}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+{\small\em Template: Anna Wróblewska (Warsaw University of Technology), adapted from the ACL 2015 conference formatting template.}
+\vspace{4pt}
+
+\begin{abstract}
+Clickbait is usually attributed to the online attention economy. Polish press allows a test: within one century it passed through a free market (1918--1939), German occupation (1939--1945), censorship in the Polish People's Republic (PRL, 1945--1989) and a restored market (1989--now). We built a corpus of 1,957 front-page headlines from six sources sampled by random date, extracted automatically and checked by hand. Headline recovery depends on the period: the automatic text differs from the hand-checked text by 28.7\% of characters in 1918--1939 and by 14--18\% later, and on 22 hand-boxed front pages the rule-based detector finds 62\% of headlines (44\% in the PRL). A class of 57 students labelled 1918--1945 and the three authors labelled 1945--now. In the team-labelled sample, 35.7\% of post-1989 portal headlines and 5.9\% of PRL newspaper headlines were clickbait, a difference of +29.8 percentage points (95\% confidence interval over issues or snapshots, +23.3 to +36.7). The corresponding print-only difference was +4.4 points ($-$0.2 to +9.5), leaving the role of the press regime uncertain. The class-labelled interwar--occupation contrast provides weak evidence for H1: +6.7 points (+1.4 to +12.3), with intervals including zero in three of five robustness checks. On shared control headlines the two groups disagree (Cohen's $\kappa = 0.07$), so we do not yet compare across them. A first term frequency--inverse document frequency (TF-IDF) classifier reaches macro F1 0.62 within 1918--1945, against 0.49 for headline length alone.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Clickbait is usually explained by the online attention economy, yet newspapers competed for readers long before the internet, and large-scale studies of headline style focus on recent online news \cite{nickl2025evolution,blom2015clickbait}. If attention-capturing headlines follow competition for readers, they should be more frequent in the two Polish market periods than under occupation and PRL censorship.
+
+\textbf{RQ1:} Is the share of clickbait headlines higher in the market periods (1918--1939, 1989--now) than under occupation and PRL censorship? (H1: yes.)
+\textbf{RQ2:} How accurately can headlines be recovered from scans in each period, and does that error bias RQ1? (H2: the error differs by period.)
+\textbf{RQ3:} Do clickbait classifiers trained on recent headlines still work on older periods? (H3: quality drops with temporal distance.)
+
+\paragraph{Changes since Phase 1.} Following the review we (1) replaced the four device labels with one binary label, keeping the four devices (forward-reference, curiosity gap, direct address, emotional wording) as decision criteria, because binary labels agree better (Fleiss' $\kappa$ 0.21 $\rightarrow$ 0.36 on Webis Clickbait 2017 \cite{potthast2018crowdsourcing}); (2) reduced the corpus from $\approx$7,000 to about 2,000 headlines; (3) replaced \emph{Ilustrowany Kuryer Codzienny} (IKC) and the Federacja Bibliotek Cyfrowych (FBC) index with three Polona dailies, and found open sources for the PRL and after 1989, since post-1939 Polona issues are not viewable (HTTP 403); (4) let the class label 1918--1945 and the team 1945--now, with the majority of independent labels instead of adjudication; (5) removed the planned adaptive optical character recognition (OCR) model and (6) labelling by large language models (LLMs). The occupation-era newspaper is \emph{Nowy Kurjer Warszawski} (NKW). Zofia Sasimowska left after Phase 1; Jan Opala and Anna Ostrowska took over her tasks.
+
+\paragraph{Contribution.} We reuse published tools only as components (Polona and its library OCR, the Wielkopolska Digital Library (WBC), the Wayback Machine, the Global Frontpage Graph of GDELT (Global Database of Events, Language and Tone), scikit-learn, HerBERT \cite{mroczkowski2021herbert}). Our own contribution is a cross-regime corpus of Polish front-page headlines with hand-checked text, per-period measurement of headline recovery, human clickbait labels with agreement per period, and a test of whether classifiers transfer across a century. This phase delivers an end-to-end proof of concept (PoC) with first results (Sec.~\ref{sec:poc}), an exploratory analysis (Sec.~\ref{sec:eda}), an experiment plan (Sec.~\ref{sec:plan}), measured runtime (Sec.~\ref{sec:runtime}) and a point-by-point rebuttal (Appendix~\ref{sec:rebuttal}).
+
+% ===========================================================================
+\section{State of the Art (revised)}
+\label{sec:sota}
+The full review table, extended with additional works, including those suggested by the reviewers (new rows marked *), is Tables~\ref{tab:sota} and~\ref{tab:sota-b} in Appendix~\ref{app:sota}. Table~\ref{tab:sota-compare} compares published numbers for the quantities our pipeline measures, each with metric, dataset and split.
+
+\begin{table*}[!tp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.6cm} p{2.0cm} p{2.7cm} p{1.9cm} p{2.3cm} p{3.4cm}@{}}
+\toprule
+\textbf{Work} & \textbf{Metric} & \textbf{Dataset} & \textbf{Split} & \textbf{Value} & \textbf{Ours (data)} \\ \midrule
+\multicolumn{6}{@{}l}{\emph{Headline-region detection on historical newspaper scans}} \\
+\newcite{dell2023american} & headline mAP@50:95 & Chronicling America & 10 hand-labelled scans (597 regions) & 88.64 & P 34.8\% / R 62.1\% at IoU 0.5 (rule, evaluation only; 22 hand-boxed front pages, 174 boxes, 1918--1989; Table~\ref{tab:detection}) \\
+\newcite{lee2020newspaper} & headline AP@[.50:.95] & Chronicling America (World War I era) & validation (20\%) & 74.3 & \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Character error rate on historical newspapers}} \\
+\newcite{dell2023american} & headline CER & Chronicling America & 10 hand-labelled scans (597 regions) & 8.9\% (9.2\% spell-checked) & 28.7\% / 14.0\% / 14.8\% / 18.4\% per period (detection + OCR; kept reviewed headlines, no split) \\
+\newcite{koynov2025opportunities} & CER & BLN600 & all 600 pages (zero-shot) & 0.072 $\rightarrow$ 0.031 & OCR-only CER of the library OCR: Phase 3 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Clickbait detection on headlines}} \\
+\newcite{andelic2025clic} & F1 & CLIC (Croatian) & test (10\%) & 0.78 & TF-IDF + LR, macro F1: 0.62 (5-fold CV by issue, 1918--45); 0.58 (train 1918--39, test 1939--45); 0.53 (reverse) \\
+\newcite{chakraborty2016stop} & accuracy & 15,000 English headlines & 10-fold CV & 0.93 & \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Inter-annotator agreement for clickbait}} \\
+\newcite{potthast2018crowdsourcing} & Fleiss' $\kappa$ & Webis Clickbait 2017 & all & 0.21 (4 labels); 0.36 (binary) & $\alpha$ 0.29 (all labels), $\kappa$ 0.30 (headlines with 8 labels); class labels, 1918--45, no split \\
+\newcite{andelic2025clic} & Fleiss' $\kappa$ & CLIC & all & 0.53 & $\alpha$ 0.38 (1945--89), 0.36 (1989--now); team labels, no split \\
+\bottomrule
+\end{tabular}
+\caption{Published numbers for the quantities our pipeline measures, each with metric, dataset and split, and our value. Our agreement, error and detection values have no train/test split: they are measured on all reviewed or labelled headlines and on all hand-boxed pages (the detector is a rule). AP / mAP: (mean) average precision over intersection-over-union (IoU) thresholds 0.50--0.95; P / R: precision / recall; CER: character error rate; LR: logistic regression; CV: cross-validation.}
+\label{tab:sota-compare}
+\end{table*}
+
+\paragraph{LLMs as annotators.}\label{sec:sota-llm} Zero-shot ChatGPT beats crowd workers on tweets and news \cite{Gilardi_2023}, but across 20 datasets LLM--human agreement is low and uneven \cite{bavaresco2025llmsinsteadhumanjudges}, scores depend on the prompt \cite{Kucia_2026}, and on OCR-noisy historical newspapers LLMs miss rare classes \cite{dobranić2026approachesanalysinghistoricalnewspapers}. None covers Polish or the age of the text; with human agreement of only $\alpha = 0.29$ to validate against, we do not use LLM labels.
+
+\paragraph{From scan to text.}\label{sec:sota-scan} In a full newspaper pipeline, headline CER (8.9\%) is higher than all-content CER (5.1\%), and spell-checking makes headlines worse \cite{dell2023american}, so we correct headlines by hand. Headlines can be detected as a visual class \cite{lee2020newspaper}. On historical Polish prints neither Tesseract nor FineReader performs best in all tests: character accuracy falls to 39.4\% for Tesseract on noisy pages and to 45\% for FineReader on pages with small fonts \cite{helinski2012comparison}. LLM post-correction helps on low-error text but hallucinates on noisy text \cite{koynov2025opportunities}; spelling variants can be told apart from OCR errors \cite{gralinski2020mining}, and OCR errors harm downstream tasks \cite{van2020assessing}. We compute CER as in \newcite{neudecker2021survey}. Gap: no per-period headline error has been reported for Polish dailies.
+
+\paragraph{Clickbait and temporal transfer.}\label{sec:sota-clickbait} Clickbait detection has been studied on contemporary online data in English and Croatian \cite{potthast2018crowdsourcing,andelic2025clic}; we found no annotated Polish benchmark. Forward-reference is more common in commercial and tabloid media \cite{blom2015clickbait}, and headlines containing personal or possessive pronouns perform better, whereas headlines containing questions perform worse \cite{kuiken2017effective}. Even CLIC (2000--2024) uses a random split; chronological evaluation shows that model deterioration over time depends on the task, while retraining on more recent data can improve performance \cite{agarwal2022temporal}, and \newcite{guo2017calibration} define the calibration error we report.
+
+\paragraph{Polish press corpora.}\label{sec:sota-corpora} ChronoPress samples the PRL press for lexical time series \cite{Pawłowski_2024}, PressMint ends in 1939 \cite{ogrodniczuk-etal-2026-polish}, the Corpus of Contemporary Polish covers 2011--2020 without internet texts \cite{kie:etal:26}, and \newcite{kaye2026petroleum} harvest only non-daily periodicals of 1853--1918. No corpus covers the occupation press or compares front-page headlines across regimes.
+
+\paragraph{Findings from the PoC stage.} Access, not OCR, limits the later periods (no open source for 1985--1992); headline text error (14--29\%) is far above all-content figures and mostly boundary error; the untrained line-height rule finds 62\% of hand-boxed headlines (Table~\ref{tab:detection}), which leaves room for a trained detector such as that of \newcite{lee2020newspaper}; and student agreement (Fleiss' $\kappa = 0.30$) is close to crowdsourced Webis ($\kappa = 0.36$) and below CLIC with five annotators per headline ($\kappa = 0.53$). These PoC-stage findings supplement the published-work review in Tables~\ref{tab:sota} and~\ref{tab:sota-b}.
+
+% ===========================================================================
+\section{Datasets and Data Statement}
+\label{sec:data}
+
+\subsection{Datasets Status}
+\label{sec:datasets}
+\begin{table*}[!tp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.5cm} p{1.2cm} p{1.2cm} p{1.8cm} p{1.8cm} p{3.4cm} p{1.5cm} p{1.0cm}@{}}
+\toprule
+\textbf{Source} & \textbf{Period} & \textbf{Headlines used} & \textbf{Unit} & \textbf{Access} & \textbf{Licence / terms of use} & \textbf{Status} & \textbf{Text released} \\ \midrule
+Polona (National Library of Poland): \emph{Robotnik}, \emph{ABC}, \emph{Dobry Wieczór} & 1918--1939 & 500 & front page of an issue & Polona search API; ALTO download & Public domain per Polona's rights statement for each object (stored per headline) & READY & yes \\
+Polona: \emph{Nowy Kurjer Warszawski} & 1939--1945 & 500 & front page & Polona search API; ALTO download & Public domain per Polona's rights statement for each object (every harvested issue); unsigned items: protection ended 70 years after first publication (Art.~36(2) of the Polish Copyright Act) & READY & yes \\
+WBC: \emph{Głos Wielkopolski} & 1945--1984 & 457 & front page & PDF download, text layer & WBC: ``for everyone within permitted use''; used for research only & READY & no \\
+Rzeczpospolita corpus (D.~Weiss) & 1993--2002 (sample 1993--1999) & 166 & article title (any page) & local copy & \copyright{} Presspublica; research only, no redistribution & RESTRICTED & no \\
+Wayback Machine: 6 news home pages & 2006--2025 & 167 & article link on a home page & Wayback CDX API & Internet Archive terms; texts \copyright{} publishers & READY & no \\
+GDELT Frontpage Graph: news home pages (14 in the sample) & 2019--2024 & 167 & article link on a home page & GDELT files & GDELT data open with citation; texts \copyright{} publishers & READY & no \\
+\midrule
+Our labelled set: class & 1918--1945 & 1,000 (897 with $\geq$2 labels) & headline & class session 18.11 & aggregated labels per headline only (Sec.~\ref{sec:annotation}) & READY & yes \\
+Our labelled set: team & 1945--now & 900 + 60 controls & headline & 3 team members (1.12.2026) & aggregated labels per headline & READY & no \\
+\bottomrule
+\end{tabular}
+\caption{Datasets, one row per period and source. ALTO: Analyzed Layout and Text Object, the libraries' OCR format with line positions. Label (our sets): clickbait yes/no plus an ``unreadable'' flag. Class balance (share labelled clickbait by majority): 29.8\% (1918--39), 23.1\% (1939--45), class labels; 5.9\% (1945--89), 27.2\% (1989--now), team labels (Table~\ref{tab:eda}). ``Text released'': whether headline text is in the public repository; otherwise only ids, dates, links and labels.}
+\label{tab:datasets}
+\end{table*}
+
+Each period is sampled by random dates; within a period the headlines are split evenly between source types and picked round robin over issues or home-page snapshots, the most prominent first, and exact duplicates are removed (\texttt{scripts/select\_headlines.py}; dates in Fig.~\ref{fig:coverage}, Appendix~\ref{app:data}). On scans a headline is a run of lines at least 1.6$\times$ the median line height, and the title is the part at least 0.8$\times$ the tallest line. On home pages (2006--2025) it is the text of a link to an article of the same site; a cut link text is replaced by the article's title. No open source covers 1985--1992, so the post-1989 period starts in 1993; the PRL has one regional daily, and the Rzeczpospolita titles come from all pages of a national daily, not only from the front page (Sec.~\ref{sec:limitations}).
+
+\subsection{Annotation Design}
+\label{sec:annotation}
+\paragraph{Guide and label.} Annotators judge one headline at a time, without the article (as in CLIC \cite{andelic2025clic}), and give a binary label, clickbait \emph{yes}/\emph{no}, plus an \emph{unreadable} flag. The guide (\texttt{annotation/manual\_pl.md}, \texttt{manual\_en.md}) defines clickbait as a headline that raises curiosity or emotion at the expense of information, with the four devices as criteria \cite{blom2015clickbait,chakraborty2016stop}. Annotators do not judge truth, topic, period spelling or propaganda as such: a propaganda headline is clickbait only if it uses a device. Newspaper and year are hidden, the order is random. The final label is the majority of readable labels; a tie counts as half.
+
+\paragraph{Class round (18.11.2026).} 1,000 headlines from 1918--1945 (500 per period) in 30 batches of 100; three consecutive batches share the same headlines. Students did not take the batches evenly: after removing four duplicate files, 57 annotators gave 5,628 yes/no labels; 600 headlines (six groups of three batches) have 6--9 labels, the other 400 only 1--3 (100 of them a single label). The topic card's three annotations per item are therefore met for 800 headlines. Rates and agreement use the 897 headlines with at least two yes/no labels, and the 596 with at least five form the reliability subset. Per-annotator and per-group checks are in Appendix~\ref{app:data}: no annotator falls below our removal rule ($\kappa \le 0$), and dropping the two least consistent changes the main contrast from +6.7 to +6.5 points.
+
+\paragraph{Team round.} 450 headlines from 1945--1989, 450 from 1989--now and 60 controls from 1918--1945 (class headlines with a clear majority, 15 per period and label), labelled independently by the three authors (\texttt{scripts/make\_team\_batch.py}): 2,865 yes/no labels, 0.5\% of labels unreadable, $\alpha$ 0.38 (1945--1989) and 0.36 (1989--now). On the controls, however, the team majority agrees with the class majority on only 53\% of headlines ($\kappa = 0.07$): the team says \emph{yes} to 20\% of the headlines the class judged clickbait, and its \emph{yes} share is 21.7\% against 48.3\%. The team applies the guide more strictly and also disagrees on \emph{which} headlines are clickbait, so the class rates cannot simply be rescaled, and we compare periods only within one group (Sec.~\ref{sec:limitations}).
+
+\paragraph{Consent and LLMs.} Students took a batch number from a paper list without names, and files carry only that number. Most left the optional consent field empty, so we release only aggregated labels per headline (counts of \emph{yes}, \emph{no}, \emph{unreadable}), enough to recompute all rates and $\alpha$. The session was a whole-class exercise scheduled by the course (supervisor's e-mail of 8.11.2026: about one hour per student); we did not run a separate alternative task, and the released counts identify no student. No LLM labels are used anywhere: validating an LLM judge per period would need labels we do not yet have.
+
+\subsection{Data Statement}
+\label{sec:datastatement}
+Following \newcite{bender-friedman-2018-data}: \textbf{Origin:} front-page headlines of Polish dailies and news portals, 1918--2025 (Table~\ref{tab:datasets}). \textbf{Licence and legal basis:} we analyse all texts under the research exception (Art.~27 of the Polish Copyright Act). A pre-1939 date alone does not decide copyright, so release relies on Polona's rights statement for each object (public domain for every harvested 1918--1945 issue) and, for unsigned news items, on Art.~36(2); we did not seek separate legal advice, so we redistribute no text whose status would require it. Only 1918--1945 headline text is published; for 1945--now we publish ids, dates, links and labels, because 500 verbatim headlines per period are not clearly a quotation (Art.~29). The aggregated labels are released under CC BY 4.0. \textbf{Personal data:} a candidate is excluded if it combines a crime, death or accident word with a capitalised name pair, or is only a first name and surname (\texttt{src/headlines/clean.py}); public figures are kept. \textbf{Annotators:} anonymous; only aggregated labels are released. \textbf{Propaganda:} the occupation daily was published by the German authorities; labels describe headline form, not endorsement.
+
+% ===========================================================================
+\section{Exploratory Data Analysis}
+\label{sec:eda}
+All numbers in this section are reproduced by \texttt{notebooks/eda.ipynb}; details are in Appendix~\ref{app:eda}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.95cm} p{0.55cm} p{0.55cm} p{0.65cm} p{0.75cm} p{0.6cm} p{0.75cm} p{0.55cm} p{0.55cm}@{}}
+\toprule
+\textbf{Period} & \textbf{Lab\-elled} & \textbf{Used} & \textbf{Words (med.)} & \textbf{Labels / item: med.\ (range)} & \textbf{Un\-read.} & \textbf{Click\-bait (major.)} & \textbf{$\alpha$ (all)} & \textbf{$\alpha$ (3 lab.)} \\ \midrule
+1918--1939 & 500 & 448 & 5 & 7 (1--9) & 2.1\% & 29.8\% & 0.254 & 0.231 \\
+1939--1945 & 500 & 449 & 5 & 7 (1--9) & 0.8\% & 23.1\% & 0.323 & 0.295 \\
+1945--1989 & 450 & 449 & 6 & 3 (3) & 0.5\% & 5.9\% & 0.383 & 0.383 \\
+1989--now  & 450 & 450 & 6.5 & 3 (3) & 0.6\% & 27.2\% & 0.357 & 0.357 \\
+\bottomrule
+\end{tabular}
+\caption{Labelled headlines per period (no split): headlines labelled, headlines used for rates and $\alpha$ (at least two yes/no labels), median length in words, labels per headline, share of labels flagged unreadable, share labelled clickbait by majority (ties count half), Krippendorff's $\alpha$ on all labels and as the mean of 200 draws of three labels per headline (class overall 0.264; the team gave exactly three labels). 1918--45: class labels; 1945--now: team labels. Overall (class): 1.5\% of labels unreadable, $\alpha = 0.29$; Fleiss' $\kappa = 0.30$ on the 370 headlines with exactly eight labels (it needs a constant number of labels per item).}
+\label{tab:eda}
+\end{table}
+
+\paragraph{Labels.} In the class round 103 headlines have fewer than two yes/no labels and are not used (Sec.~\ref{sec:annotation}). Within the class, 29.8\% of the 1918--1939 and 23.1\% of the 1939--1945 headlines are clickbait by majority (29.3\% and 23.3\% with three random labels per headline); per newspaper in 1918--1939 the rates are close (\emph{ABC} 28.3\%, \emph{Dobry Wieczór} 29.4\%, \emph{Robotnik} 30.8\%). Within the team, 5.9\% of the PRL and 27.2\% of the post-1989 headlines are clickbait; after 1989 the share is 10.3\% in print (Rzeczpospolita) and 35--36\% on home pages. The \emph{yes} share per student ranges from 7\% to 82\% (median 30\%). Counting ties as \emph{yes}, \emph{no} or dropping them moves the within-group contrasts by at most 1.5 points.
+
+\paragraph{Length.} The median headline has 5 words in 1918--1945 and 6 after 1945 (Fig.~\ref{fig:length}); length differs more between sources than between periods (after 1989: 3 words in print, 7 and 10 on Wayback and GDELT home pages), so the length-only control in Table~\ref{tab:first-model} measures how far length alone gets. The 9-word occupation median raised at the mid-term (QA12) came from merged kickers and subtitles before the review.
+
+\paragraph{Duplicates and leakage.} Selection removed 117 exact duplicates (13, 16, 7 and 81 per period), mostly the same article linked on several home pages. Near duplicates (character 5-gram Jaccard $\geq 0.8$) are five GDELT headlines sharing a live-blog template; no near duplicates cross periods. RQ3 splits are grouped by issue or snapshot, and the five template headlines will be kept in one fold in Phase 3.
+
+\paragraph{Comparison with other datasets.}
+Our class agreement (Fleiss' $\kappa = 0.30$ on headlines with eight labels) is lower than that reported for Webis Clickbait 2017 ($\kappa = 0.36$ after binarisation) \cite{potthast2018crowdsourcing} and CLIC ($\kappa = 0.53$) \cite{andelic2025clic}. Our students judged headlines without the article (median seven labels per item, range one to nine), using a binary decision and majority voting without adjudication. Webis used five graded ratings per tweet before binarisation, and CLIC used five ratings per headline. The agreement estimates therefore reflect different annotation procedures. Approximately 24\% of Webis tweets belong to the two strongest clickbait categories, while 52.84\% of CLIC headlines are labelled as clickbait. In our corpus, the share ranges from 5.9\% to 29.8\% across periods and reaches 35--36\% on contemporary news portals. This comparison calibrates our agreement and class balance against published corpora; it does not establish a comparison of clickbait rates across our press regimes, because language, medium, sampling and annotation criteria differ.
+
+% ===========================================================================
+\section{Proof of Concept}
+\label{sec:poc}
+
+\begin{figure*}[!tp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig1_pipeline.png}
+    \caption{End-to-end pipeline, from sampled dates to the regime comparison (RQ1), headline recovery (RQ2) and temporal transfer (RQ3).}
+    \label{fig:pipeline}
+\end{figure*}
+
+\subsection{Pipeline}
+\label{sec:poc-pipeline}
+Data collection, extraction, filtering and aggregation are automated. Reviewers check the extracted text and annotators assign the clickbait labels by hand. \emph{Harvest:} random dates per period; Polona issues with their ALTO (Analyzed Layout and Text Object) OCR files, WBC PDFs with their text layer, the Rzeczpospolita corpus, and Wayback and GDELT home pages (\texttt{scripts/harvest\_*.py}). \emph{Detection:} no trained model; a headline starts at a line at least 1.6$\times$ the page's median line height and continues while lines are at least 1.25$\times$ the median (\texttt{src/harvest/alto.py}); the title is the part at least 0.8$\times$ the tallest line. \emph{Text quality:} library OCR, a word-list post-correction (\texttt{src/ocr/postcorrect.py}) and a text-confidence score (share of known words $\times$ share of normal characters, threshold 0.85). \emph{Filters:} mastheads, notices, slogans, agency tags, sponsored links, private persons and duplicates are removed. \emph{Manual review:} each candidate is shown with a crop of the page and up to eight automatic versions; the reviewer picks one, rejects it or types the text (2,394 rows; Jan Opala reviewed 1918--1939 and 1989--now, Gabriela Majstrak 1939--1945 and 1945--1989).
+
+\subsection{Headline Recovery per Period}
+\label{sec:ocr-eval}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.3cm} p{0.7cm} p{0.9cm} p{0.9cm} p{0.9cm} p{1.6cm}@{}}
+\toprule
+\textbf{Period} & \textbf{Rows} & \textbf{Not a headline} & \textbf{Typed by hand} & \textbf{Kept as is} & \textbf{Char.\ error (95\% CI)} \\ \midrule
+1918--1939 & 636 & 9\% & 23\% & 54\% & 28.7\% (25.3--32.0) \\
+1939--1945 & 595 & 11\% & 18\% & 71\% & 14.0\% (11.2--16.9) \\
+1945--1989 & 513 & 10\% & 11\% & 82\% & 14.8\% (11.0--18.5) \\
+1989--now  & 650 & 6\%  & 3\%  & 82\% & 18.4\% (15.1--22.1) \\
+\bottomrule
+\end{tabular}
+\caption{Manual review of the automatic headlines (no train/test split; all reviewed candidates, including the reserve). Character error: automatic text against the hand-checked text of kept headlines, detection and OCR together. Source: \texttt{reports/review/summary.csv}.}
+\label{tab:ocr}
+\end{table}
+
+Table~\ref{tab:ocr} answers RQ2 for precision and text: about 90\% of candidates are real headlines in every period, but the text is kept unchanged for only 54\% of interwar headlines, and the character error is twice as high as later. Most errors are boundary errors (a missing subtitle, a cut headline), not character errors (Table~\ref{tab:errors}, Appendix~\ref{app:errors}). Labels and models use the hand-checked text, and each per-period result is reported next to its period's error.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.3cm} p{0.8cm} p{1.3cm} p{1.2cm} p{1.2cm}@{}}
+\toprule
+\textbf{Period} & \textbf{Pages} & \textbf{Reference boxes} & \textbf{Precision} & \textbf{Recall} \\ \midrule
+1918--1939 & 7 & 59 & 31.7\% & 64.4\% \\
+1939--1945 & 8 & 47 & 38.1\% & 85.1\% \\
+1945--1989 & 7 & 68 & 35.3\% & 44.1\% \\
+1989--now & \multicolumn{4}{@{}l}{not applicable: corpus titles and links, no scans} \\
+All & 22 & 174 & 34.8\% & 62.1\% \\
+\bottomrule
+\end{tabular}
+\caption{Headline detection on hand-boxed front pages (evaluation only, no train/test split): one-to-one matching at IoU $\geq$ 0.5 between the boxes of the line-height rule (Sec.~\ref{sec:poc-pipeline}; before the filters, the title split and the review) and hand-drawn headline boxes. 10 front pages per scanned period were drawn at random (seed 2026); 22 are confirmed so far. On all 30 pages, 8 of which still await confirmation, precision is 32.6\% and recall 56.3\%. Workflow: \texttt{annotation/label-studio-j4.md}; \texttt{scripts/eval\_detection.py}.}
+\label{tab:detection}
+\end{table}
+
+\paragraph{Detection.} On the 22 confirmed hand-boxed front pages the line-height rule finds 62.1\% of the 174 headlines at IoU $\geq$ 0.5, and 34.8\% of its boxes match a headline (Table~\ref{tab:detection}). Precision is measured on the raw boxes, before the filters and the review, after which 89--94\% of reviewed candidates are real headlines (Table~\ref{tab:ocr}); a box with wrong boundaries counts both as a false box and as a miss. Recall is lowest in the PRL (44.1\%): if the missed PRL headlines differ in form from the found ones, the PRL rate is biased (Sec.~\ref{sec:limitations}). An OCR-engine comparison follows in Phase 3.
+
+\subsection{First Result}
+\label{sec:first-result}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.9cm} p{1.2cm} p{1.2cm} p{1.2cm} p{1.2cm}@{}}
+\toprule
+\textbf{Measure} & \textbf{1918--39} & \textbf{1939--45} & \textbf{1945--89} & \textbf{1989--now} \\ \midrule
+Clickbait, human majority & 29.8\% [n=448] (25.7--33.9) & 23.1\% [n=449] (19.6--26.8) & 5.9\% [n=449] (3.9--8.0) & 27.2\% [n=450] (22.2--32.3) \\
+Exclamation mark & 2.0\% [n=500] (0.8--3.2) & 0.8\% [n=500] (0.2--1.6) & 0.2\% [n=457] (0.0--0.7) & 7.0\% [n=500] (5.0--9.2) \\
+Question mark & 2.6\% [n=500] (1.4--4.0) & 1.2\% [n=500] (0.4--2.2) & 3.1\% [n=457] (1.5--4.8) & 8.2\% [n=500] (5.8--10.4) \\
+\bottomrule
+\end{tabular}
+\caption{First results per period; no train/test split; $n$ is printed in each cell. Clickbait: human majority (class labels for 1918--45, team labels for 1945--now) with a 95\% bootstrap CI over issues (107, 86, 140 and 162 issues or snapshots; 2,000 resamples, seed 2026; \texttt{scripts/rq1\_contrasts.py}). Punctuation: share of all selected headlines with the sign, CI over headlines (\texttt{reports/figures/cue\_rates.csv}).}
+\label{tab:first-result}
+\end{table}
+
+Within the class labels, the clickbait share is 6.7 points higher in the interwar market than under occupation (95\% CI over issues +1.4 to +12.3; soft share +6.9). Within the team labels, it is 21.3 points higher after 1989 than in the PRL (+16.0 to +26.8). Split by medium, home pages are 29.8 points above the PRL (+23.3 to +36.7), but print (Rzeczpospolita, 10.3\%) only 4.4 points ($-$0.2 to +9.5; soft share +8.0). The portal contrast is the clearest difference in the sample. Medium and period both change in that comparison. The print-only interval includes zero, and the interwar result is sensitive to the checks below. We do not compare class and team periods directly. Class headlines with a question mark or an ellipsis received far more \emph{yes} labels than the rest (75\% and 81\% of their labels, on 17 and 14 headlines, against 31\%). The question mark is rarest under occupation (1.2\%), the exclamation mark in the PRL (0.2\%); both are most frequent after 1989.
+
+\paragraph{Robustness.} The interwar--occupation contrast keeps its sign in every check, but its size is uncertain. On the reliability subset (headlines with $\geq$5 labels) it is +6.5 points (95\% CI over issues $-$0.5 to +13.6). Leaving out one interwar newspaper gives +7.3 (+1.0 to +13.3) without \emph{ABC}, +6.9 (+1.1 to +13.3) without \emph{Dobry Wieczór} and +5.8 ($-$0.3 to +11.6) without \emph{Robotnik} (QA13). Without the 59 headlines kept with their subtitle it is +5.4 ($-$0.6 to +11.0; QA16). We therefore treat it as weak evidence for H1. Ties, unreadable labels and the two least consistent annotators move it by at most 0.8 points (Appendices~\ref{app:data} and~\ref{app:eda}). \texttt{scripts/rq1\_contrasts.py} reproduces Table~\ref{tab:first-result} and these contrasts from the released labels; \texttt{scripts/subtitle\_check.py} also needs the local review sheet.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{1.6cm} p{1.5cm} p{1.5cm} p{2.0cm}@{}}
+\toprule
+\textbf{Model} & \textbf{Train 18--39, test 39--45} & \textbf{Train 39--45, test 18--39} & \textbf{5-fold CV by issue, 1918--45 (mean $\pm$ sd)} \\ \midrule
+TF-IDF + LR & 0.58 & 0.53 & 0.62 $\pm$ 0.03 \\
+Length only & 0.46 & 0.44 & 0.49 $\pm$ 0.02 \\
+\bottomrule
+\end{tabular}
+\caption{First classifier (macro F1) on the class labels: 943 headlines with a clear majority (469 from 1918--39, 474 from 1939--45; ties left out), modern spelling; 102 of them rest on a single label (RQ3 will use the RQ1 rule of at least two). Transfer uses all eligible headlines from one period for training and all from the other for testing. Only the CV column uses folds grouped by issue, with the published issue-to-fold assignment (\texttt{data/\allowbreak labels/\allowbreak tfidf\_issue\_folds.csv}), because recent scikit-learn versions assign equally sized issues to folds differently. Settings as in Table~\ref{tab:baselines} with $C = 1$. \texttt{scripts/baseline\_tfidf.py}, released labels only.}
+\label{tab:first-model}
+\end{table}
+
+\paragraph{First classifier.} Before the post-1989 labels existed we ran the classical baseline on the class labels as a small version of RQ3 (Table~\ref{tab:first-model}): words carry information beyond length (macro F1 0.62 vs 0.49), and moving to the other period costs 4--9 points. The two periods are only a few years apart, so this is not yet a test of H3.
+
+% ===========================================================================
+\section{Experiment Plan and Settings}
+\label{sec:plan}
+
+\subsection{Baselines and Hyperparameters}
+\label{sec:baselines}
+We compare two method classes in Phase 3: classical classifiers and a fine-tuned encoder. A prompted LLM would require validation against human judgements in each period.
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.3cm} p{1.6cm} p{2.6cm} p{1.5cm}@{}}
+\toprule
+\textbf{Class} & \textbf{Model} & \textbf{Hyperparameters} & \textbf{Train / test} \\ \midrule
+Control & Logistic regression on length (words, characters) & -- & as below \\
+Classical & TF-IDF + logistic regression & word 1--2-grams and character 2--5-grams, sublinear tf; $C \in \{0.1, 1, 10\}$ chosen on dev macro F1; balanced class weights & train/dev: 1989--now; test: every period \\
+Fine-tuned encoder & HerBERT base \cite{mroczkowski2021herbert} & AdamW, learning rate $2\cdot10^{-5}$, 10\% warm-up, batch 16, max.\ 64 tokens, up to 5 epochs with early stopping on dev macro F1; planned seeds 2026, 2027, 2028 & as above \\
+\bottomrule
+\end{tabular}
+\caption{Planned Phase 3 baselines and length-only control. Table~\ref{tab:first-model} reports the earlier Phase 2 experiment. TF-IDF: term frequency--inverse document frequency. }
+\label{tab:baselines}
+\end{table}
+
+\paragraph{Splits.} RQ3 uses a chronological design \cite{agarwal2022temporal}: models are trained on 1989--now (60/20/20, grouped by snapshot or issue, plus 5-fold grouped cross-validation) and tested on every earlier period, on both the raw automatic and the hand-checked text of the same headlines, which separates temporal drift from OCR error (QA8). The historical test sets use labels by the same three annotators: the team labels a random sample of 150 headlines per 1918--1945 period, drawn by issue, so that a drop in F1 is not an annotator shift (class and team agree at $\kappa = 0.07$); the class labels are a second, separately reported test. With about 270 training headlines (about 75 positive), every test score is reported with a bootstrap CI over issues and the spread over three seeds.
+
+\subsection{Metrics}
+\label{sec:metrics}
+\emph{RQ1 (primary):} difference in the share of majority-clickbait headlines between periods within one annotator group, with a 95\% bootstrap CI over issues (newspaper issue, corpus day or home-page snapshot), because headlines of one issue share editors and news; implemented in the PoC (Table~\ref{tab:first-result}). \emph{RQ3 (primary):} macro F1 and expected calibration error (ECE, 10 bins) per test period \cite{guo2017calibration}; because positives are rare in the PRL (5.9\%, about 26 headlines), also average precision of the clickbait class. \emph{Secondary:} $\alpha$ and $\kappa$ per period, the soft share of \emph{yes} labels, detection P/R at IoU 0.5, CER \cite{neudecker2021survey}, Brier score, pages per hour. \emph{Reporting rule:} each per-period result is printed next to its period's character error and ``not a headline'' rate; a difference is claimed only when the majority and the soft share agree in sign and its 95\% CI over issues excludes zero; null results are reported.
+
+\subsection{Limitations and Confounds}
+\label{sec:limitations}
+The comparison is observational: it shows that regimes differ, not that the market causes the difference. \emph{Medium:} after 1989 most headlines are home-page links; print (Rzeczpospolita) and web are reported separately, and print against print is the main H1 test. Even that test compares unlike units: Rzeczpospolita titles come from all pages of a national daily, PRL titles from the front page of a regional one, so the print contrast can be biased in either direction. \emph{Clustering:} the 150 Wayback headlines come from only 10 snapshots, which the CI over issues takes into account. \emph{Newspaper type:} the interwar sample mixes a party daily, a popular daily and an evening tabloid, the PRL has one regional daily; we report rates per newspaper and leave-one-newspaper-out contrasts. \emph{Detection:} the rule finds only 44\% of hand-boxed PRL headlines (Table~\ref{tab:detection}); in Phase 3 we compare missed and found reference headlines (length, position, punctuation) to see whether the misses can bias the PRL rate. \emph{Censorship and conventions} cannot be separated from the regime. \emph{Topic:} war and crime news may read as dramatic; a coarse topic tag will allow rates within topics (QA9). \emph{Annotators:} class and team disagree on the controls ($\kappa = 0.07$), so periods are compared within one group until the team labels a random sample of 1918--1945. \emph{Selection:} on scans the confidence filter removed more candidates with ``!'', ``?'' or ``\dots'' than it kept (17\% vs 11\%); rejected candidates will be checked by hand (QA18). \emph{Modern readers:} the label is clickbait as judged by present-day readers (QA10).
+
+\subsection{Plan}
+\label{sec:timeline}
+There is no sibling team, so our three members cover acquisition, OCR, annotation and analysis; the majority of independent labels replaces adjudication. The week-by-week plan with owners and risks is Table~\ref{tab:project_timeline} in Appendix~\ref{app:plan}: the team labels a random 1918--1945 sample, then detection on all 30 hand-boxed pages, the TF-IDF and HerBERT baselines with three seeds, topic tags, and the error analysis.
+
+% ===========================================================================
+\section{Runtime and Memory}
+\label{sec:runtime}
+On a laptop with an Intel Core i5-12450HX (12 logical CPUs), 15.7 GB RAM and no GPU, the measured automated stages take seconds (median of 3 runs, \texttt{time.perf\_counter} and \texttt{psutil}; Table~\ref{tab:runtime}, Appendix~\ref{app:runtime}): headline detection runs at about 280,000 pages per hour (98 MB), the OCR post-correction of all 1,957 headlines takes 0.4 s, and the TF-IDF baseline trains and predicts in 0.13 s (5-fold CV 0.65 s, peak 217 MB). The cost of the project lies in harvesting (server-bound) and in human work: the manual review took about 16 hours (about 150 rows per hour; estimated, not timed) and the class annotation about one hour per student. Phase 2 classifier timings cover TF-IDF training and prediction together. Separate HerBERT training and inference measurements are scheduled for Phase 3 (17--23.12, Table~\ref{tab:project_timeline}).
+
+\section{Repository and Reproduction}
+\label{sec:repo}
+Code: \url{https://github.com/annaostrowska03/four-press-regimes} (tag \texttt{phase-2}). After \texttt{pip install -r requirements.txt} and \texttt{pip install -e .}, \texttt{pytest} runs 88 unit tests. Three commands reproduce results of this report in seconds from the released aggregated labels (\texttt{data/\allowbreak labels/\allowbreak labels\_per\_headline.csv}), with the expected output in the README: \texttt{python scripts/clickbait\_rates.py} gives the counts, majority rates and $\alpha$ (all labels) of Table~\ref{tab:eda}; \texttt{python scripts/rq1\_contrasts.py} gives the CIs over issues of Table~\ref{tab:first-result} and the contrasts and robustness checks of Sec.~\ref{sec:first-result}; \texttt{python scripts/baseline\_tfidf.py} gives macro F1 $0.62\pm0.03$ (mean and standard deviation across five issue-grouped folds on 943 headlines) using the published fold assignment, as reported in Table~\ref{tab:first-model}. \texttt{scripts/eval\_detection.py} computes Table~\ref{tab:detection} from the hand-drawn boxes and the detector's boxes (workflow in \texttt{annotation/\allowbreak label-studio-j4.md}); the boxes and scans stay local (team data package), so this result cannot be reproduced from the released data alone. The result is stored in \texttt{reports/\allowbreak j4-detection-results.md}. \texttt{reports/\allowbreak phase2\_reproducibility.md} records a run on a clean clone. Word medians, three-label $\alpha$, the subtitle check and \texttt{notebooks/eda.ipynb} (Sec.~\ref{sec:eda}) need inputs that are not released (post-1945 texts for copyright, individual labels for annotator consent); the README lists them.
+
+% ===========================================================================
+\section{Conclusions and Next Steps}
+\label{sec:conclusions}
+The pipeline runs end to end on real data for all four periods. Headline recovery depends on the period: the automatic text is twice as wrong in 1918--1939 as later, mostly at headline boundaries, so all analyses use hand-checked text; the rule-based detector finds 62\% of hand-boxed headlines, but only 44\% in the PRL. Within each annotator group the market periods have more clickbait: +6.7 points for the interwar market over the occupation (95\% CI over issues +1.4 to +12.3) and +21.3 points after 1989 over the PRL. The first contrast is weak: its interval includes zero on the reliability subset, without \emph{Robotnik} and without the headlines kept with their subtitle. The second comes mostly from news portals; print against print (+4.4 points, $-$0.2 to +9.5) does not yet support H1. The class and the team apply the same guide differently, so the full four-period comparison needs one group to label all periods. Next, the team labels 150 random headlines per 1918--1945 period (RQ1), we check whether the headlines the detector misses differ from those it finds (RQ2), and we train the TF-IDF and HerBERT baselines on post-1989 headlines and test them on every period (RQ3).
+
+% ===========================================================================
+\section{Administrative Declarations}
+% TE DWIE SEKCJE SĄ WARUNKIEM ZALICZENIA!
+
+\subsection{Contribution Table}
+\label{sec:contrib}
+Table~\ref{tab:contrib} lists the Phase 2 work of each member, including the division of the report.
+
+\begin{table*}[!tp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{11.6cm} >{\raggedleft\arraybackslash}p{0.9cm}@{}}
+\toprule
+\textbf{Team Member} & \textbf{Tasks Done (Phase 2)} & \textbf{Hours} \\ \midrule
+Gabriela Majstrak & Manual review of 1939--1945 and 1945--1989 (1,108 rows); independent annotation of the 960 team-round headlines; EDA notebook (\texttt{notebooks/eda.ipynb}): corpus, length, label and agreement statistics, robustness of the rates to ties and unreadable labels, agreement per student group, near-duplicate and leakage check; README section on the EDA; report assembly & 30 \\
+Jan Opala & Manual review of 1918--1939 and 1989--now (1,286 rows); distribution of the class batches on 18.11; independent annotation of the 960 team-round headlines; smaller repository clean-up commits and the reproducibility fixes (pandas readers, published TF-IDF folds; merged into \texttt{main} on 9.12); Label Studio workflow, hand-drawn headline boxes on 30 front pages and the detection evaluation (Table~\ref{tab:detection}); pipeline diagram; annotation summary for the supervisor; literature questions in the rebuttal; comparison with other datasets; editing of the mid-term video & 37 \\
+Anna Ostrowska & Repository and data pipeline (harvesting, headline detection, OCR post-correction, selection) and its main clean-up (7.12); review sheet; class and team annotation batches and guide; annotation analysis (agreement, rates, controls, period contrasts with CIs over issues); released aggregated labels and reproduction scripts; first TF-IDF classifier; runtime measurement; Label Studio set-up; independent annotation of the 960 team-round headlines & 55 \\
+All three & The report, written together: each member drafted parts and revised the whole; mid-term presentation and video: each prepared and presented their own slides & -- \\
+Zofia Sasimowska & Left the project after Phase 1; no Phase 2 work & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Phase 2 contributions. Hours are our estimates; each member's hours include their share of the report and the presentation (row ``All three''). Most commits are by Anna Ostrowska, who integrated the code; Gabriela Majstrak committed the EDA notebook and Jan Opala the reproducibility fixes and the Label Studio and batch branches. The shared sheets record 1,108 review decisions by Gabriela and 1,286 by Jan. Each of the three active members also independently annotated the same 960 headlines. These tasks contribute to the hours above but are absent from the commit count.}
+\label{tab:contrib}
+\end{table*}
+
+\subsection{Declaration of LLM Use}
+\label{sec:llm-decl}
+We used Claude Opus 5.5 and Claude Sonnet 5.5 for help with coding, literature summaries, preparing initial report drafts and reviewing the report. OpenAI Codex helped check reproducibility, fix the code and revise the report. Additionally, we used the learning assistant reviewer from the NLP Platform to assess potential shortcomings of the report. We ran the analyses, checked the reported values against their sources and made the final decisions. The team reviewed the extracted text, and all clickbait labels were assigned by people.
+
+\noindent\emph{Other tools (not LLMs):} the spellchecker built into Overleaf.
+
+\bibliographystyle{acl}
+\bibliography{refs}
+
+% ===========================================================================
+\clearpage
+\onecolumn
+\appendix
+\section{Rebuttal}
+\label{sec:rebuttal}
+Tables~\ref{tab:rebuttal-a}--\ref{tab:rebuttal-f} answer every point of the Phase 1 review (including the supervisor's e-mail of 8.11) and every question our team received at the mid-term session (meeting \#8, 25.11.2026): the written questions and those asked after the presentation. Each answer gives the decision (fixed, rejected, deferred or answered), the concrete change and where it can be checked.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm} p{4.3cm} p{1.1cm} p{5.9cm} p{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Reviewer remark} & \textbf{Decision} & \textbf{Response and concrete fix} & \textbf{Where} \\ \midrule
+R1 & Dell et al.: 88.6 is headline mAP@50:95, not ``headline detection accuracy''; headline CER is 8.9\%, 9.2\% after spell-checking. & Fixed & Row rewritten: headline mAP@50:95 88.64; headline CER 8.9\% (9.2\% after spell-checking); all-content CER 5.1\% (4.4\%). Headline CER is compared with our per-period headline error, and Sec.~\ref{sec:sota-scan} draws the consequence (no spell-checker on headlines). & Tab.~\ref{tab:sota}, \ref{tab:sota-compare}; Sec.~\ref{sec:sota-scan} \\
+R2 & Split missing: Dell et al.\ (evaluation set), Koynov and Doan (BLN600), Kucia et al.\ (train or test), Gilardi et al.\ (59--83\% without dataset). & Fixed & Each of the four rows now names the set its number comes from; every other row says ``test'', ``all'', ``cross-validation'' or ``no split''. & Tab.~\ref{tab:sota}, \ref{tab:sota-b} \\
+R3 & Table 1 is a catalogue; add a comparison table (detection, CER, clickbait F1, agreement). & Fixed & New table with exactly these four blocks; every value with metric, dataset and split, and our value in the last column (now including our first classifier). & Tab.~\ref{tab:sota-compare} \\
+R4 & Heliński et al.\ (2012) in the text but not in Table 1, without a result. & Fixed & Added as a row with data and result; the text gives the result. & Tab.~\ref{tab:sota}, Sec.~\ref{sec:sota-scan} \\
+R5 & Extend SOTA; suggested works (Lee, Neudecker, Agarwal and Nenkova, Guo, Kuiken). & Fixed & All five suggested works added as rows (marked *), with datasets, evaluation settings and findings. They provide a detection benchmark, the CER definition, evidence of temporal model deterioration, a calibration method and evidence on the relationship between headline features and click-through performance. & Tab.~\ref{tab:sota}, \ref{tab:sota-b}, \ref{tab:sota-compare}, Sec.~\ref{sec:sota} \\
+R6 & Undefined abbreviations: TF-IDF, LSTM, KWJP, CLARIN, OCR-D, BIG4/NOW, Hydra, YOLOv8, ``iss.''/``obj.''. & Fixed & Expanded at first use (TF-IDF in Tab.~\ref{tab:baselines}, the others in Tab.~\ref{tab:sota} and~\ref{tab:sota-b}); Hydra described as an NLP tool; ``iss.''/``obj.'' removed with the old Table 2. & Tab.~\ref{tab:sota}, \ref{tab:sota-b}, \ref{tab:baselines} \\
+R7 & Reference metadata: PressMint, Koynov and Doan, Dobranić et al. & Fixed & PressMint: ELRA, LREC 2026 workshop; Koynov and Doan: Annals of Computer Science and Information Systems 45, 111--118, DOI 10.15439/2025F4697; Dobranić et al.: arXiv:2603.25051 (no separate journal or proceedings version identified on 9 December 2026). & References \\
+\bottomrule
+\end{tabular}
+\caption{Rebuttal, part A: state of the art, text quality and references (Phase 1 criteria 1.1 and 1.4).}
+\label{tab:rebuttal-a}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm} p{4.3cm} p{1.1cm} p{5.9cm} p{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Reviewer remark} & \textbf{Decision} & \textbf{Response and concrete fix} & \textbf{Where} \\ \midrule
+R8 & No source for PRL and 1989--now; front pages or home-page snapshots? & Fixed & PRL: \emph{Głos Wielkopolski} (WBC). 1989--now: Rzeczpospolita corpus (1993--2002, print) and Wayback Machine and GDELT home-page snapshots (web). The web unit (article link on a home page) and the 1985--1992 gap are defined. \emph{Trybuna Ludu}, \emph{Życie Warszawy} and \emph{Express Wieczorny} are protected in Polona (HTTP 403). & Tab.~\ref{tab:datasets}, Sec.~\ref{sec:datasets} \\
+R9 & NKW labelled PD; ``PD / mixed'' and ``Mixed'' are not licences; release licence. & Fixed & One row per period and source with its actual terms. NKW: public domain per Polona's rights statement for each object; unsigned items also under Art.~36(2). FBC no longer used. Release: aggregated labels for all, text only for 1918--1945. & Tab.~\ref{tab:datasets}, Sec.~\ref{sec:datastatement} \\
+R10 & Class balance per device and per period. & Rejected & The revised annotation guide uses one binary label for all four devices. The requested per-device class balance is therefore not reported; binary balance is reported per period, and punctuation cues provide a label-free view of single devices. & Sec.~\ref{sec:intro}, Tab.~\ref{tab:eda}, \ref{tab:first-result} \\
+R11 & Reliability subset with five annotations: size and selection. & Fixed & Size: 596 class headlines have at least five labels (up to 9, median 7). Selection: not drawn in advance; it is every headline whose batch was taken by enough students (Sec.~\ref{sec:annotation}), so it covers both periods (Tab.~\ref{tab:eda}). We report $\alpha$ on all labels and on three random labels (200 draws), and the RQ1 contrast on the subset (+6.5 points, 95\% CI over issues $-$0.5 to +13.6). & Sec.~\ref{sec:annotation}, \ref{sec:first-result}, Tab.~\ref{tab:eda} \\
+R12 & How IKC and NKW were obtained. & Fixed & IKC replaced by three Polona dailies (one access route for 1918--1945). NKW and the interwar dailies: Polona search API and ALTO download. & Sec.~\ref{sec:intro}, Tab.~\ref{tab:datasets} \\
+R13 & \emph{Mandatory:} validate the LLM judge (model, prompt, n per period, agreement, threshold) or remove it. & Fixed & LLM labelling removed; every label for RQ1 and RQ3 is human. & Sec.~\ref{sec:annotation}, \ref{sec:sota-llm} \\
+R14 & Agree cohort quota, consent and alternative task before scheduling 21,000+ ratings. & Fixed & One batch of 100 headlines per student (5,628 labels in total, not 21,000); 1945--now labelled by the team. The class session was a course exercise scheduled by the supervisor (e-mail of 8.11.2026, about one hour per student). No written consent was collected for releasing individual files, so only aggregated label counts per headline are released, which identify no student; no separate alternative task was run. & Sec.~\ref{sec:annotation}, \ref{sec:datastatement} \\
+R15 & ``Public figures only'' not credible; rule for private persons. & Fixed & Rule: exclude a candidate that combines a crime, death or accident word with a name pair, or is a bare person name; keep public figures. & Sec.~\ref{sec:datastatement} \\
+R16 & Annotator pseudonymisation and consent. & Fixed & Annotation is anonymous (batch number only, no names collected); individual files are not released (R14). & Sec.~\ref{sec:annotation}, \ref{sec:datastatement} \\
+R17 & Name the 1989--now sources; legal basis for releasing $\approx$1,750 verbatim headlines. & Fixed & Sources named (R8). Post-1945 text is not released: only ids, dates, links and labels. & Sec.~\ref{sec:datastatement} \\
+R18 & Pre-1939 date not sufficient; analysis vs redistribution; written advice; ``text only'' is not clearance. & Fixed; advice rejected & Analysis: Art.~27 (research exception). Release: only 1918--1945 headline text, and only from objects that Polona itself marks as public domain (every harvested issue; the statement is stored with each candidate in \texttt{data/interim/alto\_candidates.csv}); unsigned news items are also covered by Art.~36(2). We rely neither on the publication date nor on ``text only''. Written legal advice: not sought, because the release does not need it: no text whose status would require a legal opinion is redistributed, and for 1945--now only ids, dates, links and aggregated labels are published. & Tab.~\ref{tab:datasets}, Sec.~\ref{sec:datastatement} \\
+Q2 & Which rights permit analysis, quotation and release? & Answered & Analysis: Art.~27. Quotation of single examples in the report: Art.~29. Release: 1918--1945 text only; 1945--now no text. & Sec.~\ref{sec:datastatement} \\
+\bottomrule
+\end{tabular}
+\caption{Rebuttal, part B: datasets, annotation and data statement (Phase 1 criteria 1.2 and 1.5, mandatory correction).}
+\label{tab:rebuttal-b}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm} p{4.3cm} p{1.1cm} p{5.9cm} p{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Reviewer remark} & \textbf{Decision} & \textbf{Response and concrete fix} & \textbf{Where} \\ \midrule
+R19 & Fig.~1 covers only scan-to-text, omits deduplication, too small; redraw end to end. & Fixed & Full-width figure from random dates to RQ1--RQ3, with filters and deduplication, manual review and both annotation rounds. & Fig.~\ref{fig:pipeline} \\
+R20 & No primary metric; state the resampling unit. & Fixed & RQ1: difference in majority-clickbait share with a 95\% bootstrap CI over issues (justified), already used for Table~\ref{tab:first-result} and all contrasts (\texttt{scripts/rq1\_contrasts.py}); RQ3: macro F1 and ECE per period, plus average precision for the rare PRL positives. & Sec.~\ref{sec:metrics}, \ref{sec:first-result} \\
+R21 & Calibration metric; throughput in pages per hour; rule for printing OCR error next to trends. & Fixed & ECE and Brier score defined; throughput measured for the offline stages ($\approx$280,000 pages/h for detection; harvesting is server-bound); reporting rule. & Sec.~\ref{sec:metrics}, Tab.~\ref{tab:ocr}, \ref{tab:runtime} \\
+R22 & ``Adaptive OCR'' box: engine, training data, ground truth, or remove. & Fixed & Removed. Library OCR, word-list post-correction, hand check of every selected headline; library OCR vs EasyOCR on the hand-boxed pages in Phase 3. & Sec.~\ref{sec:poc-pipeline}, \ref{sec:ocr-eval} \\
+R23 & Ground-truth transcription sample for CER per period. & Fixed & Text: every reviewed row is ground truth, 513--650 per period, 2,394 in total, reviewed by two team members. Detection: 30 random front pages (10 per scanned period) hand-boxed in Label Studio by one team member; on the 22 confirmed pages (174 boxes) precision 34.8\% and recall 62.1\% at IoU 0.5, recall 44.1\% in the PRL; the other 8 pages follow in Phase 3. & Sec.~\ref{sec:ocr-eval}, Tab.~\ref{tab:ocr}, \ref{tab:detection}, App.~\ref{app:plan} \\
+R24 & Pilot OCR and detection on each era before scaling; audit period-specific artefacts. & Fixed & All four periods went through the pipeline and the review before annotation; error types counted per period. & Tab.~\ref{tab:errors} \\
+R29 & Additional evidence: audit period-specific OCR artefacts and legal reuse conditions for a historically representative sample. & Fixed & Artefacts: error types per period on all 2,394 reviewed rows. Reuse conditions: per source (Table~\ref{tab:datasets}) and, for the released 1918--1945 text, per object (Polona rights statement). No separate legal advice is needed (R18). & Tab.~\ref{tab:errors}, \ref{tab:datasets}, Sec.~\ref{sec:datastatement} \\
+Q1 & How will you measure and control OCR error separately in each period? & Answered & Measured: character error and error types per period. Controlled: labels and models use hand-checked text; error printed next to each result; RQ3 tested on raw vs checked text. & Sec.~\ref{sec:ocr-eval}, \ref{sec:metrics} \\
+R25 & The regime comparison is observational; confounds. & Fixed & Limitations subsection: medium, newspaper type, censorship and conventions, topic, annotators, OCR, selection by the filter, each with its handling. & Sec.~\ref{sec:limitations} \\
+R26 & Commit to reporting results whether or not null. & Fixed & Reporting rule. & Sec.~\ref{sec:metrics} \\
+R27 & No sibling team: say so; plan adjudication of $\approx$7,000 $\times$ 4 items. & Fixed & Stated; with three members the corpus is about 2,000 items with one label, and the majority replaces adjudication. & Sec.~\ref{sec:timeline} \\
+R28 & The spellchecker is not an LLM. & Fixed & Moved to ``Other tools''. & Sec.~\ref{sec:llm-decl} \\
+R30 & (Supervisor's e-mail, 8.11) Collect the dataset before 18.11 and write a guide on what counts as clickbait. & Fixed & 1,000 headlines from 1918--1945 in 30 batches and a two-page guide (Polish and English, PDF) were ready for the class session on 18.11. & Sec.~\ref{sec:annotation} \\
+\bottomrule
+\end{tabular}
+\caption{Rebuttal, part C: solution concept, plan, additional checks and formal issues (Phase 1 criterion 1.3 and declarations).}
+\label{tab:rebuttal-c}
+\end{table}
+
+% Q&A z prezentacji (spotkanie #8, 25.11). Pytanie o MATH 500 / KV cache dotyczyło innego zespołu -- pominięte.
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm} p{4.3cm} p{1.1cm} p{5.9cm} p{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Question} & \textbf{Decision} & \textbf{Response and concrete fix} & \textbf{Where} \\ \midrule
+QA1 & Plant ``definitely'' / ``definitely not'' clickbait items in each pack to catch random annotators. & Answered & No items were planted in the class round. Random labelling is checked after the fact with leave-one-out Cohen's $\kappa$ per annotator (QA15): no annotator is at $\kappa \le 0$, and dropping the two least consistent moves the main contrast by 0.2 points. The 60 control items of the team round (headlines with a clear class majority) measure the difference between the groups ($\kappa = 0.07$), not individual randomness. & Sec.~\ref{sec:annotation}, App.~\ref{app:data} \\
+QA2 & After 1989 you use home pages: if clickbait peaks there, is it the market or the medium? & Answered & Not fully separable, but measured: after 1989, print (Rzeczpospolita) has 10.3\% clickbait and home pages 35--36\%, against 5.9\% in the PRL (team labels). Most of the post-1989 rise therefore comes with the medium: against the PRL, home pages are +29.8 points (95\% CI over issues +23.3 to +36.7), print only +4.4 ($-$0.2 to +9.5). Print and web are reported separately, and print against print is the main H1 test. & Sec.~\ref{sec:first-result}, \ref{sec:limitations} \\
+QA3 & How are the 500 headlines spread over years? & Answered & Random dates within each period; round robin over issues; equal quota per source; the team batch spread over years and newspapers; dates plotted (the interwar sample leans to the 1930s). & Sec.~\ref{sec:datasets}, Fig.~\ref{fig:coverage} \\
+QA4 & Old spelling (``Kurjer``, ``historji``) reveals the period; show normalised spelling? & Deferred & Annotators see the spelling the readers saw; the guide says period spelling is not a device. Blinding hides newspaper and year, not the period. The proposed Phase 3 test relabels 100 interwar headlines in normalised spelling and compares the \emph{yes} share. & Sec.~\ref{sec:annotation}, Sec.~\ref{sec:timeline}, App.~\ref{app:plan} \\
+QA5 & If agreement is lower for old headlines, what then? & Answered & Agreement is reported per period ($\alpha$ 0.25 for 1918--39, 0.32 for 1939--45). We report the majority and the soft share of \emph{yes}, and claim a difference only if both agree. & Sec.~\ref{sec:metrics}, Tab.~\ref{tab:eda} \\
+QA6 & HerBERT better on modern headlines but drops more on old ones: which model for cross-period use? & Answered & A larger drop means more reliance on present-day language. For cross-period use we choose by macro F1 and ECE averaged over the historical periods, not by the modern score, and report the drop per period. & Sec.~\ref{sec:metrics} \\
+QA7 & Did you consider a vision-language model (VLM) to detect and transcribe headlines? & Deferred & Not in the PoC. The hand-boxed pages and reviewed texts form a ready test set; Jan will decide by 16 December whether the boxed pages and reference texts are ready for a VLM comparison after the scheduled OCR evaluation. & Sec.~\ref{sec:ocr-eval}, Sec.~\ref{sec:timeline}, App.~\ref{app:plan} \\
+QA8 & RQ3: separate temporal shift from OCR error; test on OCR and corrected text? & Answered & Every model is tested on the raw automatic text and on the hand-checked text of the same headlines; the gap is the OCR effect. & Sec.~\ref{sec:baselines} \\
+QA9 & Topics differ between periods (war news is dramatic); control for topic? & Deferred & Not done in Phase 2. Planned: a coarse topic tag (politics, war, crime/accidents, economy, culture/sport, other) from a keyword list checked by hand on 100 headlines, and rates within topics (10--16.12, Gabriela). & Sec.~\ref{sec:limitations}, App.~\ref{app:plan} \\
+QA10 & Modern readers may label old style as clickbait. & Answered & The guide excludes period style; the label is defined as clickbait judged by present-day readers, stated as a limitation; QA4's test measures the spelling effect. & Sec.~\ref{sec:annotation}, \ref{sec:limitations} \\
+QA11 & More clickbait in modern headlines: competition or the move to websites? & Answered & As QA2: after 1989 print has 10.3\% and home pages 35.7\%, against 5.9\% in the PRL; the web contrast is +29.8 points (+23.3 to +36.7), the print contrast +4.4 ($-$0.2 to +9.5). The data so far point to the move to websites more than to competition; print-only contrasts carry H1. & Sec.~\ref{sec:first-result}, \ref{sec:limitations} \\
+\bottomrule
+\end{tabular}
+\caption{Rebuttal, part D: written questions from the mid-term session (meeting \#8), 1--11.}
+\label{tab:rebuttal-d}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm} p{4.3cm} p{1.1cm} p{5.9cm} p{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Question} & \textbf{Decision} & \textbf{Response and concrete fix} & \textbf{Where} \\ \midrule
+QA12 & Occupation headlines are longer (9 vs 5 words); how to stop the classifier learning length? & Answered & The 9 words were measured before the review, when kicker, title and subtitle were merged; with the title as the unit the median is 5 words in both 1918--39 and 1939--45. A length-only control is part of every experiment: on 1918--45 it reaches macro F1 0.44--0.49 against 0.53--0.62 for TF-IDF. & Fig.~\ref{fig:length}, Tab.~\ref{tab:first-model}, \ref{tab:baselines} \\
+QA13 & One sensational newspaper could drive a period. & Answered & Equal quota per source; rates per newspaper (1918--39: \emph{ABC} 28.3\%, \emph{Dobry Wieczór} 29.4\%, \emph{Robotnik} 30.8\%). Leaving one out, the interwar--occupation contrast is +7.3, +6.9 and +5.8 points (95\% CI over issues +1.0 to +13.3, +1.1 to +13.3, $-$0.3 to +11.6), so no single newspaper drives it (\texttt{scripts/rq1\_contrasts.py}). The PRL has one newspaper, stated as a limitation. & Sec.~\ref{sec:eda}, \ref{sec:first-result}, \ref{sec:limitations} \\
+QA14 & How does the detector avoid merging the first body line? & Answered & A following line joins only if it is at least 1.25$\times$ the median line height (body lines are about 1$\times$), and runs over 200 characters are cut. Body text still taken as a headline is counted (part of the 6--11\% ``not a headline''). & Sec.~\ref{sec:poc-pipeline}, Tab.~\ref{tab:errors} \\
+QA15 & Detect annotators who labelled at random. & Answered & Leave-one-out Cohen's $\kappa$ per annotator: no one at $\kappa \le 0$; the two least consistent ($\kappa$ 0.02 and 0.19) do not change the result (+6.5 instead of +6.7 points; $\alpha$ 0.31 instead of 0.29). Most class headlines have 7--9 labels, so one annotator weighs little. & Sec.~\ref{sec:annotation} \\
+QA16 & Merged kicker, title and subtitle: does the subtitle give away what the title hides? & Answered & By default the unit is the title without its subtitle. Where the reviewer judged the title incomplete, the subtitle was kept (13\% of reviewed rows in 1918--39, 4\% in 1939--45; 47 and 12 used headlines). They are clickbait by majority in 36.2\% (1918--39) and 0\% (1939--45), against 29.1\% and 23.7\% for the rest; without them the contrast is +5.4 points ($-$0.6 to +11.0; \texttt{scripts/subtitle\_check.py}). & Sec.~\ref{sec:poc-pipeline}, \ref{sec:first-result}, Tab.~\ref{tab:errors} \\
+QA17 & One yes, one no, one N/A: final label? & Answered & N/A (``unreadable'') is not a vote; one yes and one no is a tie, which counts as half a clickbait headline in the majority share and fully in the soft share. & Sec.~\ref{sec:annotation}, \ref{sec:metrics} \\
+QA18 & Could the confidence filter drop clickbait with slang or unusual punctuation? & Deferred & ``?'', ``!'' and ``\dots'' count as normal characters, and the word list includes web text. The filter removes 1.9\% of web candidates but 33\% of the 1918--1945 scan candidates (OCR noise), and rejected scan candidates contain ``!'', ``?'' or ``\dots'' more often than kept ones (17\% vs 11\%). Hand check of rejected candidates in Phase 3. & Sec.~\ref{sec:limitations}, Sec.~\ref{sec:timeline}, App.~\ref{app:plan} \\
+QA19 & Separate censorship and competition from the choice of publications. & Answered & Not fully possible with open sources; per-newspaper results, the PRL named as one newspaper in every claim, H1 limited to print-only contrasts. & Sec.~\ref{sec:limitations} \\
+\bottomrule
+\end{tabular}
+\caption{Rebuttal, part E: written questions 12--19 from the mid-term session (meeting \#8).}
+\label{tab:rebuttal-e}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{0.6cm} p{4.3cm} p{1.1cm} p{5.9cm} p{1.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Question} & \textbf{Decision} & \textbf{Response and concrete fix} & \textbf{Where} \\ \midrule
+QA20 & (Oral) How do you tell propaganda from clickbait? & Answered & The label is about form, not content: propaganda is clickbait only if it uses one of the four devices (rule in the guide). Propaganda is the norm in 1939--1989, so it is controlled by period, not by label. & Sec.~\ref{sec:annotation} \\
+QA21 & (Oral) How does this relate to fake-news detection? & Answered & Clickbait concerns how a headline withholds or dramatises information, fake news whether it is true; the guide tells annotators not to judge truth. A fake-news detector needs the article or external facts, which we do not collect, so it is out of scope. & Sec.~\ref{sec:annotation} \\
+QA22 & (Oral) How can you tell clickbait without the article? & Answered & By design: as in CLIC, the unit is the headline alone, and the label describes whether the headline itself withholds the key fact or pushes the reader on. Whether the article delivers on the headline is a different question, which we do not ask. & Sec.~\ref{sec:annotation} \\
+QA23 & (Oral) Could the scope be reduced? & Fixed & Reduced after Phase 1: about 2,000 instead of 7,000 headlines, one binary label instead of four device labels, no LLM labels, no own OCR model, and 1945--now labelled by the team. & Sec.~\ref{sec:intro} \\
+\bottomrule
+\end{tabular}
+\caption{Rebuttal, part F: questions asked after the presentation (meeting \#8).}
+\label{tab:rebuttal-f}
+\end{table}
+
+
+
+\section{Additional Rebuttal and Grade Review Requests}
+\label{app:grade-review}
+This appendix is separate from the Phase 2 rebuttal (Appendix~\ref{sec:rebuttal}). We re-examined each Phase 1 criterion against the rubric and our Phase 1 report (``P1''). We accept four of the five scores; for criterion 1.3 we ask for a review of one element, and we report one factual error in the suggested literature, which does not affect the score.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{1.3cm} p{4.2cm} p{1.4cm} p{7.4cm}@{}}
+\toprule
+\textbf{Criterion (score)} & \textbf{Original assessment comment} & \textbf{Our position} & \textbf{Argument and evidence from the Phase 1 submission} \\ \midrule
+1.1 SOTA (1.5/3) & One number mislabelled (Dell et al.: 88.6 is mAP, not accuracy); splits missing in several rows; Table 1 is a catalogue, not a comparison; Heliński et al.\ without a result. & Accepted & P1 Table 1 describes 18 works, so the ``$\geq$15 works'' element is met, but the rubric also requires dataset and split for every number and a quantitative comparison, which P1 did not have; the mislabelled Dell et al.\ number also reversed our spell-checking conclusion. Half credit is consistent with the rubric. \\
+1.2 Datasets (1.5/3) & No source for 1945--1989 and 1989--now; ``PD'' and ``mixed'' are not licences; no reliability subset; how IKC and NKW were obtained not stated. & Accepted & P1 Table 2 lists Polona, FBC, IKC and NKW only, so two of the four periods that RQ1 needs had no dataset; NKW (1939--1945) was labelled ``PD'', contradicting our own data statement. These are missing essential elements, not wording issues. \\
+1.3 Concept and plan (1/2) & Fig.~1 covers only scan to text; no primary metric and no resampling unit justified; calibration and throughput without a metric; ``adaptive OCR'' unspecified. & Accepted except one element & We accept the deductions for the figure, for calibration and throughput, and for the ``adaptive OCR'' box. We ask the supervisor to reconsider the metric element only: P1 Sec.~4.1 (p.~4) already fixed the RQ1 analysis before any results (``device frequencies across periods with bootstrap confidence intervals (resampling issues)'') and the RQ3 metric (``macro F1'' per period), and the abstract names the regime comparison with bootstrap intervals. These are the two metrics that the review itself recommends as primary; what was missing was the word ``primary'' and the justification of the issue as unit. If the supervisor counts these as metrics chosen in advance, three of the four elements of 1.3 (metrics, deliverables, weekly plan with owners) are met; if not, we accept 1/2. \\
+1.4 Text and references (0.5/1) & Undefined abbreviations; wrong metadata for PressMint, Koynov and Doan, and Dobranić et al. & Accepted & All listed abbreviations were undefined in P1 Table 1 and 2, and all three references were wrong as described. \\
+1.5 Data statement (0.5/1) & ``Public figures only'' not credible; annotator consent and pseudonymisation missing; post-1989 sources unnamed. & Accepted & P1 Sec.~3.2 (p.~4) states that ``headlines name public figures only'' for a sample that includes a crime daily, and says nothing about annotators or consent. \\
+Suggested literature (not scored) & Suggestion 5: ``Hans Kuiken'' et al.\ (2017), linking questions, direct address and forward-reference to clicks. & Factual correction & The first author is Jeffrey Kuiken (Digital Journalism 5(10), 1300--1314; author's version on the University of Amsterdam repository); we cite the correct name. The paper finds questions associated with \emph{lower} headline performance ($-17$ points) and personal or possessive pronouns with higher ($+25$ points), so it supports direct address but not questions as an effective device (Table~\ref{tab:sota-b}). \\
+\bottomrule
+\end{tabular}
+\caption{Additional rebuttal and grade review requests for the Phase 1 assessment (proposed score 5/10).}
+\label{tab:grade-review}
+\end{table}
+
+\section{Full State-of-the-Art Table}
+\label{app:sota}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.5cm} p{4.4cm} p{3.7cm} p{3.75cm}@{}}
+\toprule
+\textbf{Work} & \textbf{What it does} & \textbf{Dataset (split)} & \textbf{Result} \\ \midrule
+% ---- LLMs as Annotators (Ania) ----
+\newcite{bavaresco2025llmsinsteadhumanjudges}: \emph{LLMs instead of Human Judges?} & Tests whether 11 LLMs can replace human judges; introduces JUDGE-BENCH & 20 mostly English datasets, test only ($>$70k items) & Agreement low and uneven (GPT-4o: mean Cohen's $\kappa$ = 0.28 categorical, Spearman's $\rho$ = 0.50 graded; test) \\
+\newcite{Kucia_2026}: \emph{LLM Essay Scoring Under Holistic and Analytic Rubrics} & Compares open-weight LLM and human essay scores, holistic and per trait, under two prompt styles & ASAP 2.0 (24,728 essays), ELLIPSE (6,482), DREsS (8,487); zero-shot, no fine-tuning & Best Llama-3.1-70B: quadratic weighted kappa 0.60 on ASAP 2.0 (weighted average across the data splits); traits $\approx$1 point harsher on a 5-point scale \\
+\newcite{Gilardi_2023}: \emph{ChatGPT outperforms crowd workers for text-annotation tasks} & Compares zero-shot ChatGPT with Amazon Mechanical Turk (MTurk) workers (relevance, stance, topics, frames) & 4 datasets, 6,183 tweets and news articles; trained annotators as gold; evaluation only & About 25 percentage points more accurate than MTurk on average; relevance accuracy 70\% (content-moderation tweets), 81\% (news articles), 83\% (US Congress tweets), 59\% (2023 tweets) \\
+\newcite{dobranić2026approachesanalysinghistoricalnewspapers}: \emph{Approaches to Analysing Historical Newspapers Using LLMs} & Four LLMs on sentiment towards social groups in OCR-degraded Slovene newspapers & sPeriodika; 371 hand-labelled mentions (test only) & Best accuracy 0.695 (GaMS3-12B); neutral F1 0.79, positive recall 0.30 (test) \\
+\midrule
+% ---- Polish Press Corpora (Gabriela) ----
+\newcite{Pawłowski_2024}: \emph{Korpus prasy polskiej ChronoPress} [The ChronoPress Polish press corpus] & Sampled corpus of the PRL press; lexical time series & 1945--1966; $\sim$6,000 samples of $\sim$300 words per year ($\sim$40M tokens); no split & Resource paper, no metric \\
+\newcite{ogrodniczuk-etal-2026-polish}: \emph{The Polish PressMint Corpus} & Polish part of CLARIN (Common Language Resources and Technology Infrastructure) PressMint, in TEI XML (Text Encoding Initiative), annotated with the Hydra NLP tool & 1830--1939; InterWar part 6.5M words, 6 periodicals; no split & Resource paper, no metric; manually marked article titles \\
+\newcite{kaye2026petroleum}: \emph{Petroleum and Press} & Polona harvest, re-segmentation (Eynollah) and re-OCR (Tesseract) in an OCR-D (German OCR coordination project) workflow & 18,361 issues of $\sim$800 non-daily periodicals, 1853--1918; CC0 (public-domain dedication); no split & No character error rate (CER): OCR only spot-checked; layout detection about 4 min per page \\
+\newcite{kie:etal:26}: \emph{The Corpus of Contemporary Polish} & KWJP (Korpus Współczesnego Języka Polskiego) reference corpus, annotated with Hydra & 2011--2020; tested on held-out NKJP1M (National Corpus of Polish subset) and 10\% of treebanks & Tags F1 97.99\%, lemmas F1 98.48\% (held-out NKJP1M); attachment 96.29 / 91.04\% (held-out treebank) \\
+\midrule
+% ---- From Scan to Text (Jan) ----
+\newcite{koynov2025opportunities}: \emph{Opportunities and Challenges of LLMs as Post-OCR Correctors} & Prompts LLMs to correct OCR output without the scans & BLN600 (600 pages, English, 1834--1894), OCR-D-GT (217 German pages), ICDAR2019; zero-shot on all 600 BLN600 pages, fine-tuned models on a 25\% test split & BLN600: CER 0.072 $\rightarrow$ 0.031 (zero-shot GPT-4o mini); 0.066 $\rightarrow$ 0.023 (fine-tuned, test set). On OCR-D-GT, CER increases by 19\% (zero-shot) and 138\% (fine-tuned) relative to the original OCR. \\
+\newcite{springmann2016ocr}: \emph{OCR of Historical Printings} & Neural OCR with long short-term memory (LSTM) networks for historical fonts & RIDGES: 20 German books (1487--1870); trained on 10, tested on unseen books & 95\% character accuracy on unseen books (mixed models) vs 70--80\% (single-book) \\
+\newcite{gralinski2020mining}: \emph{Mining Historical Texts for Diachronic Spelling Variants} & Finds spelling variants to normalise historical Polish & Odkrywka, 40 billion tokens (1810--2013); 500 candidates checked by hand & 85.8\% of the 500 checked candidates are true variants \\
+\newcite{dell2023american}: \emph{American Stories} & Layout detection with YOLOv8 (You Only Look Once v8), OCR, headline--article linking & 20M Chronicling America scans; evaluation on 10 hand-labelled scans (597 layout regions) & Headline mAP@50:95 (mean average precision) 88.64; headline CER 8.9\%, \emph{9.2\%} after spell-checking; all content CER 5.1\% (4.4\%) \\
+\newcite{van2020assessing}: \emph{Assessing the Impact of OCR Quality on Downstream NLP Tasks} & Measures how OCR errors affect downstream tasks & Overproof (Trove): 30,509 articles in OCR and corrected versions (all) & Long-dependency parsing accuracy 0.57 $\rightarrow$ 0.09; topic-model agreement 0.42 $\rightarrow$ 0.20 \\
+* \newcite{helinski2012comparison}: \emph{Comparison of Tesseract and ABBYY FineReader} & Compares two user-trained OCR engines on Polish historical prints (fraktur and antiqua) & IMPACT ground truth; 228 fraktur and 148 antiqua test pages (59 and 38 training pages) & No engine best in all tests; character accuracy down to 39.4\% (Tesseract, noisy antiqua) and 45\% vs 76\% (FineReader, small vs large font; test) \\
+* \newcite{lee2020newspaper}: \emph{The Newspaper Navigator Dataset} & Detects headlines, photos, maps, ads on historic newspaper pages & 16.3M Chronicling America pages; 3,559 annotated World War I era pages used for training and validation (80/20 split) & Headline AP 74.3\% (AP@[.50:.95] as in COCO, Common Objects in Context; validation, 5,689 headline boxes); all classes mAP 63.4\% \\
+* \newcite{neudecker2021survey}: \emph{A Survey of OCR Evaluation Tools and Metrics} & Defines CER, word error rate (WER) and related measures; compares tools & Survey, no dataset & No new numbers; we follow its CER definition \\
+\bottomrule
+\end{tabular}
+\caption{Reviewed works, part 1: LLMs as annotators, Polish press corpora, and from scan to text. Unmarked rows appeared in the Phase 1 table; * marks rows added in Phase 2.}
+\label{tab:sota}
+\end{table}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{3.5cm} p{4.4cm} p{3.7cm} p{3.75cm}@{}}
+\toprule
+\textbf{Work} & \textbf{What it does} & \textbf{Dataset (split)} & \textbf{Result} \\ \midrule
+% ---- Clickbait and Temporal Transfer ----
+\newcite{blom2015clickbait}: \emph{Click Bait: Forward-Reference as Lure} & Forward-reference as a lure creating curiosity & 100,000 headlines, 10 Danish news sites; no split & More common in commercial and tabloid media \\
+\newcite{potthast2018crowdsourcing}: \emph{Crowdsourcing a Large Corpus of Clickbait on Twitter} & Crowdsourced clickbait corpus; graded vs binary annotation & Webis Clickbait 2017: 38,517 tweets, 5 annotators each (agreement on all) & Fleiss' $\kappa$ 0.21 (4 labels), 0.36 (binary); approximately 24\% of tweets belong to the two strongest clickbait categories (Fig.~4) \\
+\newcite{chakraborty2016stop}: \emph{Stop Clickbait} & Clickbait classifier and blocking browser extension & 15,000 headlines (balanced); 10-fold cross-validation & Support vector machine: accuracy 93\%, precision 0.95, recall 0.90 (cross-validation) \\
+\newcite{nickl2025evolution}: \emph{The Evolution of Online News Headlines} & Long-term change of online headline style & $\sim$40M English headlines: BIG4 (New York Times, Guardian, Times of India, ABC News Australia; $\sim$9M, 2000--2024) and NOW (News on the Web; $\sim$30M, 2010--2024); no split & Headlines grow longer and closer to Upworthy clickbait \\
+\newcite{andelic2025clic}: \emph{What Makes You CLIC} & Croatian clickbait dataset; classical, Transformer and LLM detectors & 2,907 headlines (2000--2024), 52.84\% clickbait; 5 annotators per headline; 80/10/10 split & BERTić: accuracy 0.78, F1 0.78 (test); Fleiss' $\kappa = 0.53$ \\
+* \newcite{agarwal2022temporal}: \emph{Temporal Effects on Pre-trained Models} & Chronological train/test splits; separates temporal drift from domain shift & 4 English datasets: Twitter named-entity recognition (NER, 2014--2019), New York Times truecasing and domain classification (1987--2004), Amazon review sentiment (2001--2018); chronological splits & Temporal deterioration is task-dependent. For NYT domain classification, RoBERTa macro F1 drops from 84.2\% to 78.2\% on later data and reaches 86.6\% after retraining on more recent data (Table~2). \\
+* \newcite{guo2017calibration}: \emph{On Calibration of Modern Neural Networks} & Expected calibration error (ECE); temperature scaling & 6 image and 4 text classification datasets; calibration on validation sets, evaluation on held-out test sets (ECE with 15 bins) & ECE 16.53\% $\rightarrow$ 1.26\% (ResNet-110, CIFAR-100) and 6.63\% $\rightarrow$ 1.84\% (TreeLSTM, Stanford Sentiment Treebank, binary) after temperature scaling \\
+* \newcite{kuiken2017effective}: \emph{Effective Headlines of Newspaper Articles in a Digital Environment} & Studies the relationship between headline features and click-through performance & Blendle: 1,828 pairs of original and rewritten Dutch headlines; statistical analysis & Median length increases from 6 to 12 words after rewriting; headline performance is higher with personal or possessive pronouns (+25 percentage points) and lower with questions ($-17$ points) \\
+\bottomrule
+\end{tabular}
+\caption{Reviewed works, part 2: clickbait and temporal transfer; what each does, on which data and split, and with what result (* as in Table~\ref{tab:sota}).}
+\label{tab:sota-b}
+\end{table}
+
+\paragraph{PoC-stage additions to the review.} Our PoC found a coverage gap in 1985--1992. In chronological order, headline character error on kept, reviewed headlines was 28.7\%, 14.0\%, 14.8\% and 18.4\%; agreement on all eligible labels within each period was $\alpha=0.254$, $0.323$, $0.383$ and $0.357$, respectively.
+
+\section{Data and Annotation: Details}
+\label{app:data}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_coverage.png}
+\caption{Publication dates of the 1,957 selected headlines per source (one dot per headline). Dashed lines: regime boundaries; grey: 1985--1992, with no open source.}
+\label{fig:coverage}
+\end{figure}
+
+The interwar sample leans towards the 1930s (41\% of its headlines are from 1935--1939), which we report next to the interwar results.
+
+\paragraph{Reliability subset.} The class set is the reliability subset: 596 headlines have at least five labels. We report agreement on all labels and, to compare with the three-label design, the mean over 200 draws of three random labels per headline (Table~\ref{tab:eda}). Six groups of 7--9 students labelled the same 100 headlines (batches handed out three times); their agreement is similar ($\alpha$ 0.23--0.38, mean pairwise Cohen's $\kappa$ 0.24--0.39), so the low class agreement is not caused by one batch. Within the team, pairwise $\kappa$ is 0.36--0.50.
+
+\paragraph{Annotator quality.} For each annotator we compute the share of \emph{yes} labels and Cohen's $\kappa$ against the majority of the other annotators of the same headlines (leave-one-out). The median agreement is 80\%. No annotator falls to $\kappa \le 0$, our removal rule; the two least consistent ones have $\kappa$ 0.02 and 0.19 (agreement 49\% and 51\%, one of them with 82\% \emph{yes}). Without them the difference between 1918--39 and 1939--45 is +6.5 instead of +6.7 percentage points, and $\alpha$ rises from 0.29 to 0.31, so the result does not depend on them.
+
+\section{Exploratory Data Analysis: Details}
+\label{app:eda}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig4_length.png}
+\caption{Words per selected headline and period (violin: distribution; bar: interquartile range).}
+\label{fig:length}
+\end{figure}
+
+\paragraph{Robustness of the rates.} Ties are frequent in the class round (31 and 25 headlines in 1918--1939 and 1939--1945), where many headlines have an even number of labels, and almost absent in the team round (1 and 3). Counting a tie as \emph{no}, as \emph{yes} or dropping it moves the 1918--1939 rate between 26.3\% and 33.3\%, but the contrasts within one annotator group stay stable: 1918--1939 minus 1939--1945 between +6.0 and +7.5 points, 1989--now minus 1945--1989 between +21.1 and +21.6. Excluding headlines that at least half of the annotators marked unreadable removes 4 headlines and changes no rate by more than 0.2 points.
+
+\paragraph{Length distribution.} The median headline has 5 words in 1918--1939 and 1939--1945 and 6 in 1945--1989 and 1989--now (Fig.~\ref{fig:length}); the post-1989 distribution has the longest tail. Before the manual review, occupation headlines looked longer (median 9 words) because kicker, title and subtitle were merged; with the title as the unit the difference disappeared (QA12). Length differs more between sources than between periods: after 1989 the median is 3 words in the Rzeczpospolita corpus, 7 on Wayback and 10 on GDELT home pages, and in 1918--1939 it is 4 in \emph{Robotnik} and 6 in \emph{ABC} and \emph{Dobry Wieczór}. Since web headlines are both longer and more often clickbait, length could act as a proxy for the label; the length-only model in Table~\ref{tab:baselines} measures how far it gets (QA12).
+
+\paragraph{Duplicates.} Exact duplicates are removed across all sources before selection, after normalisation (Unicode normalisation form C, unified quotes and dashes, joined end-of-line hyphenation) and ignoring case and punctuation. Among the 5,460 accepted candidates this removed 117 headlines: 13 in 1918--1939, 16 in 1939--1945, 7 in 1945--1989 and 81 in 1989--now, mostly the same article linked on several home pages. Near duplicates (character 5-gram Jaccard similarity after lowercasing and removing punctuation): at $\geq$ 0.8, five GDELT headlines that share one live-blog template with a day counter; they are different articles, not copies of one story. Below the threshold, one 1918--1939 headline appears twice, with and without its kicker (0.68), and two pairs share a topic but report different news (0.61, 0.62). No near duplicates cross periods.
+
+\paragraph{Leakage check between splits.} In the released class data, all 943 clear-majority headlines have distinct IDs and distinct text strings as released. The 469 interwar and 474 occupation headlines also have disjoint issue identifiers (\texttt{source}). These checks precede the classifier's spelling normalisation. In Phase 3 we will check the final split assignments, keep the five contemporary template headlines together and retain one copy of the interwar near duplicate.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{3.0cm}p{6.5cm}p{4.5cm}@{}}
+\toprule
+Setting & Training and evaluation & Train/test overlap \\ \midrule
+Phase 2: transfer & Train on 1918--39 and test on 1939--45, then reverse. & 0 shared IDs, text strings or issues. \\
+Phase 2: five-fold CV & Pool both periods; \texttt{GroupKFold} holds out whole issues. & 0 shared issues by construction; each released text occurs once. \\
+Phase 3: planned & Split 1989--now 60/20/20 by issue or snapshot; also run grouped five-fold CV. Test temporal transfer on each earlier period. & To be checked on the final assignments. \\
+\bottomrule
+\end{tabular}
+\caption{RQ3 splits. The Phase 2 text check compares the released headline strings before spelling normalisation.}
+\label{tab:rq3splits}
+\end{table}
+
+\section{Error Types of the Automatic Headlines}
+\label{app:errors}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{3.0cm} p{0.8cm} p{0.8cm} p{0.8cm} p{0.8cm}@{}}
+\toprule
+\textbf{Error type} & \textbf{18--39} & \textbf{39--45} & \textbf{45--89} & \textbf{89--now} \\ \midrule
+Not a headline (notice, advert, article text) & 9\% & 11\% & 10\% & 6\% \\
+Title needed its subtitle & 13\% & 4\% & 4\% & 0\% \\
+Headline cut short & 5\% & 4\% & 1\% & 0\% \\
+OCR errors only (typed, CER $<$ 0.3) & 11\% & 9\% & 2\% & 1\% \\
+Boundaries and text wrong (typed, CER $\ge$ 0.3) & 12\% & 9\% & 9\% & 2\% \\
+Link text cut or with labels (web) & -- & -- & -- & 13\% \\
+\bottomrule
+\end{tabular}
+\caption{Error types of the automatic headlines, share of reviewed rows per period (2,394 rows; the categories do not cover every row). Source: \texttt{reports/review/error\_types.csv}.}
+\label{tab:errors}
+\end{table}
+
+\section{Week-by-week Plan and Risks}
+\label{app:plan}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.8cm} p{4.1cm} p{2.35cm}@{}}
+\hline
+\textbf{Term} & \textbf{Activities and owners} & \textbf{Risk: mitigation} \\
+\hline
+03.12--09.12 & Team labels a random sample of 150 headlines per 1918--1945 period (all); agreement, controls, EDA tables (Gabriela); hand-drawn boxes (Jan) & Late labels: report class periods first \\
+10.12--16.12 & Confirm the 8 remaining hand-boxed pages, detection P/R on all 30 and the missed-headline check; OCR engine CER per period (Jan); splits, leakage check, TF-IDF baseline (Ania); topic tags, issue-level CIs for the RQ3 scores (Gabriela); VLM feasibility decision (Jan, QA7) & Low agreement: soft estimate \\
+17.12--23.12 & HerBERT with 3 seeds, raw vs checked text (Ania); per-newspaper rates, print vs web (Gabriela); runtime and memory of the new stages (Jan) & Small training set: cross-validation \\
+24.12--02.01 & Buffer (all) & Reserved for delays \\
+03.01--09.01 & Calibration and temporal transfer (Ania); error analysis, including a hand check of rejected candidates (Jan, QA18); RQ1 with confounds (Gabriela); spelling-normalisation check on 100 interwar headlines (QA4) & Delays: primary metrics first \\
+10.01--13.01 & Final report, presentation and video (all) & Final revisions \\
+\hline
+\end{tabular}
+\caption{Week-by-week plan with owners, and risks with mitigation.}
+\label{tab:project_timeline}
+\end{table}
+
+\section{Runtime and Memory: Table}
+\label{app:runtime}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.6cm} p{1.2cm} p{1.0cm} p{1.4cm}@{}}
+\toprule
+\textbf{Stage (items)} & \textbf{Wall time} & \textbf{Memory} & \textbf{Throughput} \\ \midrule
+Headline detection + title split (100 Polona pages) & 1.3 s & 98 MB & $\approx$280,000 pages/h \\
+OCR post-correction + confidence (1,957 headlines) & 0.4 s & 156 MB & -- \\
+Annotation analysis + bootstrap (class labels) & 0.02 s & 157 MB & -- \\
+TF-IDF + LR, train and test (one transfer setting) & 0.13 s & 217 MB (peak) & -- \\
+TF-IDF + LR, 5-fold CV & 0.65 s & 217 MB (peak) & -- \\
+\bottomrule
+\end{tabular}
+\caption{Wall time of the automated stages (median of 3 runs) and memory (resident set size of the Python process after the stage; ``peak'': peak working set) on a laptop with an Intel Core i5-12450HX (12 logical CPUs), 15.7 GB RAM, Windows 11, Python 3.14, no GPU. The TF-IDF transfer time covers training and prediction together on the two historical periods. CV uses five folds grouped by issue. Scripts: \texttt{scripts/measure\_runtime.py} (stored in \texttt{reports/runtime.csv}) and \texttt{scripts/baseline\_tfidf.py}; the \texttt{reports/baseline\_tfidf.csv} committed to the repository is a single run on another laptop (0.25--0.26 s per transfer setting, 1.4 s for the CV).}
+\label{tab:runtime}
+\end{table}
+
+\end{document}

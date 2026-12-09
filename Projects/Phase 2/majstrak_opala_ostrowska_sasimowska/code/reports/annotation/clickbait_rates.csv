@@ -1,0 +1,8 @@
+round,period,source,headlines,tak_share,tak_lo,tak_hi,majority,majority_lo,majority_hi
+class,1918-39,all,448,0.353,0.3254,0.3812,0.298,0.2578,0.3393
+class,1939-45,all,449,0.2839,0.2555,0.3139,0.2305,0.1927,0.2695
+team,1945-89,all,449,0.0724,0.0535,0.0909,0.059,0.0389,0.0813
+team,1989-now,all,450,0.2967,0.2656,0.3285,0.2722,0.2322,0.3156
+team,1989-now,gdelt,150,,,,0.36,,
+team,1989-now,rzeczpospolita,150,,,,0.1033,,
+team,1989-now,wayback,150,,,,0.3533,,

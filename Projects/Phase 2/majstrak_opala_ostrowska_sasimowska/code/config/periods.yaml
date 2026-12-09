@@ -1,0 +1,6 @@
+# Four press regimes (inclusive). end: null = today.
+periods:
+  interwar:   {start: 1918-11-11, end: 1939-08-31, label_pl: "międzywojnie"}
+  occupation: {start: 1939-09-01, end: 1945-05-08, label_pl: "okupacja"}
+  prl:        {start: 1945-05-09, end: 1989-06-03, label_pl: "PRL"}
+  post1989:   {start: 1989-06-04, end: null,       label_pl: "po 1989"}

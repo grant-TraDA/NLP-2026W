@@ -1,0 +1,35 @@
+# Sources per period. All texts are Polish. Post-1945 texts are not public domain:
+# they are used for research and annotation only and are not committed (.gitignore).
+
+# 1918-39 and 1939-45: Polona (National Library), public domain issues only.
+# Kurjer Warszawski and Kurjer Poranny were dropped: their front pages are mostly ads.
+titles:
+  interwar:   ["Dobry Wieczór", "ABC", "Robotnik"]
+  occupation: ["Nowy Kurier Warszawski"]
+  prl:        ["Trybuna Ludu", "Życie Warszawy", "Express Wieczorny"]   # probe only: protected in Polona
+  post1989:   ["Gazeta Wyborcza", "Rzeczpospolita"]                     # probe only: protected in Polona
+alto_endpoint: "https://polona.pl/api/search-service/download/library-objects/{object_id}/ocr_alto"
+
+# 1945-89: Głos Wielkopolski in the Wielkopolska Digital Library (WBC), PDF text layer.
+# Rights: "dla wszystkich w zakresie dozwolonego użytku". Available up to about 1984.
+wbc_titles: ["Głos Wielkopolski"]
+
+# 1989-now, three sources (no source found for 1989-92):
+# - 1993-2002: Korpus Rzeczpospolitej (D. Weiss), research use only, no redistribution;
+#   titles from the whole paper (no page numbers). Local file: data/raw/rzeczpospolita/.
+# - about 1998-2017: archived home pages, Wayback Machine (the archive often refuses
+#   requests; harvest_web.py stops after 3 connection errors).
+web_sites: ["www.onet.pl", "www.gazeta.pl", "rp.pl", "www.wp.pl", "www.fakt.pl", "www.se.pl"]
+# - 2018-now: national news home pages in the GDELT Global Frontpage Graph.
+gdelt_sites: ["https://www.onet.pl/", "https://www.wp.pl/", "https://www.interia.pl/",
+              "https://wydarzenia.interia.pl/", "https://www.se.pl/", "https://www.fakt.pl/",
+              "https://www.rp.pl/", "https://wyborcza.pl/", "https://www.gazeta.pl/",
+              "https://tvn24.pl/", "https://www.polsatnews.pl/", "https://www.tvp.info/",
+              "https://dorzeczy.pl/", "https://wpolityce.pl/", "https://www.newsweek.pl/",
+              "https://www.money.pl/"]
+
+# Known limits
+gaps:
+  - "Polona: post-1939 issues are protected and return 403 (only BN reading rooms / Academica)"
+  - "WBC: Głos Wielkopolski only up to about 1984; it is a regional paper"
+  - "post-1989: nothing for 1989-92; 1993-2002 not front pages; later years are home pages, not print"
