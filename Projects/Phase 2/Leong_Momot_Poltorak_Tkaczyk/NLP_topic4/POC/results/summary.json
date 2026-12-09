@@ -1,0 +1,34 @@
+{
+  "paper_count": 10,
+  "prepared_count": 10,
+  "duplicate_ids": [],
+  "duplicate_source_hashes": [],
+  "source_hash_mismatches": [],
+  "stale_preparation": [],
+  "venue_year_counts": {
+    "ACL-2023": 4,
+    "EACL-2026": 1,
+    "ACL-2024": 1,
+    "ACL-2025": 1,
+    "ACL-2026": 1,
+    "EACL-2024": 1,
+    "EACL-2023": 1
+  },
+  "page_length": {
+    "min": 13,
+    "median": 21.0,
+    "max": 28
+  },
+  "completed_human_ratings": 0,
+  "submitted_by_rater": {},
+  "human_metrics_status": "NO_HUMAN_RESULTS_YET",
+  "leakage_check": "All collected papers are development. No held-out evaluation sample has been collected; future overlap check remains required.",
+  "external_comparison": "ConfReady supplies declarations, not independent content labels. Compare schema and checklist availability; do not compare its response frequencies to pilot completeness as equivalent outcomes.",
+  "model_training": "None. BM25 retrieves evidence candidates; no compliance classifier has been evaluated.",
+  "runtime_seconds": 0.634,
+  "peak_process_memory_mib": 53.47,
+  "python": "3.14.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "preparation_runtime_seconds": 12.708
+}

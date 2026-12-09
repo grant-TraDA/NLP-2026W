@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "/home/node/.local/share/venvs/nlp-topic4-docling/bin/python",
+  "python-envs.workspaceSearchPaths": ["./POC/experiments/.venv"]
+}

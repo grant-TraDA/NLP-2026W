@@ -1,0 +1,28 @@
+﻿id,review_point,planned_or_actual_response,status,evidence_location
+R01,Written scope division with supervisor/sibling teams,Track preferred role-B positioning and formal agreement; do not claim agreement exists,OPEN,README.md: Remaining Phase 2 work
+R02,Topic-card alignment and missing time dimension,Describe pilot as development for human-reference/automatic reliability; final scope still needs confirmation,OPEN,README.md
+R03,Check separate checklist attachments beyond ACL2023,ACL2026/EACL2026 trial attachments downloaded and isolated; sampled ACL2025 has no checklist link found,PARTIAL,data/manifest.csv; collection/README.txt
+R04,Sample precision and H-applicable denominator,Compute final precision once applicable sample and study allocation are known; do not infer power from pilot,OPEN,rubric/codebook.md
+R05,Workload feasibility,Equal five paper readings each; measure actual pilot reading/adjudication time,PARTIAL,annotation/assignments.csv
+R06,Body self-contained condensed SOTA/data/plan,Revise Phase2 report body after pilot; settle applicable page limit,OPEN,Phase 1/test6.tex
+R07,Policy-page rights,Store links/provenance and only necessary short excerpts; per-source terms unresolved where not explicit,PARTIAL,rubric/sources.csv
+R08,ConfReady licence and two missing identifiers,Internal-use selection frame documented; full licence scope/identifier audit remains open,OPEN,collection/README.txt
+R09,E4-E6 acquisition outcomes,Keep optional resources outside POC; report dropped/not obtained unless later acquired,DEFERRED,README.md
+R10,Define abbreviations and body codes,Proofread revised report; define every abbreviation and resource/check code at first use,OPEN,Phase 1/test6.tex
+R11,Restore course title/header and fix typo,Restore official template header in Phase2 report,OPEN,Phase 1/test6.tex
+R12,Expand relevant SOTA with reviewer suggestions,Verify original publications and numerical denominators; promote annotation-reporting work and add checklist analysis if verified,OPEN,Phase 1/test6.tex
+R13,Tangential literature rows,Drop or justify Strubell/Bandy; retain at least15 substantively relevant reviewed studies,OPEN,Phase 1/test6.tex
+R14,Goldberg survey denominator,Check original post-use/paired-survey denominators before reusing percentage,OPEN,Phase 1/test6.tex
+R15,ARR source bibliography URLs,Add source URLs and version dates to final bibliography,OPEN,rubric/sources.csv
+R16,Concrete updated data statement,POC README names sources/safeguards and unclear licence status; update report to actual used resources,PARTIAL,README.md: Data statement and release
+R17,Observable vs inferred reporting items,Define scope and inaccessible-material rules; do not infer missing evidence from missing supplement,PREPARED_REQUIRES_REVIEW,rubric/codebook.md
+R18,Validate agreement and adjudicate ambiguous codes,Independent forms and non-rater adjudication prepared; human ratings and agreement still pending,PARTIAL,annotation/; scripts/analyze_pilot.py
+R19,Reusable codebook with adjudication examples,Versioned codebook prepared; add actual adjudication examples after trial,PARTIAL,rubric/codebook.md
+R20,Verify all policy versions/source claims,Source register prepared; unresolved historical mapping rows explicitly marked; human confirmation required,PARTIAL,rubric/policy_register.csv
+R21,Actual hours and contribution consistency,Record real time in ratings and contribution table; do not estimate completed hours,OPEN,annotation/per_rater/
+R22,Author/folder order and names,Preserve milestone1 submission order; names remain removed in original local source,OPEN,README.md
+R23,LLM-use declaration,"Disclose agents, retrieval assistance, evidence guides, code generation and all human checks actually performed",PARTIAL,README.md; annotation/instructions.txt
+R24,Every feedback point and Q&A response,This tracker is not the final rebuttal; add concrete fixes and final report section/table/page plus25Nov questions,OPEN,review_tracker.csv
+R25,Two method classes with settings,BM25 evidence retrieval implemented; prompted/classification baseline comparison deferred toPhase2,OPEN,scripts/prepare_documents.py
+R26,Runtime and memory measured,Offline preparation/analysis timed; peak process memory measured for analysis; no modeltraining yet,PARTIAL,results/summary.json
+R27,Final report timing,Schedule final report before13Jan2027 rather than15Jan,OPEN,Phase 1/test6.tex

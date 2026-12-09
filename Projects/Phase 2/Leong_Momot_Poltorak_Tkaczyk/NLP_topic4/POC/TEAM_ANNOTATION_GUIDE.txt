@@ -1,0 +1,56 @@
+Team annotation guide
+Purpose: inspect a small ACL/EACL paper sample and record evidence for four selected reporting categories. Historical venue/year requirements determine what can be called compliance. The ten papers are development material, not the final evaluation sample.
+
+1. Open your starting page
+Open POC/START_A.html, START_B.html, START_C.html or START_D.html for your rater code. A is Marcus. Everyone has five papers, with four criterion judgments per paper. Each paper is read by two different people.
+
+Begin with the trial only: A/B read 2023.acl-long.308; C/D read 2026.eacl-long.59. Work separately before discussing answers. The trial counts toward your five papers.
+
+2. Read the paper guide and assessment PDF
+Open the paper guide from your starting page. It puts working historical requirement summaries, evidence checks, source links and page hints together. Then use its Open assessment PDF button. Do not open original PDFs, checklists/declaration files or another person's notes while making your initial judgments.
+
+The requirements are currently provisional. A teammate is consolidating the historical sources. You can collect evidence now, but keep labels as draft until the team agrees the applicable rules and version. When rules change, recheck affected cases. Do not invent a requirement for an unresolved mapping.
+
+3. Check the four categories
+L — Limitations: locate a dedicated section where historically required, and a specific limitation of this work.
+
+D — Dataset/model attribution: list every central reused dataset and pretrained model, then check each attribution.
+
+E — Experimental settings: list main experiments; locate splits/procedures, search or explicit no-search account, and final settings.
+
+H — Instructions to human participants: establish whether this work ran a new human study. If so, find full instructions for each study. Merely reusing human-labelled data does not make H applicable.
+
+These checks come from test6.tex. They operationalise selected historical requirements; extra research checks must not be presented as mandatory venue rules. Evidence-completeness labels alone are not final policy-violation verdicts.
+
+4. Record evidence first
+Open My notes for that paper in VS Code or Notepad; fill your own per-rater file. If a browser displays it as read-only text, open the same file from annotation/notes/<your code>/ in your editor. List relevant datasets/models, experiments and human studies. Save a main-text-only label before reading appendices, then record the final-scope draft label after the agreed evidence search.
+
+For each category record page/section, a short paraphrase, detail flags, rationale and uncertainty. T1 is main text; T2 is appendices/non-declaration Anthology supplements; T3 is external material explicitly linked for that detail. A general code link is not automatic evidence for every missing item. Note actual time and assistance; do not duplicate a whole paper's reading time as four separate full-duration tasks.
+
+5. Choose a draft label
+COMPLETE: All applicable required details are supported for every in-scope object.
+
+PARTIAL: Some required content is supported, but some details or object coverage are incomplete.
+
+ABSENT: The criterion applies and no required content was found after the agreed available scope was searched.
+
+UNCLEAR: Applicability, interpretation, or decisive evidence access cannot be resolved.
+
+NOT_APPLICABLE: The relevant activity or objects are absent; give a reason. L always applies.
+
+For ABSENT, record the sections/files searched. Missing decisive referenced material can mean UNCLEAR rather than ABSENT. For NOT_APPLICABLE, explain which relevant activity did not occur. A few keyword hits cannot establish complete coverage.
+
+6. Use AI transparently
+AI evidence suggestions and reading guides can help navigation, but verify every passage in the PDF. Record AI_ASSISTED_EVIDENCE plus the tool and purpose when used. Shared suggestions can influence agreement; disclose assistance instead of describing the process as unassisted coding. Do not treat AI-suggested labels as human judgments.
+
+Work independently from your paired rater. Your own confirmation of source inspection is needed. Do not mark another person's work as reviewed, and do not estimate hours as though they were actual recorded time.
+
+7. Finish the trial, then compare
+Keep your notes and original workbook judgments. Once requirements and the codebook are agreed, transcribe or confirm the four records in your own rater workbook and run validation. Existing workbook records are preserved; a note file is a drafting aid, not an extra independent observation.
+
+Only after both initial copies are submitted should the team compare them. A member who rated neither copy records adjudication separately with a reason. Calculate agreement from original ratings, not consensus labels. Reveal and compare authors' checklist declarations only after evidence judgments are final.
+
+Resolve trial ambiguities before continuing through the remaining eight papers. If a rule changes, version it and recheck affected trial ratings. The coordinator maintains the requirement register, adjudication table and post-adjudication declarations.
+
+Quick record example — format only
+E / main-text label: [your judgment] / final draft label: [your judgment] / E-a=[flag];E-b=[flag];E-c=[flag] / PDF page and section / why the evidence meets or misses a detail / missing material / actual time. This is an empty format, not a proposed answer.

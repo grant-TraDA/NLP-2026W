@@ -1,0 +1,133 @@
+{
+  "settings": {
+    "scope": "masked_pdf_with_embedded_appendices",
+    "python": "3.11.2",
+    "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+    "role_filter": [],
+    "top_k_per_detail": 3,
+    "chunk_words": 90,
+    "stride_words": 70,
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "queries": {
+        "L-a": "dedicated Limitations section heading numbered Limitation",
+        "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+        "D-a": "reused benchmark dataset corpus originally published source release citation",
+        "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+        "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+        "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+        "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+        "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+      }
+    },
+    "source_sha256": {
+      "check.py": "b275315f877afc2f1785a01be3778d168b4aa0b53b8dbccad1b40dc8ea4d5cac",
+      "document.py": "d30a507ddf046584fe466913c36eb32bb075cdfd352959b02140580b447d844f",
+      "llm.py": "4808c867996cd38f468f2dbe2ca9db513f3c635cf4dcb0eda906fa28e015c531",
+      "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+      "rules.py": "6f60eab940ac3125cecefc926fac9dc8b48d0e0725d2a56c9a21e0f0e67ce6d0",
+      "run.py": "a46a610f1e6fd107b71e4ffc4eff3b43968e5fe27ade98348e32f3408a78168a",
+      "score.py": "75ceb0aaf27d739fb45a986ae793d7e58b2ca898cb0b9b4473305a04517c9698"
+    },
+    "hybrid": {
+      "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "855bcf54d21334332f75db10bdd48970ff0ef547",
+      "encoder_max_tokens": 256,
+      "encoder_batch_size": 24,
+      "rrf_k": 60,
+      "rank_depth_per_channel": 20,
+      "packages": {
+        "numpy": "2.2.6",
+        "onnxruntime": "1.22.1",
+        "tokenizers": "0.21.4"
+      }
+    }
+  },
+  "paper_count": 10,
+  "paper_ids": [
+    "2023.acl-long.308",
+    "2026.eacl-long.59",
+    "2024.acl-long.512",
+    "2025.acl-long.1485",
+    "2026.acl-long.2037",
+    "2024.eacl-long.27",
+    "2023.eacl-main.29",
+    "2023.acl-long.489",
+    "2023.acl-long.547",
+    "2023.acl-long.901"
+  ],
+  "sample_roles": {
+    "development": 7,
+    "development_H": 3
+  },
+  "input_failures": [],
+  "s1_detail_counts": {
+    "L-a": {
+      "PRESENT": 10
+    },
+    "L-b": {
+      "UNCLEAR": 6,
+      "PRESENT": 4
+    },
+    "D-a": {
+      "PARTIAL": 9,
+      "UNCLEAR": 1
+    },
+    "D-b": {
+      "PARTIAL": 3,
+      "UNCLEAR": 7
+    },
+    "E-a": {
+      "PARTIAL": 6,
+      "UNCLEAR": 4
+    },
+    "E-b": {
+      "PRESENT": 5,
+      "UNCLEAR": 5
+    },
+    "E-c": {
+      "PARTIAL": 7,
+      "UNCLEAR": 3
+    },
+    "H-a": {
+      "UNCLEAR": 7,
+      "PARTIAL": 3
+    }
+  },
+  "s1_criterion_counts": {
+    "L": {
+      "PARTIAL": 6,
+      "COMPLETE": 4
+    },
+    "D": {
+      "PARTIAL": 9,
+      "UNCLEAR": 1
+    },
+    "E": {
+      "PARTIAL": 9,
+      "UNCLEAR": 1
+    },
+    "H": {
+      "UNCLEAR": 7,
+      "PARTIAL": 3
+    }
+  },
+  "mean_candidate_jaccard_bm25_vs_hybrid": {
+    "L-a": 0.333,
+    "L-b": 0.19,
+    "D-a": 0.27,
+    "D-b": 0.4,
+    "E-a": 0.23,
+    "E-b": 0.23,
+    "E-c": 0.52,
+    "H-a": 0.4
+  },
+  "llm_attempts": {},
+  "llm_status": "no_generative_endpoint_used",
+  "reference_status": "no_frozen_reference_scored",
+  "runtime_seconds": {
+    "s1_total": 0.575,
+    "retrieval_total": 94.228
+  }
+}

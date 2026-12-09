@@ -1,0 +1,14 @@
+{
+  "selected_papers": 10,
+  "planned_papers": 10,
+  "paper_criterion_cases": 40,
+  "planned_ratings": 80,
+  "completed_human_ratings": 0,
+  "paper_readings_per_rater": {
+    "A": 5,
+    "B": 5,
+    "C": 5,
+    "D": 5
+  },
+  "note": "Templates only. Human completion must be measured from current rating files."
+}

@@ -1,0 +1,8 @@
+{
+  "rule_cases_passed": 11,
+  "prompt_and_locator_checks": "passed",
+  "illustrative_l_b_evidence_rank": {
+    "bm25": 2,
+    "hybrid": 2
+  }
+}

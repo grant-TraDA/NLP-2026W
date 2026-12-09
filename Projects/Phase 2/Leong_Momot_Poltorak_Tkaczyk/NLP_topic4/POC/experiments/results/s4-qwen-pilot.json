@@ -1,0 +1,752 @@
+{
+  "purpose": "Paired S4/S3 Qwen development diagnostics using intact prepared PDF text",
+  "context_preflight": {
+    "context_window": 32768,
+    "output_budget": 384,
+    "overlapping_prompt_tokens": {
+      "2023.acl-long.308": {
+        "L": 27661,
+        "D": 27659,
+        "E": 27682,
+        "H": 27648
+      },
+      "2026.eacl-long.59": {
+        "L": 35885,
+        "D": 35883,
+        "E": 35906,
+        "H": 35872
+      },
+      "2024.acl-long.512": {
+        "L": 34712,
+        "D": 34710,
+        "E": 34733,
+        "H": 34699
+      },
+      "2025.acl-long.1485": {
+        "L": 34671,
+        "D": 34669,
+        "E": 34692,
+        "H": 34658
+      },
+      "2026.acl-long.2037": {
+        "L": 29720,
+        "D": 29718,
+        "E": 29741,
+        "H": 29707
+      },
+      "2024.eacl-long.27": {
+        "L": 18773,
+        "D": 18771,
+        "E": 18794,
+        "H": 18760
+      },
+      "2023.eacl-main.29": {
+        "L": 26861,
+        "D": 26859,
+        "E": 26882,
+        "H": 26848
+      },
+      "2023.acl-long.489": {
+        "L": 20392,
+        "D": 20390,
+        "E": 20413,
+        "H": 20379
+      },
+      "2023.acl-long.547": {
+        "L": 29326,
+        "D": 29324,
+        "E": 29347,
+        "H": 29313
+      },
+      "2023.acl-long.901": {
+        "L": 27563,
+        "D": 27561,
+        "E": 27584,
+        "H": 27550
+      }
+    },
+    "nonoverlapping_prompt_tokens": {
+      "2023.acl-long.308": {
+        "L": 22317,
+        "D": 22315,
+        "E": 22338,
+        "H": 22304
+      },
+      "2026.eacl-long.59": {
+        "L": 29211,
+        "D": 29209,
+        "E": 29232,
+        "H": 29198
+      },
+      "2024.acl-long.512": {
+        "L": 28531,
+        "D": 28529,
+        "E": 28552,
+        "H": 28518
+      },
+      "2025.acl-long.1485": {
+        "L": 28338,
+        "D": 28336,
+        "E": 28359,
+        "H": 28325
+      },
+      "2026.acl-long.2037": {
+        "L": 24148,
+        "D": 24146,
+        "E": 24169,
+        "H": 24135
+      },
+      "2024.eacl-long.27": {
+        "L": 15347,
+        "D": 15345,
+        "E": 15368,
+        "H": 15334
+      },
+      "2023.eacl-main.29": {
+        "L": 21749,
+        "D": 21747,
+        "E": 21770,
+        "H": 21736
+      },
+      "2023.acl-long.489": {
+        "L": 16380,
+        "D": 16378,
+        "E": 16401,
+        "H": 16367
+      },
+      "2023.acl-long.547": {
+        "L": 24236,
+        "D": 24234,
+        "E": 24257,
+        "H": 24223
+      },
+      "2023.acl-long.901": {
+        "L": 22677,
+        "D": 22675,
+        "E": 22698,
+        "H": 22664
+      }
+    }
+  },
+  "trials": [
+    {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "c13c63158222996314f7d9c6d0c8fff72d44e97498be4c44f03afd3e9210f7e1",
+        "role_filter": [],
+        "paper_filter": [
+          "2024.eacl-long.27"
+        ],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s3-bm25",
+          "s4"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "document.py": "d30a507ddf046584fe466913c36eb32bb075cdfd352959b02140580b447d844f",
+          "llm.py": "4b3ac00259ae35825c4f62751437d5b7d98d102f533f4a0f12c410be76f0acc7",
+          "qwen_runtime.py": "a721d36be6869d03c6defe0b974237f9025296ce0ac308609becbca8a4ad9b50",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "e8aa15edc2cbb3cb28ec3f2b6a2505b39fb2750d8dc1486ce5bbbb08aa9f31a2",
+          "run.py": "157ea115f147dbbba9dd4ee13b41a89532b5644705716bf3576e31fb6c61c6a1",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "3e36f0c4f0fbbafe0c400f3a1c1b1a90605a8ff73b277477dcb3be23d29c833d",
+          "score.py": "284a9d35ce8c262d0cbe8396d9cb44e8649ad179dd5151cab4b2f590c679b500"
+        },
+        "llm": {
+          "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+          "temperature": 0.0,
+          "max_output_tokens": 384,
+          "input_truncation": "none in runner",
+          "seed": 11,
+          "timeout": 900,
+          "prompt_profile": "paired_rubric_v1",
+          "runtime": "{\"server\": \"version: 1.1.0-dev (build 12907, commit c9dbfa577)\\nbuilt with GNU 11.4.0 for Linux x86_64\", \"context_tokens\": 32768, \"threads\": 6, \"slots\": 1, \"context_shift\": false, \"device\": \"CPU x86_64\", \"model_revision\": \"91cad51170dc346986eccefdc2dd33a9da36ead9\", \"gguf_sha256\": \"6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e\", \"quantization\": \"Q4_K_M\"}"
+        }
+      },
+      "paper_count": 1,
+      "paper_ids": [
+        "2024.eacl-long.27"
+      ],
+      "sample_roles": {
+        "development": 1
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {},
+        "L-b": {},
+        "D-a": {},
+        "D-b": {},
+        "E-a": {},
+        "E-b": {},
+        "E-c": {},
+        "H-a": {}
+      },
+      "s1_criterion_counts": {
+        "L": {},
+        "D": {},
+        "E": {},
+        "H": {}
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {
+        "full_rubric": {
+          "ok": 3,
+          "error": 1
+        },
+        "grounded_bm25": {
+          "ok": 4
+        }
+      },
+      "llm_status": "executed",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 0,
+        "retrieval_total": 0.023
+      },
+      "papers": [
+        {
+          "paper_id": "2024.eacl-long.27",
+          "sample_role": "development",
+          "scope": "masked_pdf_with_embedded_appendices",
+          "pages_sha256": "a419c228a3a2131716b8f312af046d59e2b8438c8d0f0204702fdb88b473885a",
+          "unmasked_pages": 13,
+          "empty_unmasked_pages": 0,
+          "passage_count": 123,
+          "s1_seconds": 0,
+          "retrieval_seconds": 0.0232,
+          "s1": null,
+          "retrieval": {
+            "bm25": {
+              "L-a": [
+                {
+                  "passage_id": "p9:292-303",
+                  "score": 6.483565
+                }
+              ],
+              "L-b": [
+                {
+                  "passage_id": "p9:304-867",
+                  "score": 14.667748
+                },
+                {
+                  "passage_id": "p9:885-1443",
+                  "score": 13.453902
+                },
+                {
+                  "passage_id": "p6:2723-3316",
+                  "score": 10.05739
+                }
+              ],
+              "D-a": [
+                {
+                  "passage_id": "p9:885-1443",
+                  "score": 4.282405
+                },
+                {
+                  "passage_id": "p6:1361-1978",
+                  "score": 3.649905
+                },
+                {
+                  "passage_id": "p13:433-1020",
+                  "score": 3.631139
+                }
+              ],
+              "D-b": [
+                {
+                  "passage_id": "p9:885-1443",
+                  "score": 4.282405
+                },
+                {
+                  "passage_id": "p1:476-1135",
+                  "score": 3.019061
+                },
+                {
+                  "passage_id": "p3:15-614",
+                  "score": 2.920005
+                }
+              ],
+              "E-a": [
+                {
+                  "passage_id": "p5:2051-2650",
+                  "score": 6.744639
+                },
+                {
+                  "passage_id": "p9:304-867",
+                  "score": 5.97889
+                },
+                {
+                  "passage_id": "p6:4072-4663",
+                  "score": 5.887381
+                }
+              ],
+              "E-b": [
+                {
+                  "passage_id": "p5:2051-2650",
+                  "score": 9.705895
+                },
+                {
+                  "passage_id": "p2:0-602",
+                  "score": 6.674776
+                },
+                {
+                  "passage_id": "p9:1461-1687",
+                  "score": 4.956215
+                }
+              ],
+              "E-c": [
+                {
+                  "passage_id": "p5:2051-2650",
+                  "score": 14.463629
+                },
+                {
+                  "passage_id": "p3:3472-3948",
+                  "score": 6.943354
+                },
+                {
+                  "passage_id": "p7:0-578",
+                  "score": 6.628378
+                }
+              ],
+              "H-a": [
+                {
+                  "passage_id": "p4:552-1128",
+                  "score": 11.321131
+                },
+                {
+                  "passage_id": "p4:1906-2497",
+                  "score": 8.675433
+                },
+                {
+                  "passage_id": "p2:975-1573",
+                  "score": 8.345524
+                }
+              ]
+            }
+          },
+          "llm": {
+            "full_rubric": {
+              "L": {
+                "input_characters": 68428,
+                "candidate_count": 123,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"L-a\": [],\n    \"L-b\": []\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 18773,
+                  "completion_tokens": 31
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "L-a": [],
+                  "L-b": []
+                },
+                "elapsed_seconds": 341.8016
+              },
+              "D": {
+                "input_characters": 68433,
+                "candidate_count": 123,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"D-a\": [],\n    \"D-b\": []\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 18771,
+                  "completion_tokens": 31
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "D-a": [],
+                  "D-b": []
+                },
+                "elapsed_seconds": 18.2986
+              },
+              "E": {
+                "input_characters": 68572,
+                "candidate_count": 123,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"E-a\": [],\n    \"E-b\": [],\n    \"E-c\": []\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 18794,
+                  "completion_tokens": 37
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "E-a": [],
+                  "E-b": [],
+                  "E-c": []
+                },
+                "elapsed_seconds": 23.8273
+              },
+              "H": {
+                "input_characters": 68391,
+                "candidate_count": 123,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"H-a\": [\n      \"P0001 | PDF page 1 | Abstract\",\n      \"P0002 | PDF page 1 | Abstract\",\n      \"P0003 | PDF page 1 | Abstract\",\n      \"P0004 | PDF page 1 | Abstract\",\n      \"P0005 | PDF page 1 | Abstract\",\n      \"P0006 | PDF page 1 | Abstract\",\n      \"P0007 | PDF page 1 | Introduction\",\n      \"P0008 | PDF page 1 | Introduction\",\n      \"P0009 | PDF page 1 | Introduction\",\n      \"P0010 | PDF page 1 | Introduction\",\n      \"P0011 | PDF page 1 | Introduction\",\n      \"P0012 | PDF page 1 | Introduction\",\n      \"P0013 | PDF page 2 | Introduction\",\n      \"P0014 | PDF page 2 | Introduction\",\n      \"P0015 | PDF page 2 | Introduction\",\n      \"P0016 | PDF page 2 | Introduction\",\n      \"P0017 | PDF page 2 | Introduction\",\n      \"P0018 | PDF page 2 | Introduction\",\n      \"P0019 | PDF page 2 | Introduction\",\n      \"P0020 | PDF page 2 | Introduction\",\n      \"P0021 | PDF page 3 | Related Work\",\n      \"P0022 | PDF page 3 | Related Work\",\n      \"P0023 | PDF page 3 | Related Work\",\n      \"P0024 | PDF page 3 | Related Work",
+                "finish_reason": "length",
+                "token_usage": {
+                  "prompt_tokens": 18760,
+                  "completion_tokens": 384
+                },
+                "status": "error",
+                "error": "LLM output reached the configured token limit",
+                "elapsed_seconds": 106.9822
+              }
+            },
+            "grounded_bm25": {
+              "L": {
+                "input_characters": 3214,
+                "candidate_count": 4,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"L-a\": [],\n    \"L-b\": []\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 703,
+                  "completion_tokens": 35
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "L-a": [],
+                  "L-b": []
+                },
+                "elapsed_seconds": 17.0641
+              },
+              "D": {
+                "input_characters": 4548,
+                "candidate_count": 5,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"D-a\": [],\n    \"D-b\": []\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 946,
+                  "completion_tokens": 35
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "D-a": [],
+                  "D-b": []
+                },
+                "elapsed_seconds": 12.9446
+              },
+              "E": {
+                "input_characters": 5386,
+                "candidate_count": 7,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"E-a\": [],\n    \"E-b\": [],\n    \"E-c\": []\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 1421,
+                  "completion_tokens": 41
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "E-a": [],
+                  "E-b": [],
+                  "E-c": []
+                },
+                "elapsed_seconds": 17.9517
+              },
+              "H": {
+                "input_characters": 3170,
+                "candidate_count": 3,
+                "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"H-a\": [\n      \"P0035\",\n      \"P0038\"\n    ]\n  }\n}",
+                "finish_reason": "stop",
+                "token_usage": {
+                  "prompt_tokens": 688,
+                  "completion_tokens": 47
+                },
+                "status": "ok",
+                "label": "ABSENT",
+                "evidence": {
+                  "H-a": [
+                    "p4:552-1128",
+                    "p4:1906-2497"
+                  ]
+                },
+                "review_flag": "Negative or inapplicable verdict with supporting evidence IDs",
+                "elapsed_seconds": 9.2981
+              }
+            }
+          },
+          "evidence": {
+            "p13:433-1020": {
+              "passage_id": "p13:433-1020",
+              "page": 13,
+              "start": 433,
+              "end": 1020,
+              "section": "A Appendix",
+              "kind": "appendix",
+              "text": "changed the original\nprediction of the model after a surface-form varia-\ntion replaced the original hypothesis. A graphical\nrepresentation of this can be seen in Figure 5. It\nmust be noted that we use only the samples that the\nmodel originally predicted correctly to avoid incor-\nrect assessment regarding the reasoning behind the\nfalse predictions. Our primary aim is to measure\nthe semantic sensitivity within the model predic-\ntions and the extent of inconsistency it causes.\nToken Level-Differences of the generated varia-\ntions We further explore the difference between\nsurface-form"
+            },
+            "p1:476-1135": {
+              "passage_id": "p1:476-1135",
+              "page": 1,
+              "start": 476,
+              "end": 1135,
+              "section": "Abstract",
+              "kind": "body",
+              "text": "Recent studies of the emergent capabilities of\ntransformer-based Natural Language Under-\nstanding (NLU) models have indicated that they\nhave an understanding of lexical and composi-\ntional semantics. We provide evidence that\nsuggests these claims should be taken with\na grain of salt: we find that state-of-the-art\nNatural Language Inference (NLI) models are\nsensitive towards minor semantics preserving\nsurface-form variations, which lead to sizable\ninconsistent model decisions during inference.\nNotably, this behaviour differs from valid and\nin-depth comprehension of compositional se-\nmantics, however does neither emerge when\nevaluating model accuracy on"
+            },
+            "p2:0-602": {
+              "passage_id": "p2:0-602",
+              "page": 2,
+              "start": 0,
+              "end": 602,
+              "section": "Introduction",
+              "kind": "body",
+              "text": "Adversarial semantics-preserving generation\nNLI \nDataset\n(correctly\nanswered\npairs)\nPremise: p\nHypothesis: h\nSemantic Sensitivity\nNLI \nModel: M\nPredict\nM(p,h')\nM(p, h') = M(p, h) \nPredict\nM(p,h)\nSemantically\nRobust\nYes\nRandom Guess\nNo\n\"There were beads of\nperspiration on his brow\"\n\"Sweat built up upon\nhis face.\"\nConditional\nGeneration\nGenerated\nHypothesis:\nh'\nInstruction\nPrompting\nGenerative\nModel: G\nNLI \nModel: M\nSave \nPredict\nM(h,h') and\nM(h',h)\nYesNo\nM(h,h') = M(h',h) = entailmentRefine\n\"The sweat had built\nup on his face\"\nFigure 1: The proposed framework is comprised of two components. (i) a"
+            },
+            "p2:975-1573": {
+              "passage_id": "p2:975-1573",
+              "page": 2,
+              "start": 975,
+              "end": 1573,
+              "section": "Introduction",
+              "kind": "body",
+              "text": "the core\nmeaning or the truth value compared to the original\nstatement. The original and generated sentences\nmaintain denotative equivalence, where two sen-\ntences or phrases might be interpreted as having\nthe same truth value or factual content but may\ncarry minor variations of nuances or connotations.\nTo ensure that the relations are preserved within\nthe candidates during conditional generation, we\nassert that the NLI model predicts the original and\ngenerated hypothesis to symmetrically entail each\nother. This indicates that the model perceives both\nthe generated and original hypothesis as"
+            },
+            "p3:15-614": {
+              "passage_id": "p3:15-614",
+              "page": 3,
+              "start": 15,
+              "end": 614,
+              "section": "Related Work",
+              "kind": "body",
+              "text": "Semantic comprehension is considered a funda-\nmental building block for language understanding\n(Allen, 1995). Although attempts have been made\nto probe language models in terms of compositional\nsemantic capabilities, the conclusions regarding\ntheir emergence remain to be discussed.\nModels appear to understand semantics Re-\ncently a wide suite of tasks has been proposed for\ntesting models for language understanding (Wang\net al., 2019; Zellers et al., 2018; Ribeiro et al., 2020)\nwith the credence that a model with strong perfor-\nmance should be able to utilise semantic relations\nwhen completing"
+            },
+            "p3:3472-3948": {
+              "passage_id": "p3:3472-3948",
+              "page": 3,
+              "start": 3472,
+              "end": 3948,
+              "section": "Methodology",
+              "kind": "body",
+              "text": "fication task. Given a dataset of premise hy-\npothesis pairs D = (p1, h1), . . .(pn, hn), where\n∀pi ∈ P & hi ∈ H are a set of textual tokens\nP, H ⊆ T, the goal is to classify the pairs as\nentailment, contradiction or neutrality, i.e. C =\n{E, C, N}. We are also given a pre-trained lan-\nguage model (PLM) M that is trained for textual\nentailment. Before introducing semantic varia-\ntions, only the samples where model M predicted\nthe label correctly are filtered, i.e. Dcorrect"
+            },
+            "p4:1906-2497": {
+              "passage_id": "p4:1906-2497",
+              "page": 4,
+              "start": 1906,
+              "end": 2497,
+              "section": "Methodology",
+              "kind": "body",
+              "text": "two annotators\nto assess whether the sentences are semantically\nand logically equivalent within the pair. Our re-\nsults show that in 99% of the cases, the annotators\nmarked the samples as equivalent with an inter-\nannotator agreement measure of Cohen’s κ = 0.94.\nThis further shows the reliability of the method\nfor generating semantics-preserving surface form\nvariations. We provide further token overlap level\nanalysis in Appendix A.\n3.2 Evaluating Semantic Sensitivity\nAfter obtaining k semantic variations for each hy-\npothesis, we test the semantic sensitivity of the\nmodel by replacing"
+            },
+            "p4:552-1128": {
+              "passage_id": "p4:552-1128",
+              "page": 4,
+              "start": 552,
+              "end": 1128,
+              "section": "Methodology",
+              "kind": "body",
+              "text": "near the\ndataset name designates the exact amount of original samples in the testing set.\nbeen fine-tuned on natural language instructions\n(Wei et al., 2021; Chung et al., 2022), and prompt\nit to paraphrase the original hypothesis hi, with the\nfollowing prompt: Rephrase the following sentence\nwhile preserving its original meaning: <hi>. This\nis not sufficient to produce semantics-preserving\nvariations as generative models are prone to halluci-\nnations (Ji et al., 2023) and not assured to produce\nan equivalent paraphrase. To ensure that the genera-\ntion h′ i is logically"
+            },
+            "p5:2051-2650": {
+              "passage_id": "p5:2051-2650",
+              "page": 5,
+              "start": 2051,
+              "end": 2650,
+              "section": "Experimental Setup",
+              "kind": "body",
+              "text": "unique semantics-preserving variations. To en-\nsure diversity and consistency of the generated text\nwhile avoiding computationally expensive exhaus-\ntive search, we use a group beam search (Vijayaku-\nmar et al., 2016) with a temperature t ∈ [0.3, 0.6]\nand a maximum output of 40 tokens throughout\nthe generation and refinement procedure. We also\nfurther diversify the generation by using the recipe\nfrom Li et al. (2016).\nNLI models We systematically experiment with\ntransformer architectures that are fine-tuned on\nMNLI, which exhibit state-of-the-art or close pre-\ndictive accuracy on the dataset."
+            },
+            "p6:1361-1978": {
+              "passage_id": "p6:1361-1978",
+              "page": 6,
+              "start": 1361,
+              "end": 1978,
+              "section": "Experimental Setup",
+              "kind": "body",
+              "text": "semantic structures and preserving logical\nrelations. This further suggests that the semantic\nvariations where a label change occurs are likely to\nbe originally predicted correctly as an inconsistent\nguess. It follows, that although PLMs fine-tuned\non MNLI are widely used for zero-shot classifica-\ntion, their effectiveness diminishes if the classifica-\ntion tasks require syntactic understanding. Indeed,\nmodel effectiveness declines and the fooling rates\nrise as the tasks become more challenging, requir-\ning greater syntactic knowledge, as we can see from\nthe comparison of the results from SNLI to ANLI.\nEffects"
+            },
+            "p6:2723-3316": {
+              "passage_id": "p6:2723-3316",
+              "page": 6,
+              "start": 2723,
+              "end": 3316,
+              "section": "Experimental Setup",
+              "kind": "body",
+              "text": "compositional\nsemantics making it harder to preserve the logical\nequivalence during inference.\nEffects of model size We also test how\nsemantics-preserving noise affects models of dif-\nferent sizes and parametrization (see Figure 2). Al-\nthough for in-domain setup, the relaxed fooling\nrate metrics marginally drop as the models get big-\nger, the same cannot be observed in out-of-domain\nsetup. It is evident that bigger PLMs from our study\nare almost as restricted in semantic comprehension\nas their smaller counterparts. This indicates that\nemergent semantic capabilities are not only tied to"
+            },
+            "p6:4072-4663": {
+              "passage_id": "p6:4072-4663",
+              "page": 6,
+              "start": 4072,
+              "end": 4663,
+              "section": "Experimental Setup",
+              "kind": "body",
+              "text": "the prior indications\nregarding models’ inability to use semantic struc-\nture to preserve inherent relations within the data,\nas all logical relations attain rather similar amounts\nof fooling rate during direct evaluation.\nDistribution shift in decision making Recall\nthat we want to measure the impact of semantics-\npreserving surface-form variations on NLI models.\nWe study the predictive distributional shift within\nthe samples that cause a changed model predic-\ntion. To do this, we initially split the samples into\ntwo categories considering whether the sample in-\nduced a change of the"
+            },
+            "p7:0-578": {
+              "passage_id": "p7:0-578",
+              "page": 7,
+              "start": 0,
+              "end": 578,
+              "section": "Experimental Setup",
+              "kind": "body",
+              "text": "base large xlarge\nModel size\n0\n2\n4\n6\n8\n10\n12\n14\n16Fooling rate(%)\nIn-domain dataset: MNLI\ndeberta rs\ndeberta rr\nbase large xlarge\nModel size\nOut-of-domain dataset: SNLI\nFigure 2: In- and out-of-domain fooling rate of DeBERTa of varied sizes, which are measured on MNLI (left) and\nSNLI (right). Similarly, rs and rr represent the strict and relaxed fooling rates, respectively.\nrs/rr (y = E) rs/rr (y = N ) rs/rr (y = C) rs/rr\nMNLI 2.78%/13.41% 14.33%/14.33% 3.69%/11.17% 6.58%/12.92%\nSNLI 9.54%/18.73% 19.42%/19.42% 2.92%/11.82% 10.24%/16.54%\nANLI_r1 21.64%/41.97% 38.62%/38.62%"
+            },
+            "p9:1461-1687": {
+              "passage_id": "p9:1461-1687",
+              "page": 9,
+              "start": 1461,
+              "end": 1687,
+              "section": "Acknowledgements",
+              "kind": "body",
+              "text": "Erik is partially funded by a DFF Sapere Aude\nresearch leader grant under grant agreement No\n0171-00034B, as well as by a NEC PhD fellow-\nship. This work is further supported by the Pioneer\nCentre for AI, DNRF grant number P1."
+            },
+            "p9:292-303": {
+              "passage_id": "p9:292-303",
+              "page": 9,
+              "start": 292,
+              "end": 303,
+              "section": "Limitations",
+              "kind": "heading",
+              "text": "Limitations"
+            },
+            "p9:304-867": {
+              "passage_id": "p9:304-867",
+              "page": 9,
+              "start": 304,
+              "end": 867,
+              "section": "Limitations",
+              "kind": "body",
+              "text": "In our work, we cover the semantic-sensitivity that\ncan be found within NLI models. However, the\nframework can be applied to a wider range of clas-\nsification tasks. The benchmark can be extended\nwith more datasets and further enhanced with larger\nhuman evaluation. Also, we covered PLMs specifi-\ncally trained for NLI; however, it would be great to\ncover bigger LLMs, in particular w.r.t. their emer-\ngent zero-shot capabilities. Another limitation is\nthat we only cover English-based language mod-\nels and do not test in multi-lingual or cross-lingual\nsettings."
+            },
+            "p9:885-1443": {
+              "passage_id": "p9:885-1443",
+              "page": 9,
+              "start": 885,
+              "end": 1443,
+              "section": "Ethics Statement",
+              "kind": "body",
+              "text": "Our work completes an analysis of numerous mod-\nels w.r.t. their decision inconsistency induced by se-\nmantic surface form variations. We show that mod-\nels are somewhat unable to handle logically and\nsemantically equivalent sentences, which would\nlead to an inconsistent use across various domains\nand applications. Our generation method does not\ninduce any further exploitation threat and can only\nbe used for measuring the above-mentioned incon-\nsistencies. We exclusively use open source publicly\naccessible data and models within our experimen-\ntations."
+            }
+          }
+        }
+      ],
+      "requests": [
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "full_rubric",
+          "criterion": "L",
+          "request_sha256": "9a6648672afca058f6d1df74622e03d58580027f904695853868d01f1798e981"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "full_rubric",
+          "criterion": "D",
+          "request_sha256": "1e59e1adf7d96c8de72ff419beb2368b2dc2548279603ed94d4a08a76a60eef5"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "full_rubric",
+          "criterion": "E",
+          "request_sha256": "262a723401a847bfd6598a7a1874115688a3dcc548ac02e5088062869b74d73c"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "full_rubric",
+          "criterion": "H",
+          "request_sha256": "8d6d9116d3df8ff80b211ad9c19da540ba38bc56b76f65bb8a40902fa6a18dcb"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "grounded_bm25",
+          "criterion": "L",
+          "request_sha256": "2e822deb3fbe7f18f142d2a0e17293445d4a853ef8017d2756e559adb43b9e04"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "grounded_bm25",
+          "criterion": "D",
+          "request_sha256": "b6c4f99af0d770abb803ec720b4377c34497a164df318531c5a45699271af2b9"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "grounded_bm25",
+          "criterion": "E",
+          "request_sha256": "3d3a1305a7660c3b0549ed6870cc4b1e4b79405f86f1775a0980fe30652fd7e2"
+        },
+        {
+          "paper_id": "2024.eacl-long.27",
+          "method": "grounded_bm25",
+          "criterion": "H",
+          "request_sha256": "5d765bf85402ae46450e13fc6495824490696c11597aa821431e6dfb44e2988f"
+        }
+      ]
+    }
+  ],
+  "interrupted_trial": {
+    "stride_words": 90,
+    "planned_calls": 4,
+    "attempts": [
+      {
+        "paper_id": "2023.acl-long.489",
+        "method": "full_rubric",
+        "criterion": "L",
+        "result": {
+          "input_characters": 58085,
+          "candidate_count": 105,
+          "preflight_prompt_tokens": 16380,
+          "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"L-a\": [\n      \"L-b\"\n    ],\n    \"L-b\": [\n      \"8790\",\n      \"8791\",\n      \"8792\",\n      \"8793\",\n      \"8794\",\n      \"8795\",\n      \"8796\",\n      \"8797\",\n      \"8798\",\n      \"8799\",\n      \"8800\"\n    ]\n  }\n}",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 16380,
+            "completion_tokens": 117
+          },
+          "status": "error",
+          "error": "Unknown evidence ID for L-a",
+          "elapsed_seconds": 367.2276
+        }
+      },
+      {
+        "paper_id": "2023.acl-long.489",
+        "method": "full_rubric",
+        "criterion": "E",
+        "result": {
+          "input_characters": 58229,
+          "candidate_count": 105,
+          "preflight_prompt_tokens": 16401,
+          "raw_response": "{\n  \"label\": \"ABSENT\",\n  \"evidence\": {\n    \"E-a\": [],\n    \"E-b\": [],\n    \"E-c\": []\n  }\n}",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 16401,
+            "completion_tokens": 37
+          },
+          "status": "ok",
+          "label": "ABSENT",
+          "evidence": {
+            "E-a": [],
+            "E-b": [],
+            "E-c": []
+          },
+          "elapsed_seconds": 21.2449
+        }
+      }
+    ]
+  }
+}

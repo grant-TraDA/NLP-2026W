@@ -1,0 +1,2 @@
+# Recorded runs verify the byte hashes of these Python sources.
+*.py text eol=lf

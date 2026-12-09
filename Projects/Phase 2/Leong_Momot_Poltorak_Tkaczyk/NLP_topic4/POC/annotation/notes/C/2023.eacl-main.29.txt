@@ -1,0 +1,60 @@
+MY ANNOTATION NOTES — 2023.eacl-main.29 (DEV07)
+
+Fill your own copy only. These notes are not submitted ratings.
+Rater: C
+Codebook: POC-0.1; historical mappings PROVISIONAL pending team consolidation.
+Requirement-register snapshot: d8c033cc47cf
+Paper reading time (total minutes; do not count the same time four times): 5
+AI assistance used (tools/purpose, or NONE): AI_ASSISTED_LABEL for L, D, E and H: Claude Code (Claude Opus 5.5) read the masked text, wrote the object lists, evidence, flags and draft labels on 2026-12-08; the rater checks the cited pages and accepts or changes each label
+Any author declaration accidentally seen? NO / YES + explanation: NO (AI worked only on the masked assessment text)
+
+L — 2023.eacl-main.29
+Applicability and relevant objects/studies: always applies
+Main-text-only label (before appendices): COMPLETE
+Detail flags (L-a=;L-b=): L-a=PRESENT;L-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.9 (printed 393), sec 9 "Limitations": DiTTO needs unlabeled target-language data (may be hard to obtain for some tasks); all target languages must be present during fine-tuning; the vanilla prior needs zero-shot accuracy, i.e. a validation/test set in every target language. Note: sec 4 "Limitations of Zero-shot Learning" (p.4) is about the baseline, not this paper's limitations
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A-B and Tab./Fig. 7-13 (p.13-22): nothing more on limitations
+Search completed? YES / NO; sections searched if evidence missing: YES
+Unavailable decisive material or uncertainty: none
+Final-scope draft label + reason: COMPLETE - dedicated Limitations section (sec 9, p.9) with three method-specific limitations
+Criterion-specific time if recorded: ____
+
+D — 2023.eacl-main.29
+Applicability and relevant objects/studies: applies. Datasets: XNLI, AmericasNLI (AmNLI), MARC. Pretrained models: mBERT (bert-base-multilingual-cased), XLM-R (xlm-roberta-base). Baseline: standard zero-shot fine-tuning of the same models; Baseline (TAPT) is a method (Gururangan et al. 2020), not a reused artifact
+Main-text-only label (before appendices): COMPLETE
+Detail flags (D-a=;D-b=): D-a=PRESENT;D-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.5 sec 6.1: XNLI (Conneau et al. 2018), AmNLI (Ebrahimi et al. 2022), MARC (Keung et al. 2020), all with reference entries; PDF p.5 sec 6.3: checkpoints named exactly (bert-base-multilingual-cased, xlm-roberta-base); model papers cited on p.1 (mBERT: Devlin et al. 2019; XLM-R: Conneau et al. 2020)
+Additional scope searched (appendix/explicitly relevant linked file): Appendix A (p.13-14, Tab. 7-9 data statistics): no new attribution needed
+Search completed? YES / NO; sections searched if evidence missing: YES - main text p.1-9, references p.10-12, appendices p.13-22
+Unavailable decisive material or uncertainty: judgment call: model citations appear in the Introduction, not in sec 6.3, but the named checkpoints make the release unambiguous
+Final-scope draft label + reason: COMPLETE - all 3 datasets and both pretrained models are cited or named as exact releases
+Criterion-specific time if recorded: ____
+
+E — 2023.eacl-main.29
+Applicability and relevant objects/studies: applies. Main experiments: (1) zero-shot transfer, EN source, 1/10/100% of source data, mBERT and XLM-R on XNLI/AmNLI/MARC (Tab. 2, Fig. 3-4, Tab. 10-12); (2) few-shot transfer with k labelled target examples (Fig. 5, 10-11); (3) ZH as source on MARC (Tab. 3). Ablations/variants (Tab. 4-6) treated as analyses
+Main-text-only label (before appendices): PARTIAL
+Detail flags (E-a=;E-b=;E-c=): E-a=PARTIAL;E-b=PRESENT;E-c=PARTIAL
+Evidence: PDF page + section/file; brief paraphrase: E-a: p.5-6 sec 6.1-6.3 and 7: train on 1/10/100% of source data, evaluate zero-shot on target languages; DiTTO uses unlabeled target data; few-shot adds k labelled target instances. Missing: which split the unlabeled target data come from, how the 1%/10% and k examples are sampled, and which split is used for model selection (sec 9 only says the prior needs "a validation or test dataset"). E-b: p.6 sec 6.3: epochs grid {15,20,25}/{3,5,7}/{2,3,5} for 1/10/100%; "we run experiments for each hyper-parameter and report the best average accuracy on three random seeds"; other values stated as fixed. E-c: p.5-6: batch 32, max length 128, AdamW + linear schedule, lr 1e-5 (encoder/classifier) and 5e-5 (discriminator), lambda = 1, 3 seeds. Missing: SAM neighbourhood size rho (Eq. 2-3, 8) and the selected number of epochs for each setting
+Additional scope searched (appendix/explicitly relevant linked file): Appendix A (p.13): train/test sizes per language (Tab. 7-9), no dev split listed; Appendix B: cost analysis only; no code link found in the text
+Search completed? YES / NO; sections searched if evidence missing: YES - main text p.1-9, appendices p.13-22; searched for rho, validation, dev, sample, seed
+Unavailable decisive material or uncertainty: judgment calls: whether "report the best average accuracy" counts as a full search description (selection set not named, possibly test); whether ablations count as main experiments
+Final-scope draft label + reason: PARTIAL - batch, lr, lambda and epoch grid given, but SAM rho and selected epochs missing, and the selection split and the sampling of the 1%/10% and k-shot subsets are not described
+Criterion-specific time if recorded: ____
+
+H — 2023.eacl-main.29
+Applicability and relevant objects/studies: no new human study: no annotation, human evaluation or participants; existing labelled benchmarks with automatic accuracy only. Appendix B assumes a labelling cost of 3 cents per instance (a cost model, not a study)
+Main-text-only label (before appendices): NOT_APPLICABLE
+Detail flags (H-a=): H-a=NOT_APPLICABLE
+Evidence: PDF page + section/file; brief paraphrase: all results are automatic accuracy/gains (Tab. 2-6, Fig. 3-6); search for annotat/human/participant/crowd/survey/rater/instruction: hits only in related work (annotation cost) and reference titles
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A-B (p.13-22): data statistics, cost model, result tables; no human study
+Search completed? YES / NO; sections searched if evidence missing: YES - p.1-22
+Unavailable decisive material or uncertainty: none
+Final-scope draft label + reason: NOT_APPLICABLE - no new human annotation, evaluation or participants; only existing benchmarks with automatic metrics
+Criterion-specific time if recorded: ____
+
+I personally checked the cited PDF/evidence: YES
+Date: 2026-12-08
+
+Keep labels provisional while historical requirements are being consolidated.
+A confirmed note can later be transcribed into your own workbook without losing
+the original decision. Do not copy another rater's judgments or invent review/time.

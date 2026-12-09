@@ -1,0 +1,30 @@
+YOUR PHASE 1 CONTRIBUTION
+
+1. Read contribution_draft.pdf. Page 1 is the dataset/data-statement draft.
+   The following page gives your short handoff checklist.
+2. Discuss the three scope choices with the group: years, sample size and
+   reporting checks. The candidate 2021 venue is joint ACL-IJCNLP.
+3. Give report_section.tex to the report lead to insert into the official
+   course template. It is a fragment, not the complete course submission.
+4. ACL_pilot_workbook.xlsx is the previously prepared workbook, included here
+   for convenience. Its draft checks and annotation labels are unchanged.
+   Map the checks to the historical requirements before annotation.
+
+Prepared: draft report text, sampling protocol, data statement, pilot template.
+Still needed: team scope decisions, historical requirement mapping, human labels.
+
+Proposed scope: 8 separate pilot papers and 40 main-study papers. The planned
+3 checks give 48 pilot judgments and 240 main judgments with 2 annotators.
+These are planning choices, not course-mandated counts or completed data.
+
+You own the dataset description and data statement. Collection, the full
+sampling frame, the sampling draw and annotation coordination need separate
+team owners. Propose a small fixed annotation batch, such as two pilot papers.
+The older workbook has an equal pilot-pairing suggestion: revise it with the
+group rather than treating four paper assignments as your commitment.
+
+Record actual hours and include an accurate LLM-use declaration.
+
+Sources: supplied Assessment criteria.pdf (Phase 1 criteria 1.2 and 1.5),
+Course rules.pdf, selected topic 4, official Anthology proceedings and
+copyright FAQ. Web source links appear in the draft section.

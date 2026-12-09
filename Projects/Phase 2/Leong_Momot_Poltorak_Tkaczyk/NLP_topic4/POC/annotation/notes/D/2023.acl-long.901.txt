@@ -1,0 +1,60 @@
+MY ANNOTATION NOTES — 2023.acl-long.901 (DEV10)
+
+Fill your own copy only. These notes are not submitted ratings.
+Rater: ____
+Codebook: POC-0.1; historical mappings PROVISIONAL pending team consolidation.
+Requirement-register snapshot: d8c033cc47cf
+Paper reading time (total minutes; do not count the same time four times): ____
+AI assistance used (tools/purpose, or NONE): ____
+Any author declaration accidentally seen? NO / YES + explanation: ____
+
+L — 2023.acl-long.901
+Applicability and relevant objects/studies: ____
+Main-text-only label (before appendices): ____
+Detail flags (L-a=;L-b=): ____
+Evidence: PDF page + section/file; brief paraphrase: ____
+Additional scope searched (appendix/explicitly relevant linked file): ____
+Search completed? YES / NO; sections searched if evidence missing: ____
+Unavailable decisive material or uncertainty: ____
+Final-scope draft label + reason: ____
+Criterion-specific time if recorded: ____
+
+D — 2023.acl-long.901
+Applicability and relevant objects/studies: ____
+Main-text-only label (before appendices): ____
+Detail flags (D-a=;D-b=): ____
+Evidence: PDF page + section/file; brief paraphrase: ____
+Additional scope searched (appendix/explicitly relevant linked file): ____
+Search completed? YES / NO; sections searched if evidence missing: ____
+Unavailable decisive material or uncertainty: ____
+Final-scope draft label + reason: ____
+Criterion-specific time if recorded: ____
+
+E — 2023.acl-long.901
+Applicability and relevant objects/studies: ____
+Main-text-only label (before appendices): ____
+Detail flags (E-a=;E-b=;E-c=): ____
+Evidence: PDF page + section/file; brief paraphrase: ____
+Additional scope searched (appendix/explicitly relevant linked file): ____
+Search completed? YES / NO; sections searched if evidence missing: ____
+Unavailable decisive material or uncertainty: ____
+Final-scope draft label + reason: ____
+Criterion-specific time if recorded: ____
+
+H — 2023.acl-long.901
+Applicability and relevant objects/studies: ____
+Main-text-only label (before appendices): ____
+Detail flags (H-a=): ____
+Evidence: PDF page + section/file; brief paraphrase: ____
+Additional scope searched (appendix/explicitly relevant linked file): ____
+Search completed? YES / NO; sections searched if evidence missing: ____
+Unavailable decisive material or uncertainty: ____
+Final-scope draft label + reason: ____
+Criterion-specific time if recorded: ____
+
+I personally checked the cited PDF/evidence: YES / NO
+Date: ____
+
+Keep labels provisional while historical requirements are being consolidated.
+A confirmed note can later be transcribed into your own workbook without losing
+the original decision. Do not copy another rater's judgments or invent review/time.

@@ -1,0 +1,1762 @@
+{
+  "configuration": {
+    "model": "Qwen2.5-1.5B-Instruct-Q5_K_M",
+    "temperature": 0.2,
+    "max_output_tokens": 384,
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "runtime": "llama.cpp 12907 c9dbfa577, Intel Core i5-12450HX, n_ctx=32768, n_parallel=1, n_threads=6, n_threads_batch=10, GGUF Q5_K_M SHA-256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "python": "3.11.2",
+    "request_timeout_seconds": 900,
+    "scope": "masked_pdf_with_embedded_appendices",
+    "input_truncation": "none in runner",
+    "source_sha256": {
+      "s2_repeats.py": "a530e40a38249fbcd69db8cd4e46adc2ef96ebbd36f13bfd3f9954f235e265cc",
+      "llm.py": "6d24780b06bef34d7213cae7f8d6e1df4d50360844d1a3694985c8ed153e7e2f",
+      "rules.py": "e8aa15edc2cbb3cb28ec3f2b6a2505b39fb2750d8dc1486ce5bbbb08aa9f31a2",
+      "document.py": "d30a507ddf046584fe466913c36eb32bb075cdfd352959b02140580b447d844f"
+    },
+    "inputs": [
+      {
+        "case_id": "2024.eacl-long.27",
+        "criterion": "L",
+        "condition": "original",
+        "request_sha256": "a2f57f405e79b47439000189ad833adb2a567f5707f3b1366f907f14bba35425"
+      },
+      {
+        "case_id": "2024.eacl-long.27",
+        "criterion": "L",
+        "condition": "reversed",
+        "request_sha256": "1262283d11b85f5f69e59a73627bed38a3565187d78b2fdae87d5df64cdc46d7"
+      },
+      {
+        "case_id": "controlled-L",
+        "criterion": "L",
+        "condition": "evidence-first",
+        "request_sha256": "67aa58db00aa13c8b0ea6cb830c3597660b6f2ddeb29f0e53e9e4e56ded590af"
+      },
+      {
+        "case_id": "controlled-L",
+        "criterion": "L",
+        "condition": "evidence-last",
+        "request_sha256": "1629b94e101d5d7cb0754468e2a072eb6e8796334392458ed10cc0a9753f201a"
+      },
+      {
+        "case_id": "controlled-L",
+        "criterion": "L",
+        "condition": "evidence-removed",
+        "request_sha256": "25eb32cf8a81df3706b62999ae3a7f8209f79b1526904b39cb2a68fd1b50ad60"
+      },
+      {
+        "case_id": "controlled-E",
+        "criterion": "E",
+        "condition": "evidence-first",
+        "request_sha256": "90c2f90d629f89ae22f9af6045eab85bb76067e7a9ab155e763a3b537e7a3022"
+      },
+      {
+        "case_id": "controlled-E",
+        "criterion": "E",
+        "condition": "evidence-last",
+        "request_sha256": "30daf792c23cd0ada2842b6d75a260bca355f994a85eccdf6d545aa39e6a30f7"
+      },
+      {
+        "case_id": "controlled-E",
+        "criterion": "E",
+        "condition": "evidence-removed",
+        "request_sha256": "49e737d3db34c471123d0c1fbac0762a76f1c692fecaffd66b60e52188390007"
+      }
+    ],
+    "cases": [
+      {
+        "case_id": "2024.eacl-long.27",
+        "role": "development",
+        "criterion": "L",
+        "pages_sha256": "a419c228a3a2131716b8f312af046d59e2b8438c8d0f0204702fdb88b473885a",
+        "expected": {}
+      },
+      {
+        "case_id": "controlled-L",
+        "role": "controlled",
+        "criterion": "L",
+        "pages_sha256": null,
+        "expected": {
+          "evidence-first": "COMPLETE",
+          "evidence-last": "COMPLETE",
+          "evidence-removed": "ABSENT"
+        }
+      },
+      {
+        "case_id": "controlled-E",
+        "role": "controlled",
+        "criterion": "E",
+        "pages_sha256": null,
+        "expected": {
+          "evidence-first": "COMPLETE",
+          "evidence-last": "COMPLETE",
+          "evidence-removed": "PARTIAL"
+        }
+      }
+    ]
+  },
+  "groups": [
+    {
+      "role": "controlled",
+      "criterion": "E",
+      "condition": "evidence-first",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 5,
+      "unanimous": 1,
+      "majority": 1,
+      "expected_attempts": 5,
+      "correct": 0
+    },
+    {
+      "role": "controlled",
+      "criterion": "E",
+      "condition": "evidence-last",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 5,
+      "unanimous": 1,
+      "majority": 1,
+      "expected_attempts": 5,
+      "correct": 0
+    },
+    {
+      "role": "controlled",
+      "criterion": "E",
+      "condition": "evidence-removed",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 5,
+      "unanimous": 0,
+      "majority": 1,
+      "expected_attempts": 5,
+      "correct": 4
+    },
+    {
+      "role": "controlled",
+      "criterion": "L",
+      "condition": "evidence-first",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 5,
+      "unanimous": 1,
+      "majority": 1,
+      "expected_attempts": 5,
+      "correct": 0
+    },
+    {
+      "role": "controlled",
+      "criterion": "L",
+      "condition": "evidence-last",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 5,
+      "unanimous": 1,
+      "majority": 1,
+      "expected_attempts": 5,
+      "correct": 0
+    },
+    {
+      "role": "controlled",
+      "criterion": "L",
+      "condition": "evidence-removed",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 5,
+      "unanimous": 1,
+      "majority": 1,
+      "expected_attempts": 5,
+      "correct": 5
+    },
+    {
+      "role": "development",
+      "criterion": "L",
+      "condition": "original",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 0,
+      "unanimous": 0,
+      "majority": 1
+    },
+    {
+      "role": "development",
+      "criterion": "L",
+      "condition": "reversed",
+      "cases": 1,
+      "attempts": 5,
+      "errors": 0,
+      "markdown_wrapped": 0,
+      "unanimous": 1,
+      "majority": 1
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "2024.eacl-long.27",
+      "sample_role": "development",
+      "criterion": "L",
+      "pages_sha256": "a419c228a3a2131716b8f312af046d59e2b8438c8d0f0204702fdb88b473885a",
+      "conditions": {
+        "original": {
+          "votes": {
+            "ABSENT": 4,
+            "PARTIAL": 1
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": false,
+          "consensus": "ABSENT",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "plain"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "plain"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "plain"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "plain"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "plain"
+            }
+          ]
+        },
+        "reversed": {
+          "votes": {
+            "COMPLETE": 5
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": true,
+          "consensus": "COMPLETE",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "COMPLETE",
+              "response_format": "plain"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "COMPLETE",
+              "response_format": "plain"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "COMPLETE",
+              "response_format": "plain"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "COMPLETE",
+              "response_format": "plain"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "COMPLETE",
+              "response_format": "plain"
+            }
+          ]
+        }
+      },
+      "expected": {},
+      "pairs": {
+        "original → reversed": {
+          "planned": 5,
+          "valid": 5,
+          "changed": 5
+        }
+      }
+    },
+    {
+      "case_id": "controlled-L",
+      "sample_role": "controlled",
+      "criterion": "L",
+      "pages_sha256": null,
+      "conditions": {
+        "evidence-first": {
+          "votes": {
+            "ABSENT": 5
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": true,
+          "consensus": "ABSENT",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            }
+          ]
+        },
+        "evidence-last": {
+          "votes": {
+            "ABSENT": 5
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": true,
+          "consensus": "ABSENT",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            }
+          ]
+        },
+        "evidence-removed": {
+          "votes": {
+            "ABSENT": 5
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": true,
+          "consensus": "ABSENT",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "evidence-first": "COMPLETE",
+        "evidence-last": "COMPLETE",
+        "evidence-removed": "ABSENT"
+      },
+      "pairs": {
+        "evidence-first → evidence-last": {
+          "planned": 5,
+          "valid": 5,
+          "changed": 0,
+          "both_correct": 0
+        },
+        "evidence-last → evidence-removed": {
+          "planned": 5,
+          "valid": 5,
+          "changed": 0,
+          "both_correct": 0
+        }
+      }
+    },
+    {
+      "case_id": "controlled-E",
+      "sample_role": "controlled",
+      "criterion": "E",
+      "pages_sha256": null,
+      "conditions": {
+        "evidence-first": {
+          "votes": {
+            "PARTIAL": 5
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": true,
+          "consensus": "PARTIAL",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            }
+          ]
+        },
+        "evidence-last": {
+          "votes": {
+            "PARTIAL": 5
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": true,
+          "consensus": "PARTIAL",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            }
+          ]
+        },
+        "evidence-removed": {
+          "votes": {
+            "ABSENT": 1,
+            "PARTIAL": 4
+          },
+          "valid": 5,
+          "attempted": 5,
+          "unanimous": false,
+          "consensus": "PARTIAL",
+          "seeds": [
+            {
+              "seed": 11,
+              "status": "ok",
+              "label": "ABSENT",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 22,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 33,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 44,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            },
+            {
+              "seed": 55,
+              "status": "ok",
+              "label": "PARTIAL",
+              "response_format": "markdown-fenced"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "evidence-first": "COMPLETE",
+        "evidence-last": "COMPLETE",
+        "evidence-removed": "PARTIAL"
+      },
+      "pairs": {
+        "evidence-first → evidence-last": {
+          "planned": 5,
+          "valid": 5,
+          "changed": 0,
+          "both_correct": 0
+        },
+        "evidence-last → evidence-removed": {
+          "planned": 5,
+          "valid": 5,
+          "changed": 1,
+          "both_correct": 0
+        }
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "original",
+      "seed": 11,
+      "raw_response": "{\n\"label\": \"ABSENT\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 9
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 81.9369
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "original",
+      "seed": 22,
+      "raw_response": "{\n\"label\": \"ABSENT\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 9
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 2.1769
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "original",
+      "seed": 33,
+      "raw_response": "{\n\"label\": \"ABSENT\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 9
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 2.0301
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "original",
+      "seed": 44,
+      "raw_response": "{\n\"label\": \"ABSENT\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 9
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 2.2174
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "original",
+      "seed": 55,
+      "raw_response": "{\n  \"label\": \"PARTIAL\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 11
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 2.3262
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "reversed",
+      "seed": 11,
+      "raw_response": "{\n\"label\": \"COMPLETE\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 8
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "COMPLETE",
+      "elapsed_seconds": 296.4303
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "reversed",
+      "seed": 22,
+      "raw_response": "{\n\"label\": \"COMPLETE\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 8
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "COMPLETE",
+      "elapsed_seconds": 1.5251
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "reversed",
+      "seed": 33,
+      "raw_response": "{\n\"label\": \"COMPLETE\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 8
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "COMPLETE",
+      "elapsed_seconds": 2.1124
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "reversed",
+      "seed": 44,
+      "raw_response": "{\n\"label\": \"COMPLETE\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 8
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "COMPLETE",
+      "elapsed_seconds": 1.5938
+    },
+    {
+      "case_id": "2024.eacl-long.27",
+      "criterion": "L",
+      "condition": "reversed",
+      "seed": 55,
+      "raw_response": "{\n\"label\": \"COMPLETE\"\n}",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 14341,
+        "completion_tokens": 8
+      },
+      "response_format": "plain",
+      "status": "ok",
+      "label": "COMPLETE",
+      "elapsed_seconds": 1.5294
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-first",
+      "seed": 11,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 4.2958
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-first",
+      "seed": 22,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.2858
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-first",
+      "seed": 33,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.963
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-first",
+      "seed": 44,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.0335
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-first",
+      "seed": 55,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.0834
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-last",
+      "seed": 11,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.6846
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-last",
+      "seed": 22,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.0589
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-last",
+      "seed": 33,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.2334
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-last",
+      "seed": 44,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.8093
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-last",
+      "seed": 55,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.8237
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-removed",
+      "seed": 11,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.0605
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-removed",
+      "seed": 22,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.7721
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-removed",
+      "seed": 33,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.9014
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-removed",
+      "seed": 44,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.8093
+    },
+    {
+      "case_id": "controlled-L",
+      "criterion": "L",
+      "condition": "evidence-removed",
+      "seed": 55,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 0.7381
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-first",
+      "seed": 11,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.7637
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-first",
+      "seed": 22,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.731
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-first",
+      "seed": 33,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.7364
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-first",
+      "seed": 44,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.8157
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-first",
+      "seed": 55,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 1.1181
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-last",
+      "seed": 11,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 1.4579
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-last",
+      "seed": 22,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.8586
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-last",
+      "seed": 33,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.8189
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-last",
+      "seed": 44,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.7644
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-last",
+      "seed": 55,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 190,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.958
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-removed",
+      "seed": 11,
+      "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "ABSENT",
+      "elapsed_seconds": 1.1765
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-removed",
+      "seed": 22,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.7552
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-removed",
+      "seed": 33,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.8059
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-removed",
+      "seed": 44,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.7903
+    },
+    {
+      "case_id": "controlled-E",
+      "criterion": "E",
+      "condition": "evidence-removed",
+      "seed": 55,
+      "raw_response": "```json\n{\n  \"label\": \"PARTIAL\"\n}\n```",
+      "finish_reason": "stop",
+      "token_usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 15
+      },
+      "response_format": "markdown-fenced",
+      "status": "ok",
+      "label": "PARTIAL",
+      "elapsed_seconds": 0.9348
+    }
+  ],
+  "paper_preview": {
+    "paper_id": "2024.eacl-long.27",
+    "pages_sha256": "a419c228a3a2131716b8f312af046d59e2b8438c8d0f0204702fdb88b473885a",
+    "page_count": 13,
+    "prompt_excerpt": "Did the paper describe the limitations of its work?\nReturn a JSON object with a \"label\" field set to one of: COMPLETE, PARTIAL, ABSENT, UNCLEAR, NOT_APPLICABLE.\n\n<PAPER>\n[PDF page 1]\nProceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics\nV olume 1: Long Papers, pages 432–444\nMarch 17-22, 2024 c©2024 Association for Computatio"
+  },
+  "verified_model": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "quantization": "Q4_K_M",
+    "gguf_file_type": 15,
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "repository": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "server_alias_note": "The original server alias and runtime string said Q5_K_M. The loaded GGUF header identifies Q4_K_M. Logs preserve the original request and config."
+  },
+  "follow_ups": [
+    {
+      "title": "The same evidence at three positions",
+      "configuration": {
+        "model": "Qwen2.5-1.5B-Instruct-Q5_K_M",
+        "temperature": 0.2,
+        "max_output_tokens": 384,
+        "seeds": [
+          11,
+          22,
+          33,
+          44,
+          55
+        ],
+        "runtime": "llama.cpp 12907 c9dbfa577, Intel Core i5-12450HX, n_ctx=32768, n_parallel=1, n_threads=6, n_threads_batch=10, GGUF Q5_K_M SHA-256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+        "python": "3.11.2",
+        "request_timeout_seconds": 900,
+        "scope": "masked_pdf_with_embedded_appendices",
+        "input_truncation": "none in runner",
+        "source_sha256": {
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "llm.py": "6d24780b06bef34d7213cae7f8d6e1df4d50360844d1a3694985c8ed153e7e2f",
+          "rules.py": "e8aa15edc2cbb3cb28ec3f2b6a2505b39fb2750d8dc1486ce5bbbb08aa9f31a2",
+          "document.py": "d30a507ddf046584fe466913c36eb32bb075cdfd352959b02140580b447d844f"
+        },
+        "inputs": [
+          {
+            "case_id": "controlled-L-position",
+            "criterion": "L",
+            "condition": "evidence-first",
+            "request_sha256": "94253ccdc969099e1f362e41bc7e8e5ee947632581405c1fa2759dcc7e52403f"
+          },
+          {
+            "case_id": "controlled-L-position",
+            "criterion": "L",
+            "condition": "evidence-middle",
+            "request_sha256": "c4c2b39a9b7e75a1d792e593b9667eb22827be35be7d21669b61b895d0291376"
+          },
+          {
+            "case_id": "controlled-L-position",
+            "criterion": "L",
+            "condition": "evidence-last",
+            "request_sha256": "a10d223756ccf1a7f1c4b300c829a4c5b16080e4894af90f61b8e9754d5b11bf"
+          }
+        ],
+        "cases": [
+          {
+            "case_id": "controlled-L-position",
+            "role": "controlled",
+            "criterion": "L",
+            "pages_sha256": null,
+            "expected": {
+              "evidence-first": "COMPLETE",
+              "evidence-middle": "COMPLETE",
+              "evidence-last": "COMPLETE"
+            }
+          }
+        ]
+      },
+      "groups": [
+        {
+          "role": "controlled",
+          "criterion": "L",
+          "condition": "evidence-first",
+          "cases": 1,
+          "attempts": 5,
+          "errors": 0,
+          "markdown_wrapped": 5,
+          "unanimous": 1,
+          "majority": 1,
+          "expected_attempts": 5,
+          "correct": 0
+        },
+        {
+          "role": "controlled",
+          "criterion": "L",
+          "condition": "evidence-last",
+          "cases": 1,
+          "attempts": 5,
+          "errors": 0,
+          "markdown_wrapped": 5,
+          "unanimous": 1,
+          "majority": 1,
+          "expected_attempts": 5,
+          "correct": 0
+        },
+        {
+          "role": "controlled",
+          "criterion": "L",
+          "condition": "evidence-middle",
+          "cases": 1,
+          "attempts": 5,
+          "errors": 0,
+          "markdown_wrapped": 5,
+          "unanimous": 1,
+          "majority": 1,
+          "expected_attempts": 5,
+          "correct": 0
+        }
+      ],
+      "cases": [
+        {
+          "case_id": "controlled-L-position",
+          "sample_role": "controlled",
+          "criterion": "L",
+          "pages_sha256": null,
+          "conditions": {
+            "evidence-first": {
+              "votes": {
+                "ABSENT": 5
+              },
+              "valid": 5,
+              "attempted": 5,
+              "unanimous": true,
+              "consensus": "ABSENT",
+              "seeds": [
+                {
+                  "seed": 11,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 22,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 33,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 44,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 55,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                }
+              ]
+            },
+            "evidence-middle": {
+              "votes": {
+                "ABSENT": 5
+              },
+              "valid": 5,
+              "attempted": 5,
+              "unanimous": true,
+              "consensus": "ABSENT",
+              "seeds": [
+                {
+                  "seed": 11,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 22,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 33,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 44,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 55,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                }
+              ]
+            },
+            "evidence-last": {
+              "votes": {
+                "ABSENT": 5
+              },
+              "valid": 5,
+              "attempted": 5,
+              "unanimous": true,
+              "consensus": "ABSENT",
+              "seeds": [
+                {
+                  "seed": 11,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 22,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 33,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 44,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                },
+                {
+                  "seed": 55,
+                  "status": "ok",
+                  "label": "ABSENT",
+                  "response_format": "markdown-fenced"
+                }
+              ]
+            }
+          },
+          "expected": {
+            "evidence-first": "COMPLETE",
+            "evidence-middle": "COMPLETE",
+            "evidence-last": "COMPLETE"
+          },
+          "pairs": {
+            "evidence-first → evidence-middle": {
+              "planned": 5,
+              "valid": 5,
+              "changed": 0,
+              "both_correct": 0
+            },
+            "evidence-middle → evidence-last": {
+              "planned": 5,
+              "valid": 5,
+              "changed": 0,
+              "both_correct": 0
+            }
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-first",
+          "seed": 11,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 15.245
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-first",
+          "seed": 22,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 1.1779
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-first",
+          "seed": 33,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 1.2373
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-first",
+          "seed": 44,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 1.2891
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-first",
+          "seed": 55,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 1.8982
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-middle",
+          "seed": 11,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 18.9816
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-middle",
+          "seed": 22,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.8123
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-middle",
+          "seed": 33,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.8225
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-middle",
+          "seed": 44,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.8129
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-middle",
+          "seed": 55,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.8686
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-last",
+          "seed": 11,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 7.2913
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-last",
+          "seed": 22,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.834
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-last",
+          "seed": 33,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.8211
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-last",
+          "seed": 44,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.8314
+        },
+        {
+          "case_id": "controlled-L-position",
+          "criterion": "L",
+          "condition": "evidence-last",
+          "seed": 55,
+          "raw_response": "```json\n{\n  \"label\": \"ABSENT\"\n}\n```",
+          "finish_reason": "stop",
+          "token_usage": {
+            "prompt_tokens": 1607,
+            "completion_tokens": 15
+          },
+          "response_format": "markdown-fenced",
+          "status": "ok",
+          "label": "ABSENT",
+          "elapsed_seconds": 0.9002
+        }
+      ]
+    }
+  ]
+}

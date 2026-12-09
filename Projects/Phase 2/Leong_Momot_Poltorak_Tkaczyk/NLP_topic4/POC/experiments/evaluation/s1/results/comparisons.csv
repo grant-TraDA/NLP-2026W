@@ -1,0 +1,9 @@
+before,after,aligned_sentences,added_LIMITATION,removed_LIMITATION,changed_ownership,changed_rhetorical_role,changed_predicate_attributions
+05-sentence,06-sentence-partial,6139,0,0,,,
+06-sentence-partial,07-attribution,6139,2,9,,,
+07-attribution,08-entity-registry,6139,0,0,0,0,0
+06-sentence-partial,a1-no-zones,6139,0,4,,,
+07-attribution,a2-no-context,6139,0,0,115,111,2
+09-docling-no-attribution,09-docling,7470,3,8,,,
+09-docling-no-attribution,09-docling-no-zones,7470,0,3,,,
+09-docling,09-docling-no-context,7470,0,1,108,105,3

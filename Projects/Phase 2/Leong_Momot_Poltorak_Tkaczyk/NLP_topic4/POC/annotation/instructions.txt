@@ -1,0 +1,41 @@
+These are unfilled templates. No human labels or scientific results have been generated.
+
+A is Marcus. B/C/D are team codes until the team assigns names. Each rater reads five papers.
+
+Use only your own workbook. Do not inspect another rater's labels before independent submission.
+
+Read POC/rubric/codebook.md (POC-0.1). Verify the edition mapping before claiming compliance.
+
+Use masked assessment copies. Checklists/author declarations are not annotation evidence.
+
+Record t1_label after main text only; keep it unchanged when recording final_label after T1-T3.
+
+T1=main text; T2=appendices/Anthology attachments; T3=material explicitly linked for this detail.
+
+Enumerate datasets/models, main experiments, and human studies before deciding applicability.
+
+required_detail_flags example: E-a=PRESENT;E-b=MISSING;E-c=PRESENT. See codebook for each detail.
+
+Flag states: PRESENT, PARTIAL, MISSING, UNCLEAR, NOT_APPLICABLE. Keep descriptive flags separate.
+
+COMPLETE/PARTIAL require locators and paraphrases; ABSENT requires completed search and search log.
+
+Missing decisive material or unknown applicability => UNCLEAR with reason; do not infer ABSENT.
+
+NOT_APPLICABLE requires explicit activity/object rationale. Limitations (L) is always applicable.
+
+ai_assistance must state tools/tasks or NONE. Verify every suggested passage against the source.
+
+Shared AI-proposed labels can bias agreement. Record exposure; never present machine labels as human.
+
+declaration_exposure=NO unless masking failed; YES requires an explanation in decision_rationale.
+
+Set human_reviewed=YES and record_status=SUBMITTED only after your own source verification.
+
+Keep raw judgments. Enter adjudication in its separate file, by someone who rated neither copy.
+
+Populate declarations_after_adjudication.csv only after final evidence labels; not during coding.
+
+Before rubric revisions, archive submitted files; record a new rubric version and recheck affected cases.
+
+Run python POC/scripts/validate_annotations.py after saving; --require-complete fails unfinished records.

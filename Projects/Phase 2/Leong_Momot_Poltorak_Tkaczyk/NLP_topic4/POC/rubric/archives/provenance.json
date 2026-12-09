@@ -1,0 +1,122 @@
+[
+  {
+    "edition": "EACL2023",
+    "cutoff": "2022-10-21T00:00:00Z",
+    "commit": "5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803",
+    "commit_date": "2022-10-17T14:40:07Z",
+    "path": "POC/rubric/archives/EACL2023_responsibleNLPresearch.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803/responsibleNLPresearch.md",
+    "sha256": "cb6b2c19248915eb7f49b04e4a268f76dabee58a8bcb0fbd0a7c3ae6edb36721",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "EACL2023",
+    "cutoff": "2022-10-21T00:00:00Z",
+    "commit": "5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803",
+    "commit_date": "2022-10-17T14:40:07Z",
+    "path": "POC/rubric/archives/EACL2023_cfp.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803/cfp.md",
+    "sha256": "c802c199a88327016b792c8f7b8002ad5884c58c4d962bdc72d26a875c6be1cd",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "EACL2024",
+    "cutoff": "2023-10-16T00:00:00Z",
+    "commit": "7daa982fc5c969398cda4c5ab0f49b4b15d6edcf",
+    "commit_date": "2023-10-11T22:04:48Z",
+    "path": "POC/rubric/archives/EACL2024_responsibleNLPresearch.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/7daa982fc5c969398cda4c5ab0f49b4b15d6edcf/responsibleNLPresearch.md",
+    "sha256": "6cda732d5ff133cde4ea0ac115b5d048f0e6d6afe8e9845d71a1fcd143be2938",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "EACL2024",
+    "cutoff": "2023-10-16T00:00:00Z",
+    "commit": "7daa982fc5c969398cda4c5ab0f49b4b15d6edcf",
+    "commit_date": "2023-10-11T22:04:48Z",
+    "path": "POC/rubric/archives/EACL2024_cfp.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/7daa982fc5c969398cda4c5ab0f49b4b15d6edcf/cfp.md",
+    "sha256": "a249722ac23497fdd89f74d122308512c29335331a5c6f25ba9b2b85242edbab",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "ACL2024",
+    "cutoff": "2024-02-16T00:00:00Z",
+    "commit": "ab779f3425c1dde5cd4ad78114ab0a354fdc64e5",
+    "commit_date": "2024-02-14T20:25:27Z",
+    "path": "POC/rubric/archives/ACL2024_responsibleNLPresearch.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md",
+    "sha256": "9cbc34cb44b6ff0a10a8bc709eef1ea8607b3c7fd6820a0da5258c79589b9be5",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "ACL2024",
+    "cutoff": "2024-02-16T00:00:00Z",
+    "commit": "ab779f3425c1dde5cd4ad78114ab0a354fdc64e5",
+    "commit_date": "2024-02-14T20:25:27Z",
+    "path": "POC/rubric/archives/ACL2024_cfp.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/cfp.md",
+    "sha256": "8b504f2b9990ab31a16b02a8636ed41c4c5fbf976653f90ec719fbcb3e2c4d86",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "ACL2025",
+    "cutoff": "2025-02-16T00:00:00Z",
+    "commit": "953cdaea999f866da242d515425f7caeafeac1c1",
+    "commit_date": "2025-02-14T21:54:43Z",
+    "path": "POC/rubric/archives/ACL2025_responsibleNLPresearch.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/953cdaea999f866da242d515425f7caeafeac1c1/responsibleNLPresearch.md",
+    "sha256": "2aca85716d0df2642ecd2867391054fd71a9ccfd84bfbfefb55f76d7aab02003",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "ACL2025",
+    "cutoff": "2025-02-16T00:00:00Z",
+    "commit": "953cdaea999f866da242d515425f7caeafeac1c1",
+    "commit_date": "2025-02-14T21:54:43Z",
+    "path": "POC/rubric/archives/ACL2025_cfp.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/953cdaea999f866da242d515425f7caeafeac1c1/cfp.md",
+    "sha256": "1cfb7ef25e7543d46df1fa2ba2abf9475df1273ac9b099fdaf9c9b21bb0b0724",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "ACL2026",
+    "cutoff": "2026-01-06T00:00:00Z",
+    "commit": "f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa",
+    "commit_date": "2026-01-05T15:20:20Z",
+    "path": "POC/rubric/archives/ACL2026_responsibleNLPresearch.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/responsibleNLPresearch.md",
+    "sha256": "016aae190985323cd8b99478a7adf75d49c6cda9ddf8f8b405d13ff614362662",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "ACL2026",
+    "cutoff": "2026-01-06T00:00:00Z",
+    "commit": "f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa",
+    "commit_date": "2026-01-05T15:20:20Z",
+    "path": "POC/rubric/archives/ACL2026_cfp.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/cfp.md",
+    "sha256": "398274781a0cb1c88d98284b129be8b4096e0e0352cd1d0e9ad00ac3a00a3c5e",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "EACL2026",
+    "cutoff": "2025-10-07T00:00:00Z",
+    "commit": "a38c16f69204662719042d02e773051483977032",
+    "commit_date": "2025-10-04T23:12:46Z",
+    "path": "POC/rubric/archives/EACL2026_responsibleNLPresearch.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/a38c16f69204662719042d02e773051483977032/responsibleNLPresearch.md",
+    "sha256": "016aae190985323cd8b99478a7adf75d49c6cda9ddf8f8b405d13ff614362662",
+    "status": "DOWNLOADED"
+  },
+  {
+    "edition": "EACL2026",
+    "cutoff": "2025-10-07T00:00:00Z",
+    "commit": "a38c16f69204662719042d02e773051483977032",
+    "commit_date": "2025-10-04T23:12:46Z",
+    "path": "POC/rubric/archives/EACL2026_cfp.md",
+    "url": "https://raw.githubusercontent.com/acl-org/aclrollingreview/a38c16f69204662719042d02e773051483977032/cfp.md",
+    "sha256": "2e8028f054e42f99b7370339639be804a8417961391cd6336a46a55306ce7c95",
+    "status": "DOWNLOADED"
+  }
+]

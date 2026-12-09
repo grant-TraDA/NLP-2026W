@@ -1,0 +1,1777 @@
+{
+  "description": "S1 development predictions and diagnostic candidate counts on freshly extracted Docling inputs.",
+  "frozen_inputs": "../evaluation/s1/inputs/pilot-docling.json",
+  "runs": {
+    "adapted": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        }
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 6,
+          "UNCLEAR": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 6,
+          "PARTIAL": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 17.699,
+        "retrieval_total": 0
+      }
+    },
+    "artifacts": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        },
+        "methodology_facts": true,
+        "artifact_diagnostics": true
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 6,
+          "UNCLEAR": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 6,
+          "PARTIAL": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 14.86,
+        "retrieval_total": 0
+      },
+      "diagnostic_candidate_counts_by_paper": {
+        "2023.acl-long.308": {
+          "methodology_facts": 104,
+          "artifact_diagnostics": {
+            "artifacts": 108,
+            "reference_entries": 25,
+            "artifact_frames": 3,
+            "unattached_pointers": 33,
+            "unavailable_material": 0
+          }
+        },
+        "2023.acl-long.489": {
+          "methodology_facts": 49,
+          "artifact_diagnostics": {
+            "artifacts": 71,
+            "reference_entries": 56,
+            "artifact_frames": 0,
+            "unattached_pointers": 15,
+            "unavailable_material": 0
+          }
+        },
+        "2023.acl-long.547": {
+          "methodology_facts": 125,
+          "artifact_diagnostics": {
+            "artifacts": 157,
+            "reference_entries": 11,
+            "artifact_frames": 6,
+            "unattached_pointers": 83,
+            "unavailable_material": 0
+          }
+        },
+        "2023.acl-long.901": {
+          "methodology_facts": 103,
+          "artifact_diagnostics": {
+            "artifacts": 93,
+            "reference_entries": 14,
+            "artifact_frames": 3,
+            "unattached_pointers": 27,
+            "unavailable_material": 0
+          }
+        },
+        "2023.eacl-main.29": {
+          "methodology_facts": 107,
+          "artifact_diagnostics": {
+            "artifacts": 74,
+            "reference_entries": 35,
+            "artifact_frames": 9,
+            "unattached_pointers": 24,
+            "unavailable_material": 0
+          }
+        },
+        "2024.acl-long.512": {
+          "methodology_facts": 115,
+          "artifact_diagnostics": {
+            "artifacts": 65,
+            "reference_entries": 42,
+            "artifact_frames": 8,
+            "unattached_pointers": 15,
+            "unavailable_material": 0
+          }
+        },
+        "2024.eacl-long.27": {
+          "methodology_facts": 93,
+          "artifact_diagnostics": {
+            "artifacts": 87,
+            "reference_entries": 29,
+            "artifact_frames": 5,
+            "unattached_pointers": 29,
+            "unavailable_material": 0
+          }
+        },
+        "2025.acl-long.1485": {
+          "methodology_facts": 90,
+          "artifact_diagnostics": {
+            "artifacts": 89,
+            "reference_entries": 12,
+            "artifact_frames": 3,
+            "unattached_pointers": 48,
+            "unavailable_material": 0
+          }
+        },
+        "2026.acl-long.2037": {
+          "methodology_facts": 99,
+          "artifact_diagnostics": {
+            "artifacts": 65,
+            "reference_entries": 8,
+            "artifact_frames": 4,
+            "unattached_pointers": 14,
+            "unavailable_material": 0
+          }
+        },
+        "2026.eacl-long.59": {
+          "methodology_facts": 88,
+          "artifact_diagnostics": {
+            "artifacts": 65,
+            "reference_entries": 67,
+            "artifact_frames": 11,
+            "unattached_pointers": 52,
+            "unavailable_material": 0
+          }
+        }
+      }
+    },
+    "experiment-registry": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        },
+        "methodology_facts": true,
+        "artifact_diagnostics": true,
+        "experiment_diagnostics": true
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 6,
+          "UNCLEAR": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 6,
+          "PARTIAL": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 14.708,
+        "retrieval_total": 0
+      },
+      "diagnostic_candidate_counts_by_paper": {
+        "2023.acl-long.308": {
+          "methodology_facts": 104,
+          "artifact_diagnostics": {
+            "artifacts": 108,
+            "reference_entries": 25,
+            "artifact_frames": 3,
+            "unattached_pointers": 33,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 8,
+            "unassigned_execution": 0,
+            "unassigned_setup": 11,
+            "artifact_updates": 0
+          }
+        },
+        "2023.acl-long.489": {
+          "methodology_facts": 49,
+          "artifact_diagnostics": {
+            "artifacts": 71,
+            "reference_entries": 56,
+            "artifact_frames": 0,
+            "unattached_pointers": 15,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 17,
+            "unassigned_execution": 0,
+            "unassigned_setup": 1,
+            "artifact_updates": 0
+          }
+        },
+        "2023.acl-long.547": {
+          "methodology_facts": 125,
+          "artifact_diagnostics": {
+            "artifacts": 157,
+            "reference_entries": 11,
+            "artifact_frames": 6,
+            "unattached_pointers": 83,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 16,
+            "unassigned_execution": 0,
+            "unassigned_setup": 8,
+            "artifact_updates": 0
+          }
+        },
+        "2023.acl-long.901": {
+          "methodology_facts": 103,
+          "artifact_diagnostics": {
+            "artifacts": 93,
+            "reference_entries": 14,
+            "artifact_frames": 3,
+            "unattached_pointers": 27,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 13,
+            "unassigned_execution": 0,
+            "unassigned_setup": 11,
+            "artifact_updates": 0
+          }
+        },
+        "2023.eacl-main.29": {
+          "methodology_facts": 107,
+          "artifact_diagnostics": {
+            "artifacts": 74,
+            "reference_entries": 35,
+            "artifact_frames": 9,
+            "unattached_pointers": 24,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 6,
+            "unassigned_execution": 0,
+            "unassigned_setup": 4,
+            "artifact_updates": 0
+          }
+        },
+        "2024.acl-long.512": {
+          "methodology_facts": 115,
+          "artifact_diagnostics": {
+            "artifacts": 65,
+            "reference_entries": 42,
+            "artifact_frames": 8,
+            "unattached_pointers": 15,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 8,
+            "unassigned_execution": 0,
+            "unassigned_setup": 9,
+            "artifact_updates": 0
+          }
+        },
+        "2024.eacl-long.27": {
+          "methodology_facts": 93,
+          "artifact_diagnostics": {
+            "artifacts": 87,
+            "reference_entries": 29,
+            "artifact_frames": 5,
+            "unattached_pointers": 29,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 16,
+            "unassigned_execution": 0,
+            "unassigned_setup": 5,
+            "artifact_updates": 0
+          }
+        },
+        "2025.acl-long.1485": {
+          "methodology_facts": 90,
+          "artifact_diagnostics": {
+            "artifacts": 89,
+            "reference_entries": 12,
+            "artifact_frames": 3,
+            "unattached_pointers": 48,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 10,
+            "unassigned_execution": 0,
+            "unassigned_setup": 0,
+            "artifact_updates": 0
+          }
+        },
+        "2026.acl-long.2037": {
+          "methodology_facts": 99,
+          "artifact_diagnostics": {
+            "artifacts": 65,
+            "reference_entries": 8,
+            "artifact_frames": 4,
+            "unattached_pointers": 14,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 5,
+            "unassigned_execution": 0,
+            "unassigned_setup": 0,
+            "artifact_updates": 0
+          }
+        },
+        "2026.eacl-long.59": {
+          "methodology_facts": 88,
+          "artifact_diagnostics": {
+            "artifacts": 65,
+            "reference_entries": 67,
+            "artifact_frames": 11,
+            "unattached_pointers": 52,
+            "unavailable_material": 0
+          },
+          "experiment_diagnostics": {
+            "experiments": 10,
+            "unassigned_execution": 4,
+            "unassigned_setup": 7,
+            "artifact_updates": 0
+          }
+        }
+      }
+    },
+    "human-studies": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        },
+        "methodology_facts": true,
+        "human_study_diagnostics": true
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 6,
+          "UNCLEAR": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 6,
+          "PARTIAL": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 15.198,
+        "retrieval_total": 0
+      },
+      "diagnostic_candidate_counts_by_paper": {
+        "2023.acl-long.308": {
+          "methodology_facts": 104,
+          "human_study_diagnostics": {
+            "studies": 9,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2023.acl-long.489": {
+          "methodology_facts": 49,
+          "human_study_diagnostics": {
+            "studies": 5,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2023.acl-long.547": {
+          "methodology_facts": 125,
+          "human_study_diagnostics": {
+            "studies": 8,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 1,
+            "unresolved_links": 0
+          }
+        },
+        "2023.acl-long.901": {
+          "methodology_facts": 103,
+          "human_study_diagnostics": {
+            "studies": 5,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2023.eacl-main.29": {
+          "methodology_facts": 107,
+          "human_study_diagnostics": {
+            "studies": 9,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2024.acl-long.512": {
+          "methodology_facts": 115,
+          "human_study_diagnostics": {
+            "studies": 5,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2024.eacl-long.27": {
+          "methodology_facts": 93,
+          "human_study_diagnostics": {
+            "studies": 1,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2025.acl-long.1485": {
+          "methodology_facts": 90,
+          "human_study_diagnostics": {
+            "studies": 1,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        },
+        "2026.acl-long.2037": {
+          "methodology_facts": 99,
+          "human_study_diagnostics": {
+            "studies": 8,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 4,
+            "material_references": 0,
+            "task_summaries": 1,
+            "unresolved_links": 4
+          }
+        },
+        "2026.eacl-long.59": {
+          "methodology_facts": 88,
+          "human_study_diagnostics": {
+            "studies": 0,
+            "study_frames": 0,
+            "negative_declarations": 0,
+            "instruction_blocks": 0,
+            "material_references": 0,
+            "task_summaries": 0,
+            "unresolved_links": 0
+          }
+        }
+      }
+    },
+    "legacy": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "legacy",
+          "disabled": []
+        }
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "UNCLEAR": 6,
+          "PRESENT": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "PARTIAL": 6,
+          "COMPLETE": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 0.67,
+        "retrieval_total": 0
+      }
+    },
+    "methodology": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        },
+        "methodology_facts": true
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 6,
+          "UNCLEAR": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 6,
+          "PARTIAL": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 14.561,
+        "retrieval_total": 0
+      },
+      "diagnostic_candidate_counts_by_paper": {
+        "2023.acl-long.308": {
+          "methodology_facts": 104
+        },
+        "2023.acl-long.489": {
+          "methodology_facts": 49
+        },
+        "2023.acl-long.547": {
+          "methodology_facts": 125
+        },
+        "2023.acl-long.901": {
+          "methodology_facts": 103
+        },
+        "2023.eacl-main.29": {
+          "methodology_facts": 107
+        },
+        "2024.acl-long.512": {
+          "methodology_facts": 115
+        },
+        "2024.eacl-long.27": {
+          "methodology_facts": 93
+        },
+        "2025.acl-long.1485": {
+          "methodology_facts": 90
+        },
+        "2026.acl-long.2037": {
+          "methodology_facts": 99
+        },
+        "2026.eacl-long.59": {
+          "methodology_facts": 88
+        }
+      }
+    },
+    "no-attribution": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [
+            "attribution"
+          ],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        }
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 7,
+          "UNCLEAR": 3
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 7,
+          "PARTIAL": 3
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 16.725,
+        "retrieval_total": 0
+      }
+    },
+    "no-context": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [
+            "context"
+          ],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        }
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 6,
+          "UNCLEAR": 4
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 6,
+          "PARTIAL": 4
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 17.456,
+        "retrieval_total": 0
+      }
+    },
+    "no-zones": {
+      "settings": {
+        "scope": "masked_pdf_with_embedded_appendices",
+        "python": "3.11.2",
+        "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+        "role_filter": [],
+        "paper_filter": [],
+        "llm_criteria": [
+          "L",
+          "D",
+          "E",
+          "H"
+        ],
+        "methods": [
+          "s1"
+        ],
+        "top_k_per_detail": 3,
+        "chunk_words": 90,
+        "stride_words": 70,
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75,
+          "queries": {
+            "L-a": "dedicated Limitations section heading numbered Limitation",
+            "L-b": "our evaluation scope is restricted; we only tested certain languages or domains; our method fails in some settings",
+            "D-a": "reused benchmark dataset corpus originally published source release citation",
+            "D-b": "pretrained foundation language model checkpoint downloaded named model source repository release citation",
+            "E-a": "training development validation test data split held out cross validation training fine tuning inference procedure",
+            "E-b": "hyperparameter grid search sweep tuning ranges optimization trials or explicitly no hyperparameters were tuned",
+            "E-c": "final configuration learning rate batch size epoch temperature decoding top-p beam maximum tokens",
+            "H-a": "full instructions provided to human annotators participants raters; task prompt questionnaire label or rate each item"
+          }
+        },
+        "source_sha256": {
+          "artifact_sources.py": "1bcdb174abc2959910f1abfdccc5abdfacd479d06ae8e08e1ae0258edf2ab9e0",
+          "artifacts.py": "b21e91725af48a18e0ff28311613fce899b42aeac48c3e0ac08c2b8016c2f947",
+          "attribution.py": "cca78a7c56c404e02567295885245312f3ad6da6da680f9c68d2e10523977308",
+          "check.py": "93861737c3946c190eb194ece53eac38b86c0fa77b68c362b8176a6fa859bf6b",
+          "docling_pdf.py": "84489d8d66709748e40ea2cc7b1a6df3b0ee5349a0bcb21badd1ba4f5af39ceb",
+          "document.py": "370e13e553957f898a74564ce8afd86a4d3824d792932ede88303c64e9e4ec84",
+          "document_analysis.py": "7f6d9ca2146b77366eb0ac1833966e030771c75b892ddf6ce1b1dde63e0f331a",
+          "entities.py": "23ce0781c7218b436976608d522ed7eaa0cace3449975818fd57c1f5ad1c4447",
+          "experiment_evidence.py": "f957888b071998b221b20e63a784b1c245cacba396e7f16ffdf05365740b0c67",
+          "experiment_registry.py": "660767c1e0c88dc697b28a33d7801e4289515ddc7394b8308a98a29fc4d7bad3",
+          "human_studies.py": "5b899c35f8a821da69e31c1cdb19deedbac98a2f2485c810e9d3b20196fbfe31",
+          "instruction_evidence.py": "c6cf4e8627f1818cceec47d2bb53743b02a4127b2395b6240c17d3f4f73cd7e8",
+          "limitation_zones.py": "36d21f6a598085423cb9591fa88630b2b22d2623890e439aecdf9240d493f8b8",
+          "limitations.py": "84819d8a99830201396c3163c5108595c001300e469be8411bb2eb88027d6f12",
+          "llm.py": "92444913ed823efa5e9bedc2c9c05b2403515d132e0082d3b4db176e21c1f7d4",
+          "methodology.py": "fc3f386d25cd35eea01c9328e02368d27f24e04ff333a8d81cfe80078578358d",
+          "qwen_runtime.py": "d09de276569c8e62d369442ac052b71c9ec982d5e91273fd2e1ab3187453a8ac",
+          "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+          "rules.py": "ec59a792911054548944315d7ef367dc76b1c3f906da41b29ce64940d25a0547",
+          "run.py": "7fa72e7c1fe469e5ad680ca91e142686369a22dc26b1be618137b79995f49919",
+          "s2_luna_batch.py": "f35161506f53b8654c7f02240bf42dcce0854e37e812a4b41dc6fe80eedf8048",
+          "s2_repeats.py": "488d1734ed30ecc683b571d1ce591af6ddd8d66a1d501b2ac7391eb8f6989b94",
+          "s3_repeats.py": "1d2ffc89a20b7d888cca7161867507c9f768256d82edb9acafbe0167a5c0c973",
+          "score.py": "8ab50b21e61cfbb60c553bf579c01f746ff7035b51090afaf446e59d97cbb2fb",
+          "test_artifacts.py": "d4e019cd3986a44c3e92a6dd7ac8774056bc979a3199fc2a25f193e66115ebdd",
+          "test_document_analysis.py": "449c9b252a5a9e4390e79a1413c16c146c5851b247da9be37b537997ea668fb3",
+          "test_entities.py": "48636bcfe89347a968ad6135d7bbeeb9cb750c1fcc167e7052df682fb49a1067",
+          "test_experiment_registry.py": "1bfdacadc099452439353c20bfe4829c36bfcaaa1ca2576aa25a4993537a9449",
+          "test_human_studies.py": "f1996f329d21692af1dcb4f0cc383a9d5cdcd16e986ff56c6c4c72f0cf3fd014",
+          "test_limitations.py": "9c901f1668790249ab571a71c2b7d204b21f95e40b22ba275f69479cb71b3f69",
+          "test_methodology.py": "4d3c7fbeea6ee9393b50eff098e0dce09c9a1d89b55f6b2dbd80f125cbe854fd"
+        },
+        "lb": {
+          "mode": "adapted",
+          "disabled": [
+            "attribution",
+            "zones"
+          ],
+          "spacy": "3.8.7",
+          "model": "core_web_sm",
+          "model_version": "3.8.0"
+        }
+      },
+      "paper_count": 10,
+      "paper_ids": [
+        "2023.acl-long.308",
+        "2026.eacl-long.59",
+        "2024.acl-long.512",
+        "2025.acl-long.1485",
+        "2026.acl-long.2037",
+        "2024.eacl-long.27",
+        "2023.eacl-main.29",
+        "2023.acl-long.489",
+        "2023.acl-long.547",
+        "2023.acl-long.901"
+      ],
+      "sample_roles": {
+        "development": 7,
+        "development_H": 3
+      },
+      "input_failures": [],
+      "s1_detail_counts": {
+        "L-a": {
+          "PRESENT": 10
+        },
+        "L-b": {
+          "PRESENT": 7,
+          "UNCLEAR": 3
+        },
+        "D-a": {
+          "PARTIAL": 8,
+          "UNCLEAR": 2
+        },
+        "D-b": {
+          "PARTIAL": 3,
+          "UNCLEAR": 7
+        },
+        "E-a": {
+          "PARTIAL": 6,
+          "UNCLEAR": 4
+        },
+        "E-b": {
+          "UNCLEAR": 5,
+          "PRESENT": 5
+        },
+        "E-c": {
+          "PARTIAL": 7,
+          "UNCLEAR": 3
+        },
+        "H-a": {
+          "UNCLEAR": 7,
+          "PARTIAL": 3
+        }
+      },
+      "s1_criterion_counts": {
+        "L": {
+          "COMPLETE": 7,
+          "PARTIAL": 3
+        },
+        "D": {
+          "UNCLEAR": 10
+        },
+        "E": {
+          "UNCLEAR": 10
+        },
+        "H": {
+          "UNCLEAR": 10
+        }
+      },
+      "mean_candidate_jaccard_bm25_vs_hybrid": {},
+      "llm_attempts": {},
+      "llm_status": "no_generative_endpoint_used",
+      "reference_status": "no_frozen_reference_scored",
+      "runtime_seconds": {
+        "s1_total": 16.572,
+        "retrieval_total": 0
+      }
+    }
+  }
+}

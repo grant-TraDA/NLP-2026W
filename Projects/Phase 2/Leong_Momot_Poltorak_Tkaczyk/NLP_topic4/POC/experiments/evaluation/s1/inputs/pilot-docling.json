@@ -1,0 +1,68 @@
+{
+  "scope": "masked_pdf_with_embedded_appendices",
+  "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+  "preparation": "Fresh Docling 2.151.1 extraction with CPU, OCR off, accurate table structure, Poppler spacing recovery and PyMuPDF checklist masking.",
+  "papers": [
+    {
+      "id": "2023.acl-long.308",
+      "role": "development",
+      "source_pdf_sha256": "3d66a8ebc17f2c438a19c16958b15f007aef34ac0ee475ec34c35b676347608d",
+      "pages_sha256": "e85642bf2c210e43fb6652f7234a13a7a45fe5bbb933ccc8837498e33704ed5d"
+    },
+    {
+      "id": "2026.eacl-long.59",
+      "role": "development",
+      "source_pdf_sha256": "f75a6c9b22a2194f1a0697061cc2349cee6b8a6c474e0b897fb83786cd3a1a83",
+      "pages_sha256": "14358ffe9c3a43a015e5babe02f6872867d10f9865c998eb110dc6d5dae3c1f5"
+    },
+    {
+      "id": "2024.acl-long.512",
+      "role": "development",
+      "source_pdf_sha256": "efee2d509b210819205a858e98a4315ae5e72dd1a6fafee377c0102b9fb99425",
+      "pages_sha256": "6e4d8eec50837678965358b6158c0f5da6cfdb5f1b67757aae83e3083833ed3e"
+    },
+    {
+      "id": "2025.acl-long.1485",
+      "role": "development",
+      "source_pdf_sha256": "9bb76d78052a0c00139471e2b9cb672120b22c078cea2dc4668bb89c351d479e",
+      "pages_sha256": "1a9a4cd7ec86b5d1f86ed358fa647a9dd7352dd05a321616a13f1a9fffb3e8a4"
+    },
+    {
+      "id": "2026.acl-long.2037",
+      "role": "development",
+      "source_pdf_sha256": "22be0cf7a4e47025d3ad221ed23cd8f09df199bfc21e1ff88f2eb533889ad824",
+      "pages_sha256": "06a8cee3f472e732cd01371e7e501dac2be14efd5fd5b761f72814e8974e105e"
+    },
+    {
+      "id": "2024.eacl-long.27",
+      "role": "development",
+      "source_pdf_sha256": "3e51bb75776919cc99ffc4bb278830456e1976bbeadfc97d465abedb88e3966d",
+      "pages_sha256": "651e6922f54c6a2e46f517bd4620b965eb4650fdd4ef9874c0eefe0a6e733590"
+    },
+    {
+      "id": "2023.eacl-main.29",
+      "role": "development",
+      "source_pdf_sha256": "5bb24fa8b12a249241269dd1c585652a496377200cf8d52e324b6909fd7f17a7",
+      "pages_sha256": "3b3b6f59f0be4828493c7789fddfc8241837186218bfb231c31c2730ab837d2a"
+    },
+    {
+      "id": "2023.acl-long.489",
+      "role": "development_H",
+      "source_pdf_sha256": "48b4f314b88f7b86bf9cdc9b4d893398f21f2ce6c119e7b7d05c6b2920cd938e",
+      "pages_sha256": "e08188a5485a28f3e9b02372ff9ae7c3f015e2d7f76a4f17cb9d854727a195ab"
+    },
+    {
+      "id": "2023.acl-long.547",
+      "role": "development_H",
+      "source_pdf_sha256": "bc22ef76ae79f0a9493a895d67905b1c593c269221df7ea679df9192aa0ad278",
+      "pages_sha256": "fc2ba68048b2b0bed2cd661322dd5ae1512afdeb01638b40aa156393eac98130"
+    },
+    {
+      "id": "2023.acl-long.901",
+      "role": "development_H",
+      "source_pdf_sha256": "5010b2e1f7bf75ace36187e7a39dcb86a5e5cf57f43c9bca5e7d2d5e8c9793e8",
+      "pages_sha256": "ce2eb0f62d25a1a51beb52785e9e1c528d584e5c23da5464a33cf4b4401e1f58"
+    }
+  ],
+  "preparation_note": "The text of table 2 on page 17 of 2023.acl-long.901 is retained in one cell after the layout decoder reached its limit. Compared with the prior S2 cache, the only text difference was the Markdown formatting of one link on page 6 of the same PDF."
+}

@@ -1,0 +1,75 @@
+﻿role,frame,rank,paper_id,decision,note
+development,2023.acl-long,1,2023.acl-long.308,TAKE,Long-paper volume (acl-long / eacl-long).
+development,2024.acl-long,1,2024.acl-long.512,TAKE,Long-paper volume (acl-long / eacl-long).
+development,2025.acl-long,1,2025.acl-long.1485,TAKE,Long-paper volume (acl-long / eacl-long).
+development,2026.acl-long,1,2026.acl-long.2037,TAKE,Long-paper volume (acl-long / eacl-long).
+development,2023.eacl-main,1,2023.eacl-main.29,TAKE,9 complete pages before References (> 5).
+development,2024.eacl-long,1,2024.eacl-long.27,TAKE,Long-paper volume (acl-long / eacl-long).
+development,2026.eacl-long,1,2026.eacl-long.59,TAKE,Long-paper volume (acl-long / eacl-long).
+development_H,D1-Yes,1,2023.acl-long.489,TAKE,Ticked D1 glyph on PDF page 15 (visual check pending).
+development_H,D1-Yes,2,2023.acl-long.547,TAKE,Ticked D1 glyph on PDF page 28 (visual check pending).
+development_H,D1-Yes,3,2023.acl-long.901,TAKE,Ticked D1 glyph on PDF page 20 (visual check pending).
+main,2023.acl-long,1,2023.acl-long.308,SKIP_ALREADY_ASSIGNED,already development
+main,2023.acl-long,2,2023.acl-long.26,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2023.acl-long,3,2023.acl-long.489,SKIP_ALREADY_ASSIGNED,already development_H
+main,2023.acl-long,4,2023.acl-long.214,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2023.acl-long,5,2023.acl-long.869,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2023.acl-long,6,2023.acl-long.880,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2023.acl-long,7,2023.acl-long.547,SKIP_ALREADY_ASSIGNED,already development_H
+main,2023.acl-long,8,2023.acl-long.434,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.acl-long,1,2024.acl-long.512,SKIP_ALREADY_ASSIGNED,already development
+main,2024.acl-long,2,2024.acl-long.697,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.acl-long,3,2024.acl-long.438,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.acl-long,4,2024.acl-long.380,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.acl-long,5,2024.acl-long.465,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.acl-long,6,2024.acl-long.644,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2025.acl-long,1,2025.acl-long.1485,SKIP_ALREADY_ASSIGNED,already development
+main,2025.acl-long,2,2025.acl-long.1391,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2025.acl-long,3,2025.acl-long.1492,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2025.acl-long,4,2025.acl-long.172,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2025.acl-long,5,2025.acl-long.1200,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2025.acl-long,6,2025.acl-long.960,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.acl-long,1,2026.acl-long.2037,SKIP_ALREADY_ASSIGNED,already development
+main,2026.acl-long,2,2026.acl-long.1409,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.acl-long,3,2026.acl-long.879,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.acl-long,4,2026.acl-long.859,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.acl-long,5,2026.acl-long.1980,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.acl-long,6,2026.acl-long.1343,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2023.eacl-main,1,2023.eacl-main.29,SKIP_ALREADY_ASSIGNED,already development
+main,2023.eacl-main,2,2023.eacl-main.69,TAKE,8 complete pages before References (> 5).
+main,2023.eacl-main,3,2023.eacl-main.133,TAKE,9 complete pages before References (> 5).
+main,2023.eacl-main,4,2023.eacl-main.76,TAKE,8 complete pages before References (> 5).
+main,2023.eacl-main,5,2023.eacl-main.208,TAKE,8 complete pages before References (> 5).
+main,2023.eacl-main,6,2023.eacl-main.250,TAKE,9 complete pages before References (> 5).
+main,2023.eacl-main,7,2023.eacl-main.214,TAKE,7 complete pages before References (> 5).
+main,2023.eacl-main,8,2023.eacl-main.28,SKIP_INELIGIBLE,5 complete pages before References (<= 5); short paper.
+main,2023.eacl-main,9,2023.eacl-main.222,SKIP_INELIGIBLE,5 complete pages before References (<= 5); short paper.
+main,2023.eacl-main,10,2023.eacl-main.128,TAKE,8 complete pages before References (> 5).
+main,2024.eacl-long,1,2024.eacl-long.27,SKIP_ALREADY_ASSIGNED,already development
+main,2024.eacl-long,2,2024.eacl-long.171,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.eacl-long,3,2024.eacl-long.72,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.eacl-long,4,2024.eacl-long.3,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.eacl-long,5,2024.eacl-long.158,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.eacl-long,6,2024.eacl-long.26,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.eacl-long,7,2024.eacl-long.126,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2024.eacl-long,8,2024.eacl-long.179,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.eacl-long,1,2026.eacl-long.59,SKIP_ALREADY_ASSIGNED,already development
+main,2026.eacl-long,2,2026.eacl-long.253,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.eacl-long,3,2026.eacl-long.89,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.eacl-long,4,2026.eacl-long.31,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.eacl-long,5,2026.eacl-long.208,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.eacl-long,6,2026.eacl-long.195,TAKE,Long-paper volume (acl-long / eacl-long).
+main,2026.eacl-long,7,2026.eacl-long.327,TAKE,Long-paper volume (acl-long / eacl-long).
+supplement,D1-Yes,1,2023.acl-long.489,SKIP_ALREADY_ASSIGNED,already development_H
+supplement,D1-Yes,2,2023.acl-long.547,SKIP_ALREADY_ASSIGNED,already development_H
+supplement,D1-Yes,3,2023.acl-long.901,SKIP_ALREADY_ASSIGNED,already development_H
+supplement,D1-Yes,4,2023.acl-long.799,TAKE,Ticked D1 glyph on PDF page 20 (visual check pending).
+supplement,D1-Yes,5,2023.acl-long.775,TAKE,Ticked D1 glyph on PDF page 16 (visual check pending).
+supplement,D1-Yes,6,2023.acl-long.822,TAKE,Ticked D1 glyph on PDF page 20 (visual check pending).
+supplement,D1-Yes,7,2023.acl-long.504,TAKE,Ticked D1 glyph on PDF page 16 (visual check pending).
+supplement,D1-Yes,8,2023.acl-long.726,TAKE,Ticked D1 glyph on PDF page 32 (visual check pending).
+supplement,D1-Yes,9,2023.acl-long.549,TAKE,Ticked D1 glyph on PDF page 19 (visual check pending).
+supplement,D1-Yes,10,2023.acl-long.193,TAKE,Ticked D1 glyph on PDF page 16 (visual check pending).
+supplement,D1-Yes,11,2023.acl-long.425,TAKE,Ticked D1 glyph on PDF page 16 (visual check pending).
+supplement,D1-Yes,12,2023.acl-long.312,TAKE,Ticked D1 glyph on PDF page 21 (visual check pending).
+supplement,D1-Yes,13,2023.acl-long.176,TAKE,Ticked D1 glyph on PDF page 19 (visual check pending).

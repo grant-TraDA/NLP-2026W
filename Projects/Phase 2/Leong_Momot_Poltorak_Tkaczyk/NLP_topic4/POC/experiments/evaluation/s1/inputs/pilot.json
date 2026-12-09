@@ -1,0 +1,68 @@
+{
+  "scope": "masked_pdf_with_embedded_appendices",
+  "manifest_sha256": "d0b90de71192eaa66681cd16b23ffdffb06e050a9da430ba5d9204da39c422ce",
+  "manifest_revision": "5f1aebde72e41a06c506b5746bf299162d1915c0",
+  "preparation_source_revision": "35518426888223c090d8817d1df77900806837d2",
+  "papers": [
+    {
+      "id": "2023.acl-long.308",
+      "role": "development",
+      "source_pdf_sha256": "3d66a8ebc17f2c438a19c16958b15f007aef34ac0ee475ec34c35b676347608d",
+      "pages_sha256": "8cf4a8bde1f03170bbb3d03a9ad41e222cf08dc5d6a0493d26398bccb86f832c"
+    },
+    {
+      "id": "2026.eacl-long.59",
+      "role": "development",
+      "source_pdf_sha256": "f75a6c9b22a2194f1a0697061cc2349cee6b8a6c474e0b897fb83786cd3a1a83",
+      "pages_sha256": "5f2db90dba0bb7f1ac00799b984a4e2c291f7d33fb510b4e925073c5a4157b6c"
+    },
+    {
+      "id": "2024.acl-long.512",
+      "role": "development",
+      "source_pdf_sha256": "efee2d509b210819205a858e98a4315ae5e72dd1a6fafee377c0102b9fb99425",
+      "pages_sha256": "a21793ca63099f0d6996adda8d33c48677d7233c07281d057df72d8647c00759"
+    },
+    {
+      "id": "2025.acl-long.1485",
+      "role": "development",
+      "source_pdf_sha256": "9bb76d78052a0c00139471e2b9cb672120b22c078cea2dc4668bb89c351d479e",
+      "pages_sha256": "7d473cfe417dcb783a4fc29ac11ec77b87c79a6a6ab0668661fd10f7b1943d7e"
+    },
+    {
+      "id": "2026.acl-long.2037",
+      "role": "development",
+      "source_pdf_sha256": "22be0cf7a4e47025d3ad221ed23cd8f09df199bfc21e1ff88f2eb533889ad824",
+      "pages_sha256": "ec2a4f52a6284b3cb5d41544e93e431e045d83426def326ff5e07fc2a1962188"
+    },
+    {
+      "id": "2024.eacl-long.27",
+      "role": "development",
+      "source_pdf_sha256": "3e51bb75776919cc99ffc4bb278830456e1976bbeadfc97d465abedb88e3966d",
+      "pages_sha256": "a419c228a3a2131716b8f312af046d59e2b8438c8d0f0204702fdb88b473885a"
+    },
+    {
+      "id": "2023.eacl-main.29",
+      "role": "development",
+      "source_pdf_sha256": "5bb24fa8b12a249241269dd1c585652a496377200cf8d52e324b6909fd7f17a7",
+      "pages_sha256": "45111c92b4c3571f944c240eccef55682dd9d8d82a6edd9dc9d6260c74849bec"
+    },
+    {
+      "id": "2023.acl-long.489",
+      "role": "development_H",
+      "source_pdf_sha256": "48b4f314b88f7b86bf9cdc9b4d893398f21f2ce6c119e7b7d05c6b2920cd938e",
+      "pages_sha256": "22b8825e728e4789beeb01906e12e209291219e1cdbb7b26cb91391ecbb3d332"
+    },
+    {
+      "id": "2023.acl-long.547",
+      "role": "development_H",
+      "source_pdf_sha256": "bc22ef76ae79f0a9493a895d67905b1c593c269221df7ea679df9192aa0ad278",
+      "pages_sha256": "609483210d0708e699452e7ef89dbad3fba0d2a4e2d07c71ffe49fd271988793"
+    },
+    {
+      "id": "2023.acl-long.901",
+      "role": "development_H",
+      "source_pdf_sha256": "5010b2e1f7bf75ace36187e7a39dcb86a5e5cf57f43c9bca5e7d2d5e8c9793e8",
+      "pages_sha256": "f484ec21d0d071cc57319abe87dc9d91cab1f05c8e485ff22b9d77cfb8c09a20"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+MY ANNOTATION NOTES — 2026.eacl-long.59 (DEV02)
+
+Fill your own copy only. These notes are not submitted ratings.
+Rater: C
+Codebook: POC-0.1; historical mappings PROVISIONAL pending team consolidation.
+Requirement-register snapshot: d8c033cc47cf
+Paper reading time (total minutes; do not count the same time four times): 120
+AI assistance used (tools/purpose, or NONE): L: NONE; D: Claude Code listed datasets/models with page locations (AI_ASSISTED_EVIDENCE), labels decided by rater; E and H: Claude Code listed evidence and proposed labels, accepted by rater (AI_ASSISTED_LABEL)
+Any author declaration accidentally seen? NO / YES + explanation: NO
+
+L — 2026.eacl-long.59
+Applicability and relevant objects/studies: always applies
+Main-text-only label (before appendices): COMPLETE
+Detail flags (L-a=;L-b=): L-a=PRESENT;L-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.9, section Limitations: computational resource, not explored method effectiveness on very large language models; ULPT suitable for lightweight LLM
+Additional scope searched (appendix/explicitly relevant linked file): Appendices (p.14-20): nothing more on limitations
+Search completed? YES / NO; sections searched if evidence missing: YES
+Unavailable decisive material or uncertainty: none
+Final-scope draft label + reason: COMPLETE: everything is in article
+Criterion-specific time if recorded: 10
+
+D — 2026.eacl-long.59
+Applicability and relevant objects/studies: applies. Datasets (main results, Tab.1, Tab.2, Tab.5): GLUE (MNLI, QQP, QNLI, SST-2, STS-B, MRPC, RTE, CoLA), SuperGLUE (MultiRC, BoolQ, WiC, WSC, CB), MRQA (NQ, HotpotQA, SearchQA, NewsQA), WinoGrande, Yelp-2, SciTail, PAWS-Wiki, GSM8K, MBPP. Pretrained models: T5-base (main, Tab.1), Llama 3.2 1B/3B (Tab.2); T5-small/T5-large only in analysis (sec 4.3)
+Main-text-only label (before appendices): COMPLETE
+Detail flags (D-a=;D-b=): D-a=PRESENT;D-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.5 sec 4.1 "Datasets": every dataset cited at first mention, but QNLI attributed to Demszky et al. 2018 (QA-to-NLI paper, not GLUE); PDF p.7 sec 4.2: GSM8K (Cobbe 2021), MBPP (Austin 2021), Llama 3.2 cited as (Meta, 2024) = "The Llama 3 herd of models"; PDF p.5 "Implementation details": T5-base used with no citation there; T5 paper (Raffel et al. 2020) cited only generally in Intro p.1 and in references
+Additional scope searched (appendix/explicitly relevant linked file): Appendix A.1-A.3 (p.14), Tab.4 (dataset stats), Tab.5: no new attribution for T5; A.3 repeats Meta 2024, Cobbe 2021, Austin 2021
+Search completed? YES / NO; sections searched if evidence missing: YES - main text p.1-9, references, appendices p.14-20
+Unavailable decisive material or uncertainty: none missing; judgment calls: T5 cited only in intro, QNLI attribution, Llama 3.2 cited via Llama 3 paper
+Final-scope draft label + reason: COMPLETE: everything is in article
+Criterion-specific time if recorded: ____
+
+E — 2026.eacl-long.59
+Applicability and relevant objects/studies: applies. Main experiments: (1) ULPT on 21 NLU tasks with T5-base (sec 4.1, Tab.1 + Tab.5); (2) ULPT on GSM8K/MBPP with Llama 3.2 1B/3B (sec 4.2, Tab.2). Analyses only (not main?): sec 4.3 T5-small/large, App. B.3 Bloomz
+Main-text-only label (before appendices): PARTIAL
+Detail flags (E-a=;E-b=;E-c=): E-a=PARTIAL;E-b=MISSING;E-c=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: MAIN TEXT: p.5 sec 4.1 "Implementation details": T5-base, n=100 prompt tokens, r=2/16/64/256, projection init standard normal; training details deferred to App. A.2; p.7 sec 4.2: model + baselines, details deferred to App. A.3; no split sizes, lr or batch size in main text. APPENDIX: (1) p.14 A.2: batch 16, lr 6e-1 "default", AdamW, linear schedule, 500 warmup steps, max seq len 256 (MultiRC 348, MRQA 512), up to 100k steps, eval every 1k steps, best checkpoint by validation set; p.15 Tab.4: train/valid/test sizes per dataset; p.14 B.2: 3 seeds for Tab.5. (2) p.14 A.3: batch 4, 3 epochs GSM8K / 10 epochs MBPP, lr 1e-2 for ULPT (1e-3 LoRA/VeRA), 10 prompt tokens, ranks 2/64/256, greedy decoding max 1024 tokens, ICL 4-shot from training set; no explicit test split or checkpoint selection for (2). SEARCH: no search procedure described and no explicit "no search" statement for either experiment; lr called "default"; baselines PT/DPT run with "default configurations" (Tab.1/Tab.5 notes)
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A.1-A.3, B.1-B.4 (p.14-20), Tab.4-8
+Search completed? YES / NO; sections searched if evidence missing: YES - main text p.1-9, appendices p.14-20; no search-procedure text found anywhere
+Unavailable decisive material or uncertainty: none missing; judgment calls: does "default learning rate" count as a no-search statement (E-b)? is split for exp (2) sufficiently stated (E-a)? are sec 4.3 / B.3 analyses main experiments?
+Final-scope draft label + reason: PARTIAL - final values in App. A.2/A.3 and splits for exp 1 (Tab.4); no search procedure or no-search statement; test split for GSM8K/MBPP not stated
+Criterion-specific time if recorded: ____
+
+H — 2026.eacl-long.59
+Applicability and relevant objects/studies: no new human study: no human annotation, human evaluation or participants; only reuse of existing labelled benchmarks with automatic metrics (accuracy, F1, Pearson, pass@1)
+Main-text-only label (before appendices): NOT_APPLICABLE
+Detail flags (H-a=): H-a=NOT_APPLICABLE
+Evidence: PDF page + section/file; brief paraphrase: main text p.1-9: all results automatic (Tab.1, Tab.2, Fig.3); text search for annotat/human/participant/crowd/survey/rater/judg/manual/instruction: hits only in reference titles (p.10-13)
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A-B (p.14-20), Tab.4-8: no human study
+Search completed? YES / NO; sections searched if evidence missing: YES - p.1-20
+Unavailable decisive material or uncertainty: none
+Final-scope draft label + reason: NOT_APPLICABLE
+Criterion-specific time if recorded: ____
+
+I personally checked the cited PDF/evidence: YES
+Date: 2026-11-17
+
+Keep labels provisional while historical requirements are being consolidated.
+A confirmed note can later be transcribed into your own workbook without losing
+the original decision. Do not copy another rater's judgments or invent review/time.
