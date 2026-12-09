@@ -1,0 +1,342 @@
+{
+ "format": "p2-review-v1",
+ "reviewer": "KT",
+ "exported_at": "09/12/2026, 13:50:13",
+ "register": "POC/rubric/policy_register.csv",
+ "checks": {
+  "ACL2023_L": {
+   "decision": "ok",
+   "note": "The limitations sections is needed. Link: https://2023.aclweb.org/calls/main_conference/",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 11:59:24",
+   "status": "VERIFIED_EDITION_SOURCE",
+   "strength": "REQUIRED_SECTION"
+  },
+  "ACL2023_D": {
+   "decision": "ok",
+   "note": "Yes, there is such a question in https://2023.aclweb.org/blog/review-acl23/",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:02:20"
+  },
+  "ACL2023_E": {
+   "decision": "ok",
+   "note": "Yes, there is such a question in  https://2023.aclweb.org/blog/review-acl23/",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:18:20"
+  },
+  "ACL2023_H": {
+   "decision": "ok",
+   "note": "Yes, there is such a question in  https://2023.aclweb.org/blog/review-acl23/",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:19:05"
+  },
+  "ACL2024_L": {
+   "decision": "ok",
+   "note": "Limitations section is required: https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/cfp.md#L139 (pinned commit of 14 Feb 2024; the wording was introduced earlier, on 26 Jan 2024).",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:43:06",
+   "status": "VERIFIED_EDITION_SOURCE",
+   "strength": "REQUIRED_SECTION"
+  },
+  "ACL2024_D": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:28:12",
+   "note": "Yest, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49"
+  },
+  "ACL2024_E": {
+   "decision": "ok",
+   "note": "Yes, C2 is in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L93",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:31:48"
+  },
+  "ACL2024_H": {
+   "decision": "ok",
+   "note": "Yes, D1 is in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L112",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:33:39"
+  },
+  "ACL2025_L": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:35:38",
+   "note": "Limitations section required: https://github.com/acl-org/aclrollingreview/blob/953cdaea999f866da242d515425f7caeafeac1c1/cfp.md#L183"
+  },
+  "ACL2025_D": {
+   "decision": "ok",
+   "note": "Yes, B1 is in https://github.com/acl-org/aclrollingreview/blob/953cdaea999f866da242d515425f7caeafeac1c1/responsibleNLPresearch.md#L43",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:39:22"
+  },
+  "ACL2025_E": {
+   "decision": "ok",
+   "note": "Yes, C2 is in https://github.com/acl-org/aclrollingreview/blob/953cdaea999f866da242d515425f7caeafeac1c1/responsibleNLPresearch.md#L87",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:40:15"
+  },
+  "ACL2025_H": {
+   "decision": "ok",
+   "note": "Yes, D1 is in https://github.com/acl-org/aclrollingreview/blob/953cdaea999f866da242d515425f7caeafeac1c1/responsibleNLPresearch.md#L106",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:40:49"
+  },
+  "ACL2026_L": {
+   "decision": "ok",
+   "note": "Yes, this section is required https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/cfp.md#L189",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:41:50"
+  },
+  "ACL2026_D": {
+   "decision": "ok",
+   "note": "Yes, B1 is in https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/responsibleNLPresearch.md#L52",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:49:44"
+  },
+  "ACL2026_E": {
+   "decision": "ok",
+   "note": "Yes, C2 is in https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/responsibleNLPresearch.md#L110",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:49:41"
+  },
+  "ACL2026_H": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:49:59",
+   "note": "Yes, D1 is in https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/responsibleNLPresearch.md#L133"
+  },
+  "EACL2023_L": {
+   "decision": "ok",
+   "note": "The sections is required https://2023.eacl.org/calls/papers/",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 12:52:23"
+  },
+  "EACL2023_D": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:39:22",
+   "status": "UNRESOLVED",
+   "strength": "UNSPECIFIED",
+   "note": "Route-dependent. ARR route: B1 is in the ARR checklist https://github.com/acl-org/aclrollingreview/blob/5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803/responsibleNLPresearch.md#L49. Direct EACL route: the call (https://2023.eacl.org/calls/papers/) specifies no B1 instrument. Keep UNRESOLVED/UNSPECIFIED."
+  },
+  "EACL2023_E": {
+   "decision": "ok",
+   "note": "Route-dependent. ARR route: C2 is in the ARR checklist https://github.com/acl-org/aclrollingreview/blob/5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803/responsibleNLPresearch.md#L93. Direct EACL route: the call lists Reproducibility Criteria for reviewers, not a checklist question. Keep PARTIAL_MATCH/REVIEW_CRITERIA.",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:44:56",
+   "status": "PARTIAL_MATCH",
+   "strength": "REVIEW_CRITERIA"
+  },
+  "EACL2023_H": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:45:04",
+   "note": "Route-dependent. ARR route: D1 is in the ARR checklist https://github.com/acl-org/aclrollingreview/blob/5fb6d1ddbb510d89c91ca78b490b76dd0b9bd803/responsibleNLPresearch.md#L112. Direct EACL route: the call's Reproducibility Criteria cover annotator instructions for new datasets only. Keep PARTIAL_MATCH/REVIEW_CRITERIA.",
+   "status": "PARTIAL_MATCH",
+   "strength": "REVIEW_CRITERIA"
+  },
+  "EACL2024_L": {
+   "decision": "ok",
+   "note": "Yes, the section is required.",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:46:39"
+  },
+  "EACL2024_D": {
+   "decision": "ok",
+   "note": "Yes, the ARR is used and the question is state as in report.",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:47:33"
+  },
+  "EACL2024_E": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:47:36",
+   "note": "Yes, the ARR is used and the question is stated as in report."
+  },
+  "EACL2024_H": {
+   "decision": "ok",
+   "note": "Yes, the ARR is used and the question is stated as in report.",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:47:50"
+  },
+  "EACL2026_L": {
+   "decision": "ok",
+   "note": "Yes, the limitations are required as a new section.",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:48:54"
+  },
+  "EACL2026_D": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:49:26",
+   "note": "Yes, the checklist confirms this."
+  },
+  "EACL2026_E": {
+   "decision": "ok",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:49:52",
+   "note": "Yes, the checklist confirms this."
+  },
+  "EACL2026_H": {
+   "decision": "ok",
+   "note": "Yes, the checklist confirms this.",
+   "reviewer": "KT",
+   "by": [
+    "KT"
+   ],
+   "at": "09/12/2026, 13:49:55"
+  }
+ },
+ "tasks": {},
+ "note_corrections": {
+  "by": "Claude Code (source line check), accepted by KT",
+  "decisions_changed": false,
+  "items": [
+   {
+    "id": "ACL2024_L",
+    "original_note": "Limitations section is required. Commit is from 26 Jan 2024. ",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2024_E",
+    "original_note": "Yes, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2024_H",
+    "original_note": "Yest, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2025_L",
+    "original_note": "Limitations section required base on: Yest, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2025_D",
+    "original_note": "Yest, there is such a question: Yest, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2025_E",
+    "original_note": "Yest, there is such a question: Yest, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2025_H",
+    "original_note": "Yest, there is such a question: Yest, I found that in https://github.com/acl-org/aclrollingreview/blob/ab779f3425c1dde5cd4ad78114ab0a354fdc64e5/responsibleNLPresearch.md#L49",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2026_D",
+    "original_note": "The question is listed there: https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/cfp.md#L189",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2026_E",
+    "original_note": "The question is listed there: https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/cfp.md#L189",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "ACL2026_H",
+    "original_note": "The question is listed there: https://github.com/acl-org/aclrollingreview/blob/f43a0bd47c59e73d82f7496b9a10b8e0ec46eaaa/cfp.md#L189",
+    "reason": "evidence link pointed to the wrong commit or line"
+   },
+   {
+    "id": "EACL2023_D",
+    "original_note": "As I understoop there are two routes for the paper ARR or direct EACL subimition. For ARR the checklist is mandatory. For the second route, it is not specified.",
+    "reason": "notes harmonised: mapping is route-dependent (team decision)"
+   },
+   {
+    "id": "EACL2023_E",
+    "original_note": "The responsible checklist is not mentioned",
+    "reason": "notes harmonised: mapping is route-dependent (team decision)"
+   },
+   {
+    "id": "EACL2023_H",
+    "original_note": "The responsible checklist is not mentioned",
+    "reason": "notes harmonised: mapping is route-dependent (team decision)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+paper_id,criterion,question_id,question_presence,source_url,form_scope,checked_by,human_confirmed,access_date,notes
+2026.eacl-long.59,L,A1,PRESENT,https://aclanthology.org/attachments/2026.eacl-long.59.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.eacl-long.59,D,B1,PRESENT,https://aclanthology.org/attachments/2026.eacl-long.59.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.eacl-long.59,E,C2,PRESENT,https://aclanthology.org/attachments/2026.eacl-long.59.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.eacl-long.59,H,D1,PRESENT,https://aclanthology.org/attachments/2026.eacl-long.59.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.acl-long.2037,L,A1,PRESENT,https://aclanthology.org/attachments/2026.acl-long.2037.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.acl-long.2037,D,B1,NOT_ASKED_IN_PUBLISHED_FORM,https://aclanthology.org/attachments/2026.acl-long.2037.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.acl-long.2037,E,C2,PRESENT,https://aclanthology.org/attachments/2026.acl-long.2037.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.
+2026.acl-long.2037,H,D1,PRESENT,https://aclanthology.org/attachments/2026.acl-long.2037.checklist.pdf,PAPER_SPECIFIC,AI_ASSISTANT,NO,2026-11-12,Question presence only; author answers deliberately not copied.

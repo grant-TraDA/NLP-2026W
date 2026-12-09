@@ -1,0 +1,57 @@
+YOUR NEXT ACTION — RATER A (MARCUS)
+
+QUICKEST ROUTE
+Open START_A.html in a browser. It links your five papers, their guides and
+your own editable note files. Start with DEV01 only.
+
+Read TEAM_ANNOTATION_GUIDE.docx (or .html/.txt) once. You can share that
+document with teammates; each teammate opens their own START_B/C/D.html.
+
+Your paper's annotation_guide.html now places working historical requirement
+summaries, source/version information, evidence checks, label rules and PDF-page
+links together. The existing annotation_guide.txt also includes the requirements.
+
+A teammate is consolidating the historical requirements. Treat current mappings
+as provisional: collect evidence and keep labels draft until team confirmation.
+Start with annotation/notes/A/2023.acl-long.308.txt. Existing workbooks are not
+modified. Once the criteria are agreed, confirmed notes can be transcribed into
+your existing workbook. You can also send your observations in chat for help.
+
+DETAILED REFERENCE (use the quicker route above to start)
+
+1. Open rubric/codebook.md. The criteria are L limitations, D artifact
+   attribution, E experimental setup, H participant instructions.
+
+2. Open data/assessment/2023.acl-long.308/assessment.pdf.
+   This is your first trial paper; B rates it independently. Use the assessment
+   copy, not the source PDF/checklist or another rater's workbook.
+
+3. Open evidence/2023.acl-long.308/annotation_guide.txt for page pointers.
+   Record AI_ASSISTED_EVIDENCE if you use these notes or candidate passages.
+   Check the cited pages yourself. Suggestions are not final judgments.
+
+4. Draft in your own note file, or use annotation/per_rater/rater_A.xlsx.
+   Work on only DEV01's four criteria initially. Keep labels provisional.
+   Record a main-text-only label, then a final-scope label, detail flags,
+   applicability/object list, page/section, brief rationale and actual time.
+   A missing decisive referenced file can mean UNCLEAR; it is not proof of absence.
+   Labels are COMPLETE, PARTIAL, ABSENT, UNCLEAR, NOT_APPLICABLE.
+
+5. If the workbook is awkward, send your four decisions in chat:
+   Criterion / main-text label / final label / detail flags / page & section /
+   reason / uncertainties / minutes / confirmation that you checked the PDF.
+   I can help interpret the criteria and transcribe your confirmed judgments.
+   I will preserve uncertainty and will not invent human review or hours.
+
+6. B/C/D each use their own workbook. C/D start the EACL2026 trial. Compare
+   judgments only after both initial ratings are submitted. A non-rater records
+   adjudication separately. Reveal author declarations only afterward.
+
+All ten papers are prepared as development material. Everyone has five papers.
+Start with the two trial papers, then review ambiguities and update/re-rate
+affected cases before continuing. The original Phase 1 files are unchanged.
+
+HUMAN DECISIONS STILL REQUIRED
+Confirm the codebook and edition-source mapping, inspect the source evidence,
+make independent ratings, resolve disagreements, and record actual time/tool use.
+No paid model or API account is needed to begin this pilot.

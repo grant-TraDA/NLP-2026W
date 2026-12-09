@@ -1,0 +1,11 @@
+﻿paper_id,venue,year,sample_role,pages,text_characters,source_bytes,source_hash_matches,masked_pages,candidate_count
+2023.acl-long.308,ACL,2023,development,19,59986,1692845,True,18;19,12
+2026.eacl-long.59,EACL,2026,development,20,75730,922318,True,,12
+2024.acl-long.512,ACL,2024,development,28,91340,2025037,True,,12
+2025.acl-long.1485,ACL,2025,development,22,81199,3292770,True,,12
+2026.acl-long.2037,ACL,2026,development,24,80071,1064151,True,,12
+2024.eacl-long.27,EACL,2024,development,13,50411,414496,True,,12
+2023.eacl-main.29,EACL,2023,development,22,60885,10165791,True,,11
+2023.acl-long.489,ACL,2023,development_H,15,52999,318022,True,14;15,12
+2023.acl-long.547,ACL,2023,development_H,28,77747,13848510,True,27;28,12
+2023.acl-long.901,ACL,2023,development_H,20,60966,1190803,True,19;20,12

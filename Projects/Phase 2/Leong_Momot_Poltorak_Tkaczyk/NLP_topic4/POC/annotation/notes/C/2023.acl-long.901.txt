@@ -1,0 +1,60 @@
+MY ANNOTATION NOTES — 2023.acl-long.901 (DEV10)
+
+Fill your own copy only. These notes are not submitted ratings.
+Rater: C
+Codebook: POC-0.1; historical mappings PROVISIONAL pending team consolidation.
+Requirement-register snapshot: d8c033cc47cf
+Paper reading time (total minutes; do not count the same time four times): 5
+AI assistance used (tools/purpose, or NONE): AI_ASSISTED_LABEL for L, D, E and H: Claude Code (Claude Opus 5.5) read the masked text and the linked GitHub guideline file, and wrote the object lists, evidence, flags and draft labels on 2026-12-08; the rater checks the cited pages and accepts or changes each label
+Any author declaration accidentally seen? NO / YES + explanation: NO (checklist pages p.19-20 masked; AI worked only on the masked text)
+
+L — 2023.acl-long.901
+Applicability and relevant objects/studies: always applies
+Main-text-only label (before appendices): COMPLETE
+Detail flags (L-a=;L-b=): L-a=PRESENT;L-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.10 (printed 16307), unnumbered section "Limitations": only 25.5% fine-grained location mentions; human annotation errors (Location vs Organization, interchangeable types, descriptive mentions); temporary locations not all labelled; generalizability not compared with other LMR datasets
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A-B (p.12-18): nothing more on limitations
+Search completed? YES / NO; sections searched if evidence missing: YES
+Unavailable decisive material or uncertainty: none
+Final-scope draft label + reason: COMPLETE - dedicated Limitations section (p.10) with four dataset-specific limitations
+Criterion-specific time if recorded: ____
+
+D — 2023.acl-long.901
+Applicability and relevant objects/studies: applies. Existing dataset: Kawarith (source of the tweet IDs; new IDRISI-RA labels are the paper's own data). Pretrained models/tools behind main results: CAMeLBERT-Mix NER model, Farasa NER, MARBERT. CRF is a method (Lafferty et al. 2001), not a pretrained artifact. ASAD dialect classifier used only for dataset analysis (cited, Hassan et al. 2021). Datasets in Tab. 1 (Darwish, Aguilar, Jarrar) are related work only, not used in experiments
+Main-text-only label (before appendices): COMPLETE
+Detail flags (D-a=;D-b=): D-a=PRESENT;D-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.4 sec 4.1: Kawarith (Alharbi and Lee, 2021), with reference entry; PDF p.6 sec 6.2: CAMeLBERT-Mix (Inoue et al., 2021), Farasa (Abdelali et al., 2016), MARBERT (Abdul-Mageed et al., 2020), all in the references
+Additional scope searched (appendix/explicitly relevant linked file): Appendix A (p.12, data release format), Appendix B (p.12-18): no further artifacts
+Search completed? YES / NO; sections searched if evidence missing: YES - main text p.1-10, references p.10-12, appendices p.12-18
+Unavailable decisive material or uncertainty: none; the new dataset's collection source is described (sec 4.1) but is not part of the D judgment
+Final-scope draft label + reason: COMPLETE - the reused dataset (Kawarith) and all three pretrained NER/BERT models are cited
+Criterion-specific time if recorded: ____
+
+E — 2023.acl-long.901
+Applicability and relevant objects/studies: applies. Main experiments: (1) benchmarking CML, FRS, CRF and BRT (MARBERT) on type-less and type-based LMR, random and time-based setups (Tab. 4); (2) generalizability with MARBERT: zero-shot vs target training (Tab. 5), domain transfer, 16 runs (Fig. 3), geographical transfer, 42 runs (Fig. 4). Silver labelling (sec 8) is data release, not an evaluated experiment
+Main-text-only label (before appendices): PARTIAL
+Detail flags (E-a=;E-b=;E-c=): T1: E-a=PRESENT;E-b=PARTIAL;E-c=MISSING. Final: E-a=PRESENT;E-b=PRESENT;E-c=PARTIAL
+Evidence: PDF page + section/file; brief paraphrase: E-a: p.6 sec 6.1: random 70/10/20 train/dev/test split per event, time-based setup with chronological order; p.7 sec 7.1: source/target definitions for transfer runs; p.6 sec 6.4: per-tweet F1 with seqeval v1.2.2. E-b: p.6 sec 6.3: tuned sequence length, batch size, epochs and lr following Devlin et al. 2019; CRF: 5 training algorithms; p.8: tuned on the development splits; grids only in App. B (p.12-14): bs {8,16,32}, epochs {2,3,4}, lr {5e-5,3e-5,2e-5}, seq len {128,256}, CRF grids for each algorithm. E-c: no final values in main text; App. B Tab. 7 (CRF), Tab. 8 (MARBERT, per event and setup) and Tab. 9 (domain transfer) give selected values. Missing: selected values for the zero-shot runs (Tab. 5) and the geographical transfer runs (Fig. 4)
+Additional scope searched (appendix/explicitly relevant linked file): Appendix A (p.12, Tab. 6 split sizes), Appendix B (p.12-18, Tab. 7-9); GitHub repo linked generally (fn. 3) was not searched for hyperparameters (not pointed to for this detail)
+Search completed? YES / NO; sections searched if evidence missing: YES - main text p.1-10, appendices p.12-18
+Unavailable decisive material or uncertainty: judgment calls: Tab. 8 reports lr 4e-5 for two runs although the stated grid is {5e-5,3e-5,2e-5}; how the CML/FRS NER labels are mapped to location mentions is not described (counted under E-a as minor)
+Final-scope draft label + reason: PARTIAL - split, procedure and search grid are reported, but final hyperparameters are missing for the zero-shot (Tab. 5) and geographical transfer (Fig. 4) experiments
+Criterion-specific time if recorded: ____
+
+H — 2023.acl-long.901
+Applicability and relevant objects/studies: applies. New human annotation for IDRISI-RA gold: seven trained graduate-student annotators (WebAnno) label location mentions and location types; a meta-annotator resolves disagreements; IAA reported (sec 5.1)
+Main-text-only label (before appendices): PARTIAL
+Detail flags (H-a=): T1: H-a=PARTIAL. Final: H-a=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: T1: p.4 sec 4.2: task summary (identify toponyms, then assign one of the location types), annotators trained and had to pass a 20-tweet quiz; footnote 4: guidelines shared in the GitHub repository. T3: https://github.com/rsuwaileh/IDRISI, file LMR/annotation_guidelines/LMR-AR_annotation_guidelines.pdf (commit 3dfd62d8, committed 2025-08-12; retrieved 2026-12-08), 2 pages in Arabic titled "Task instructions": Step 1 how to mark place names with positive/negative examples, Step 2 definitions of the 9 location types, ends with "End of instructions"
+Additional scope searched (appendix/explicitly relevant linked file): appendices p.12-18 (no instructions); repository annotation_guidelines/README.md (shows WebAnno interface screenshot)
+Search completed? YES / NO; sections searched if evidence missing: YES
+Unavailable decisive material or uncertainty: the repository version is from 2025, after publication (2023), so it cannot be confirmed to be the exact version the annotators saw; quiz and training material not published (not required for H-a)
+Final-scope draft label + reason: COMPLETE - the paper links the full participant-facing instructions (Arabic guidelines PDF in the repo); main text alone gives only a summary (T1 = PARTIAL)
+Criterion-specific time if recorded: ____
+
+I personally checked the cited PDF/evidence: YES
+Date: 2026-12-08
+
+Keep labels provisional while historical requirements are being consolidated.
+A confirmed note can later be transcribed into your own workbook without losing
+the original decision. Do not copy another rater's judgments or invent review/time.

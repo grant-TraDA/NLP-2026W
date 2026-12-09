@@ -1,0 +1,129 @@
+{
+  "method": "docling extraction and BM25 candidate retrieval",
+  "elapsed_seconds": 1048.345,
+  "timed_scope": "ALL_MANIFEST_PAPERS",
+  "papers": [
+    {
+      "paper_id": "2023.acl-long.308",
+      "source_sha256": "3d66a8ebc17f2c438a19c16958b15f007aef34ac0ee475ec34c35b676347608d",
+      "extractor": "docling",
+      "pages": 19,
+      "masked_pdf_pages": [
+        18,
+        19
+      ],
+      "text_characters": 75707,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2026.eacl-long.59",
+      "source_sha256": "f75a6c9b22a2194f1a0697061cc2349cee6b8a6c474e0b897fb83786cd3a1a83",
+      "extractor": "docling",
+      "pages": 20,
+      "masked_pdf_pages": [],
+      "text_characters": 104228,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2024.acl-long.512",
+      "source_sha256": "efee2d509b210819205a858e98a4315ae5e72dd1a6fafee377c0102b9fb99425",
+      "extractor": "docling",
+      "pages": 28,
+      "masked_pdf_pages": [],
+      "text_characters": 103885,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2025.acl-long.1485",
+      "source_sha256": "9bb76d78052a0c00139471e2b9cb672120b22c078cea2dc4668bb89c351d479e",
+      "extractor": "docling",
+      "pages": 22,
+      "masked_pdf_pages": [],
+      "text_characters": 125164,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2026.acl-long.2037",
+      "source_sha256": "22be0cf7a4e47025d3ad221ed23cd8f09df199bfc21e1ff88f2eb533889ad824",
+      "extractor": "docling",
+      "pages": 24,
+      "masked_pdf_pages": [],
+      "text_characters": 84268,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2024.eacl-long.27",
+      "source_sha256": "3e51bb75776919cc99ffc4bb278830456e1976bbeadfc97d465abedb88e3966d",
+      "extractor": "docling",
+      "pages": 13,
+      "masked_pdf_pages": [],
+      "text_characters": 49949,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2023.eacl-main.29",
+      "source_sha256": "5bb24fa8b12a249241269dd1c585652a496377200cf8d52e324b6909fd7f17a7",
+      "extractor": "docling",
+      "pages": 22,
+      "masked_pdf_pages": [],
+      "text_characters": 75803,
+      "evidence_candidates": 11,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2023.acl-long.489",
+      "source_sha256": "48b4f314b88f7b86bf9cdc9b4d893398f21f2ce6c119e7b7d05c6b2920cd938e",
+      "extractor": "docling",
+      "pages": 15,
+      "masked_pdf_pages": [
+        14,
+        15
+      ],
+      "text_characters": 54137,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2023.acl-long.547",
+      "source_sha256": "bc22ef76ae79f0a9493a895d67905b1c593c269221df7ea679df9192aa0ad278",
+      "extractor": "docling",
+      "pages": 28,
+      "masked_pdf_pages": [
+        27,
+        28
+      ],
+      "text_characters": 81429,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    },
+    {
+      "paper_id": "2023.acl-long.901",
+      "source_sha256": "5010b2e1f7bf75ace36187e7a39dcb86a5e5cf57f43c9bca5e7d2d5e8c9793e8",
+      "extractor": "docling",
+      "pages": 20,
+      "masked_pdf_pages": [
+        19,
+        20
+      ],
+      "text_characters": 81436,
+      "evidence_candidates": 12,
+      "masking_status": "AUTOMATIC_REVIEW_REQUIRED",
+      "scope": "Source paper with included appendices; separate non-checklist attachments and linked external material still require human review."
+    }
+  ]
+}

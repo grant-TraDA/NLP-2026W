@@ -1,0 +1,60 @@
+MY ANNOTATION NOTES — 2026.acl-long.2037 (DEV05)
+
+Fill your own copy only. These notes are not submitted ratings.
+Rater: C
+Codebook: POC-0.1; historical mappings PROVISIONAL pending team consolidation.
+Requirement-register snapshot: d8c033cc47cf
+Paper reading time (total minutes; do not count the same time four times): 5
+AI assistance used (tools/purpose, or NONE): AI_ASSISTED_LABEL for L, D, E and H: Claude Code (Claude Opus 5.5) read the masked text and wrote the object lists, evidence, flags and draft labels on 2026-12-08; the rater checks the cited pages and accepts or changes each label
+Any author declaration accidentally seen? NO / YES + explanation: NO (AI worked only on the masked assessment text; the 2026 checklist is a separate file that was not used)
+
+L — 2026.acl-long.2037
+Applicability and relevant objects/studies: always applies
+Main-text-only label (before appendices): COMPLETE
+Detail flags (L-a=;L-b=): L-a=PRESENT;L-b=PRESENT
+Evidence: PDF page + section/file; brief paraphrase: PDF p.9 (printed 44029), section "Limitations": the LLM-driven user simulator may not reflect real user behaviour (intent changes are modelled by prompting, not real logs); the pipeline is instantiated only on TAU2-BENCH because of cost, so it is a case study
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A-D (p.11-24): nothing more on limitations
+Search completed? YES / NO; sections searched if evidence missing: YES
+Unavailable decisive material or uncertainty: none
+Final-scope draft label + reason: COMPLETE - dedicated Limitations section (p.9) with two paper-specific limitations
+Criterion-specific time if recorded: ____
+
+D — 2026.acl-long.2037
+Applicability and relevant objects/studies: applies. Existing benchmark/environment: Tau2-Bench (retail and airline domains), tau-bench Pass^k protocol. Pretrained models: Qwen3-4B, -8B, -14B, -32B, Qwen3-235B-A22B-Instruct (benchmarked; 4B/8B fine-tuned); unnamed "strong LLM" used as explorer, summarizer, validity-check judge, user simulator and rollout model that produced the training trajectories. Retail-3I and the regenerated database are new data of this paper
+Main-text-only label (before appendices): PARTIAL
+Detail flags (D-a=;D-b=): D-a=PRESENT;D-b=PARTIAL
+Evidence: PDF page + section/file; brief paraphrase: D-a: p.5 sec 3.2: Tau2-Bench (Barres et al. 2025), reference on p.10; tau-bench (Yao et al. 2024). D-b: p.7 Tab. 1 and sec 4.2: Qwen3 models named (including Qwen3-235B-A22B-Instruct), but no citation, reference entry or release link for Qwen3 anywhere in the paper; p.5-7: the explorer/summarizer/judge/rollout "strong LLM" and the user-simulator model are never named
+Additional scope searched (appendix/explicitly relevant linked file): references p.10-11; appendices A-D (p.11-24) incl. all prompts: no model name or citation for the generator LLMs; searched for GPT, Claude, Gemini, DeepSeek, Qwen
+Search completed? YES / NO; sections searched if evidence missing: YES - p.1-24
+Unavailable decisive material or uncertainty: judgment call: whether a named release such as "Qwen3-8B" without a reference counts as attributed (codebook asks for a reference entry or release pointer); even if accepted, the generator LLM is unnamed
+Final-scope draft label + reason: PARTIAL - Tau2-Bench is cited, but the Qwen3 models have no citation/release pointer and the LLM that generated tasks, judged validity and produced training trajectories is not identified
+Criterion-specific time if recorded: ____
+
+E — 2026.acl-long.2037
+Applicability and relevant objects/studies: applies. Main experiments: (1) benchmark of 5 Qwen3 models on 1,099 Retail-3I tasks in 4 settings (Tab. 1); (2) SFT of Qwen3-4B/8B on 2,872 trajectories, evaluated on Retail-3I (Tab. 2, App. Tab. 4-6) and on original Tau2-Bench retail/airline (Tab. 3)
+Main-text-only label (before appendices): PARTIAL
+Detail flags (E-a=;E-b=;E-c=): E-a=PARTIAL;E-b=MISSING;E-c=PARTIAL
+Evidence: PDF page + section/file; brief paraphrase: E-a: p.7 sec 4.1: benchmark task counts (473/279/347), separate regenerated database for training data to avoid leakage, 2,872 successful trajectories; p.7-8 sec 4.2: each task simulated 3 times, Pass^k following tau-bench. Missing: the user-simulator and data-generation models, which Tau2-Bench task split is used for Tab. 3, and the agent/evaluation prompt; App. Tab. 4 uses 315 infeasible tasks vs 347 in sec 4.1 (unexplained). E-b: no hyperparameter search and no explicit no-search statement. E-c: p.7 sec 4.2: 3 epochs, Adam, lr 1.0e-5, beta1 0.9, beta2 0.95, eps 1e-8. Missing: batch size, max length, schedule, full fine-tuning vs adapters; decoding settings (temperature etc.) for evaluated models and rollouts; exploration cap 20 steps and 12 sampled tools given (p.7)
+Additional scope searched (appendix/explicitly relevant linked file): App. B (results, p.11-13), App. C (human validation), App. D (data-generation prompts, p.12-24); no code/data link found in the text
+Search completed? YES / NO; sections searched if evidence missing: YES - p.1-24; searched for temperature, top-p, batch, LoRA, epoch, split, prompt
+Unavailable decisive material or uncertainty: judgment call: data-generation prompts in App. D are reported (relevant to data creation, not to evaluation decoding)
+Final-scope draft label + reason: PARTIAL - training optimizer values and evaluation protocol are reported, but batch size/length, decoding settings, the simulator/generator models and the Tau2-Bench split are missing, and there is no search or no-search statement
+Criterion-specific time if recorded: ____
+
+H — 2026.acl-long.2037
+Applicability and relevant objects/studies: applies. New human evaluation: App. C human validation study (one human annotator judges validity of 20 sampled generated tasks, compared with the LLM judge, 80% agreement). Also p.7: 190 LLM-generated product categories "manually verified" (no details)
+Main-text-only label (before appendices): ABSENT
+Detail flags (H-a=): T1: H-a=MISSING. Final: H-a=PARTIAL
+Evidence: PDF page + section/file; brief paraphrase: T1: p.5 sec 3.2.1 only points to "a sampled human validation study ... (Appendix C)"; p.7 "manually verified"; no instructions in main text. T2: App. C (p.12): annotator reviewed task instruction, full solution trace and tool schema, and "was instructed to judge validity based on whether the evaluation criteria were aligned with the task itself" (one-sentence summary only)
+Additional scope searched (appendix/explicitly relevant linked file): Appendices A-D (p.11-24): App. D contains LLM prompts only, not human instructions
+Search completed? YES / NO; sections searched if evidence missing: YES
+Unavailable decisive material or uncertainty: judgment calls: whether the small validation sanity check and the manual category check count as in-scope human studies (codebook: yes, includes authors); T1 label ABSENT because the main text has no instruction content at all
+Final-scope draft label + reason: PARTIAL - a human validation study is performed, but only a one-sentence summary of the annotator instructions is given (App. C); no instructions for the manual product-category check
+Criterion-specific time if recorded: ____
+
+I personally checked the cited PDF/evidence: YES
+Date: 2026-12-08
+
+Keep labels provisional while historical requirements are being consolidated.
+A confirmed note can later be transcribed into your own workbook without losing
+the original decision. Do not copy another rater's judgments or invent review/time.

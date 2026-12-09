@@ -1,0 +1,324 @@
+{
+  "purpose": "Demonstration on one development paper and criterion L; no accuracy estimate.",
+  "scope": "masked_pdf_with_embedded_appendices",
+  "top_k": 3,
+  "model": {
+    "name": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "gguf_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "backend": "llama.cpp b12907 · JSON schema constrained",
+    "context_tokens": 4096,
+    "temperature": 0,
+    "max_output_tokens": 384
+  },
+  "source_sha256": {
+    "document.py": "d30a507ddf046584fe466913c36eb32bb075cdfd352959b02140580b447d844f",
+    "retrieval.py": "dcc14b67bb2972f87daa25901e12de08b2c10987f7b6010043edc0588eb8cbbf",
+    "llm.py": "7e99f0b3dc1ac47b4934a35b76f362031da470b6a248cbad1610ddb4bcbf9b4f",
+    "rules.py": "e8aa15edc2cbb3cb28ec3f2b6a2505b39fb2750d8dc1486ce5bbbb08aa9f31a2"
+  },
+  "papers": {
+    "2023.acl-long.489": {
+      "pages_sha256": "22b8825e728e4789beeb01906e12e209291219e1cdbb7b26cb91391ecbb3d332",
+      "retrieval": {
+        "bm25": {
+          "L-a": [
+            {
+              "passage_id": "p9:4272-4284",
+              "score": 7.402873
+            }
+          ],
+          "L-b": [
+            {
+              "passage_id": "p10:0-372",
+              "score": 10.07174
+            },
+            {
+              "passage_id": "p1:3461-4200",
+              "score": 9.942224
+            },
+            {
+              "passage_id": "p5:3223-3754",
+              "score": 9.7447
+            }
+          ],
+          "D-a": [
+            {
+              "passage_id": "p2:3740-4417",
+              "score": 9.551198
+            },
+            {
+              "passage_id": "p8:3217-3700",
+              "score": 4.073277
+            },
+            {
+              "passage_id": "p3:795-1296",
+              "score": 2.373381
+            }
+          ],
+          "D-b": [
+            {
+              "passage_id": "p8:3217-3700",
+              "score": 5.475877
+            },
+            {
+              "passage_id": "p3:1165-1751",
+              "score": 5.392093
+            },
+            {
+              "passage_id": "p2:3740-4417",
+              "score": 4.186908
+            }
+          ],
+          "E-a": [
+            {
+              "passage_id": "p8:3217-3700",
+              "score": 9.014046
+            },
+            {
+              "passage_id": "p3:3447-4032",
+              "score": 8.840581
+            },
+            {
+              "passage_id": "p9:4007-4271",
+              "score": 8.179974
+            }
+          ],
+          "E-b": [
+            {
+              "passage_id": "p13:32-594",
+              "score": 9.195038
+            },
+            {
+              "passage_id": "p6:1797-2411",
+              "score": 5.95557
+            },
+            {
+              "passage_id": "p13:880-1018",
+              "score": 5.637647
+            }
+          ],
+          "E-c": [
+            {
+              "passage_id": "p3:0-522",
+              "score": 5.834525
+            },
+            {
+              "passage_id": "p5:549-1034",
+              "score": 5.525031
+            },
+            {
+              "passage_id": "p3:2501-3080",
+              "score": 5.216578
+            }
+          ],
+          "H-a": [
+            {
+              "passage_id": "p13:470-988",
+              "score": 15.845402
+            },
+            {
+              "passage_id": "p4:0-592",
+              "score": 9.248649
+            },
+            {
+              "passage_id": "p8:3217-3700",
+              "score": 7.420264
+            }
+          ]
+        },
+        "hybrid": {
+          "L-a": [
+            {
+              "passage_id": "p9:4272-4284",
+              "score": 0.032787
+            },
+            {
+              "passage_id": "p10:373-390",
+              "score": 0.016129
+            },
+            {
+              "passage_id": "p9:1690-1704",
+              "score": 0.015873
+            }
+          ],
+          "L-b": [
+            {
+              "passage_id": "p10:0-372",
+              "score": 0.030478
+            },
+            {
+              "passage_id": "p6:2302-2904",
+              "score": 0.029877
+            },
+            {
+              "passage_id": "p5:1904-2483",
+              "score": 0.028219
+            }
+          ],
+          "D-a": [
+            {
+              "passage_id": "p2:3740-4417",
+              "score": 0.032266
+            },
+            {
+              "passage_id": "p4:1362-2034",
+              "score": 0.030478
+            },
+            {
+              "passage_id": "p1:3461-4200",
+              "score": 0.028571
+            }
+          ],
+          "D-b": [
+            {
+              "passage_id": "p9:1705-2350",
+              "score": 0.031778
+            },
+            {
+              "passage_id": "p2:3740-4417",
+              "score": 0.031754
+            },
+            {
+              "passage_id": "p3:1165-1751",
+              "score": 0.031514
+            }
+          ],
+          "E-a": [
+            {
+              "passage_id": "p3:3447-4032",
+              "score": 0.032002
+            },
+            {
+              "passage_id": "p9:4007-4271",
+              "score": 0.031258
+            },
+            {
+              "passage_id": "p5:4062-4555",
+              "score": 0.03101
+            }
+          ],
+          "E-b": [
+            {
+              "passage_id": "p8:572-1167",
+              "score": 0.031281
+            },
+            {
+              "passage_id": "p6:1797-2411",
+              "score": 0.031258
+            },
+            {
+              "passage_id": "p8:2741-3353",
+              "score": 0.029418
+            }
+          ],
+          "E-c": [
+            {
+              "passage_id": "p9:0-634",
+              "score": 0.028595
+            },
+            {
+              "passage_id": "p2:3199-3873",
+              "score": 0.028543
+            },
+            {
+              "passage_id": "p6:2778-3398",
+              "score": 0.028543
+            }
+          ],
+          "H-a": [
+            {
+              "passage_id": "p13:470-988",
+              "score": 0.032018
+            },
+            {
+              "passage_id": "p4:3695-4316",
+              "score": 0.030415
+            },
+            {
+              "passage_id": "p4:0-592",
+              "score": 0.030214
+            }
+          ]
+        }
+      },
+      "predictions": {
+        "bm25": {
+          "L": {
+            "status": "ok",
+            "label": "PARTIAL",
+            "evidence": {
+              "L-a": [
+                "p9:4272-4284"
+              ],
+              "L-b": [
+                "p10:0-372",
+                "p1:3461-4200",
+                "p5:3223-3754"
+              ]
+            },
+            "token_usage": {
+              "prompt_tokens": 809,
+              "completion_tokens": 86
+            },
+            "input_characters": 2980,
+            "elapsed_seconds": 38.0183,
+            "raw_response": "{\n  \"label\": \"PARTIAL\",\n  \"evidence\": {\n    \"L-a\": [\"p9:4272-4284\"],\n    \"L-b\": [\"p10:0-372\", \"p1:3461-4200\", \"p5:3223-3754\"]\n  }\n}"
+          }
+        },
+        "hybrid": {
+          "L": {
+            "status": "ok",
+            "label": "PARTIAL",
+            "evidence": {
+              "L-a": [
+                "p9:4272-4284"
+              ],
+              "L-b": [
+                "p10:0-372",
+                "p6:2302-2904",
+                "p5:1904-2483"
+              ]
+            },
+            "token_usage": {
+              "prompt_tokens": 912,
+              "completion_tokens": 86
+            },
+            "input_characters": 3039,
+            "elapsed_seconds": 8.8373,
+            "raw_response": "{\n  \"label\": \"PARTIAL\",\n  \"evidence\": {\n    \"L-a\": [\"p9:4272-4284\"],\n    \"L-b\": [\"p10:0-372\", \"p6:2302-2904\", \"p5:1904-2483\"]\n  }\n}"
+          }
+        }
+      },
+      "unconstrained_attempts": {
+        "bm25": {
+          "L": {
+            "status": "error",
+            "error": "Expecting value: line 1 column 1 (char 0)",
+            "input_characters": 2980,
+            "elapsed_seconds": 72.381,
+            "raw_response": "```json\n{\n  \"label\": \"PARTIAL\",\n  \"evidence\": {\n    \"p9:4272-4284\": [\"p10:0-372\"],\n    \"p10:0-372\": [\"p1:3461-4200\", \"p5:3223-3754\"]\n  }\n}\n```"
+          }
+        },
+        "hybrid": {
+          "L": {
+            "status": "error",
+            "error": "Expecting value: line 1 column 1 (char 0)",
+            "input_characters": 3039,
+            "elapsed_seconds": 89.2517,
+            "raw_response": "```json\n{\n  \"label\": \"PARTIAL\",\n  \"evidence\": {\n    \"p9:4272-4284\": [\"p10:373-390\"],\n    \"p10:373-390\": [\"p9:1690-1704\"],\n    \"p9:1690-1704\": [\"p10:0-372\"],\n    \"p10:0-372\": [\"p6:2302-2904\"],\n    \"p6:2302-2904\": [\"p5:1904-2483\"]\n  }\n}\n```"
+          }
+        }
+      },
+      "prompt_sha256": {
+        "bm25": {
+          "L": "b731e3e33100c2187f3bd86643055a9fc111eb4258507e3481af71761cd26892"
+        },
+        "hybrid": {
+          "L": "7b02d787cfd5ea59b21268d82a1aace7205741e79ce1c1041704f53904b0134d"
+        }
+      }
+    }
+  }
+}

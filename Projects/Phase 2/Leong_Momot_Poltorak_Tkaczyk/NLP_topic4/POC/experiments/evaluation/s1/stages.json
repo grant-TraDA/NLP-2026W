@@ -1,0 +1,139 @@
+{
+  "01-initial": {
+    "title": "Initial broad passage rules",
+    "recorded_runs": ["pilot-initial"],
+    "mode": "replay-only"
+  },
+  "02-pilot": {
+    "title": "First pilot repeat and structural checks",
+    "recorded_runs": ["pilot"],
+    "mode": "replay-only"
+  },
+  "03-lexical-review": {
+    "title": "Narrowed passage rules with early PARTIAL aggregation",
+    "recorded_runs": ["pilot-review", "pilot-lexical-review"],
+    "mode": "projection",
+    "revision": "35518426888223c090d8817d1df77900806837d2",
+    "aggregation": "lexical-review",
+    "args": []
+  },
+  "04-independent": {
+    "title": "Standalone S1 with conservative criterion aggregation",
+    "recorded_runs": ["pilot-independent-s1"],
+    "mode": "recompute",
+    "revision": "35518426888223c090d8817d1df77900806837d2",
+    "args": []
+  },
+  "05-sentence": {
+    "title": "Sentence-level L-b and Kilicoglu limitation zones",
+    "recorded_runs": ["adapted before L PARTIAL"],
+    "mode": "projection",
+    "revision": "5f1aebde72e41a06c506b5746bf299162d1915c0",
+    "aggregation": "before-l-partial",
+    "args": ["--lb-disable", "attribution"]
+  },
+  "06-sentence-partial": {
+    "title": "Sentence-level L-b with PARTIAL for L",
+    "recorded_runs": ["adapted before intellectual attribution"],
+    "mode": "recompute",
+    "revision": "5f1aebde72e41a06c506b5746bf299162d1915c0",
+    "args": ["--lb-disable", "attribution"]
+  },
+  "07-attribution": {
+    "title": "Predicate-level intellectual attribution and sentence audit",
+    "recorded_runs": ["pilot-lb-attribution-audit"],
+    "mode": "recompute",
+    "revision": "5f1aebde72e41a06c506b5746bf299162d1915c0",
+    "args": []
+  },
+  "08-entity-registry": {
+    "title": "Diagnostic scientific entity registry",
+    "recorded_runs": ["pilot-lb-entity-registry-v1"],
+    "mode": "recompute",
+    "revision": "6ba1b9a9827d4824b81f901fbef83136ed7e07d3",
+    "args": []
+  },
+  "a1-no-zones": {
+    "title": "Stage 06 with limitation zones disabled",
+    "recorded_runs": ["S1 history rerun"],
+    "mode": "recompute",
+    "revision": "5f1aebde72e41a06c506b5746bf299162d1915c0",
+    "args": ["--lb-disable", "attribution", "--lb-disable", "zones"]
+  },
+  "a2-no-context": {
+    "title": "Stage 07 with previous-sentence attribution disabled",
+    "recorded_runs": ["S1 history rerun"],
+    "mode": "recompute",
+    "revision": "5f1aebde72e41a06c506b5746bf299162d1915c0",
+    "args": ["--lb-disable", "context"]
+  },
+  "09-docling": {
+    "title": "Adapted S1 on Docling text",
+    "recorded_runs": [
+      "POC/experiments/runs/s1-docling-fresh/adapted"
+    ],
+    "mode": "recompute",
+    "inputs": "pilot-docling.json",
+    "cache": "POC/data/assessment",
+    "args": [],
+    "revision": "c358c150586e3c84fb3dec7ef43f44cda666d418"
+  },
+  "09-docling-legacy": {
+    "title": "Legacy passage baseline on Docling text",
+    "recorded_runs": [
+      "POC/experiments/runs/s1-docling-fresh/legacy"
+    ],
+    "mode": "recompute",
+    "inputs": "pilot-docling.json",
+    "cache": "POC/data/assessment",
+    "args": [
+      "--lb-mode",
+      "legacy"
+    ],
+    "revision": "c358c150586e3c84fb3dec7ef43f44cda666d418"
+  },
+  "09-docling-no-attribution": {
+    "title": "Docling without attribution",
+    "recorded_runs": [
+      "POC/experiments/runs/s1-docling-fresh/no-attribution"
+    ],
+    "mode": "recompute",
+    "inputs": "pilot-docling.json",
+    "cache": "POC/data/assessment",
+    "args": [
+      "--lb-disable",
+      "attribution"
+    ],
+    "revision": "c358c150586e3c84fb3dec7ef43f44cda666d418"
+  },
+  "09-docling-no-zones": {
+    "title": "Docling without attribution or zones",
+    "recorded_runs": [
+      "POC/experiments/runs/s1-docling-fresh/no-zones"
+    ],
+    "mode": "recompute",
+    "inputs": "pilot-docling.json",
+    "cache": "POC/data/assessment",
+    "args": [
+      "--lb-disable",
+      "attribution",
+      "--lb-disable",
+      "zones"
+    ],
+    "revision": "c358c150586e3c84fb3dec7ef43f44cda666d418"
+  },
+  "09-docling-no-context": {
+    "title": "Docling without previous-sentence context",
+    "recorded_runs": [
+      "POC/experiments/runs/s1-docling-fresh/no-context"
+    ],
+    "mode": "recompute",
+    "inputs": "pilot-docling.json",
+    "cache": "POC/data/assessment",
+    "args": [
+      "--lb-disable",
+      "context"
+    ],
+    "revision": "c358c150586e3c84fb3dec7ef43f44cda666d418"
+  }
+}

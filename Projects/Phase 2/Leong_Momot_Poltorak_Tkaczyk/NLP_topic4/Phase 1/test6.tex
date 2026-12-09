@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{array,booktabs,longtable}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% ---------------------------------------------------------------------------
+% Team members: replace the four placeholders once; all tables use them.
+\newcommand{\PA}{[Name~A]} % corpus, sampling and document bundles (P1)
+\newcommand{\PB}{[Name~B]} % requirement register and rubric (P2)
+\newcommand{\PC}{Maciej~Momot} % annotation quality and adjudication (P3)
+\newcommand{\PD}{Marcus~Leong} % automation, evaluation and data release
+% ---------------------------------------------------------------------------
+\setlist{nosep,leftmargin=*}
+\title{From Guidelines to Practice:\\Do NLP Papers Follow Reporting Requirements?}
+\newcommand{\MA}{emailA@pw.edu.pl}
+\newcommand{\MB}{emailB@pw.edu.pl}
+\newcommand{\MC}{01180725@pw.edu.pl}
+\newcommand{\MD}{01219971@pw.edu.pl}
+% ---------------------------------------------------------------------------
+\setlist{nosep,leftmargin=*}
+\title{From Guidelines to Practice:\\Do NLP Papers Follow Reporting Requirements?}
+\author{%
+  {\small\begin{tabular}{@{}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{\hspace{0.7em}}c@{}}
+    \PA & \PB & \PC & \PD \\
+    {\footnotesize\tt \MA} & {\footnotesize\tt \MB} & {\footnotesize\tt \MC} & {\footnotesize\tt \MD}
+  \end{tabular}}\\[3pt]
+  {\normalsize\mdseries Warsaw University of Technology}\\[3pt]
+  {\normalsize\mdseries Supervisor: Anna Wróblewska, {\small\tt anna.wroblewska1@pw.edu.pl}}}
+\date{}
+
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A completed reporting checklist does not show that a natural language processing (NLP) paper contains the information the checklist asks for. We propose an evidence-based audit of long main-conference papers at ACL and EACL (2023--2026). For four checklist requirements, two raters locate the required details before the authors' declarations are revealed and compared with the evidence. A secondary goal tests whether automated systems can reproduce these judgments with valid evidence.
+\end{abstract}
+
+% ===========================================================================
+\section{Scientific Goal of the Project}
+\label{sec:goal}
+\textbf{Problem.} The Association for Computational Linguistics (ACL) requires papers at its Annual Meeting and at the Conference of the European Chapter of the ACL (EACL) to include a Limitations section and the Responsible NLP Research Checklist of ACL Rolling Review (ARR). Authors answer each question with Yes, No or N/A, point to the evidence for a Yes, and may justify a No \cite{POL}. What papers then actually report is known only from self-reports \cite{D01} and from audits of section presence \cite{B02}. We address the gap between a \emph{requirement}, the author's \emph{declaration} and the documented \emph{evidence}.
+
+\textbf{Scope.} To establish clear boundaries, our audit strictly targets \emph{reporting compliance}, not underlying research validity or execution practice. Specifically, a label of \texttt{COMPLETE} indicates that every required detail defined in our frozen rubric (Table~\ref{tab:mapping})—spanning limitations (L-a, L-b), artifact attribution (D-a, D-b), experimental setup and hyperparameter disclosures (E-a, E-c), and human participant instruction texts (H-a)—is fully documented within the paper or its declared supplements. It does not imply that the research complies with all broader venue guidelines, nor does it guarantee factual correctness or experimental reproducibility; similarly, a justified \textquotedblleft No\textquotedblright declaration by authors is categorized as compliant rather than a violation. The scope is methodologically bounded by the criteria evaluated across our double-rated sample and remains descriptive, meaning empirical conclusions are strictly limited to the sampled population of long papers from ACL and EACL (2023–2026) and cannot be generalized beyond these venues or formats.
+
+\textbf{Research questions.} The audit is the primary goal. \textbf{RQ1:} How often are the details required by each criterion reported completely, partially or not at all? \textbf{RQ2:} How often is a Yes declaration not fully supported by the evidence? \textbf{RQ3:} Which required details are most often missing? The secondary goal asks \textbf{RQ4:} Can automated systems reproduce the adjudicated judgments with valid evidence? 
+
+\textbf{Terminology.} We assess four reporting criteria: limitations (L), attribution of artifact sources (D), experimental setup (E), and instructions to human participants (H). We compare three automated assessment methods: heading and keyword rules (S1), generic questions posed to a language model (S2), and classification using retrieved evidence and an explicit reporting rubric (S3).
+
+\textbf{Hypotheses.}
+\textbf{H1:} Grounded in prior findings on structural mandate compliance versus human evaluation reporting \cite{B02,D02,B07}, complete reporting is most frequent for limitations (L) and least frequent for instructions to human participants (H).
+\textbf{H2:} Motivated by prior evidence of checklist over-reporting \cite{D01,B06}, at least 10\% of Yes declarations with resolved evidence are only partially supported or unsupported.
+\textbf{H3:} Building on established reproducibility audits \cite{A01,D02,C01}, the most often missing details concern hyperparameters (E) and instruction text (H), not artifact attribution (D).
+\textbf{H4:} Motivated by prior work on limitations analysis and automated checklist assessment \cite{B02,D03}, evidence-grounded classification (S3) outperforms heading and keyword rules (S1) and generic questions (S2) in macro-F1, and S1 overestimates complete reporting of limitations (L).
+% ===========================================================================
+\section{Significance of the Project}
+\label{sec:significance}
+\subsection{State of the art}
+\textbf{Standards.} Frameworks such as Data Statements \cite{A05}, Datasheets \cite{A06}, Model Cards \cite{A08}, Ethics Sheets \cite{A07}, and responsible-data checklists \cite{A04}, alongside the experimental items of Dodge et al.\ \shortcite{A01}, define what researchers should document and form the basis of the ARR checklist \cite{POL}. However, none of these guidelines measures actual adherence.
+
+\textbf{Declarations versus content.} None of 50 EMNLP 2018 papers reported all the items proposed by Dodge et al.\ \shortcite{A01}. In 10,405 checklist responses to EMNLP 2020--2021, NAACL 2021 and ACL 2021, only 46\% \emph{claimed} to release code; such self-reported reporting rose after the checklist was introduced \cite{D01}. The 74.4\% code rate of accepted papers at the Conference on Neural Information Processing Systems (NeurIPS) 2019 \cite{A02} concerns another venue, stage and outcome. Content audits find persistent omissions. Of 47 natural language generation (NLG) papers from checklist venues, 14 omit annotation guidelines and 31 omit compensation details \cite{D02}. Only 1 of 20 papers allows its human evaluation to be repeated \cite{B07}. Long-form-generation papers meet a median of 7 of 20 criteria \cite{C01}, and 75\% of 55 large language model (LLM) evaluation papers omit randomness controls \cite{C02}. Yet Limitations sections appear in 97.8\% of EMNLP 2022 and 100\% of EMNLP 2025 papers \cite{B02}, which measures presence, not content. Documentation improved even before checklists \cite{C03}, and compute \cite{A03} or duplicated data \cite{A10} can stay hidden behind headline results.
+
+\textbf{Automated assessment.} An LLM checklist assistant used at NeurIPS 2024 seemed useful to about 70\% of 63 surveyed authors. Yet rewriting its justifications without changing the paper raised its scores in 14 of 15 categories \cite{B06}. ConfReady \cite{D03} gathered 1,975 ACL 2023 papers (34 without a checklist, 114 with a blank one). On 93 long papers, its retrieval-augmented generation (RAG) setup agrees with the authors' answers in 81.7--81.9\% of cases: agreement with declarations, not evidence of their support. Table~\ref{tab:evidence} in Appendix~\ref{sec:evidence} details all 18 studies.
+
+\subsection{Justification and pioneering nature}
+No reviewed study links, for the same papers, (i) the requirement of the venue edition, (ii) the author's declaration, and (iii) an independent, located judgment of the evidence. Self-report studies lack (iii), content audits lack (i) and (ii), and checklist assistants are scored against (ii). This project aims to map checklist questions to verifiable details per edition, mask declarations during assessment, make RQ2 feasible through published checklists, and score automated checkers against evidence-based labels.
+
+\subsection{Expected impact}
+Publishing organizations learn which questions are answered 'Yes' without support; authors and reviewers learn which details are commonly missing. The method moves reporting research from self-reporting to a more quantitative approach.
+
+% ===========================================================================
+\section{Concept and Work Plan}
+\label{sec:plan}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, >={Stealth[length=4pt]},
+  box/.style={draw, rounded corners=2pt, align=center, text width=2.62cm, minimum height=0.85cm, inner sep=1.5pt},
+  hum/.style={box, fill=gray!7},
+  aut/.style={box, dashed},
+  res/.style={box, fill=gray!22},
+  frz/.style={font=\scriptsize\bfseries, inner sep=1pt}]
+\node[hum] (frame) at (0,0) {\textbf{1 Sampling}\\2 venues, 2023--26\\7 strata, hash order};
+\node[hum] (req) at (3.2,0) {\textbf{2 Requirements}\\7 editions $\times$ 4 items\\$\rightarrow$ rubric v1.0};
+\node[hum] (rate) at (6.4,0) {\textbf{3 Double rating}\\declarations masked\\T1 $\rightarrow$ T2 $\rightarrow$ T3};
+\node[hum] (adj) at (9.6,0) {\textbf{4 Adjudication}\\labels, details,\\locators (R1)};
+\node[res] (rq13) at (12.85,0.6) {\textbf{RQ1, RQ3}\\completeness;\\missing details};
+\node[res] (rq2) at (12.85,-0.5) {\textbf{RQ2} declaration--\\evidence gap};
+\node[hum] (decl) at (12.85,-1.62) {\textbf{5 Declarations}\\ACL 2023 checklists;\\after step 4};
+\node[hum] (e2) at (0,-2.12) {\textbf{E2} human-coded\\limitation labels\\$\rightarrow$ L-b finder only};
+\node[aut] (sys) at (3.2,-2.12) {\textbf{Systems}\\S1 rules; S2 generic;\\S3 retrieval+rubric};
+\node[aut] (pred) at (6.4,-2.12) {\textbf{Predictions}\\labels, details,\\quoted evidence};
+\node[res] (eval) at (9.6,-2.12) {\textbf{RQ4}\\macro-F1, evidence\\validity (R3)};
+\node[frz, above=1pt of frame] {F1 sample, 12 Nov};
+\node[frz, above=1pt of req] {F2 16 Nov, F3 19 Nov};
+\node[frz, below=1pt of sys] {F4 systems, 26 Nov};
+\draw[->] (frame) -- (req);
+\draw[->] (req) -- (rate);
+\draw[->] (rate) -- (adj);
+\draw[->] (adj.east) -- (rq13.west);
+\draw[->] (adj.east) -- (rq2.west);
+\draw[->] (decl) -- (rq2);
+\draw[->] (e2) -- (sys);
+\draw[->] (sys) -- (pred);
+\draw[->] (pred) -- (eval);
+\draw[->] (req) -- (sys);
+\draw[->] (adj) -- node[right, align=left, font=\scriptsize\itshape] {reference\\labels} (eval);
+\end{tikzpicture}
+\caption{Pipeline. The human audit (top) answers RQ1--RQ3; the systems (bottom, dashed) are frozen at F4 and scored against the adjudicated labels (RQ4). F1--F4: freeze points; T1--T3: evidence tiers (\S\ref{sec:annotation}).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Concept}
+Figure~\ref{fig:pipeline} summarises the pipeline. Raters assess papers with the checklist pages removed, then resolve disagreements to produce the final human reference labels. Only afterward are the authors’ checklist declarations compared with the assessed evidence. The three automated systems also assess the papers without access to checklist declarations or human reference labels. Their configurations are fixed at F4, and their predictions are subsequently compared with the human reference labels to measure performance.
+
+\subsection{Specific research goals and deliverables}
+The project has four specific goals: \textbf{O1}, an edition-level requirements rubric; \textbf{O2}, adjudicated and located judgments for 60 papers; \textbf{O3}, answers to RQ1--RQ3; and \textbf{O4}, a comparison of automated systems (RQ4). They lead to three deliverables:
+\begin{itemize}
+\item \textbf{R1 Audit corpus v1.0} (13 Dec; \PD): the register, the rubric, 480 ratings and up to 240 adjudicated records. \emph{Accepted if} all records pass schema validation, each \texttt{COMPLETE} or \texttt{PARTIAL} label has a locator and each \texttt{ABSENT} label a search log, and agreement is reported per criterion.
+\item \textbf{R2 Audit report} (15 Jan; \PB, \PC): answers to RQ1--RQ3 and verdicts on H1--H3. \emph{Accepted if} each estimate shows its numerator, denominator and 95\% interval, unresolved and inapplicable cases are listed, and claims stay within the sampled population.
+\item \textbf{R3 System comparison} (20 Dec; \PD, \PA): S1--S3 on the 50 held-out papers. \emph{Accepted if} one script regenerates all metrics from the released predictions and frozen configuration, negative results included.
+\end{itemize}
+
+\subsection{Work plan and timeline}
+\label{sec:workplan}
+Table~\ref{tab:schedule} gives the weekly plan. The owners are \PA\ (corpus, sampling), \PB\ (register), \PC\ (annotation quality) and \PD\ (automation, release). In six rotating pairs, each member reads 30 papers, which at 45--60 minutes per reading totals 90--120 person-hours.
+
+\begin{table*}[t]
+\centering\footnotesize
+\begin{tabular}{@{}L{0.9cm}L{2.05cm}L{8.7cm}L{3.05cm}@{}}
+\toprule
+Week & Dates & Tasks (owner) & Milestone\\
+\midrule
+W1 & 2--8 Nov & Literature table final (all); E1/E2 checks (\PD); volume lists (\PA); policy retrieval for 7 editions (\PB) & E1/E2 checked (4 Nov)\\
+W2 & 9--15 Nov & Screening and hash draws (\PA; check \PB); register (\PB; check \PC); masked rating copies (\PA); pilot ratings, 10 papers (all) & \textbf{F1} sample (Thu 12)\\
+W3 & 16--22 Nov & Pilot adjudication, agreement, timing (\PC); rubric v1.0 (\PB, \PC); S1--S3 development (\PD, \PA); main ratings from Fri 20 (all) & \textbf{F2} register (Mon 16), \textbf{F3} rubric (Thu 19)\\
+W4 & 23--29 Nov & Main and supplement ratings (all); held-out system runs with sealed outputs (\PD) & \textbf{F4} systems (Thu 26)\\
+W5 & 30 Nov--6 Dec & Ratings completed (all); agreement monitoring (\PC) & 400 ratings (Sun 6)\\
+W6 & 7--13 Dec & Adjudication by non-raters (\PC, rotating); corpus validation and packaging (\PD) & \textbf{R1} corpus (Sun 13)\\
+W7 & 14--20 Dec & RQ1--RQ3 and H1--H3 (\PB, \PC); RQ4 metrics, evidence validity and ablations (\PD, \PA) & \textbf{R3} results (Sun 20)\\
+W8--9 & 21 Dec--3 Jan & Winter break; buffer only & ---\\
+W10 & 4--10 Jan & Error analysis (\PD); drafting: audit (\PB, \PC), automation (\PD, \PA) & Draft (Sun 10)\\
+W11 & 11--17 Jan & Internal review; data statement and release check (all) & \textbf{R2} report (Fri 15)\\
+\bottomrule
+\end{tabular}
+\caption{Week-by-week schedule (2026--2027), with task owners in parentheses.}
+\label{tab:schedule}
+\end{table*}
+
+\subsection{Results of preliminary research}
+Completed so far are the literature review (\S\ref{sec:significance}, Appendix~\ref{sec:evidence}) and script-based checks of the external data, stored in \texttt{checks/} (Appendix~\ref{sec:data-register}). Our parse of ConfReady (E1) reproduces its 1,975-record response table exactly. Of the 910 ACL 2023 Main-long papers, 895 include a checklist. Yes answers are common for A1 (limitations, 831), C2 (setup, 740) and B1 (artifact citation, 650) but rare for D1 (instructions, 242), which limits RQ2 (\S\ref{sec:sampling}). The human-coded \emph{What Limits Us?} release (E2, \textsc{ready}) has 150 papers with 606 labels; 18 of its papers (ACL 2023--2025) come from the volumes we sample. E1 (counts verified; identifiers and licence open), P1--P3 and the optional E3--E6 remain \textsc{to collect}. Retrieval of E4 and E5 failed (Table~\ref{tab:data}), and no pilot label exists yet.
+
+\subsection{Risk analysis}
+Table~\ref{tab:risks} lists the main risks. The most serious is the scarcity of public declarations for RQ2.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}L{3.25cm}L{4.0cm}@{}}
+\toprule
+Risk (likelihood) & Mitigation or fallback\\
+\midrule
+1 Few Yes declarations for RQ2 (H) & E1 supplement; rates only with $\ge$10 per criterion\\
+2 Few human-participant papers (H) & Three H-development papers; own denominator\\
+3 Unverifiable requirement (M) & \texttt{UNRESOLVED}; descriptive only\\
+4 Pilot $>$60 min per paper (M) & Supplement cut to 6 papers before F3\\
+5 Pilot $\alpha<0.667$ (M) & Rules revised before F3; criterion flagged\\
+6 Model drift; unclear licences (M) & Pinned local model; internal data use only\\
+7 Pretraining exposure (C) & Rule baseline; evidence-validity check\\
+\bottomrule
+\end{tabular}
+\caption{Risk analysis; likelihood H = high, M = medium, C = certain.}
+\label{tab:risks}
+\end{table}
+
+% ===========================================================================
+\section{Approach and Research Methodology}
+\label{sec:method}
+\subsection{Methodological basis}
+The study is a cross-sectional document audit based on structured content analysis, as in earlier content audits \cite{A01,D02,C01}. It adds four safeguards: a probability sample in fixed hash order, requirement-derived criteria, independent double rating with masked declarations, and freeze points before any evaluation label exists. Estimation is descriptive; venues and years are not ranked.
+
+\subsection{Population and sampling}
+\label{sec:sampling}
+The population consists of long papers in the main proceedings of ACL (\texttt{acl-long}, 2023--2026) and EACL (\texttt{eacl-main} in 2023, \texttt{eacl-long} in 2024 and 2026; EACL had no 2025 edition). These form seven venue-edition strata. Findings, short, workshop, demonstration and tutorial papers are excluded; the 2023 EACL volume mixes lengths, so a paper there counts as long if its body before the references exceeds five pages. Within each stratum, papers are screened in SHA-256(\texttt{42|ID}) order. The first eligible paper becomes a development paper, and the next ones enter the main sample, 20 per venue: 5 per ACL edition and 7, 7 and 6 for EACL 2023, 2024 and 2026 (40 papers).
+
+Completed checklists are printed in ACL 2023 papers \cite{D03}. ARR announced checklist appendices from EMNLP 2025 onwards \cite{POLAPP}, yet our sampled paper from every other edition in the population, including ACL and EACL 2026, contains none; availability is confirmed per paper at screening. RQ2 therefore adds a \emph{supplement}. Its frame is the 242 ACL 2023 Main-long papers that answer Yes to D1 in E1, each verified on the printed checklist and ranked by the same hash. Ranks 1--3 become H development papers, and ranks 4--13 form the supplement. Because it is selected on a declaration, the supplement serves only RQ2 and RQ4. From E1's Yes rates, we expect about 11--14 Yes declarations per criterion. All lists are frozen at F1 (12 Nov), and no other papers serve development. Sampled papers are excluded from E2 development use; an unavailable paper is replaced by the next rank and logged.
+
+\subsection{Requirement mapping and annotation}
+\label{sec:annotation}
+\PB\ records each edition's requirements and \PC\ verifies them (P2). Each criterion is tied to one checklist question and its details (Table~\ref{tab:mapping}), so a Yes is compared only with what its own question asks. Details without a policy counterpart stay out of RQ1 and RQ2.
+
+\begin{table*}[t]
+\centering\footnotesize
+\begin{tabular}{@{}L{1.45cm}L{3.75cm}L{7.95cm}L{1.55cm}@{}}
+\toprule
+Criterion & Checklist question (ACL 2023) & Details (\texttt{COMPLETE}: all, for every in-scope object; \texttt{PARTIAL}: some; \texttt{ABSENT}: none) & N/A if\\
+\midrule
+L Limitations & A1 ``Did you describe the limitations of your work?'' and the edition's section rule & L-a: dedicated section where the edition requires one; L-b: at least one limitation specific to this paper's method, data, evaluation or scope (boilerplate or future work alone does not count). \emph{Descriptive:} L-x, a stated consequence for the claims. & never\\
+D Artifact sources & B1 ``Did you cite the creators of artifacts you used?'' & D-a: every existing dataset behind the main results is attributed (citation or named release); D-b: every pretrained model behind the main results is attributed. & no existing data or models\\
+E Experimental setup & C2 ``Did you discuss the experimental setup, including hyperparameter search and best-found [\ldots] values?'' & For each main experiment: E-a, data split and training or inference procedure; E-b, the search procedure, or an explicit statement that none was run; E-c, final hyperparameter or decoding values. & no experiments\\
+H Instructions & D1 ``Did you report the full text of instructions given to participants [\ldots]?'' & H-a: the full instruction text of every study with human annotators or participants (paper, appendix or archived linked instrument); a summary counts only toward \texttt{PARTIAL}. \emph{Descriptive:} H-x screenshots, H-y risk disclaimers. & no human participants\\
+\bottomrule
+\end{tabular}
+\caption{From checklist questions to assessed details. Question wording per edition is stored in P2, which tags each detail as edition-required, question-derived or descriptive.}
+\label{tab:mapping}
+\end{table*}
+
+Two raters independently enumerate the in-scope objects (datasets and models, main experiments, human studies), mark each detail as present or missing with a locator, and assign \texttt{COMPLETE}, \texttt{PARTIAL}, \texttt{ABSENT}, \texttt{UNCLEAR} or \texttt{NOT\_APPLICABLE} (Appendix~\ref{sec:protocol}). Raters and systems share one evidence scope: the main text (T1); appendices and Anthology attachments (T2); and external material only where the paper points to it for that detail, archived on retrieval (T3). Labels are recorded after T1 and again after T1--T3. Declarations (Yes, No, N/A, blank, unavailable, other) and justifications are recorded only after the content labels are final. From these separate fields, a Yes is \emph{supported}, \emph{partially supported} or \emph{unsupported} (\texttt{COMPLETE}, \texttt{PARTIAL} or \texttt{ABSENT}). A No is a \emph{justified omission} if its justification meets an exception that the policy allows. A member who rated neither copy adjudicates, and both ratings are kept.
+
+\subsection{Automated assessment}
+S1 applies heading and keyword rules to sections parsed by GROBID \cite{GROBID}. S2 asks a fixed open-weight model, Llama-3.1-8B-Instruct, one generic question per criterion over the full text. S3 gives the same model BM25-retrieved paragraphs \cite{BM25,RAG}, the matched edition requirement and the details in Table~\ref{tab:mapping}, and returns a label, the satisfied details and verbatim quotes (for \texttt{ABSENT}, the sections searched). Development uses only the 10 development papers and E2, which serves only the L-b statement finder. Two ablations change one factor each: the current ARR text replaces the matched requirement, or the evidence is limited to T1. Declarations are never inputs; the model, prompts, retriever and chunking are frozen at F4 (26 Nov).
+
+\subsection{Analysis of results}
+\label{sec:analysis}
+\textbf{RQ1.} Here, $c$ denotes the reporting criterion, and $n_C$, $n_P$,
+and $n_A$ denote the numbers of COMPLETE, PARTIAL, and ABSENT cases, respectively. For criterion $c$, $p_c=n_C/(n_C+n_P+n_A)$ is computed over applicable, resolved main-sample cases. It is reported with the \texttt{PARTIAL} and \texttt{ABSENT} shares, 95\% Wilson intervals \cite{WILSON}, and the counts of unclear, inapplicable and unresolved cases. Pooled rates are reported unweighted and stratum-weighted. Where declarations exist, incomplete cases with a justified No are counted.
+\textbf{RQ2.} For $g_c$, these counts include only applicable, resolved cases with a Yes declaration. The gap $g_c=(n_P+n_A)/(n_C+n_P+n_A)$ is computed over Yes declarations with resolved, applicable content, separately for the main and supplement samples. It is reported only with at least 10 such declarations (else as counts); pooled rates use a paper-cluster bootstrap (2,000 resamples).
+\textbf{RQ3.} The share of applicable cases missing each detail is reported with Wilson intervals and ranked.
+\textbf{Agreement.} Krippendorff's $\alpha$ (nominal) is computed per criterion on the pre-adjudication labels, together with raw agreement; $\alpha\ge0.667$ is the minimum for tentative conclusions \cite{ARTSTEIN}.
+\textbf{RQ4.} Systems are scored on the 50 held-out papers; reference \texttt{UNCLEAR} cases are excluded and counted. We report per-class precision, recall and F1 and confusion matrices. Macro-F1 averages over the classes with at least one reference instance (the others are listed), and a system \texttt{UNCLEAR} counts as an error. \emph{Evidence validity} is the share of \texttt{COMPLETE} and \texttt{PARTIAL} outputs whose quotes occur verbatim and support the claimed details, as judged by a rater (a second rater checks 20\%). Intervals use a paper-level bootstrap, paired for S3 versus S1 and S2.
+\textbf{Decision rules.} H1 holds if the interval for $p_L-p_H$ lies above 0, and H2 if the lower bound of the pooled gap exceeds 0.10. H3 holds if the two most often missing details belong to E or H. H4 holds if both paired macro-F1 intervals exceed 0 and S1's \texttt{COMPLETE} rate for L exceeds the human rate. Given the small samples, unsupported hypotheses are reported as inconclusive.
+
+\subsection{Data statement}
+\label{sec:datastatement}
+Following Bender and Friedman \shortcite{A05}. \textbf{Sources:} public ACL Anthology papers and attachments (generally CC BY 4.0), minimally quoted policy pages, and E1--E6 under their own terms (Appendix~\ref{sec:data-register}); no private submissions or reviews. \textbf{Text and raters:} English scientific prose, rated by the four project members; no human-participant data. \textbf{Personal data:} papers contain names, affiliations, e-mails and acknowledgements. Records keep only Anthology IDs, locators, short paraphrases and at most two quoted sentences per evidence item; no personal details are copied, raters are pseudonymised, and results are aggregate. \textbf{Processing and release:} models run locally, and an external application programming interface (API), if ever used, receives only public paper text (T1--T2). Annotations, rubric and register will be released under CC BY 4.0 (pending approval); source texts are not redistributed.
+
+{\small
+\begin{thebibliography}{30}
+\bibitem[\protect\citename{Artstein and Poesio}2008]{ARTSTEIN}
+R. Artstein and M. Poesio. 2008. \href{https://doi.org/10.1162/coli.07-034-R2}{Inter-Coder Agreement for Computational Linguistics}. \emph{Computational Linguistics}, 34(4):555--596.
+\bibitem[\protect\citename{Bandy and Vincent}2021]{A10}
+J. Bandy and N. Vincent. 2021. \href{https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/54229abfcfa5649e7003b83dd4755294-Abstract-round1.html}{Addressing ``Documentation Debt'' in Machine Learning: A Retrospective Datasheet for BookCorpus}. In \emph{Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks}, volume~1.
+\bibitem[\protect\citename{Belz et al.}2023]{B07}
+A. Belz, C. Thomson, E. Reiter, and S. Mille. 2023. \href{https://aclanthology.org/2023.findings-acl.226/}{Non-Repeatable Experiments and Non-Reproducible Results: The Reproducibility Crisis in Human Evaluation in NLP}. In \emph{Findings of the Association for Computational Linguistics: ACL 2023}, pages 3676--3687. Association for Computational Linguistics.
+\bibitem[\protect\citename{Bender and Friedman}2018]{A05}
+E. M. Bender and B. Friedman. 2018. \href{https://aclanthology.org/Q18-1041/}{Data Statements for Natural Language Processing: Toward Mitigating System Bias and Enabling Better Science}. \emph{Transactions of the Association for Computational Linguistics}, 6:587--604.
+\bibitem[\protect\citename{Coakley et al.}2026]{C03}
+K. L. Coakley, T. Snelleman, H. Hoos, and O. E. Gundersen. 2026. \href{https://www.nature.com/articles/s44488-026-00015-x}{The Shift toward Open and Reproducible AI Research}. \emph{Communications AI \& Computing}, 1, article 24.
+\bibitem[\protect\citename{Dodge et al.}2019]{A01}
+J. Dodge, S. Gururangan, D. Card, R. Schwartz, and N. A. Smith. 2019. \href{https://aclanthology.org/D19-1224/}{Show Your Work: Improved Reporting of Experimental Results}. In \emph{Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)}, pages 2185--2194. Association for Computational Linguistics.
+\bibitem[\protect\citename{Galarnyk et al.}2025]{D03}
+M. Galarnyk, R. Routu, V. Kannan, K. Bheda, P. Banerjee, A. Shah, and S. Chava. 2025. \href{https://aclanthology.org/2025.emnlp-demos.49/}{ConfReady: A RAG Based Assistant and Dataset for Conference Checklist Responses}. In \emph{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: System Demonstrations}, pages 667--677. Association for Computational Linguistics.
+\bibitem[\protect\citename{Gebru et al.}2021]{A06}
+T. Gebru, J. Morgenstern, B. Vecchione, J. W. Vaughan, H. Wallach, H. Daum\'e III, and K. Crawford. 2021. \href{https://doi.org/10.1145/3458723}{Datasheets for Datasets}. \emph{Communications of the ACM}, 64(12):86--92.
+\bibitem[\protect\citename{Goldberg et al.}2024]{B06}
+A. Goldberg, I. Ullah, T. G. H. Khuong, B. K. Rachmat, Z. Xu, I. Guyon, and N. B. Shah. 2024. \href{https://arxiv.org/abs/2411.03417}{Usefulness of LLMs as an Author Checklist Assistant for Scientific Papers: NeurIPS'24 Experiment}. Preprint, arXiv:2411.03417.
+\bibitem[\protect\citename{Kunilovskaya et al.}2026]{NEWANN}
+M. Kunilovskaya, G. Bhatia, L. S. Albertelli, Y. Chen, C. Greisinger, L. Kiefer, C. Leiter, S. Roy, T. A. Bizuneh, M. A. Manzoor, S. Pohl, Y. Hou, and S. Eger. 2026. \href{https://aclanthology.org/2026.emnlp-main.396/}{Who Annotates in NLP? A Large-scale Assessment of Human Annotation Reporting between 2018 and 2025}. In \emph{Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing}, pages 9085--9120. Association for Computational Linguistics.
+\bibitem[\protect\citename{Lewis et al.}2020]{RAG}
+P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. K\"uttler, M. Lewis, W. Yih, T. Rockt\"aschel, S. Riedel, and D. Kiela. 2020. \href{https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html}{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}. In \emph{Advances in Neural Information Processing Systems}, volume~33, pages 9459--9474.
+\bibitem[\protect\citename{Lopez}2009]{GROBID}
+P. Lopez. 2009. \href{https://doi.org/10.1007/978-3-642-04346-8_62}{GROBID: Combining Automatic Bibliographic Data Recognition and Term Extraction for Scholarship Publications}. In \emph{Research and Advanced Technology for Digital Libraries (ECDL 2009)}, Lecture Notes in Computer Science 5714, pages 473--474. Springer.
+\bibitem[\protect\citename{Magnusson et al.}2023]{D01}
+I. Magnusson, N. A. Smith, and J. Dodge. 2023. \href{https://aclanthology.org/2023.findings-acl.809/}{Reproducibility in NLP: What Have We Learned from the Checklist?} In \emph{Findings of the Association for Computational Linguistics: ACL 2023}, pages 12789--12811. Association for Computational Linguistics.
+\bibitem[\protect\citename{Mei et al.}2026]{C01}
+K. X. Mei, Y.-L. Hsu, M. Choi, Z. Cao, C. Xu, B. Wen, S. L. Blodgett, and L. L. Wang. 2026. \href{https://aclanthology.org/2026.acl-long.635/}{Illusions of the Gold Standard: A Large-scale Analysis of Human Evaluation Protocols for Long-form Text Generation}. In \emph{Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 13939--13961. Association for Computational Linguistics.
+\bibitem[\protect\citename{Mitchell et al.}2019]{A08}
+M. Mitchell, S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson, E. Spitzer, I. D. Raji, and T. Gebru. 2019. \href{https://doi.org/10.1145/3287560.3287596}{Model Cards for Model Reporting}. In \emph{Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* '19)}, pages 220--229. Association for Computing Machinery.
+\bibitem[\protect\citename{Mohammad}2022]{A07}
+S. M. Mohammad. 2022. \href{https://aclanthology.org/2022.acl-long.573/}{Ethics Sheets for AI Tasks}. In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 8368--8379. Association for Computational Linguistics.
+\bibitem[\protect\citename{Pattnayak and Bhatia}2026]{C02}
+P. Pattnayak and A. Bhatia. 2026. \href{https://aclanthology.org/2026.acl-short.22/}{ReproEvalCard: A Reporting Standard for Reproducible Evaluation of LLM Pipelines}. In \emph{Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)}, pages 238--249. Association for Computational Linguistics.
+\bibitem[\protect\citename{Pineau et al.}2021]{A02}
+J. Pineau, P. Vincent-Lamarre, K. Sinha, V. Larivi\`ere, A. Beygelzimer, F. d'Alch\'e-Buc, E. Fox, and H. Larochelle. 2021. \href{https://jmlr.org/papers/v22/20-303.html}{Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)}. \emph{Journal of Machine Learning Research}, 22(164):1--20.
+\bibitem[\protect\citename{Robertson and Zaragoza}2009]{BM25}
+S. Robertson and H. Zaragoza. 2009. \href{https://doi.org/10.1561/1500000019}{The Probabilistic Relevance Framework: BM25 and Beyond}. \emph{Foundations and Trends in Information Retrieval}, 3(4):333--389.
+\bibitem[\protect\citename{Rogers et al.}2021]{A04}
+A. Rogers, T. Baldwin, and K. Leins. 2021. \href{https://aclanthology.org/2021.findings-emnlp.414/}{``Just What do You Think You're Doing, Dave?'' A Checklist for Responsible Data Use in NLP}. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2021}, pages 4821--4833. Association for Computational Linguistics.
+\bibitem[\protect\citename{Schmidtova et al.}2025]{D02}
+P. Schmidtova, E. Cal\`o, S. Balloccu, D. Gkatzia, R. Huidrom, M. Lango, F. Same, V. Zouhar, S. Mahamood, and O. Dusek. 2025. \href{https://aclanthology.org/2025.inlg-main.4/}{Do My Eyes Deceive Me? A Survey of Human Evaluations of Hallucinations in NLG}. In \emph{Proceedings of the 18th International Natural Language Generation Conference}, pages 60--79. Association for Computational Linguistics.
+\bibitem[\protect\citename{Strubell et al.}2019]{A03}
+E. Strubell, A. Ganesh, and A. McCallum. 2019. \href{https://aclanthology.org/P19-1355/}{Energy and Policy Considerations for Deep Learning in NLP}. In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics}, pages 3645--3650. Association for Computational Linguistics.
+\bibitem[\protect\citename{Thaepprasit et al.}2026]{B02}
+T. Thaepprasit, P. Kehasukcharoen, D. Wang, R. Denton, P. Vateekul, and P. Lertvittayakumjorn. 2026. \href{https://aclanthology.org/2026.findings-emnlp.2386/}{What Limits Us? Analyzing Self-Reported Limitations in NLP Research}. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2026}, pages 51260--51297. Association for Computational Linguistics.
+\bibitem[\protect\citename{Wilson}1927]{WILSON}
+E. B. Wilson. 1927. \href{https://doi.org/10.1080/01621459.1927.10502953}{Probable Inference, the Law of Succession, and Statistical Inference}. \emph{Journal of the American Statistical Association}, 22(158):209--212.
+\bibitem[\protect\citename{ACL Rolling Review}n.d.]{POL}
+ACL Rolling Review. n.d. \href{https://aclrollingreview.org/responsibleNLPresearch/}{Responsible NLP Research Checklist and Answering Guidelines}. Policy web page, accessed 4 November 2026.
+\bibitem[\protect\citename{ACL Rolling Review}2025]{POLAPP}
+ACL Rolling Review. 2025. \href{https://aclrollingreview.org/responsible-nlp-checklist-appendices}{EMNLP 2025 to Include Responsible NLP Checklists as Paper Appendices}. Announcement, 11 June 2025.
+\end{thebibliography}
+}
+
+% ===========================================================================
+\clearpage
+\onecolumn
+\section{Contribution and LLM Use}
+\label{sec:contribution}
+% TODO (team): verify the Phase 1 tasks and replace every [h] with the actual hours.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}L{2.2cm}L{11.4cm}r@{}}
+\toprule
+Member & Phase 1 tasks (this report) & Hours\\
+\midrule
+\PA & Sampling design and P1 corpus plan (\S\ref{sec:sampling}); Anthology volume lists; pipeline figure & [h]\\
+\PB & Requirement mapping and rubric (Table~\ref{tab:mapping}); policy retrieval; P2 plan & [h]\\
+\PC & Annotation protocol and agreement plan (Appendix~\ref{sec:protocol}); analysis plan (\S\ref{sec:analysis}); risk analysis & [h]\\
+\PD & Automated assessment design; E1/E2 checks and dataset register (Appendix~\ref{sec:data-register}); data statement & [h]\\
+All & Literature review (Appendix~\ref{sec:evidence}); research questions and hypotheses; editing & [h]\\
+\midrule
+Total & & [h]\\
+\bottomrule
+\end{tabular}
+\caption{Contribution of each team member to the Phase 1 report.}
+\label{tab:contribution}
+\end{table}
+
+\textbf{Declaration of LLM use.} We used Claude Opus 5.5 (Anthropic), through the Claude Code assistant, to restructure the draft into the required proposal format, to edit the language, to check internal consistency (counts, labels and cross-references), and to write the verification scripts in \texttt{checks/} that recount E1 and E2 and test sample Anthology PDFs for printed checklists. An AI feedback assistant [name] critiqued the draft against the course rubric. [Other LLM tools and their tasks, if any.] No LLM produced research data, labels or literature findings. Every number, citation and dataset count was checked against its original source or file, and the authors reviewed all text and take full responsibility for it. Llama-3.1-8B-Instruct appears in this report only as an object of study (S2 and S3 in Section~\ref{sec:method}).
+
+\section{Project Literature}
+\label{sec:literature}
+Each entry below is cited in Sections~\ref{sec:goal}--\ref{sec:method} or, for one data source, in Appendix~\ref{sec:data-register}, and serves one of five roles: \emph{reporting frameworks and policies} \cite{A05,A06,A08,A07,A04,POL,POLAPP}; \emph{empirical audits of reporting}, the evidence base for H1--H3 \cite{A01,D01,A02,D02,B07,C01,C02,B02,C03,A03,A10}; \emph{automated checklist assessment}, the motivation for RQ4 \cite{B06,D03}; \emph{data sources} \cite{D03,B02,C01,NEWANN}; and \emph{methods and tools} \cite{ARTSTEIN,WILSON,RAG,BM25,GROBID}. Only one of the 24 scholarly entries is a preprint \cite{B06}; no peer-reviewed version was found on 4 November 2026.
+% ===========================================================================
+\clearpage
+\appendix
+\section{Comparative Evidence}
+\label{sec:evidence}
+\noindent\textbf{How to read the evidence.} Each quantitative result names its source corpus and evaluated subset. The audits, surveys, inventories and analyses of author responses listed here report no train/dev/test performance, so a split is ``not applicable'' to their \emph{audit statistics}; their populations and filters are stated instead. ConfReady's automated-answer benchmark is a separate evaluation task, and its subsets are named. Denominators, units and policy applicability differ, so percentages are not directly comparable. Framework rows describe proposed requirements, not measured adoption.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}L{0.15\textwidth}L{0.185\textwidth}L{0.30\textwidth}L{0.295\textwidth}@{}}
+\caption{What each of the 18 reviewed studies does, on which material and evaluated subset, and what it reports.}\label{tab:evidence}\\
+\toprule
+\textbf{Work} & \textbf{Method / contribution} & \textbf{Dataset / evaluation subset or split} & \textbf{Published outcome (scope)}\\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\emph{Table \thetable{} continued}}\\
+\toprule
+\textbf{Work} & \textbf{Method / contribution} & \textbf{Dataset / evaluation subset or split} & \textbf{Published outcome (scope)}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Bender \& Friedman (2018) & Data Statements reporting framework. & Linguistic datasets with speaker and annotator metadata; illustrative statements, no audit sample or split. & Proposes population and collection disclosures; no measured compliance rate.\\
+Gebru et al. (2021) & Datasheets reporting framework. & Question set covering the dataset lifecycle (motivation to maintenance); conceptual, no compliance sample or split. & Proposes lifecycle documentation questions; no adoption-effect estimate.\\
+Mitchell et al. (2019) & Model Cards reporting framework. & Two illustrative model cards (smiling detection on CelebA; toxicity detection); no adoption study or split. & Proposes intended-use and disaggregated-evaluation documentation; no compliance rate.\\
+Mohammad (2022) & Ethics Sheets framework. & Ethical assumptions of AI tasks, illustrated with automatic emotion recognition; no audit split. & Proposes task-level questions; no measured uptake.\\
+Rogers et al. (2021) & Responsible-data checklist proposal. & Acquisition, licensing, reuse and sharing of NLP data; conceptual, no audit split. & Checklist later incorporated into ARR guidance; no measured adherence rate.\\
+\midrule
+Dodge et al. (2019), \S5 & Manual experimental-reporting audit. & EMNLP 2018: 50 randomly chosen empirical papers (audit sample; train/dev/test not applicable). & 0/50 report every proposed item; 74\% report at least some best-hyperparameter information.\\
+Magnusson et al. (2023), abstract, \S2, Table 2 & Analysis of self-reported NLP checklist answers. & 10,405 anonymous responses of non-withdrawn submissions (13,655 submitted minus 3,250 withdrawn or desk-rejected) to EMNLP 2020, EMNLP 2021, NAACL 2021 and ACL 2021; response corpus, not a model split. & 46\% \emph{claim} to release code; several declared reporting items increase after the checklist; associations are observational.\\
+Galarnyk et al. (2025), \S3--4, Tables 1--2 & ConfReady: checklist audit and RAG checklist answering. & ACL 2023 (checklists published with accepted papers): 1,975 papers for completeness counts. Evaluation-only stratified sample of 50 per track/length category, 186 after conversion failures; 43 Findings-long and 50 Main-long used in Table 2; no tuning split reported. & Full corpus: 34/1,975 lack a checklist; 114/1,975 are blank. Contextual RAG with Llama-3.1-405B: 81.72\% (Findings-long) and 81.93\% (Main-long) accuracy against authors' responses, not verified compliance.\\
+Schmidtova et al. (2025), \S3--4 & Manual audit of NLG human-evaluation reporting against checklist topics. & 61 selected NLP papers with 64 human evaluations (2019--2024); \emph{47 papers from venues using the checklist} for checklist-related results; no model split. & Of 47 papers, 14 (30\%) omit guidelines, 30 (64\%) omit interface details, 31 (66\%) omit payment information.\\
+Belz et al. (2023), \S2.2 & Human-evaluation repeatability audit. & 20 random ACL/TACL/EMNLP papers (26 experiments) sampled from 631 eligible papers; no model split. & 1/20 (5\%) provide enough public material to repeat the evaluation; not a rerun success rate.\\
+Mei et al. (2026), \S5.1 & Manual audit of long-form-generation evaluation reports. & 284 eligible *CL 2023--2025 papers coded manually (audit subset; no model split). & Median 7/20 reporting criteria; remuneration reported in 29\%, ethics-board determination in 11\%.\\
+Thaepprasit et al. (2026), Fig.~2, Table 3 & Structural section audit and thematic coding. & ACL/EMNLP 2020--2025: 16,067 Limitations sections; \emph{structural rates} for EMNLP 2022 (1,376 papers) and EMNLP 2025 (3,214 papers). & Dedicated Limitations sections in 97.8\% (2022) and 100\% (2025) after verification; presence rates only.\\
+Pattnayak \& Bhatia (2026), abstract & Audit of LLM evaluation pipelines; proposes ReproEvalCard. & 55 selected 2022--2025 papers from NLP and ML venues and arXiv; audit sample, no model split. & Randomness controls missing in 75\% and execution traces in 61\% of audited papers.\\
+Coakley et al. (2026) & Longitudinal automated documentation audit. & AAAI, ICLR, ICML, IJCAI and NeurIPS, 2014--2024: 56,800 screened and 52,328 empirical papers; prevalence corpus, no model split. & Documentation improvements precede checklist adoption; no isolated causal effect of mandates.\\
+Pineau et al. (2021), Table 1 & NeurIPS reproducibility-programme report. & NeurIPS 2019 accepted papers at camera-ready. Table~1 gives 6,743 submissions and a 21.1\% acceptance rate but no paper count beside the rate. & 74.4\% with code at camera-ready (40\% at submission); availability, not reproduction success.\\
+Strubell et al. (2019), Table 4 & Development-compute accounting. & Development logs of one model (LISA): 172 days of jobs; not a paper audit or model split. & 4,789 jobs and 239,942 reported GPU-hours across development.\\
+Bandy \& Vincent (2021), Table 2 & Retrospective BookCorpus data audit. & All 11,038 original-format BookCorpus files; corpus inventory, no split. & 7,185 unique books; 2,930 distinct books appear more than once.\\
+Goldberg et al. (2024), \S4--5 & Checklist-assistant trial and adversarial rewriting. & NeurIPS 2024: 63 paired-survey participants; adversarial experiment on 234 submissions (184 distinct papers); no model split. & About 70\% of surveyed participants find it useful; rewritten justifications raise mean scores in 14/15 categories without changing papers.\\
+\end{longtable}
+}
+
+\noindent Table~\ref{tab:numbers} repeats every quantitative result of Table~\ref{tab:evidence} as one row per published number, with its metric, dataset and evaluated subset or split. Framework papers and Coakley et al.\ (2026) report no single headline number and are omitted.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}L{0.15\textwidth}L{0.27\textwidth}L{0.12\textwidth}L{0.21\textwidth}L{0.19\textwidth}@{}}
+\caption{Published numbers of the reviewed studies, each tied to its dataset and evaluated subset or split.}\label{tab:numbers}\\
+\toprule
+\textbf{Work} & \textbf{Metric} & \textbf{Value} & \textbf{Dataset} & \textbf{Subset / split}\\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\emph{Table \thetable{} continued}}\\
+\toprule
+\textbf{Work} & \textbf{Metric} & \textbf{Value} & \textbf{Dataset} & \textbf{Subset / split}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Dodge et al. (2019) & Papers reporting every proposed item & 0/50 & EMNLP 2018 papers & 50 random empirical papers; audit sample, no split\\
+ & Papers with some best-hyperparameter information & 74\% & same & same\\
+Magnusson et al. (2023) & Responses claiming code release & 46\% & Checklist responses, EMNLP 2020--21, NAACL 2021, ACL 2021 & 10,405 non-withdrawn submissions; no split\\
+Galarnyk et al. (2025) & Papers without a checklist; with a blank checklist & 34/1,975; 114/1,975 & ConfReady, ACL 2023 papers & Full corpus; no split\\
+ & Accuracy of contextual RAG (Llama-3.1-405B) against authors' answers & 81.72\%; 81.93\% & same & Evaluation-only test sample: 43 Findings-long; 50 Main-long; no tuning split\\
+Schmidtova et al. (2025) & Papers omitting guidelines; interface details; payment information & 14 (30\%); 30 (64\%); 31 (66\%) of 47 & NLG human-evaluation papers, 2019--2024 & 47 papers from checklist venues (of 61); audit sample\\
+Belz et al. (2023) & Papers whose human evaluation can be repeated & 1/20 (5\%) & ACL, TACL and EMNLP papers & 20 random of 631 eligible; audit sample\\
+Mei et al. (2026) & Median reporting criteria met & 7/20 & *CL 2023--2025 long-form-generation papers & 284 manually coded papers; audit sample\\
+ & Papers reporting remuneration; ethics-board determination & 29\%; 11\% & same & same\\
+Thaepprasit et al. (2026) & Papers with a dedicated Limitations section & 97.8\%; 100\% & EMNLP 2022; EMNLP 2025 & 1,376; 3,214 papers; structural audit\\
+Pattnayak \& Bhatia (2026) & Papers missing randomness controls; execution traces & 75\%; 61\% & NLP/ML venue and arXiv papers, 2022--2025 & 55 selected papers; audit sample\\
+Pineau et al. (2021) & Papers with code at camera-ready; at submission & 74.4\%; 40\% & NeurIPS 2019 & Accepted papers (6,743 submissions); no split\\
+Strubell et al. (2019) & Development jobs; GPU-hours & 4,789; 239,942 & LISA development logs & 172 days of jobs; no split\\
+Bandy \& Vincent (2021) & Unique books; books appearing more than once & 7,185; 2,930 & BookCorpus & All 11,038 files; no split\\
+Goldberg et al. (2024) & Participants finding the assistant useful & about 70\% & NeurIPS 2024 checklist assistant & 63 paired-survey participants\\
+ & Categories with higher scores after rewriting & 14/15 & same & 234 submissions (184 papers); adversarial experiment\\
+\end{longtable}
+}
+
+\clearpage
+\widowpenalty=10000
+\clubpenalty=10000
+\section{Dataset Register and Acquisition Evidence}
+\label{sec:data-register}
+\noindent\textbf{Snapshot: 4 November 2026.} Counts distinguish publication claims, repository documentation and our own file checks. The check scripts, their outputs and SHA-256 checksums of the inspected files are kept in \texttt{checks/} (\texttt{MANIFEST.md}). A downloaded file is not automatically a validated compliance dataset. All dates are planned 2026 deadlines, and all new annotation is still planned. Owners are named in \S\ref{sec:workplan}; no private submissions or confidential review material are used.
+
+\begin{center}
+\small
+\footnotesize
+\begin{tabular}{@{}L{0.12\linewidth}L{0.11\linewidth}L{0.21\linewidth}L{0.24\linewidth}L{0.24\linewidth}@{}}
+\toprule
+Resource & Role & Status; size or target & Labels & Class balance\\
+\midrule
+P1 paper corpus & sample and documents & \textsc{to collect}; 60 papers (10 development, 40 main, 10 supplement) & none (sampling metadata only) & not applicable; fixed allocation by stratum and role\\
+P2 requirement register & applicable requirements & \textsc{to collect}; 7 editions $\times$ 4 criteria = 28 mappings & strength \texttt{REQUIRED} / \texttt{RECOMMENDED} / \texttt{UNSPECIFIED}; \texttt{NO\_MATCH}, \texttt{UNRESOLVED} & unknown; reported at F2\\
+P3 human judgments & reference labels & \textsc{to collect}; 480 ratings $\rightarrow$ at most 240 adjudicated records & \texttt{COMPLETE}, \texttt{PARTIAL}, \texttt{ABSENT}, \texttt{UNCLEAR}, \texttt{NOT\_APPLICABLE}; detail flags & unknown until collection\\
+E1 ConfReady (ACL 2023) & declarations; supplement frame & \textsc{to collect} (counts verified; identifiers and licence open); 1,975 records & declaration states Yes, No, N/A, blank, no response, other & Main-long Yes of 910: A1 831, B1 650, C2 740, D1 242 (Table~\ref{tab:conf-balance})\\
+E2 What Limits Us?, human & L-b statement finder & \textsc{ready}; 150 papers, 606 labels & 50 multi-label limitation topic strings (49 classes per data card) & most frequent: Non-Limitation: Future Work 110, Scope Limitation 83 of 150 papers (Table~\ref{tab:e2})\\
+E3 What Limits Us?, LLM & optional context & \textsc{to collect}; 16,047 records & LLM-assigned topics, 50 codes & source-reported: Future Work 12,041, Scope Limitation 10,091, Sparse Data Sensitivity 3 of 16,047\\
+E4 Illusions, manual subset & optional H check & \textsc{to collect}; 284 papers (file absent) & item-level decisions on 20 reporting criteria & unknown (file absent)\\
+E5/E6 Who annotates? & optional H check & \textsc{to collect}; 41 / 1,603 papers (repository 404) & task-level annotation-reporting attributes (human / LLM-extracted) & unknown (data not obtained)\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:data}
+\par\small\textbf{Table \thetable:} Resources, status, labels and class balance (details in the paragraphs below). \textsc{ready}: inspected and usable for the stated role; \textsc{to collect}: acquisition or validation unfinished; \textsc{restricted}: confirmed access or reuse restriction (none at present). Unverified licensing alone does not make a resource restricted.
+\end{center}
+
+\subsection{Primary project data}
+\paragraph{P1. Paper corpus and sample --- TO COLLECT.}
+\textbf{Size:} 60 distinct papers: 10 development papers (the first eligible paper of each of the 7 strata, plus ranks 1--3 of the supplement frame), 40 main papers (20 per venue) and 10 supplement papers. The strata are ACL 2023--2026 (\texttt{acl-long}) and EACL 2023 (\texttt{eacl-main}), 2024 and 2026 (\texttt{eacl-long}); EACL had no 2025 edition. The eligible stratum sizes $N_s$ are estimated from screening, not assumed. \textbf{Labels:} Anthology ID, stratum, sample role, eligibility decision and reason, document URL, version and checksum, and hash rank; no outcome labels. \textbf{Class balance:} no outcome classes at this stage; the allocation is fixed (1 development paper per stratum; 5 main papers per ACL edition and 7, 7 and 6 for EACL 2023, 2024 and 2026; 3 development and 10 supplement papers from the supplement frame). \textbf{Licence:} ACL Anthology material from 2016 onwards is generally CC BY 4.0; item-level and third-party rights are checked against the Anthology copyright page. \textbf{Acquisition:} official volume pages, final PDFs and Anthology-hosted attachments, with URL, retrieval date, version and checksum. \PA\ screens and draws by 12 November (F1), and \PB\ checks the eligibility decisions. \PA\ also prepares rating copies with the checklist pages removed. An unavailable document keeps a missingness record and is replaced by the next hash rank, never on the basis of its apparent reporting.
+
+\paragraph{P2. Requirement register --- TO COLLECT.}
+\textbf{Size:} 7 venue-edition records, each with requirement text for four criteria (28 mappings); the number of source documents is recorded on retrieval. \textbf{Labels:} exact requirement text, edition, stage (submission or camera-ready), effective date, source version, strength (\texttt{REQUIRED}, \texttt{RECOMMENDED} or \texttt{UNSPECIFIED}) and applicability conditions. A rubric detail without a policy counterpart receives \texttt{NO\_MATCH}; unverifiable history receives \texttt{UNRESOLVED}. \textbf{Class balance:} not an outcome corpus; counts by strength and mapping state are reported at F2. \textbf{Licence:} source-specific. We keep links, provenance and only the necessary excerpts; our mappings are proposed for release under CC BY 4.0. \textbf{Acquisition:} \PB\ extracts calls for papers, checklist versions and camera-ready instructions from official or archived pages by 12 November; \PC\ verifies all 28 mappings by 16 November (F2). Policies introduced later are not applied retrospectively.
+
+\paragraph{P3. New human evidence annotations --- TO COLLECT.}
+\textbf{Size:} 240 paper--criterion cases (40 development, 160 main, 40 supplement). Two independent ratings per case give 480 ratings (80, 320 and 80, respectively). Adjudication yields at most 240 final records, which are not 480 independent observations. \textbf{Labels:} content label (Table~\ref{tab:labels}), present/missing flags per detail, evidence locators per tier, applicability, declaration, justification and policy mapping. \textbf{Class balance:} unknown until collection. Each label's count and share will be published per criterion, stratum and sample role, with denominators; the main sample is not balanced. \textbf{Licence:} proposed CC BY 4.0 for the annotations and rubric, conditional on team and supervisor agreement; source texts keep their rights. \textbf{Acquisition:} all members rate in six rotating pairs (10 papers per pair). \PC\ coordinates agreement checks and adjudication by a member who rated neither copy. Milestones: pilot ratings 17 November; rubric freeze (F3) 19 November; main and supplement ratings 6 December; adjudication 10 December; corpus v1.0 13 December.
+
+\subsection{External resources: verified scope and conditional use}
+\paragraph{E1. ConfReady ACL author-response component --- TO COLLECT (counts verified; identifiers and licence open).}
+\textbf{Size:} \texttt{dataset/all\_datasets.xlsx} at commit \texttt{5cd6bee270c7} contains 1,975 titled ACL 2023 records---910 Main-long, 164 Main-short, 712 Findings-long and 189 Findings-short---with 19 author-response fields each. Two records lack an ACL link and await identifier repair. Non-ACL sheets and \texttt{\_llm} fields are not used. \textbf{Labels:} the original author text, normalised to the states Yes, No, N/A, blank, ``No response'' and other. These are declaration states, not compliance labels. Question wording and skip logic follow the official ACL 2023 instrument, not the repository's informal summaries. \textbf{Class balance:} Table~\ref{tab:conf-balance} gives the full counts. In the Main-long subset, Yes answers number 831 (A1), 650 (B1), 740 (C2) and 242 (D1) of 910. \textbf{Licence:} the repository licence is AGPL-3.0. Whether it covers the spreadsheet and the embedded paper text is unclear, so the table is used internally and not redistributed; the source papers keep their own licences. \textbf{Acquisition:} the workbook was downloaded from the pinned commit and parsed without running repository code. \PA\ and \PD\ validate identifiers and response states by 11 November, and \PB\ maps the 19 fields to the official questions by 12 November. Supplement candidates are checked against their printed checklists in hash order before F1; a mismatch moves the draw to the next rank.
+
+\noindent\textbf{Version discrepancy.} The workbook's \texttt{have\_checklist} field contains 1,930 Yes and 45 No values, whereas the paper reports 34 papers without a checklist and 114 with a blank one. The repository README mentions 22 questions, but the workbook has 19 author-response fields. These are differences between the release and its documentation that need reconciling; they do not replace the published audit. A Yes with an empty justification (``[Yes] Left blank.'') remains a Yes declaration, and the missing pointer is recorded separately.
+
+\paragraph{E2. What Limits Us?, human-coded release --- READY (auxiliary component only).}
+\textbf{Size:} \texttt{human\_code.csv} at commit \texttt{c77e5f8faf64} contains 150 rows with 150 unique paper IDs and 606 code assignments (535 from the codebook, 71 created by annotators); the data card reports 1,036 segmented sentences. \textbf{Labels:} paper-level multi-label lists of limitation and non-limitation topics, alongside the verbatim Limitations section. The codes are not aligned to sentence spans and are not compliance labels. \textbf{Class balance:} Table~\ref{tab:e2} lists the paper-level frequencies of all 50 raw strings. Totals exceed 150 because the labels are multi-label, and 99 records have no annotator-created code. The data card reports 49 classes. The 50th string is probably an alias: ``Lack of Evaluation Metrics'' (1 paper) beside ``Lack of Evaluation Metrics or Benchmarks'' (4 papers). We merge the two only for the auxiliary task. \textbf{Licence:} CC BY 4.0 in the repository and data card, with attribution of the verbatim text to the original authors. \textbf{Acquisition:} the public CSV and data card were retrieved and checked; the labels come from the source team (four annotators with consensus reconciliation). \textbf{Role:} development and testing of the component that proposes candidate paper-specific limitation statements (detail L-b) for S3; it never measures completeness. The source excluded papers without an identifiable Limitations section, and its sampling is non-uniform (68 of 150 papers are from 2024), so it supports no prevalence estimate. Eighteen papers come from the volumes we sample (ACL 2023--2025; none from EACL); any of them that is drawn into our samples is removed from E2 development use. \PC\ and \PD\ freeze the auxiliary split by 13 November.
+
+\paragraph{E3. What Limits Us?, LLM-coded release --- TO COLLECT (optional).}
+\textbf{Size:} the data card describes 16,047 released paper records in four files (1,595; 4,024; 4,159; 6,269), 84,930 code assignments and a final 50-code vocabulary. The publication reports 16,067 extracted sections; the two counts describe different objects and are not substituted for each other. The large files have not been downloaded or recounted. \textbf{Labels:} LLM-assigned limitation and non-limitation topics with evidence fields; the codebook version depends on the year group. \textbf{Class balance:} the data card reports Future Work in 12,041 and Scope Limitation in 10,091 of 16,047 papers, against 3 for Sparse Data Sensitivity; these are source-reported multi-label frequencies. \textbf{Licence:} CC BY 4.0 in the repository and data card. \textbf{Acquisition:} \PD\ may import the four pinned files (16,047 records) by 13 November and validate IDs, counts and evidence offsets; no reannotation is planned. The labels are machine-generated, so this resource serves only as exploratory context, never as a reference. It can be omitted without affecting the audit.
+
+\paragraph{E4. Illusions of the Gold Standard, manual subset --- TO COLLECT (conditional).}
+\textbf{Size:} 284 manually reviewed papers and 20 reporting criteria according to Mei et al.\ \shortcite{C01}; the released row and cell counts are not verified. The separately reported 1.8k+ LLM-assisted papers are not part of this import. \textbf{Labels:} item-level reporting decisions about human-evaluation protocols. The published codebook merges ``No or N/A'' for some fields, and such a category cannot be mapped automatically to our separate labels. \textbf{Class balance:} per-item distributions cannot be recounted without the annotations; no balanced-class assumption is made. \textbf{Licence:} the inspected repository carries an MIT licence for its released contents, which does not establish the terms of annotation files absent from that snapshot. \textbf{Acquisition:} the repository tree at \texttt{99523eb6d645} contains analysis code and a README referring to \texttt{data/raw\_human\_annotation.csv}, but that path is absent. \PC\ will request the 284-paper export, codebook and data terms by 13 November, through a public release or an authorised request; no request has been sent yet. The annotations belong to the source team; \PC\ and \PD\ only review compatibility. If the data are unavailable at F3, this check is dropped and the published rubric serves as methodological context.
+
+\paragraph{E5. Annotated\_gold --- TO COLLECT (conditional).}
+\textbf{Size:} 41 papers and 72 annotation tasks according to Kunilovskaya et al.\ \shortcite{NEWANN}. \textbf{Labels:} human-adjudicated, task-level attributes of annotation reporting; these multiple categorical and numeric fields are not interchangeable with a single paper-level label. \textbf{Class balance:} unverified until the files and a field dictionary are obtained; per-field counts and missingness will be reported instead of one overall rate. \textbf{Licence:} unverified; the paper's licence does not establish the terms of an unavailable dataset. \textbf{Acquisition:} the publication points to \texttt{NL2G/who-are-the-annotators}, and the repository request returned HTTP 404 on 4 November. This shows a failed retrieval, not a legal restriction or the absence of the data. \PC\ will seek the 41-paper export and its terms by 13 November; if unresolved by 19 November, the resource is not used.
+
+\paragraph{E6. Annotated\_llm --- TO COLLECT (optional, conditional).}
+\textbf{Size:} source-reported 1,603 papers and 2,667 extracted annotation tasks from 2018--2025. \textbf{Labels:} automatically extracted task-level attributes, not human reference judgments. \textbf{Class balance:} not verified; field-specific value and missingness distributions will be computed after acquisition. \textbf{Licence:} unverified, with the same retrieval problem as E5. \textbf{Acquisition:} \PD\ may seek the export, schema and terms by 13 November. The resource would serve only for exploratory case discovery after overlap checks and is not a dependency of the audit.
+
+\subsection{Source locations and check tables}
+\label{sec:releasechecks}
+Public source locations, checked on 4 November 2026:
+\begin{itemize}
+\item Anthology acquisition and rights: \url{https://aclanthology.org/} and \url{https://aclanthology.org/faq/copyright/}.
+\item ConfReady workbook and README: \url{https://github.com/gtfintechlab/ConfReady/tree/5cd6bee270c736b7a9d496c0a42c3ea5109426cc/dataset}.
+\item Human- and LLM-coded limitations releases, licences and data cards: \url{https://github.com/Sundione/nlp-self-reported-limitations/tree/c77e5f8faf647df8ec6b3ee6471c46d0bd871b63}.
+\item Illusions repository snapshot: \url{https://github.com/larchlab/Illusions-of-the-Gold-Standard/tree/99523eb6d645c2510fefd159b1dd622a3a27f234}.
+\item Annotation-reporting source (retrieval unsuccessful): \url{https://github.com/NL2G/who-are-the-annotators}; publication: \url{https://aclanthology.org/2026.emnlp-main.396/}.
+\end{itemize}
+These checks establish release structure and response frequencies only; they produce no compliance result. The publications in Appendix~\ref{sec:evidence} keep their reported numbers. The annotation-reporting publication \cite{NEWANN} is a data source for E5 and E6, not one of the 18 reviewed studies.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Field & Yes & No & N/A & Blank & No response & Other \\
+\midrule
+A1 & 1811 & 0 & 1 & 159 & 0 & 4 \\
+A2 & 1066 & 384 & 363 & 159 & 0 & 3 \\
+A3 & 1807 & 5 & 0 & 159 & 0 & 4 \\
+A4 & 121 & 1682 & 9 & 162 & 0 & 1 \\
+B1 & 1384 & 21 & 132 & 159 & 275 & 4 \\
+B2 & 770 & 400 & 358 & 159 & 284 & 4 \\
+B3 & 871 & 262 & 397 & 159 & 284 & 2 \\
+B4 & 411 & 481 & 638 & 159 & 284 & 2 \\
+B5 & 976 & 148 & 405 & 159 & 285 & 2 \\
+B6 & 1375 & 56 & 97 & 159 & 287 & 1 \\
+C1 & 1512 & 140 & 66 & 159 & 90 & 8 \\
+C2 & 1618 & 43 & 63 & 159 & 91 & 1 \\
+C3 & 1525 & 113 & 84 & 159 & 94 & 0 \\
+C4 & 1407 & 108 & 215 & 159 & 86 & 0 \\
+D1 & 434 & 106 & 359 & 159 & 917 & 0 \\
+D2 & 436 & 93 & 373 & 159 & 914 & 0 \\
+D3 & 342 & 111 & 450 & 159 & 913 & 0 \\
+D4 & 197 & 145 & 561 & 159 & 913 & 0 \\
+D5 & 306 & 128 & 469 & 158 & 868 & 46 \\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:conf-balance}
+\par\small\textbf{Table \thetable:} Provisional lexical response states in the 1,975-record ACL 2023 workbook (E1), reproduced by \texttt{checks/e1\_table.py}. These are author-answer states, not compliance labels. ``No response'' may reflect skip logic; ``Blank'' combines empty cells and the literal ``Left blank.''; answer prefixes are classified before justification completeness is checked. Every row totals 1,975, and ambiguous text remains Other.
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}L{5.6cm}rL{5.6cm}r@{}}
+\toprule
+Codebook code (\texttt{existing\_code}) & Papers & Annotator-created code (\texttt{new\_code}) & Papers\\
+\midrule
+Non-Limitation: Future Work & 110 & Lack of Generalizability & 20\\
+Scope Limitation & 83 & Inferior Results & 12\\
+Methodological Constraints & 64 & Non-Limitation: Recommended Practice & 5\\
+Non-Limitation: Contextual Justification & 49 & Reliance on Human Effort & 4\\
+Non-Limitation: Strong Reported Performance & 36 & Prompt Sensitivity & 3\\
+Non-Limitation: Method Details & 36 & Reliance on Human Annotation & 3\\
+Non-Limitation: Method Strength & 22 & Lack of Data Quality & 2\\
+High Resource Requirements & 22 & Environmental Impact & 2\\
+High Time Consumption & 14 & Incomplete Data & 2\\
+Dataset Bias/Imbalance & 14 & Closed Source Data & 2\\
+Non-Limitation: Conducted Mitigation & 14 & Non-Limitation: Extrapolation & 2\\
+Subjectivity in Evaluation/Annotation & 10 & Dependency in Specific Data & 1\\
+Data Scarcity & 10 & Low Community Engagement & 1\\
+Dependency on Upstream Quality & 9 & Risk of Sensitivity Data & 1\\
+Dataset Noise/Errors & 8 & Non-Limitation: Disclaimer & 1\\
+Reliance on External Tools & 7 & Fast-pace Research & 1\\
+Model Hallucination/Incoherence & 6 & Implementation Complexity & 1\\
+High Financial Cost & 5 & Model Reliability & 1\\
+Non-Limitation: Anticipated Impact & 4 & Model Scarcity & 1\\
+Lack of Evaluation Metrics or Benchmarks & 4 & Dataset Mismatch & 1\\
+Performance Trade-off & 3 & Hidden Labeling Cost & 1\\
+Potential for Misuse & 2 & Knowledge Cutoff & 1\\
+Lack of Interpretability & 1 & Lack of Access to Closed-Source Models & 1\\
+Data Leakage/Contamination & 1 & Lack of Reproducibility & 1\\
+Lack of Evaluation Metrics (probable alias) & 1 & Hyperparameter Sensitivity & 1\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:e2}
+\par\small\textbf{Table \thetable:} Paper-level frequencies of all 50 raw label strings in the E2 human-coded release (150 papers; 535 codebook and 71 annotator-created labels), reproduced by \texttt{checks/e2\_balance.py}. A paper counts once per label; columns do not sum to 150.
+\end{center}
+
+\clearpage
+\section{Annotation and Evaluation Protocol}
+\label{sec:protocol}
+\subsection{Content labels and decision rules}
+The research checks in Table~\ref{tab:mapping} are aligned with the exact historical instruction of each edition in P2 and frozen after the pilot (F3). A check that is stricter than a venue's instruction is reported as a research check, not as a venue obligation, and a detail without a matched instruction is analysed descriptively.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.23\linewidth}L{0.69\linewidth}@{}}
+\toprule
+Content label & Decision rule \\
+\midrule
+\texttt{COMPLETE} & The criterion applies, and every required detail is supported for every in-scope object within the evidence scope. \\
+\texttt{PARTIAL} & At least one required detail is supported and at least one is missing; the supporting evidence is located. \\
+\texttt{ABSENT} & The criterion applies, no qualifying evidence is found, and the full search protocol (T1--T3) has been completed and logged. \\
+\texttt{UNCLEAR} & Applicability or adequacy cannot be decided, or missing or unreadable material prevents a defensible decision; the reason is recorded. \\
+\texttt{NOT\_APPLICABLE} & The relevant activity or object is absent under the frozen applicability rule (Table~\ref{tab:mapping}), with an explicit rationale. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\refstepcounter{table}\label{tab:labels}
+\noindent\small\textbf{Table \thetable:} Content labels. Separate fields store the declaration (Yes, No, N/A, blank, unavailable, other) and the justification of a No, including whether it addresses the policy's exception rule. The RQ2 outcomes (supported, partially supported, unsupported, justified omission, not applicable) are derived from these fields.\normalsize
+
+\medskip
+\noindent For D, E and H, raters first enumerate the relevant objects. The paper--criterion pair is the unit of analysis: individual parameters or datasets are never counted as separate cases, and object-level notes are kept so that the aggregation can be inspected. Edge rules settled in the pilot and frozen at F3 include: whether authors who annotate their own data count as human participants for H; how inference-only LLM experiments satisfy E-b and E-c (decoding settings, or an explicit statement that no search was run); and the fact that an LLM used as a judge is not a human participant.
+
+\subsection{Reading sequence, masking and adjudication}
+Raters read the main text (T1), then appendices and Anthology-hosted attachments (T2), then external material that the paper explicitly points to for the detail in question (T3), archived on the retrieval date. A T1-only label is recorded before T2--T3 are consulted, and later changes are added rather than overwriting it. Checklist pages are removed from the rating copies and are not evidence; if masking fails, the exception is recorded. After the content label is final, the declaration and justification are revealed and recorded. Six rater pairs rotate across the 60 papers (10 papers per pair), and the adjudicator is always one of the two members who rated neither copy. \PC\ monitors agreement during the main ratings.
+
+The minimum record fields are \texttt{paper\_id}, venue, year, sample role, document URL, hash and version, criterion and rubric version, policy source, version and strength, applicability, detail-level flags, content label, evidence tier, page and section, paraphrase, search-log completion, missing-material reason, raw declaration, justification, pseudonymous rater ID and adjudicated label. Imported external records add the source dataset, commit, original label and mapping version. Raw responses are preserved through normalisation.
+
+\subsection{Splits and leakage control}
+Development uses only the 10 development papers (and E2 for the L-b component). The 40 main and 10 supplement papers are held out until F4 and evaluated together for RQ4. External records are matched by Anthology ID, and unmatched titles are checked by hand. All material from one paper---text, appendices, supplements and declarations---stays in one split. Declarations are never system inputs. Where developers already know an external resource's labels, that resource is used for development or description, not as a blind test. Pretraining exposure of public papers cannot be excluded and is reported as a limitation of the model evaluation.
+
+\end{document}

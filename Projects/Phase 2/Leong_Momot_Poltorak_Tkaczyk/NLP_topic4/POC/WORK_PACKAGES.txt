@@ -1,0 +1,26 @@
+FOUR WORK PACKAGES AND CURRENT STATUS
+
+A (Marcus): data documentation and validation.
+Prepared by AI: manifest, readiness/rights notes, validators, paper register.
+Human task: review your assigned five papers and confirm your own evidence.
+
+B: collection and document preparation.
+Prepared by AI: ten downloaded papers, seven ordered frames, checksums,
+masked assessment bundles and separate declaration files.
+Human task: confirm sampling eligibility/masking and rate assigned five papers.
+
+C: requirements and annotation coordination.
+Prepared by AI: four-criterion codebook,28source mappings, independent forms,
+adjudication/declaration templates. Three EACL2023 mappings remain partial/open.
+Human task: review rubric, coordinate trial disagreements and non-rater adjudication;
+rate assigned five papers. All members should review ambiguous codebook rules.
+
+D: analysis and reproducibility.
+Prepared by AI: runnable offline extraction/retrieval/EDA/agreement pipeline,
+runtime/memory output and reproduction README.
+Human task: reproduce one run, review results and rate assigned five papers.
+
+These are suggested implementation owners, not claims of actual human work.
+Actual contribution hours must be recorded by each member. Everyone has equal
+annotation workload. A/B start trial DEV01; C/D start trial DEV02.
+The pipeline will not report human agreement until complete verified pairs exist.
