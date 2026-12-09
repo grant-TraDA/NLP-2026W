@@ -1,0 +1,13 @@
+condition,EM_gpt54mini,F1_gpt54mini,F1_gpt4omini
+Closed-book,21.5,31.7,29.1
+BM25,42.8,56.2,54.3
+Dense (bge-base),53.8,68.6,65.6
+Dense + rerank,55.7,70.4,69.1
+"Graph, clean",47.3,63.3,60.6
+"Graph, random 10%",48.7,64.0,61.8
+"Graph, random 25%",47.7,63.0,61.6
+"Graph, targeted 10%",43.7,58.8,57.0
+"Graph, targeted 25%",45.2,60.1,58.3
+"Graph, control v1 25%",51.3,66.1,63.7
+"Graph, control v2 25%",48.7,63.2,61.4
+# source: poc_gpt-5.4-mini_n600.json; phase2_report/poc_gpt-4o-mini_n600.json

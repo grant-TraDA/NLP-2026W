@@ -1,0 +1,8 @@
+error_type,count
+surface-form mismatch (overlaps or equals the gold answer),14
+entity not in either gold passage,13
+other entity from a gold passage,7
+intermediate-hop answer (bridge entity or gold title),6
+total,40
+reverse flips (wrong -> right),18
+# source: extra_checks.json; cases in results/poc/error_analysis_targeted25_s0.csv

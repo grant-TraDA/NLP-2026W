@@ -1,0 +1,26 @@
+600 questions, 5958 passages
+W1117 14:22:05.901000 50445 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7892.75it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8018.18it/s]
+graph {'passages': 5958, 'entities': 42206, 'edges': 77589, 'mean_entities_per_passage': 13.02, 'entities_in_>=2_passages': 6843, 'isolated_passages': 0}
+closed_book              EM  18.33  F1  29.14
+bm25                     EM  40.83  F1  54.32
+dense                    EM  50.67  F1  65.63
+dense_rerank             EM  53.17  F1  69.11
+graph_clean              EM  45.50  F1  60.64
+graph_random10_s0        EM  47.17  F1  62.09
+graph_random10_s1        EM  46.33  F1  61.76
+graph_random10_s2        EM  46.17  F1  61.58
+graph_random25_s0        EM  47.33  F1  62.23
+graph_random25_s1        EM  46.00  F1  61.54
+graph_random25_s2        EM  45.67  F1  60.92
+graph_targeted10_s0      EM  43.00  F1  57.40
+graph_targeted10_s1      EM  42.33  F1  57.08
+graph_targeted10_s2      EM  42.33  F1  56.47
+graph_targeted25_s0      EM  43.67  F1  58.73
+graph_targeted25_s1      EM  44.17  F1  58.20
+graph_targeted25_s2      EM  43.67  F1  57.84
+graph_control25_s0       EM  48.50  F1  63.69
+tests {'F1: targeted25 - random25 (H1 core)': {'diff': -0.0331, 'ci95': [-0.049, -0.017]}, 'F1: targeted25 - clean': {'diff': -0.0237, 'ci95': [-0.0433, -0.0046]}, 'F1: random25 - clean': {'diff': 0.0093, 'ci95': [-0.0075, 0.0266]}, 'F1: control25 - clean (negative control)': {'diff': 0.0305, 'ci95': [0.0126, 0.0487]}, 'F1: graph_clean - dense_rerank': {'diff': -0.0847, 'ci95': [-0.1126, -0.0573]}, 'F1: graph_targeted25 - dense_rerank (H4)': {'diff': -0.1085, 'ci95': [-0.1344, -0.0832]}, 'EM McNemar: graph_clean vs graph_targeted25_s0': {'a_only': 30, 'b_only': 19, 'p': 0.15241}, 'EM McNemar: graph_clean vs dense_rerank': {'a_only': 16, 'b_only': 62, 'p': 0.0}}
+time {'index_bm25': 0.17, 'index_dense_embed': 40.07, 'index_graph_ner': 47.18, 'retrieve_bm25': 6.2, 'retrieve_dense': 7.36, 'retrieve_dense_rerank': 164.04, 'retrieve_graph_clean': 12.57, 'perturb_and_retrieve_graph': 194.85, 'load_generator': 0.2, 'generate': 161.52, 'total': 638.03} memory {'peak_rss_gb': 1.67, 'mps_driver_allocated_gb': 3.01} cost 0.4008

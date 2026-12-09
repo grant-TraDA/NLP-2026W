@@ -1,0 +1,834 @@
+%
+% File main.tex
+%
+% NLP course project template, Warsaw University of Technology.
+% Prepared by Anna Wróblewska, adapted from the ACL 2015 conference
+% formatting template (acl2015.sty), originally by the ACL 2015
+% organizers and earlier ACL/EACL format authors (see acl2015.pdf
+% for the full credits chain).
+%
+% Phase 2 report: revised review, proof of concept and EDA.
+% Compile with pdfLaTeX + BibTeX (Overleaf default). Figures are in figures/.
+
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage{times}
+\usepackage{url}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\setlist{nosep,leftmargin=*}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setlength{\tabcolsep}{4pt}
+
+\setlength\titlebox{6cm}
+
+\title{When Does GraphRAG Break? Revised Review, Proof of Concept and Exploratory Data Analysis\\Phase 2 Report, NLP Course, Winter 2026/27}
+\author{Wojciech Grunwald (submitted by) \\
+  Album number: 311566 \\
+  {\tt 01159582@pw.edu.pl} \\\And
+  Ljubomir Kolev \\
+  Album number: 348624\\
+  {\tt 01213603@pw.edu.pl} \\ \And
+  Valentyn Bondarenko \\
+  Album number: 335961\\
+  {\tt 01194636@pw.edu.pl} \\ \AND
+  supervisor: Filip Kucia\\
+  Warsaw University of Technology \\
+  {\tt filip.kucia.dokt@pw.edu.pl}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+{\small\em Template: Anna Wróblewska (Warsaw University of Technology), adapted from the ACL 2015 conference formatting template.}
+\vspace{4pt}
+
+\begin{abstract}
+Retrieval-augmented generation (RAG) gives a large language model (LLM) retrieved text to answer from; graph-based RAG (GraphRAG) adds a graph of entities and passages to the retriever. Published evaluations score each system on its own clean graph. We test what happens when the graph loses edges. This Phase 2 report extends the Phase 1 review with reviewer input, describes the two datasets with an exploratory data analysis (EDA), and reports a proof of concept (PoC) that runs end to end on real data. On 600 frozen HotpotQA dev bridge questions over a pooled corpus of 5,958 passages, a zero-token entity graph searched with Personalized PageRank (PPR) finds both gold passages in its top 5 for 64.3\% of questions. Removing 25\% of edges at random costs 1.2 points (not significant); removing the same number of edges, starting with the 3.7\% that join gold passages through bridge entities, costs 9.9 points, and most of that loss is reached once all bridge edges are gone (4\% of edges). The targeted-minus-random gap is $-8.8$ points (95\% confidence interval (CI) $[-11.1, -6.5]$) in retrieval and $-3.0$ F1 points ($[-4.7, -1.3]$) in GPT-5.4-mini answers, below the 5-point threshold fixed in Phase 1; GPT-4o-mini gives $-3.3$. A degree-matched control changes neither recall ($+0.6$, 3 seeds) nor F1 ($-0.1$). With graph-only retrieval, bridge edges to entities that are not in the question cost more than bridge edges to question entities ($-14.5$ vs $-7.8$ points), so the loss comes from the bridge property itself. The PoC graph is weaker than plain dense retrieval, and most of its recall comes from dense seeds. The whole PoC runs in 13 minutes on a laptop and cost USD~4.42 in new application programming interface (API) calls. We answer every point of the two Phase 1 reviews and all 15 questions from the mid-term Q\&A, review the Phase 1 assessment in a separate appendix, and release a reproducibility package that regenerates every PoC table from saved outputs.
+\end{abstract}
+
+\section{Goal and changes since Phase 1}
+\label{sec:goal}
+
+\textbf{Problem.} GraphRAG builds a graph with an LLM or a named-entity recognition (NER) tool before retrieval. Extraction misses entities and relations, so real graphs are incomplete. We ask whether the multi-hop advantage of GraphRAG survives missing edges, for which question types, and at what indexing cost (research questions RQ1 to RQ4 and hypotheses H1 to H4 of Phase 1; decision rules in Table~\ref{tab:hyp}, where only the H1 control changed).
+
+\textbf{Changes since Phase 1.} Phase 2 adds five things: (i) a PoC with measured numbers, time and memory, and an end-to-end pipeline figure (Section~\ref{sec:poc}, Figure~\ref{fig:pipeline}); (ii) an EDA of both datasets, with leakage checks (Section~\ref{sec:eda}); (iii) PoC results placed next to published ones in the state-of-the-art tables (Section~\ref{sec:sota}); (iv) an experiment plan with baselines from three method classes, hyperparameters, splits, sample-size justification and a dated week $\times$ task $\times$ owner plan (Section~\ref{sec:plan}); (v) checks requested in the mid-term questions: graph-only retrieval, per-question cuts, a seed-edge split, and an error analysis (Sections~\ref{sec:poc}--\ref{sec:errors}); (vi) a reproducibility package: one config file checked against the code, a command that regenerates every PoC table, and the course checklist answered item by item (Appendix~\ref{app:repro}). Appendix~\ref{app:rebuttal} answers each reviewer point and each question and names where it is addressed in this report; Appendix~\ref{app:grade} reviews the Phase~1 assessment separately.
+
+\section{Revised state of the art}
+\label{sec:sota}
+
+\textbf{Taxonomy.} We follow the indexing, retrieval and generation axes of the Graph RAG survey \cite{peng2024graphragsurvey} and add cost. Vector RAG \cite{lewis2020rag} retrieves independent chunks; RAPTOR \cite{sarthi2024raptor} retrieves from a tree of summaries. Microsoft GraphRAG \cite{edge2024graphrag} summarises communities of an LLM-extracted entity graph, and KET-RAG \cite{huang2025ketrag} extracts a graph only from key chunks to cut cost. LightRAG \cite{guo2024lightrag} and PathRAG \cite{chen2026pathrag} match query keywords to entities and relations. HippoRAG \cite{gutierrez2024hipporag}, HippoRAG~2 \cite{gutierrez2025hipporag2} and Fast-GraphRAG \cite{circlemind2024fastgraphrag} rank passages with PPR over an open information extraction (open-IE) graph. HyperGraphRAG \cite{luo2025hypergraphrag} uses hyperedges, GFM-RAG \cite{luo2025gfmrag} a trained graph neural network, KGP \cite{wang2024kgp} an LLM agent on a passage graph. LinearRAG \cite{zhuang2026linearrag} and G$^3$RAG \cite{li2026g3rag} build graphs with no LLM calls; our PoC graph belongs to this family.
+
+\textbf{Published numbers and our PoC.} Tables~\ref{tab:grb}--\ref{tab:matrix} keep the Phase 1 values; each comes from the paper, table and split named in the caption. Two changes follow the reviews and the PoC. Table~\ref{tab:retrieval} adds a retrieval comparison, because the PoC measures retrieval first: on HotpotQA, HippoRAG~2 reports passage recall@5 of 96.3 against 94.5 for the NV-Embed-v2 dense retriever and 74.8 for BM25. Our numbers are lower, as expected from smaller encoders, but they keep the same order between BM25 and dense retrieval. Our zero-token graph does \emph{not} reproduce the graph advantage: it trails plain dense retrieval by 4.5 and dense retrieval with a reranker by 9.1 recall points. The matrix (Table~\ref{tab:matrix}) gains a ``Source'' column that marks works added after the reviews (R) and the PoC row (P).
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{GraphRAG-Bench, Novel subset, accuracy (\%) \protect\cite[Table~2]{xiang2026when}; generator GPT-4o-mini, LLM-judged. $\Delta$: difference to vector RAG with reranker.}
+\label{tab:grb}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Fact Retrieval} & \multicolumn{2}{c}{Complex Reasoning} & \multicolumn{2}{c}{Contextual Summarize} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+System & Acc & $\Delta$ & Acc & $\Delta$ & Acc & $\Delta$ \\
+\midrule
+Vector RAG + rerank & \textbf{60.92} & -- & 42.93 & -- & 51.30 & -- \\
+MS-GraphRAG & 49.29 & $-11.63$ & 50.93 & $+8.00$ & \textbf{64.40} & $+13.10$ \\
+LightRAG & 58.62 & $-2.30$ & 49.07 & $+6.14$ & 48.85 & $-2.45$ \\
+HippoRAG~2 & 60.14 & $-0.78$ & \textbf{53.38} & $+10.45$ & 64.10 & $+12.80$ \\
+Fast-GraphRAG & 56.95 & $-3.97$ & 48.55 & $+5.62$ & 56.41 & $+5.11$ \\
+RAPTOR & 49.25 & $-11.67$ & 38.59 & $-4.34$ & 47.10 & $-4.20$ \\
+LazyGraphRAG & 51.65 & $-9.27$ & 49.22 & $+6.29$ & 58.29 & $+6.99$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Multi-hop QA in three independent evaluations; compare within a column. (a)~\protect\newcite{gutierrez2025hipporag2}, Table~2: F1, Llama-3.3-70B reader, 1,000 sampled questions per set. (b)~\protect\newcite{zhuang2026linearrag}, Table~1: GPT-4o-mini-judged accuracy, 1,000 validation questions per set. (c)~\protect\newcite{han2025ragvsgraphrag}, Table~1: F1, Llama-3.1-8B reader.}
+\label{tab:multihop}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{(a) F1} & \multicolumn{3}{c}{(b) Accuracy} & (c) F1 \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-8}
+System & HotpotQA & MuSiQue & 2Wiki & HotpotQA & MuSiQue & 2Wiki & HotpotQA \\
+\midrule
+Vector / dense RAG & 75.3 & 45.7 & 61.5 & 58.60 & 29.60 & 43.00 & 60.04 \\
+RAPTOR & 69.5 & 28.9 & 52.1 & 58.30 & 27.40 & 42.10 & 61.31 \\
+MS-GraphRAG (local) & 68.6 & 38.5 & 58.6 & -- & -- & -- & 61.66 \\
+LightRAG & 2.4 & 1.6 & 11.6 & 59.50 & 28.60 & 39.00 & -- \\
+HippoRAG & 63.5 & 35.1 & \textbf{71.8} & 59.30 & 24.10 & 59.90 & -- \\
+HippoRAG~2 & \textbf{75.5} & \textbf{48.6} & 71.0 & 64.30 & 35.00 & 55.00 & \textbf{63.01} \\
+GFM-RAG & -- & -- & -- & 65.60 & 34.60 & 59.60 & -- \\
+KGP & -- & -- & -- & 60.90 & 30.10 & 30.00 & -- \\
+LinearRAG & -- & -- & -- & \textbf{66.50} & \textbf{37.00} & \textbf{63.70} & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{HotpotQA passage recall@5 (\%). Published: \protect\newcite{gutierrez2025hipporag2}, Table~3 (1,000 dev questions, 9,811 passages). PoC: this work (600 dev bridge questions, 5,958 pooled passages; Section~\ref{sec:poc}).}
+\label{tab:retrieval}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Retriever & Recall@5 \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Published}} \\
+BM25 & 74.8 \\
+Contriever / GTR (T5-base) & 75.3 / 73.9 \\
+NV-Embed-v2 (7B) & 94.5 \\
+RAPTOR & 86.9 \\
+HippoRAG (reproduced) & 77.3 \\
+HippoRAG~2 & \textbf{96.3} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{PoC (bridge questions only)}} \\
+BM25 & 68.9 \\
+bge-base-en-v1.5 & 85.8 \\
+bge-base + bge-reranker-base & \textbf{90.4} \\
+Zero-token entity graph + PPR & 81.3 \\
+\quad 25\% random edges removed & 80.2 \\
+\quad 25\% targeted edges removed & 75.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Cost. $^a$\protect\newcite{xiang2026when}, Table~10: indexing one 56k-token Novel book with GPT-4o-mini. $^b$Ibid., Fig.~8: prompt tokens per query (L/G: local/global search). $^c$\protect\newcite{zhuang2026linearrag}, Table~2: 2WikiMultiHopQA indexing seconds / million tokens. $^d$This work, measured on an Apple M1 Max (Table~\ref{tab:runtime}): spaCy graph build time; corpus size with the GPT-4o tokenizer; prompt tokens per query as billed by the API (mean of 8,090 calls).}
+\label{tab:cost}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & \hd{Indexing\\tokens$^a$} & \hd{$\times$\\corpus} & \hd{Indexing\\time (s)$^a$} & \hd{Prompt tokens\\per query$^b$} & \hd{2Wiki indexing$^c$\\s / M tokens} \\
+\midrule
+Vector RAG & 0 & 0 & -- & \textbf{879} & -- \\
+KGP & 89,215 & 1.6 & 32.01 & -- & -- \\
+RAPTOR & 115,541 & 2.1 & 135.21 & 3,441 & 1,324 / 0.84 \\
+HippoRAG & 177,961 & 3.2 & 77.42 & 7,208 & 936 / 4.03 \\
+Fast-GraphRAG & 251,817 & 4.5 & 281.74 & 4,204 & -- \\
+HippoRAG~2 & 329,993 & 5.9 & 96.71 & 1,008 & 1,147 / 6.20 \\
+LightRAG & 474,172 & 8.5 & 710.32 & 100,832 & 4,933 / 86.68 \\
+KET-RAG & 517,551 & 9.2 & 350.43 & -- & -- \\
+LazyGraphRAG & 591,150 & 10.6 & 253.59 & -- & -- \\
+MS-GraphRAG & 654,673 & 11.7 & 292.45 & 38,707 L / 331,375 G & -- \\
+LinearRAG & 0 & 0 & -- & -- & \textbf{250 / 0} \\
+\midrule
+PoC entity graph$^d$ (HotpotQA, 0.78M tokens) & 0 & 0 & 47.2 & 690 & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Literature matrix: works with a published quantitative result. Source: P1 = Phase 1, R = added after the Phase 1 reviews, P = PoC (this work).}
+\label{tab:matrix}
+\begin{tabularx}{\textwidth}{@{}P{2.9cm}P{3.9cm}P{3.0cm}LP{0.5cm}@{}}
+\toprule
+Work & Method & Data & Result & Src \\
+\midrule
+\newcite{lewis2020rag} & Dense retriever + seq2seq generator & Natural Questions (NQ), TriviaQA, WebQuestions, CuratedTREC (test) & NQ exact match 44.5 vs 41.5 for the dense passage retriever (DPR) & P1 \\
+\newcite{edge2024graphrag} & Entity graph, communities, summaries & Podcast, News (1--1.7M tokens) & Global search wins 72--83\% on comprehensiveness vs vector RAG & P1 \\
+\newcite{guo2024lightrag} & Dual-level keyword graph & UltraDomain & Win rate vs NaiveRAG 66.70\%; 39.06\% after debiasing & P1 \\
+\newcite{gutierrez2024hipporag} & Open-IE graph + PPR & MuSiQue, 2Wiki, HotpotQA & 2Wiki F1 71.8; HotpotQA recall@5 77.3 & P1 \\
+\newcite{gutierrez2025hipporag2} & + passage nodes, query-to-triple linking & 7 QA sets & HotpotQA recall@5 96.3 vs 94.5 dense (Table~\ref{tab:retrieval}) & P1 \\
+\newcite{zhuang2026linearrag} & Relation-free graph via spaCy & HotpotQA, 2Wiki, MuSiQue & HotpotQA 66.50 vs 58.60 (vector), 0 indexing tokens & P1 \\
+\newcite{peng2024graphragsurvey} & Survey: indexing / retrieval / generation taxonomy & -- & Taxonomy used in Section~\ref{sec:sota} & R \\
+\newcite{sarthi2024raptor} & Recursive summary tree & NarrativeQA, QASPER, QuALITY & Novel fact retrieval 49.25 vs 60.92 (Table~\ref{tab:grb}) & R \\
+\newcite{huang2025ketrag} & Graph on key chunks + keyword graph & Cost study & 517,551 indexing tokens per book (Table~\ref{tab:cost}) & R \\
+\newcite{trivedi2022musique} & Shortcut-resistant multi-hop questions & MuSiQue & Best F1 48.6 (Table~\ref{tab:multihop}) & R \\
+\newcite{chen2024rgb} & Document noise / counterfactual protocol & RGB, English & ChatGPT 96.33 at noise 0, 76.00 at 0.8 & R \\
+\newcite{luo2025gfmrag} & Graph foundation model (GNN) & HotpotQA, 2Wiki, MuSiQue & HotpotQA 65.60 (Table~\ref{tab:multihop}) & P1 \\
+\newcite{wang2024kgp} & Passage graph + LLM agent & Multi-document QA & HotpotQA 60.90 (Table~\ref{tab:multihop}) & P1 \\
+\newcite{xiang2026when} & Benchmark, 4 levels, stage-wise metrics, cost & Novel + Medical & Best: $+10.45$ complex, $-0.78$ fact (Table~\ref{tab:grb}) & P1 \\
+\newcite{han2025ragvsgraphrag} & RAG vs KG- vs community-GraphRAG & NQ, HotpotQA, MultiHop-RAG, NovelQA & HotpotQA F1 60.04 vector, 61.66 community & P1 \\
+\newcite{zeng2025unbiased} & Debiased LLM-judge evaluation & UltraDomain & LightRAG vs MS-GraphRAG win rate 56.38\% $\rightarrow$ 32.33\% & P1 \\
+\newcite{liang2025underfire} & GragPoison relation poisoning & GraphRAG variants & Up to 98\% attack success & P1 \\
+\newcite{amamou2026robust} & GraphRAG under RGB robustness tests & RGB & Integration at noise 0.4: 83.00 vs 80.00 & P1 \\
+\newcite{zarrinkia2026bottleneck} & KET-RAG + structured prompting & HotpotQA, MuSiQue, 2Wiki & Answer retrieved 77.2--90.8\%, accuracy 35.2--78.0 & R \\
+This work (PoC) & Zero-token entity graph + PPR; edge removal & HotpotQA dev bridge, 600 q. & All-gold@5 64.3 / 63.2 / 54.4 and F1 63.3 / 63.0 / 60.1 (clean / random 25\% / targeted 25\%), GPT-5.4-mini reader & P \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Robustness work.} CS-RAG \cite{ma2026robustgraphrag} injects extraction errors at ratios 0.1--0.5 into LightRAG, HippoRAG~2 and GFM-RAG, with results only in figures and no vector baseline. BRINK \cite{zhou2026brink} removes supporting triples from curated knowledge graphs, and MissDiag \cite{wang2026missdiag} finds that losing answer-adjacent evidence hurts most, which our targeted condition reproduces at small scale. Of the CIKM 2026 papers, GraFine \cite{an2026grafine} gives Topological Recall (TR), which we will use to localise failures, and \newcite{zhang2026llmutility} show that useful evidence depends on the generator, so we fix one.
+
+\textbf{What the PoC changes in the review.} (i) Edge loss concentrated on bridge entities matters far more than the same amount of random loss, in line with MissDiag. (ii) A zero-token graph with default settings is not a strong baseline; the study needs the released HippoRAG~2 and LinearRAG code. (iii) PPR is global: deleting edges far from the gold passages also moves the ranking (Section~\ref{sec:poc}), a point the robustness papers above do not discuss.
+
+\section{Data and exploratory analysis}
+\label{sec:eda}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Data cards (sources counted by \texttt{src/eda.py} from the official files) and the artefacts we collect, with count, owner and due date. Words are whitespace tokens; corpus tokens use the GPT-4o tokenizer. GRB: GraphRAG-Bench.}
+\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}P{2.5cm}P{1.7cm}P{2.9cm}LP{3.4cm}P{2.0cm}@{}}
+\toprule
+Dataset & Status & Size & Labels & Class balance & Licence \\
+\midrule
+HotpotQA distractor \cite{yang2018hotpotqa} & READY & Train 90,447; dev 7,405 & Answer span, 2 supporting paragraphs with sentence IDs, 8 distractors & Dev: bridge 5,918 (79.9\%), comparison 1,487 (20.1\%); all ``hard''. Train: easy 17,972, medium 56,814, hard 15,661 & CC BY-SA 4.0 \\
+GraphRAG-Bench Novel \cite{xiang2026when} & READY & 2,010 questions; 20 books, 1.12M tokens & Answer, evidence sentences, evidence triples, question type & Fact 971, Complex 610, Summarize 362, Creative 67 & MIT; books public domain \\
+GraphRAG-Bench Medical & RESTRICTED, not used & 2,062 questions & As above & -- & Derived from National Comprehensive Cancer Network (NCCN) guidelines \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Our artefacts (count; owner; due)}} \\
+PoC sample & COLLECTED & 600 bridge q., 5,958 passages & As HotpotQA & 100\% bridge (by design) & As HotpotQA \\
+Evaluation sample & 600 COLLECTED, 800 TO COLLECT & 1,400 q. (seed 2026) + all 971 GRB Fact Retrieval for H3 & As source & 600 / 200 bridge / comparison; 200 per GRB type; VB, 5.12 & As source \\
+Perturbed graphs & TO COLLECT & 36 edge diffs (3 systems $	imes$ 2 levels $	imes$ 2 modes $	imes$ 3 seeds) + controls & Removed edge IDs, labelled synthetic & --; WG, 18.12 & Ours (GPL-3.0) \\
+Graph diagnostics & TO COLLECT & 30 bridge questions & Entity and edge correct / missing / spurious & --; WG + LK, VB adjudicates, 22.12 & Ours \\
+Judge-validation labels & TO COLLECT & 100 answers (seed 50450) & CORRECT / INCORRECT & Stratified by type and system; WG + VB, LK adjudicates, 18.12 & Ours \\
+Failure cases & TO COLLECT & $\geq 40$ disagreements & Failing pipeline stage & --; two coders, 9.01 & Ours \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{EDA summary (\texttt{results/eda/eda.json}). Med.: median; p90: 90th percentile.}
+\label{tab:eda}
+\begin{tabularx}{\columnwidth}{@{}LP{1.6cm}P{1.6cm}@{}}
+\toprule
+& HotpotQA dev & GRB Novel \\
+\midrule
+Questions & 7,405 & 2,010 \\
+Question words, med. (p90) & 15 (23) & 21 (39) \\
+Answer words, med. (p90) & 2 (4) & 11 (30) \\
+Yes/no answers & 6.2\% & -- \\
+Evidence units per question & 2 paragraphs & 1.4 (Fact) to 7.1 (Creative) sentences \\
+Passage words, med. (p90) & 80 (153) & -- \\
+Duplicate questions & 0 & 0 \\
+Duplicate IDs & 0 & 1 (two different questions share one ID) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[trim=0 0 367bp 0, clip, width=0.766\columnwidth]{figures/eda_lengths_types.pdf}\\[4pt]
+\includegraphics[trim=281bp 0 0 0, clip, width=\columnwidth]{figures/eda_lengths_types.pdf}
+\caption{Answer length in words for HotpotQA dev and GraphRAG-Bench Novel (top) and GraphRAG-Bench Novel question types (bottom).}
+\label{fig:eda}
+\end{figure}
+
+\textbf{Example.} A HotpotQA bridge item from the PoC sample: \emph{When will Flicker, created by a member of One Direction, be released?} Answer: \emph{October 20, 2017}; gold paragraphs: \emph{Flicker (album)} and \emph{Niall Horan}. Each GraphRAG-Bench (GRB) item has a question, a reference answer, evidence sentences, evidence triples and a question type (Table~\ref{tab:data}).
+
+\textbf{Labels and lengths.} HotpotQA answers are short spans (median 2 words), so token-level F1 suits them. GraphRAG-Bench answers are sentences (median 11 words; Contextual Summarize median 23, Creative Generation median 66), which is why we score them with a validated judge and drop Creative Generation (Figure~\ref{fig:eda}, Table~\ref{tab:eda}). Every HotpotQA question has exactly two supporting paragraphs; 60 dev questions (0.8\%) have fewer than 10 context paragraphs.
+
+\textbf{Duplicates.} HotpotQA has no duplicate dev question and 12 duplicate train questions after normalisation. GraphRAG-Bench Novel has no duplicate question text but one ID used by two different questions; we key on (ID, question hash).
+
+\textbf{Leakage between splits.} No dev ID, question or question--answer pair appears in train. However, 81.4\% of dev questions (6,026) share at least one gold Wikipedia article with a train question, and 41.6\% (3,080) share both. We do not train, so this is not label leakage. It matters for the reader: an LLM pretrained on Wikipedia may answer without retrieval. The closed-book baseline (Section~\ref{sec:poc}) measures that floor, and we report every system's gain over it. The frozen sample, the tuning split and the judge-validation items are disjoint by construction and checked by ID.
+
+\textbf{Comparison of the datasets.} HotpotQA tests two-hop retrieval over Wikipedia paragraphs with short answers. GRB tests long-context reading over 20 novels (mean 55.8k tokens each, about 100 questions per book) with sentence answers. Questions in GraphRAG-Bench are longer (median 21 vs 15 words) and need up to 7 evidence sentences. The two therefore stress different stages, which is why H1 and H4 use HotpotQA and H3 uses GraphRAG-Bench.
+
+\section{Proof of concept}
+\label{sec:poc}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, fill=white},
+  pert/.style={box, fill=orange!15},
+  poc/.style={box, fill=blue!8},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[box, text width=2.2cm] (data) at (0,0) {Frozen sample\\HotpotQA 800\\GRB 600 + Fact 971};
+\node[box, text width=1.9cm] (corpus) at (2.8,0) {Matched corpus\\(identical text)};
+\node[pert, text width=2.7cm] (docpert) at (2.8,2.0) {Document-level perturbation (before indexing, all systems re-indexed; extension)};
+\node[box, text width=2.9cm] (vec) at (6.2,1.8) {BM25; vector RAG + reranker};
+\node[poc, text width=2.9cm] (ours) at (6.2,0.9) {PoC entity graph + PPR (Phase 2)};
+\node[box, text width=2.9cm] (hip) at (6.2,0.0) {HippoRAG~2 (open-IE + PPR)};
+\node[box, text width=2.9cm] (lin) at (6.2,-0.9) {LinearRAG (NER, 0 tokens)};
+\node[box, text width=2.9cm] (fast) at (6.2,-1.8) {Fast-GraphRAG (entity graph)};
+\node[pert, text width=2.7cm] (graphpert) at (9.6,-0.45) {Graph-level perturbation (after indexing; core): remove 1--25\% of edges, random, targeted or control};
+\node[box, text width=1.9cm] (retr) at (12.4,0.45) {Retrieval\\(top-$k$ logged)};
+\node[box, text width=2.2cm] (gen) at (15.0,0.45) {Shared reader\\GPT-5.4-mini, temp.~0};
+\node[box, text width=2.2cm] (cost) at (12.4,-1.6) {Cost log\\tokens, time, RAM};
+\node[box, text width=2.6cm] (metrics) at (15.0,-1.6) {Metrics: F1, judged accuracy, all-gold@5, TR};
+\node[box, text width=4.6cm] (stats) at (13.7,-3.0) {Paired bootstrap, McNemar, Holm $\rightarrow$ decision rules (Table~\ref{tab:hyp})};
+\node[box, text width=3.6cm] (out) at (9.0,-3.0) {Robustness curves, cost frontier, failure taxonomy, recommendations};
+\draw[arr] (data) -- (corpus);
+\foreach \n in {vec,ours,hip,lin,fast} \draw[arr] (corpus.east) -- (\n.west);
+\draw[arr, dashed] (corpus) -- (docpert);
+\draw[arr, dashed] (docpert.east) -- (vec.west);
+\foreach \n in {ours,hip,lin,fast} \draw[arr] (\n.east) -- (graphpert.west);
+\draw[arr] (vec.east) -| (retr.north);
+\draw[arr] (graphpert.east) -- (retr.west);
+\draw[arr] (retr) -- (gen);
+\draw[arr] (retr) -- (cost);
+\draw[arr] (gen) -- (metrics);
+\draw[arr] (metrics) -- (stats);
+\draw[arr] (cost) -- (stats);
+\draw[arr] (stats) -- (out);
+\end{tikzpicture}%
+}
+\caption{End-to-end pipeline. Graph-level perturbation (core) edits the finished graph and leaves BM25 and vector RAG untouched; document-level perturbation (extension) edits the text, so all systems are re-indexed and the two are reported separately. The Phase 2 PoC ran the shaded path (PoC graph, HotpotQA bridge questions); the released systems follow in Phase 3. GRB: GraphRAG-Bench; TR: Topological Recall.}
+\label{fig:pipeline}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/poc_curves_small.pdf}\\[2pt]
+\includegraphics[width=0.78\textwidth]{figures/poc_curves_large.pdf}
+\caption{PoC robustness curves on 600 HotpotQA dev (distractor) bridge questions: all-gold@5 (left) and GPT-5.4-mini answer F1 (right) of the entity graph as edges are removed, at 1--5\% (top row) and 5--25\% (bottom row); mean $\pm$ s.d. over 3 seeds; BM25 and dense + rerank for reference. Targeted removal has removed all 2,847 bridge edges by 4\%; the curve is flat after that.}
+\label{fig:curve}
+\end{figure*}
+
+\textbf{Setup.} We sample 600 HotpotQA dev (distractor) bridge questions with seed 2026 (ID hash \texttt{3aca96e4\ldots}) and pool their 10 paragraphs each into one corpus of 5,958 unique passages, so each retriever must find 2 gold passages among about 6,000. Retrievers: BM25 \cite{robertson2009bm25}; the \texttt{bge-base-en-v1.5} bi-encoder with the \texttt{bge-reranker-base} cross-encoder on its top 20 \cite{xiao2024cpack}; and a zero-token entity graph. The graph links each passage to its spaCy \cite{honnibal2020spacy} entities and to Wikipedia titles it mentions (42,206 entities, 77,589 edges, 13.0 entities per passage). Entities are merged by normalised string only, without coreference or entity linking. Retrieval runs PPR \cite{haveliwala2002topic} from the question entities, weighted by inverse passage frequency as in HippoRAG, plus the dense top 20 as passage seeds. Three settings (damping 0.5, passage-seed weight 2.0, specificity weighting on) were chosen on a separate tuning split of 100 bridge questions (seed 7071, disjoint from the sample; \texttt{results/poc/tuning\_graph.json}). The chosen weight 2.0 is the largest in the grid, and on the tuning split plain dense retrieval (all-gold@5 0.68) beat every graph setting (best 0.65). The reader, GPT-5.4-mini (\texttt{gpt-5.4-mini-2026-03-17}, reasoning effort \emph{none}, temperature 0, at most 32 output tokens), sees the top 5 passages with one fixed prompt; a closed-book run without passages gives the floor. We repeat the 19 main conditions with GPT-4o-mini (\texttt{gpt-4o-mini-2024-07-18}), the Phase 1 reader, to check that the findings do not depend on the reader.
+
+\textbf{Perturbations} (graph-level, after indexing). \emph{Random}: remove 1--5\%, 10\%, 15\%, 20\% or 25\% of edges uniformly. \emph{Targeted}: remove the same number of edges, first the 2,847 edges (3.7\%) that join a gold passage to an entity shared by both gold passages, in random order, then random edges; at 1, 2 and 3\% this removes 27, 55 and 82\% of the bridge edges and nothing else. Targeted removal uses the gold labels, so it is an oracle upper bound on damage, not a model of extraction errors. \emph{Control v1}: remove 25\% of edges among those touching neither a gold passage nor a question entity. \emph{Control v2} (degree-matched): the targeted condition at 25\% with its bridge edges swapped for the same number of non-bridge edges that also touch a gold passage, avoid question entities and fall in the same log$_2$ bin of entity passage frequency, then the same random fill; bridge edges are kept. 573 of the 2,847 matched edges came from other bins at random, because their bin ran short. Random and targeted use seeds 0--2; control v2 retrieval uses seeds 0--2 and its answers seed 0; control v1 seed 0.
+
+\textbf{Metrics.} Retrieval: recall@$k$ (share of gold passages in the top $k$) and all-gold@$k$ (share of questions with both gold passages in the top $k$). Answers: exact match (EM) and token-level F1 with the official HotpotQA normalisation. Paired 95\% bootstrap CIs (10,000 resamples) \cite{koehn2004bootstrap} and exact McNemar tests \cite{mcnemar1947}; seed results are averaged per question, so the CIs reflect question sampling, not the variation between perturbation seeds (seed s.d.\ is reported separately).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{PoC retrieval, $n = 600$ HotpotQA dev (distractor) bridge questions; perturbed rows average seeds 0--2 (s.d.\ of all-gold@5 $\leq 1.8$); controls seed 0 (control v2 all-gold@5 over seeds 0--2: 64.9).}
+\label{tab:poc}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & R@2 & R@5 & All-gold@5 \\
+\midrule
+BM25 & 55.0 & 68.9 & 41.8 \\
+Dense (bge-base) & 70.7 & 85.8 & 72.5 \\
+Dense + rerank & \textbf{80.1} & \textbf{90.4} & \textbf{81.2} \\
+Graph, clean & 51.3 & 81.3 & 64.3 \\
+Graph, random 10\% & 51.1 & 81.1 & 64.3 \\
+Graph, random 25\% & 50.7 & 80.3 & 63.2 \\
+Graph, targeted 10\% & 46.7 & 75.8 & 55.1 \\
+Graph, targeted 25\% & 45.9 & 75.2 & 54.4 \\
+Graph, control v1 25\% & 53.8 & 84.2 & 70.0 \\
+Graph, control v2 25\% & 49.8 & 81.2 & 64.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Dose--response at small budgets, same 600 questions, seeds 0--2. \emph{Bridge}: share of the 2,847 bridge edges that targeted removal deletes (all of the budget up to 3\%).}
+\label{tab:dose}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{All-gold@5} & \multicolumn{2}{c}{F1 (GPT-5.4-mini)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Edges & Bridge & Random & Targ. & Random & Targ. \\
+\midrule
+0\% & 0\% & 64.3 & 64.3 & 63.3 & 63.3 \\
+1\% & 27\% & 64.8 & 61.2 & 63.6 & 62.0 \\
+2\% & 55\% & 64.6 & 57.8 & 63.7 & 61.0 \\
+3\% & 82\% & 64.4 & 56.2 & 63.7 & 60.3 \\
+4\% & 100\% & 64.6 & 54.9 & 63.9 & 59.7 \\
+25\% & 100\% & 63.2 & 54.4 & 63.0 & 60.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Paired differences (points) with 95\% bootstrap CIs, GPT-5.4-mini reader, $n = 600$ HotpotQA dev bridge questions; perturbed conditions averaged over seeds 0--2 per question. $^a$All-gold@5 over seeds 0--2, F1 seed 0. $^b$Seed 0.}
+\label{tab:tests}
+\begin{tabularx}{\columnwidth}{@{}Lrr@{}}
+\toprule
+Comparison & All-gold@5 & Answer F1 \\
+\midrule
+Targeted 25\% $-$ random 25\% (H1) & \hd{$-8.8$\\$[-11.1, -6.5]$} & \hd{$-3.0$\\$[-4.7, -1.3]$} \\
+Targeted 25\% $-$ clean & \hd{$-9.9$\\$[-12.7, -7.3]$} & \hd{$-3.2$\\$[-5.1, -1.3]$} \\
+Random 25\% $-$ clean & \hd{$-1.2$\\$[-3.3, 0.9]$} & \hd{$-0.3$\\$[-1.8, 1.3]$} \\
+Control v1 $-$ clean$^b$ & \hd{$+5.7$\\$[3.8, 7.5]$} & \hd{$+2.8$\\$[1.0, 4.6]$} \\
+Control v2 $-$ clean$^a$ & \hd{$+0.6$\\$[-1.6, 2.8]$} & \hd{$-0.1$\\$[-2.1, 1.9]$} \\
+Targeted 25\% $-$ control v2$^b$ & \hd{$-11.3$\\$[-14.8, -7.8]$} & \hd{$-3.9$\\$[-6.4, -1.4]$} \\
+H1 gap, closed-book misses ($n=471$) & -- & \hd{$-3.2$\\$[-5.3, -1.1]$} \\
+Graph clean $-$ dense + rerank & \hd{$-16.8$\\$[-20.5, -13.2]$} & \hd{$-7.2$\\$[-10.1, -4.2]$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{PoC answers, top 5 passages, $n = 600$ HotpotQA dev bridge questions; perturbed rows average seeds 0--2 (s.d.\ of F1 $\leq 1.3$), controls seed 0. Main reader GPT-5.4-mini; last column the Phase 1 reader GPT-4o-mini on the same passages. McNemar on GPT-5.4-mini EM: clean vs dense + rerank $p < 0.001$; clean vs targeted 25\% (seed 0) $p = 0.005$.}
+\label{tab:gen}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{GPT-5.4-mini} & 4o-mini \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Condition & EM & F1 & F1 \\
+\midrule
+Closed-book (no retrieval) & 21.5 & 31.7 & 29.1 \\
+BM25 & 42.8 & 56.2 & 54.3 \\
+Dense (bge-base) & 53.8 & 68.6 & 65.6 \\
+Dense + rerank & \textbf{55.7} & \textbf{70.4} & \textbf{69.1} \\
+Graph, clean & 47.3 & 63.3 & 60.6 \\
+Graph, random 10\% & 48.7 & 64.0 & 61.8 \\
+Graph, random 25\% & 47.7 & 63.0 & 61.6 \\
+Graph, targeted 10\% & 43.7 & 58.8 & 57.0 \\
+Graph, targeted 25\% & 45.2 & 60.1 & 58.3 \\
+Graph, control v1 25\% & 51.3 & 66.1 & 63.7 \\
+Graph, control v2 25\% & 48.7 & 63.2 & 61.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Graph-only retrieval (PPR from question entities, no dense seeds), all-gold@5, $n = 600$ HotpotQA dev bridge questions, seeds 0--2 (\path{src/extra_checks.py}). Lower block: 1,249 edges removed in each row.}
+\label{tab:graphonly}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Condition & All-gold@5 \\
+\midrule
+Clean & 34.0 \\
+Random 4\% / 25\% & 32.8 / 24.4 \\
+Targeted 4\% / 25\% & 10.9 / 8.2 \\
+All 2,847 bridge edges, all questions at once & 11.0 \\
+Each question's own bridge edges, one at a time & 10.8 \\
+\midrule
+Bridge edges to question entities & 26.2 \\
+Bridge edges to other entities & 19.5 \\
+Non-bridge edges of gold passages & 31.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Findings.}
+(1) \emph{Targeted loss matters, random loss barely does} (Tables~\ref{tab:poc}--\ref{tab:tests}, Figure~\ref{fig:curve}). Removing 25\% of edges at random leaves both all-gold@5 and F1 within the CI of the clean graph. Removing bridge edges costs retrieval in proportion to how many are gone: 3.1 all-gold points at 27\% of them (1\% of all edges), 9.4 when all are gone (4\%), with no further loss up to 25\% (Table~\ref{tab:dose}). Random removal of the same budgets changes nothing. Both readers agree on the H1 gap: $-3.0$ F1 with GPT-5.4-mini and $-3.3$ with GPT-4o-mini.
+
+(2) \emph{The answer-level effect is smaller than the retrieval effect.} The H1 gap shrinks from 8.8 points in all-gold@5 to 3.0 points in F1. This is not the reader's memory: on the 471 questions the closed-book reader gets wrong, the gap is the same ($-3.2$ F1, Table~\ref{tab:tests}). The reader often still answers from the one gold passage it keeps (Section~\ref{sec:errors}). By the rule fixed in Phase 1 ($\geq 5$ F1 points), this graph would \emph{not} support H1, although the gap is significant. We keep the rule: changing a threshold after seeing data would make the test meaningless. We add all-gold@5 as a secondary metric so that a retrieval effect hidden by the reader stays visible.
+
+(3) \emph{The bridge edges are the cause, not edges near gold passages or to question entities.} Control v1 removed edges far from the gold passages and \emph{raised} all-gold@5 by 5.7 points and F1 by 2.8: in PPR the probability mass is shared by the whole graph, so cutting distractor edges sends more mass to the remaining paths, including the gold ones. Control v2 removes gold-passage edges of the same entity degrees but keeps the bridges; it leaves all-gold@5 ($+0.6$, CI $[-1.6, 2.8]$, seeds 0--2) and F1 ($-0.1$, $[-2.1, 1.9]$; GPT-4o-mini $+0.8$, $[-1.5, 3.1]$) unchanged, while targeted removal with the same seed is 11.3 retrieval and 3.9 F1 points worse. Control v2 also excludes edges to question entities, and 1,249 of the 2,847 bridge edges (43.9\%) go to a question entity, so the two conditions differ in a second property. We separated the two with graph-only retrieval at an equal budget of 1,249 edges (Table~\ref{tab:graphonly}): bridge edges to \emph{other} entities cost 14.5 points, bridge edges to question entities 7.8, and non-bridge gold-passage edges 2.5 (other-entity bridges vs non-bridge: $-12.0$, $[-14.8, -9.2]$). The bridge property, not the seed edges, drives the loss. Cutting each question's bridges separately gives the same result as cutting all at once (10.8 vs 11.0), so questions sharing one graph do not interfere. These two checks use graph-only retrieval; repeating them with dense seeds needs the encoder and is planned for Phase 3.
+
+(4) \emph{Our graph is weaker than dense retrieval, and most of its recall comes from the dense seeds.} The clean graph trails plain dense retrieval by 8.2 all-gold and 5.3 F1 points and dense + rerank by 16.8 and 7.2. Without dense seeds, PPR from the question entities reaches only 34.0 all-gold@5, and 11.0 once the bridge edges are gone (Table~\ref{tab:graphonly}): the 54.4 that remains after targeted removal in the hybrid comes mostly from the dense seeds, and PPR diffusion currently subtracts value. HippoRAG~2 needs relation triples and passage-to-passage synonym edges that our zero-token graph lacks. H4 asks whether a graph \emph{advantage} survives; with this graph it is untestable, which the plan anticipated (Table~\ref{tab:hyp}). The released HippoRAG~2 and LinearRAG replace it in Phase 3.
+
+\textbf{Deviations from the Phase 1 plan.} We used a smaller encoder (\texttt{bge-base} instead of \texttt{bge-large}) to keep the PoC fast, and our own graph instead of the released systems, so that we could test the perturbation code before installing four repositories. The reader is GPT-5.4-mini instead of GPT-4o-mini, a 2024 model; GPT-4o-mini results are kept next to it (Table~\ref{tab:gen}) and give the same conclusions. We added budgets of 1--5\%, 15\% and 20\% to the planned 10\% and 25\%, because all bridge edges are gone by 4\%.
+
+\section{Error analysis}
+\label{sec:errors}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The 40 questions answered correctly (EM) on the clean graph and wrongly after targeted 25\% removal (seed 0), GPT-5.4-mini, HotpotQA dev bridge; types assigned by fixed rules in \path{src/extra_checks.py}, cases in \path{results/poc/error_analysis_targeted25_s0.csv}.}
+\label{tab:errors}
+\begin{tabularx}{\columnwidth}{@{}Lr@{}}
+\toprule
+Error type (example: gold $\rightarrow$ answer after removal) & Count \\
+\midrule
+Surface-form mismatch: overlaps or equals the gold answer (\emph{aviation} $\rightarrow$ \emph{commercial aviation}; \emph{one} $\rightarrow$ \emph{1}) & 14 \\
+Entity not in either gold passage (\emph{1978} $\rightarrow$ \emph{1954}) & 13 \\
+Other entity from a gold passage (\emph{U.S.\ Army} $\rightarrow$ \emph{Republican Party}) & 7 \\
+Intermediate-hop answer: the bridge entity or a gold title (\emph{Kings Point, New York} $\rightarrow$ \emph{United States Merchant Marine Academy}) & 6 \\
+\midrule
+Total (reverse flips, wrong $\rightarrow$ right: 18) & 40 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We inspected all 40 questions that the reader answered correctly on the clean graph and wrongly after targeted 25\% removal (McNemar $p = 0.005$ against 18 reverse flips; Table~\ref{tab:errors}). Three implications follow. First, 14 of the 40 are not real losses but surface-form differences that EM rejects (extra words, a missing coordinate, a digit for a word); F1 credits most of them, which supports F1 as the primary metric. Second, 6 answers stop at the bridge entity, the reader's first hop: the passage that should carry the second hop was lost, which is exactly the mechanism H1 targets. Third, 13 answers come from outside both gold passages: with a gold passage gone, the reader takes a plausible entity of the right type (9 of 13 are dates or numbers) from a distractor passage or from memory, so lost bridges turn into confident wrong answers rather than refusals (none of the 40 is an abstention). Because the predictions do not yet store the retrieved passage IDs, we cannot yet say which gold passage was lost; Phase 3 logs them and adds the failing pipeline stage for $\geq 40$ cases per system.
+
+\section{Experiment plan and settings}
+\label{sec:plan}
+
+\textbf{Baselines from three method classes.} \emph{Classical}: BM25 retrieval with the shared reader. \emph{Fine-tuned encoders}: \texttt{bge-large-en-v1.5} retrieval with the \texttt{bge-reranker-base} cross-encoder (``vector RAG + reranker'', the strongest fact-lookup system in Table~\ref{tab:grb}). \emph{Prompted LLM}: GPT-5.4-mini closed-book (no retrieval), which measures what the reader knows from pretraining. The systems under test are the released HippoRAG~2 (PPR over open-IE), LinearRAG (relation-free, zero-token) and Fast-GraphRAG (LLM entity graph). We train nothing; all encoders are used as released.
+
+\textbf{Splits and sample size.} The 1,400-question evaluation sample of Phase 1 (seed 2026): 600 HotpotQA bridge (H1, H4; the PoC sample), 200 comparison (RQ2), and 200 each of GRB Fact Retrieval, Complex Reasoning (H4 replication) and Contextual Summarize (RQ2). For H3 we use all 971 Fact Retrieval questions instead of 200. All tests are paired, so power depends on the share $p_d$ of questions on which two runs disagree; with $p_d = 0.2$--$0.3$ the minimum detectable effect (MDE) is 8.8--12.8 points at $n = 200$ and 5.1--7.4 at $n = 600$ (Table~\ref{tab:mde}). At $n = 200$ the 95\% CI of a paired accuracy difference is about $\pm 7$ points wide, so the 3-point non-inferiority rule of H3 could pass only if vector RAG were ahead by about 4 points; at $n = 971$ it is about $\pm 3$ points. A 100-question tuning split (seed 7071) serves any setting we must choose, and 100 judge-validation items (seed 50450) plus 30 prompt-development items are drawn separately. All are disjoint, checked by ID.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Settings shared by all systems (PoC values in parentheses where they differ).}
+\label{tab:settings}
+\begin{tabularx}{\columnwidth}{@{}P{2.3cm}L@{}}
+\toprule
+Setting & Value \\
+\midrule
+Reader & GPT-5.4-mini-2026-03-17, reasoning effort none, temperature 0, max 32 output tokens, seed 2026, one fixed prompt (\texttt{src/generate.py}); clean runs repeated with GPT-4o-mini-2024-07-18 for comparison with published numbers \\
+Indexing LLM & GPT-4o-mini (HippoRAG~2, Fast-GraphRAG), as in the published cost figures of Table~\ref{tab:cost} \\
+Embeddings & bge-large-en-v1.5 (PoC: bge-base-en-v1.5) \\
+Reranker & bge-reranker-base, top 20 $\rightarrow$ 5 \\
+BM25 & Okapi, $k_1 = 1.5$, $b = 0.75$ \\
+Top-$k$ to reader & 5 passages \\
+PPR & Damping 0.5; system defaults otherwise (PoC graph: passage-seed weight 2.0, specificity on) \\
+Perturbation & 10\%, 25\% edges (PoC also 1--5\%, 15\%, 20\%); random, targeted, degree-matched control (v2); seeds 0, 1, 2; spurious links (H2): random passage--entity pairs, and a harder variant to entities of the same NER type and degree bin \\
+Statistics & Paired bootstrap 10,000; McNemar; Holm \cite{holm1979} over 3 primary tests \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Minimum detectable effect (MDE, points), McNemar, 80\% power, by sample size $n$ and discordance $p_d$; $\alpha = 0.0125$ is a conservative Holm level for three tests (from the revised Phase 1 report).}
+\label{tab:mde}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$p_d = 0.2$} & \multicolumn{2}{c}{$p_d = 0.3$} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$n$ & $\alpha$ .05 & $\alpha$ .0125 & $\alpha$ .05 & $\alpha$ .0125 \\
+\midrule
+200 & 8.8 & 10.5 & 10.8 & 12.8 \\
+\textbf{600} & \textbf{5.1} & \textbf{6.1} & \textbf{6.3} & \textbf{7.4} \\
+800 & 4.4 & 5.3 & 5.4 & 6.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What we measure.} Primary: HotpotQA F1 and GraphRAG-Bench judged accuracy. Secondary: EM, recall@5, all-gold@5 (added after the PoC, see Section~\ref{sec:poc}), TR, unsupported-answer rate \cite{es2024ragas}, and cost (indexing and query tokens, wall-clock time, peak memory). The decision rules of Table~\ref{tab:hyp} are unchanged from Phase 1. We report each system's gain over the closed-book floor, because 81\% of dev questions share a gold article with train (Section~\ref{sec:eda}). Thresholds come from published numbers (Table~\ref{tab:grb}): a meaningful gain is $\geq 5$ points (smallest mainstream complex-reasoning gain, 5.62; our MDE at $n=600$, 5.1--7.4); the non-inferiority margin is 3 points (published fact-lookup gaps, 0.78--2.30). A system counts as \emph{robust} if it keeps $\geq 90\%$ of its clean score at 25\% random removal and as \emph{fragile} if it loses $> 20\%$, since the published graph advantage is 13--24\% relative.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Hypotheses and decision rules, fixed in Phase 1 before the experiments. Changed after the PoC: the H1 control (degree-matched) and the H3 sample size (all 971 Fact Retrieval questions, for power); the decision thresholds are unchanged.}
+\label{tab:hyp}
+\begin{tabularx}{\textwidth}{@{}lP{3.3cm}LP{4.0cm}@{}}
+\toprule
+& Metric, data & Supported if & Refuted if \\
+\midrule
+H1 & F1, HotpotQA bridge ($n=600$) & At 25\%, targeted removal drops F1 $\geq 5$ points more than random (CI excludes 0) for $\geq 2$ of 3 systems; the degree-matched control drops it by less than 2 points & Targeted--random CI includes 0 for $\geq 2$ systems \\
+H2 & F1, HotpotQA bridge (extension) & At 25\% spurious links (random, and same-type; Table~\ref{tab:settings}), Fast-GraphRAG's relative drop exceeds HippoRAG~2's and LinearRAG's by $\geq 5$ points (CI excludes 0) & Difference $< 5$ points or CI includes 0 \\
+H3 & Accuracy, GRB Fact Retrieval (all $n=971$); total tokens (published gaps: Tab.~\ref{tab:grb}, \ref{tab:cost}) & For every graph system the lower CI bound of (vector $-$ graph) $> -3$, and vector RAG uses fewer tokens than HippoRAG~2 and Fast-GraphRAG & A graph system wins by $> 3$ points (CI excludes 0) \\
+H4 & F1, HotpotQA bridge; Complex Reasoning replication & The clean advantage is significant, and at 25\% targeted removal it is no longer significant and has shrunk $\geq 50\%$ ($\pm 3$-point equivalence test) & The advantage stays significant; untestable if there is no clean advantage \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{LLM judge.} GraphRAG-Bench answers are graded by Qwen3.8-27B (primary; thinking off, pinned checkpoint, temperature 0) and, on a 10\% audit sample, by Claude Opus 5.5, both validated on the same 100 items labelled blind by WG and VB and adjudicated by LK. Each judge needs Cohen's $\kappa \geq 0.70$ and accuracy $\geq 0.85$ against the gold labels, with per-system accuracy within 5 points of the human one. The prompt is in Appendix~\ref{app:prompt}; the full protocol is unchanged from the revised Phase 1 report.
+
+\textbf{Plan.} The Phase 1 plan counted weeks from approval and ran past the Phase 3 deadline (13.01.2027); Table~\ref{tab:timeline} compresses it into dated steps, each with owners and a deliverable (D1--D3).
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Week $\times$ task $\times$ owner plan to the Phase 3 deadline, with deliverables and acceptance criteria. WG = Grunwald, LK = Kolev, VB = Bondarenko.}
+\label{tab:timeline}
+\begin{tabularx}{\textwidth}{@{}P{1.7cm}LP{4.6cm}P{4.4cm}@{}}
+\toprule
+Dates & Task & Owner & Deliverable, accepted when \\
+\midrule
+2--12.12 & Install and index HippoRAG~2, LinearRAG, Fast-GraphRAG on both corpora; vector baseline with bge-large; log indexing tokens, time, RAM, storage & LK (HippoRAG~2, LinearRAG), WG (Fast-GraphRAG), VB (vector, scoring) & D1: 1,400 + 771 IDs and hashes committed; $\geq 3$ graph systems indexed on identical text; cost logged \\
+9--18.12 & Port the perturbation and control code to each graph format; label 100 judge items; clean runs & WG (tooling), WG + VB (labels), LK (adjudication), VB (runs) & Clean scores with 95\% CIs; judge $\kappa$ report \\
+16--23.12 & Perturbed runs (random, targeted, control v2; 10/25\%; 3 seeds), spurious links if budget allows; 30-question graph diagnostics; statistics & LK (runs), WG + LK (diagnostics), VB (statistics) & D2: robustness curves for $\geq 3$ systems with CIs; controls pass; H1, H3, H4 decided \\
+3--9.01 & Failure taxonomy ($\geq 40$ cases, two coders); cost break-even; PRISMA screening counts & All (coding), LK (break-even), WG (PRISMA) & D3: decision table by question type, extraction quality and budget \\
+9--12.01 & Final report, presentation video, code and logs released & All (WG edits) & Submitted 13.01 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Budget.} GPT-5.4-mini costs USD~0.75 / 4.50 per 1M input / output tokens, 5 times GPT-4o-mini for input and 7.5 times for output. The PoC measured 690 prompt tokens per HotpotQA query, a tenth of the 7.1k assumed in Phase 1, so one 1,400-question condition costs about USD~0.8 at that length and up to USD~7.5 at 7.1k tokens. The 13-condition grid therefore costs USD~10--100 in reader calls, plus indexing (USD~5, GPT-4o-mini), judges (USD~15--20) and the audit (USD~10). The first clean runs measure prompt length on GraphRAG-Bench; if the projected total exceeds the USD~100 cap, the grid falls back to GPT-4o-mini, which the PoC shows gives the same conclusions.
+
+\section{Runtime and memory}
+\label{sec:runtime}
+
+Table~\ref{tab:runtime} is measured on one Apple M1 Max laptop (10 CPU cores, 32~GB unified memory, Metal Performance Shaders (MPS) backend for PyTorch, macOS) by \texttt{src/poc.py}, which times each stage and records peak resident memory (RSS) and MPS-allocated memory. Nothing is trained; ``training'' time is zero and indexing takes its place.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Measured wall-clock time and memory of the 19-condition PoC run with GPT-5.4-mini on an Apple M1 Max, $n = 600$ HotpotQA dev bridge questions, 5,958 passages (\path{results/poc/runs/phase2_report/poc_gpt-5.4-mini_n600_M1Max.json}).}
+\label{tab:runtime}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & Time (s) \\
+\midrule
+BM25 index & 0.2 \\
+Dense index (embed 5,958 passages, MPS) & 37.7 \\
+Graph index (spaCy NER + title links, CPU) & 47.2 \\
+Retrieval, BM25 (600 q.) & 7.0 \\
+Retrieval, dense (600 q.) & 8.1 \\
+Retrieval, dense + rerank (600 q.) & 238.8 \\
+Retrieval, graph clean (600 q.) & 12.8 \\
+14 perturbations + graph retrieval & 187.5 \\
+Generation, 8,090 uncached API calls$^*$ & 217.5 \\
+\textbf{Total} & \textbf{760.9} \\
+\midrule
+Peak RSS & 1.66 GB \\
+MPS allocated (encoders) & 3.01 GB \\
+GPT-5.4-mini latency per call (mean) & 0.78 s \\
+API cost, new GPT-5.4-mini calls & USD 4.42 \\
+API cost, new GPT-4o-mini calls$^\dagger$ & USD 0.44 \\
+\bottomrule
+\end{tabular}
+
+\raggedright\scriptsize $^*$32 parallel requests, about 35 calls per second under a 2M tokens/minute rate limit; 3,310 of the 11,400 prompts repeat an earlier prompt (identical top 5 across conditions, or the 5-question smoke test) and are served from the cache. $^\dagger$Logged in the two GPT-4o-mini runs (USD 0.40 + 0.04; \path{results/poc/runs/phase2_report/poc_gpt-4o-mini_n600_initial.json} and \path{poc_gpt-4o-mini_n600.json}); earlier development calls were not logged. The 8,090 new calls used 5.6M prompt tokens.
+\end{table}
+
+Per query, the reranker dominates (0.40~s, against 0.02~s for the graph and 0.01~s for BM25 or dense retrieval). A perturbed condition costs only a graph rebuild and 600 PPR runs (15~s on average), so the 12 perturbed conditions per system planned for the study need no re-indexing. Retrieval results are bit-identical across runs; generation is cached per prompt. The extended run with all 61 conditions (\path{results/poc/runs/example/}) ran on an Apple M5 Pro (18 cores, 64~GB): 716.6~s in total, peak RSS 1.79~GB, and USD~1.49 for its 2,520 new GPT-5.4-mini calls; all other prompts came from the cache, so its answers equal those of the M1 Max run.
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \emph{One home-made graph, weaker than dense retrieval.} The PoC graph trails plain dense retrieval and gets most of its recall from dense seeds. Consequence: the PoC tests the perturbation pipeline and the bridge mechanism; it says nothing yet about HippoRAG~2, LinearRAG or Fast-GraphRAG, and H1 and H4 are decided only on them.
+\item \emph{Targeted removal is an oracle.} It uses the gold passages to find bridge edges, which real extraction errors cannot do. Consequence: the targeted loss is an upper bound; realistic damage (a weaker NER model, entity types that NER misses) may be smaller, and Phase 3 adds such a condition.
+\item \emph{The seed-edge and per-question checks use graph-only retrieval.} Consequence: they show that bridge-ness drives the loss in the graph itself; whether the same split holds with dense seeds is checked in Phase 3.
+\item \emph{String-matched entities.} No coreference or entity linking, so homonyms merge and aliases split. Consequence: some ``bridges'' are spurious and some real ones are missing; the 30-question diagnostic subset will measure how many.
+\item \emph{Bridge questions only, one corpus of 5,958 passages.} Consequence: the PoC numbers do not transfer to comparison questions, GRB or a full Wikipedia index; those are separate strata of the study.
+\item \emph{CIs ignore perturbation-seed variance; control answers use one seed.} Consequence: the CIs are slightly too narrow for perturbed conditions (seed s.d.\ $\leq 1.8$ points is reported next to them).
+\item \emph{Retrieved passage IDs were not stored.} Consequence: the error analysis can name the answer type but not which gold passage was lost; Phase 3 logs them.
+\end{itemize}
+
+\section{Conclusions and future work}
+\label{sec:concl}
+The PoC runs end to end and gives a clear mechanism: removing the 3.7\% of edges that bridge the two gold passages costs about 9 retrieval points, removing 25\% at random costs about 1, and degree-matched and seed-edge controls point to the bridge property itself. The answer-level effect (3 F1 points) is below the 5-point threshold fixed in Phase 1, and it is not explained by the reader's memory. For system builders, the result says that extraction recall on entities shared across documents matters more than graph size; bridge-entity recall is a cheap graph-quality check. Next, the released HippoRAG~2, LinearRAG and Fast-GraphRAG replace the PoC graph, GRB is scored with the validated judge, a realistic extraction-error condition complements the oracle one, and the cost break-even and failure taxonomy complete the study (Table~\ref{tab:timeline}).
+
+\section{Data statement}
+\label{sec:data}
+\textbf{Sources}: HotpotQA (Wikipedia; CC~BY-SA~4.0) and the GraphRAG-Bench Novel subset (Project Gutenberg books, public domain in the US; repository and dataset card under MIT). The Medical subset, derived from National Comprehensive Cancer Network (NCCN) guidelines, is RESTRICTED and neither downloaded nor used.
+\textbf{Personal data}: HotpotQA mentions public figures and the novels fictional people; we never present relations extracted about real people as verified facts.
+\textbf{Our artefacts}: the frozen PoC sample and its pooled corpus (\path{data/processed/}; HotpotQA questions and Wikipedia paragraphs, redistributed under CC~BY-SA~4.0 with attribution so that the PoC runs offline), perturbations as code with seeds, cached model answers, and human labels with anonymised annotators. All other raw data are fetched and checked against committed SHA-256 hashes by \path{scripts/download_data.sh}, not redistributed. Perturbed graphs are labelled as synthetic experimental artefacts.
+\textbf{Services}: model versions, providers and spend are logged; no credentials are stored in the repository (\texttt{.env} is git-ignored).
+
+\section{Contribution table}
+\label{sec:contrib}
+{\small
+\begin{tabularx}{\columnwidth}{@{}lXr@{}}
+\toprule
+Member & Phase 2 work & h (est.) \\
+\midrule
+W.~Grunwald & Perturbation design, rebuttal, report editing & $\approx$40 \\
+L.~Kolev & PoC pipeline (retrievers, graph, PPR, perturbations), runtime measurement, README & $\approx$40 \\
+V.~Bondarenko & EDA, data cards, leakage checks, statistics, bibliography & $\approx$40 \\
+\bottomrule
+\end{tabularx}
+}
+% Hours: about 40 per member, team estimate (9.12.2026).
+
+\section{Declaration of LLM use}
+\label{sec:llm}
+\textbf{As experimental systems.} GPT-5.4-mini is the reader in the PoC and the study; GPT-4o-mini is the comparison reader and indexes the corpora for HippoRAG~2 and Fast-GraphRAG. Qwen3.8-27B (primary) and Claude Opus 5.5 (audit) will judge GraphRAG-Bench answers after validation. Exact model versions are logged with every result.
+\textbf{As writing and coding assistants.} Claude (Anthropic) was used, as in Phase 1, for drafting and structuring the text and for literature search; for checking this report against the repository, the reviews and the course rules; for revising the report and slides; for parts of the code (commits marked \emph{Co-Authored-By: Claude} in the history, and the scripts \path{src/extra_checks.py}, \path{src/make_tables.py} and \path{src/check_config.py}); for checking the Phase~1 assessment against our original submission (Appendix~\ref{app:grade}); and for the reproducibility review (Appendix~\ref{app:repro}). The team reviewed every change and is responsible for the content.
+
+\bibliographystyle{acl}
+\bibliography{references}
+
+\appendix
+\onecolumn
+
+\section{Rebuttal to the Phase 1 reviews and the mid-term questions}
+\label{app:rebuttal}
+
+Sources: FK = Filip Kucia (written review, 6/10), AW = Anna Wr\'oblewska (written review, 5.5/10), Q = questions received on our mid-term video (meeting \#8). Each remark is quoted (shortened with \ldots) or, for long lists, summarised. Status: \textbf{Fixed} (with the concrete change), \textbf{Answered} (a question, with the answer), \textbf{Deferred} (with the date) or \textbf{Partly}. ``Where'' names the place in \emph{this} report.
+
+{\footnotesize
+\begin{longtable}{@{}P{0.8cm}P{4.4cm}P{1.3cm}P{6.3cm}P{2.2cm}@{}}
+\toprule
+ID & Remark & Status & Concrete change or answer & Where \\
+\midrule
+\endfirsthead
+\toprule
+ID & Remark & Status & Concrete change or answer & Where \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\emph{A.1 Filip Kucia}} \\
+FK1.1a & ``a systematic comparison of published numerical results, specifying datasets, evaluation settings, metrics'' & Fixed & Four tables in which every number names its paper, table, dataset, split and metric: GRB (7 systems), multi-hop QA (9 systems, 3 evaluations), recall@5 (6 published + PoC), cost (12 systems) & Tab.~\ref{tab:grb}--\ref{tab:cost} \\
+FK1.1b & ``How do these compare with conventional vector-based RAG?'' & Fixed & $\Delta$ to vector RAG + reranker per question type; vector rows in every table & Tab.~\ref{tab:grb}--\ref{tab:retrieval} \\
+FK1.2a & ``the total number of questions available in the original datasets'' & Fixed & HotpotQA train 90,447 / dev 7,405; GRB Novel 2,010; Medical 2,062 & Tab.~\ref{tab:data} \\
+FK1.2b & ``numerical distributions of question types and clarify dataset readiness'' & Fixed & Bridge 79.9\% / comparison 20.1\%; GRB 971 / 610 / 362 / 67; status column for every dataset and artefact & Tab.~\ref{tab:data}, \ref{tab:eda} \\
+FK1.2c & ``Why have you selected only 200 questions? \ldots justify the sample size'' & Fixed & Power analysis: MDE 8.8--12.8 points at $n=200$, 5.1--7.4 at 600; sample raised to 1,400 (600 bridge); H3 now uses all 971 Fact Retrieval questions ($\pm 3$-point CI) & Sec.~\ref{sec:plan}, Tab.~\ref{tab:mde} \\
+FK1.2d & Judge validation ``is separate from the number of questions used to evaluate'' & Fixed & Judge items have their own seed (50450), disjoint from the evaluation and tuning splits & Sec.~\ref{sec:plan} (Splits) \\
+FK1.3a & ``do not establish a clear primary metric or quantitative success criteria'' & Fixed & Primary: HotpotQA F1, GRB judged accuracy; one decision rule per hypothesis & Sec.~\ref{sec:plan}, Tab.~\ref{tab:hyp} \\
+FK1.3b & ``what improvement over vector RAG would you consider meaningful?'' & Fixed & $\geq 5$ points & Sec.~\ref{sec:plan}, Tab.~\ref{tab:hyp} \\
+FK1.3c & ``How much deterioration \ldots would indicate insufficient robustness?'' & Fixed & Robust: $\geq 90\%$ of the clean score kept at 25\% random removal; fragile: $> 20\%$ lost & Sec.~\ref{sec:plan} \\
+FK1.3d & ``Which metrics and decision rules will determine whether each hypothesis is supported?'' & Fixed & Metric, data, support and refutation rule for H1--H4 & Tab.~\ref{tab:hyp} \\
+FK1.3e & ``justify them using published results or statistical considerations'' & Fixed & 5 points = smallest mainstream complex-reasoning gain (5.62) and our MDE; 3-point margin = published fact-lookup gaps (0.78--2.30) & Sec.~\ref{sec:plan}, Tab.~\ref{tab:mde} \\
+FK1.3f & ``include an end-to-end pipeline diagram'' & Fixed & Pipeline figure: indexing per system, graph- vs document-level perturbation, shared reader, metrics and cost logging, statistics & Fig.~\ref{fig:pipeline} \\
+FK1.4a & ``cite official versions where available'' (LightRAG, HippoRAG~2) & Fixed & LightRAG (Findings of EMNLP 2025), HippoRAG~2 (ICML 2025) and five more now cite the published version; 6 of 37 cited works are preprint-only & References \\
+FK1.4b & ``define technical abbreviations at first use'' & Fixed & RAG, LLM, CI, EDA, PoC, PPR, NER, EM, API, GRB, NCCN, MDE, DPR, NQ, open-IE, MPS, RSS, TR expanded at first use & Throughout \\
+FK1.5 & ``licensing uncertainty concerning GraphRAG-Bench's medical material'' & Fixed & Medical subset (NCCN-derived) RESTRICTED, never downloaded; Novel subset MIT, books public domain & Tab.~\ref{tab:data}, Sec.~\ref{sec:data} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{A.2 Anna Wr\'oblewska}} \\
+AW1.1, Req.~1 & No ``comparison table of published numbers''; ``at least 8 systems \ldots Include indexing and query token cost'' & Fixed & As FK1.1a; cost table with 12 systems, indexing tokens, $\times$corpus, prompt tokens per query, plus the PoC row & Tab.~\ref{tab:grb}--\ref{tab:cost} \\
+AW Req.~2, par.~1 & ``at least 15 works, each with what it does, on what data and with what result''; ``distinguish published evidence from proposed hypotheses'' & Fixed & Literature matrix: 19 works + PoC, each with method, data, result and source column; hypotheses only in Tab.~\ref{tab:hyp} & Tab.~\ref{tab:matrix} \\
+AW1.2, Req.~3 & No READY / TO COLLECT / RESTRICTED labels; sizes, class balance, label definition and GRB scoring missing & Fixed & Status, size, labels, class balance and licence per dataset; GRB scored by judged accuracy, Creative Generation dropped & Tab.~\ref{tab:data}, \ref{tab:eda}; Sec.~\ref{sec:eda} \\
+AW Req.~3 & TO COLLECT items with ``the number of items, the week and the annotator(s)'' & Fixed & Rows for the evaluation sample, perturbed graphs, 30 diagnostic questions, 100 judge items and $\geq 40$ failure cases, each with count, owner and due date & Tab.~\ref{tab:data} \\
+AW par.~2 & Data cards with ``precise licence, examples and label balance'' & Fixed & HotpotQA example item; GRB item format (question, answer, evidence sentences and triples, type) & Sec.~\ref{sec:eda}, Tab.~\ref{tab:data} \\
+AW Req.~4, 1.5 & ``Resolve the GraphRAG-Bench data licence (Hugging Face dataset card and NCCN terms)'' & Fixed & As FK1.5; repository and dataset card MIT & Tab.~\ref{tab:data}, Sec.~\ref{sec:data} \\
+AW1.3, Req.~5 & ``Add one pipeline figure'' & Fixed & As FK1.3f & Fig.~\ref{fig:pipeline} \\
+AW Req.~6 & ``Name the primary metric per dataset \ldots and the primary test'' & Fixed & As FK1.3a; paired bootstrap and McNemar, Holm over 3 primary tests & Sec.~\ref{sec:plan}, Tab.~\ref{tab:settings}, \ref{tab:hyp} \\
+AW Req.~6, 8 & ``week $\times$ task $\times$ owner table with 2--3 concrete success deliverables''; ``feasible core scope'' & Fixed & Dated plan to 13.01 with owners and D1--D3 acceptance criteria; core = 3 released systems, graph-level edge removal & Tab.~\ref{tab:timeline} \\
+AW1.4, Req.~7 & ``7 \ldots cite the arXiv version although a peer-reviewed version exists'' & Fixed & LightRAG, HippoRAG~2, Han et al.\ (KDD 2026), Liang et al.\ (IEEE S\&P 2026), Peng et al.\ (TOIS), Amamou et al.\ (IEEE SMC 2025) cite published versions; Zhou et al.\ is no longer cited & References \\
+AW1.4, Req.~7 & Undefined abbreviations; ``Obs.~1 / Obs.~4'' labels in H3 & Fixed & As FK1.4b; H3 now cites Tab.~\ref{tab:grb} and \ref{tab:cost} instead of internal labels & Throughout; Tab.~\ref{tab:hyp} \\
+AW Req.~9, risk & Graph-level and document-level perturbation ``are different interventions'' & Fixed & Stated in the pipeline caption; the PoC uses graph-level edits only; the two are never compared directly & Fig.~\ref{fig:pipeline}, Sec.~\ref{sec:poc} \\
+AW risk & Large grid ``may exceed the proposed API/compute budget; pilot it first'' & Fixed & The PoC is that pilot (19 + 42 conditions, USD 4.42 + 1.49); budget recomputed from measured prompt length & Sec.~\ref{sec:poc}, \ref{sec:plan} (Budget) \\
+AW Req.~10 & Rebuttal naming the place of every fix & Fixed & This appendix & App.~\ref{app:rebuttal} \\
+AW gap (i) & Card's READY / TO COLLECT labels unused & Fixed & As AW1.2 & Tab.~\ref{tab:data} \\
+AW gap (ii) & Use the TOIS survey taxonomy; cite the published version & Fixed & Taxonomy follows its indexing / retrieval / generation axes; TOIS 44(2) cited & Sec.~\ref{sec:sota} \\
+AW gap (iii) & ``no screening counts or flow'' (PRISMA) & Deferred & Queries, criteria and two-screener protocol in the revised Phase 1 report; PRISMA 2020 counts by 9.01 & Tab.~\ref{tab:timeline} \\
+AW gap (iv) & Recommendations ``conditional on data quality, question type and budget'' & Fixed & Deliverable D3 is that decision table & Tab.~\ref{tab:timeline} \\
+AW Q1 & ``Which perturbation changes source documents before graph construction, and which changes the graph itself?'' & Answered & Graph-level (core, run in the PoC): edge removal on the finished graph, no re-indexing, BM25 and vector RAG unaffected. Document-level (extension): deleting bridge sentences, inserting contradictions as in RGB, renaming entities; all systems re-index & Fig.~\ref{fig:pipeline}, Sec.~\ref{sec:poc} \\
+AW Q2 & ``What small, pre-costed pilot can test the central robustness hypothesis'' & Answered and run & Planned: 50 questions, $\leq$ USD~5. Run: 600 questions, H1 test in retrieval and answers with two readers, 13 minutes, USD~4.42; gap $-8.8$ all-gold@5 $[-11.1, -6.5]$, $-3.0$ F1 $[-4.7, -1.3]$ & Sec.~\ref{sec:poc}, Tab.~\ref{tab:tests} \\
+AW add. & ``reproducible taxonomy of GraphRAG failure mechanisms with negative controls'' & Partly & Negative controls v1 and v2 and the seed-edge split are run; 40 failures typed; the full taxonomy ($\geq 40$ cases per system, failing stage) is due 9.01 & Sec.~\ref{sec:poc}, \ref{sec:errors}; Tab.~\ref{tab:timeline} \\
+AW mand. & LLM-judge validation: ``who labels them, how the 100 items are sampled, which agreement measure \ldots what threshold'' & Fixed & WG + VB label blind, LK adjudicates; 100 items stratified by type and system (seed 50450); Cohen's $\kappa \geq 0.70$ and accuracy $\geq 0.85$; Qwen3.8-27B + Opus 5.5 audit; prompt verbatim & Sec.~\ref{sec:plan}, App.~\ref{app:prompt} \\
+AW lit.~1--5 & Peng (TOIS), KET-RAG, MuSiQue, RGB, RAPTOR & Fixed & All five cited with published metadata and a quantitative row each & Tab.~\ref{tab:matrix} (rows R) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{A.3 Questions on the mid-term video}} \\
+Q1 & Ambiguous mentions: ``are you certain that \ldots every mention will correspond to the same entity?'' & Answered & No. Entities are merged by normalised string, without coreference or linking, so homonyms merge and aliases split; listed as a limitation, measured on the 30-question diagnostic subset & Sec.~\ref{sec:poc} (Setup), \ref{sec:limits} \\
+Q2 & ``Why 5, and what would you conclude if the real systems show \ldots 3 points?'' & Answered & 5 = smallest mainstream published gain and our MDE at $n=600$. A significant 3-point gap is reported as ``significant but below the meaningful threshold'', as the PoC already does & Sec.~\ref{sec:plan}, Sec.~\ref{sec:poc} Finding 2 \\
+Q3 & Which questions test H3, and results by question type? & Answered & GRB Fact Retrieval, now all 971 questions; every result is reported per type (HotpotQA bridge / comparison; GRB Fact / Complex / Summarize) & Sec.~\ref{sec:plan}, Tab.~\ref{tab:hyp} \\
+Q4 & Why Python? & Answered & All candidate systems, spaCy, sentence-transformers and the OpenAI client are Python; one language keeps every system in one harness & -- \\
+Q5 & ``will you vary the share of bridge edges removed, for example 25, 50 and 75 percent?'' & Answered and run & Targeted 1/2/3/4\% removes 27/55/82/100\% of bridge edges: all-gold@5 61.2 / 57.8 / 56.2 / 54.9 vs about 64.5 for random removal of the same size & Tab.~\ref{tab:dose}, Fig.~\ref{fig:curve} \\
+Q6 & ``Did you try cutting for one question at a time?'' & Answered and run & Yes, with graph-only retrieval: 10.8\% one at a time vs 11.0\% all at once, so questions sharing one graph do not interfere & Tab.~\ref{tab:graphonly}, Finding 3 \\
+Q7 & What do bridge edges mean for building such systems? & Answered & Extraction recall on entities shared across documents matters more than graph size; bridge-entity recall is a cheap graph-quality check & Sec.~\ref{sec:concl} \\
+Q8 & How many GRB answers are labelled to validate the judge? & Answered & 100, stratified by type and system, labelled blind by two people and adjudicated by a third & Sec.~\ref{sec:plan} (LLM judge) \\
+Q9 & Targeted removal uses gold passages; would a realistic perturbation (weaker NER, missed entity types) tell more? & Fixed (plan) & Agreed: targeted removal is now stated as an oracle upper bound; a realistic condition (dropping the entity types NER misses most, or a weaker NER model) is added for Phase 3 & Sec.~\ref{sec:poc}, \ref{sec:limits}, \ref{sec:concl} \\
+Q10 & ``Did you also compare it against plain dense without the reranker?'' & Answered & Yes: the graph trails plain dense too, by 8.2 all-gold@5 and 5.3 F1 points, so PPR diffusion currently subtracts value & Tab.~\ref{tab:poc}, \ref{tab:gen}; Finding 4 \\
+Q11 & Without an entity-only ablation, how much of the remaining recall comes from the graph vs the dense seed? & Answered and run & Graph-only PPR: 34.0 all-gold@5 clean, 11.0 with all bridges removed; the 54.4 left in the hybrid comes mostly from the dense seeds & Tab.~\ref{tab:graphonly}, Finding 4 \\
+Q12 & ``evaluate the gap separately on questions that the closed-book baseline gets wrong?'' & Answered and run & On the 471 closed-book misses the H1 gap is $-3.2$ F1 $[-5.3, -1.1]$, the same as overall; memory does not hide the effect & Tab.~\ref{tab:tests}, Finding 2 \\
+Q13 & ``How do you identify the most important connections in the graph?'' & Answered & In the PoC from gold labels: edges from a gold passage to an entity both gold passages share. Without labels, graph centrality and Topological Recall localise them & Sec.~\ref{sec:poc} (Perturbations) \\
+Q14 & H2 fake edges: ``purely at random, or between similar entities?'' & Fixed & Both: random passage--entity pairs, and a harder variant to entities of the same NER type and degree bin & Tab.~\ref{tab:settings}, \ref{tab:hyp} \\
+Q15 & Does the same percentage of edges mean the same information loss across implementations? & Answered & No. We report damage as the share of bridge edges removed and check comparability by each system's own all-gold@$k$ drop, not by raw edge share & Tab.~\ref{tab:dose}, Sec.~\ref{sec:limits} \\
+\end{longtable}
+}
+
+\section{Additional Rebuttal and Grade Review Requests}
+\label{app:grade}
+
+This appendix is separate from the criterion~2.4 rebuttal (Appendix~\ref{app:rebuttal}). It examines the Phase~1 assessment (final score 5.5/10, Anna Wr\'oblewska, 10.11.2026; Filip Kucia's review gave 6/10) against the rubric and our \emph{original} Phase~1 submission, \path{Projects/Phase 1/grunwald_kolev_bondarenko/NLPGraphRAGDocument_Phase1_Report.pdf} in the course repository (6 pages; page numbers below refer to it). We checked every deduction. Most are correct, and we say so; we dispute three factual statements and one recording inconsistency. \textbf{We do not request any change of points.} The one request is that the 1.2 score be recorded consistently (GR1).
+
+{\footnotesize
+\begin{longtable}{@{}P{0.6cm}P{3.6cm}P{2.6cm}P{6.4cm}P{2.0cm}@{}}
+\toprule
+ID & Assessment comment & Rubric criterion & Argument and evidence from the original submission & Request \\
+\midrule
+\endfirsthead
+\toprule
+ID & Assessment comment & Rubric criterion & Argument and evidence from the original submission & Request \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+GR1 & AW, score table: ``1.2 Datasets and their status \ldots{} 1.5 / 3''; AW, detailed justification: ``1.2 Datasets and their status --- 2/3''; FK: ``1.2 Datasets and status (2/3)'' & ``Each criterion is scored on three levels only: full \ldots{} half \ldots{} 0'' & The same criterion carries two scores in one review, and the two reviews differ by exactly this item (FK 6.0, AW 5.5). Under the three-level rule the only values for a 3-point criterion are 3, 1.5 and 0, so 2/3 is not an available level and we read 1.5 as the intended score; the gaps listed under 1.2 (no status labels, no dataset sizes or class balance, GraphRAG-Bench gold format not described) do justify half credit. & Correction of a recording inconsistency: confirm 1.5 in both places. No change of points requested. \\
+GR2 & AW 1.2: ``The 100 human-labelled judge items and the manual graph diagnostics have no week and no named annotator(s).'' & 1.2: ``If TO COLLECT: how many items, by when, annotated by whom.'' & The count, the week and the annotators were given, though in three places. Count: ``a fixed subset of about 30 HotpotQA questions'' and ``validated on 100 human-labelled items'' (\S4, p.~4). Week: ``W8--11: Experiment A (robustness); manual graph diagnostics; LLM-judge validation'' (\S3 Timeline, p.~3). Annotators: ``All members take part in the literature review and manual annotation'' (\S6, p.~5). The statement is therefore inaccurate. The items were not labelled TO COLLECT and the annotators were not named per item, so half credit stands. & Correct the comment; no change of points. \\
+GR3 & AW 1.1: ``Only GraphRAG-Bench is described with what it does, its data and its results.'' & 1.1: ``At least 15 works, each with what it does, on what data, with what result. A table comparing published numbers'' & At least five other works were described with a result (\S2, p.~2): Ma et al.\ (the strongest builder yields correct tuples for only 68\% of query-related gold supporting sentences), Han et al.\ 2025 (GraphRAG often underperforms vanilla RAG on single-hop QA), Zhou et al.\ 2025 (higher latency for modest multi-hop gains in a unified framework), Zeng et al.\ 2025 (after debiasing, NaiveRAG sometimes beats LightRAG), and per-system prompt sizes from Xiang et al.\ (1k, 39k, 331k, 100k tokens; \S3, p.~3). There was, however, no table of published numbers with dataset and split, which is a core element of full credit, so half credit is correct. & Correct the comment; no change of points. \\
+GR4 & AW 1.3: owners ``are per system, not per task or week'' & 1.3: ``Week-by-week plan with named owners'' & The planned split named owners per task as well as per system: ``Grunwald leads the review and perturbation tooling \ldots{} Kolev handles \ldots{} cost instrumentation; Bondarenko handles the vector baseline, data freezing, evaluation and statistics'' (\S6, p.~5). We agree that weeks and owners were not merged into one table and that the pipeline figure was missing, so half credit stands. & Correct the comment; no change of points. \\
+GR5 & FK 1.3: the report does ``not establish a clear primary metric or quantitative success criteria''; ``Which metrics and decision rules will determine whether each hypothesis is supported?'' & 1.3: ``metrics chosen before results exist'' & Partly agree. The tests and the robustness decision quantity were fixed in advance: paired 95\% bootstrap CIs with 10,000 resamples, McNemar's test, Holm correction, and robustness ``summarised as the slope of accuracy against noise level and as the noise level at which GraphRAG's advantage over vector RAG loses significance'' (\S4 Statistical analysis, p.~4); H4 is stated as a significance test at 25\% noise (\S1, p.~2). What was missing was one primary metric and effect-size thresholds; Phase~2 adds them (Section~\ref{sec:plan}, Table~\ref{tab:hyp}). & None; deduction accepted. \\
+GR6 & FK 1.2: ``Why have you selected only 200 questions?'' & 1.2 (sample size) & The 200 questions followed the topic card's range of 150--250, which AW's review confirms (``inside the card's 150--250 range''). FK's point about power for the number of strata is nevertheless right; Phase~2 raises the sample to 1,400 and adds a power analysis (Table~\ref{tab:mde}). & None; accepted. \\
+GR7 & AW and FK 1.4: arXiv versions cited for 7 published works; undefined abbreviations & 1.4: ``Cite the published version of every work that has one'' & We re-checked all 20 references and the abbreviations: both findings are correct. & None; accepted. \\
+\end{longtable}
+}
+
+\section{Reproducibility checklist}
+\label{app:repro}
+
+Can another student reproduce our results from the repository alone? We answered the course's reproducibility checklist item by item; the README gives three paths (tables from saved outputs in under a minute, retrieval from scratch in about 15 minutes, and the full PoC with answers from the committed cache). One command, \path{python src/make_tables.py}, regenerates every PoC table of this report (Tables~\ref{tab:poc}--\ref{tab:errors} and \ref{tab:runtime}) as CSV files from the saved runs, and \path{python src/check_config.py} checks that \path{configs/poc.yaml} matches the code.
+
+{\footnotesize
+\begin{longtable}{@{}P{3.4cm}P{6.2cm}P{5.4cm}@{}}
+\toprule
+Checklist item & What we report & Where \\
+\midrule
+\endfirsthead
+\toprule
+Checklist item & What we report & Where \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Model description & BM25, bi-encoder, cross-encoder, entity graph with PPR, shared reader & Sec.~\ref{sec:poc}, Fig.~\ref{fig:pipeline}, \path{src/} \\
+Code and dependencies & All code in the repository; direct dependencies pinned (Python 3.12) & \path{requirements.txt}, README \\
+Infrastructure & Apple M1 Max (32 GB, macOS 27) for Table~\ref{tab:runtime}; Apple M5 Pro (64 GB, macOS 26) for the 61-condition run & Sec.~\ref{sec:runtime}, run JSON \texttt{hardware} \\
+Runtime & Per stage, per query and total, measured & Table~\ref{tab:runtime} \\
+Parameters & bge-base-en-v1.5 109M; bge-reranker-base 278M; GPT-5.4-mini and GPT-4o-mini not disclosed by the provider; the graph has no trained parameters & \path{configs/poc.yaml} \\
+Validation performance & Tuning split (100 questions): best graph setting all-gold@5 0.65, plain dense 0.68 & Sec.~\ref{sec:poc}, \path{results/poc/tuning_graph.json} \\
+Metrics & recall@$k$, all-gold@$k$, EM, F1 (official HotpotQA normalisation), with code & Sec.~\ref{sec:poc}, \path{src/common.py} \\
+Number of runs & 1 run per deterministic condition; 3 perturbation seeds (0--2) per random, targeted and control-v2 level; 1 reader call per prompt (temperature 0, cached) & Tables~\ref{tab:poc}--\ref{tab:gen} \\
+Hyperparameter bounds & Damping \{0.5, 0.85\}; passage-seed weight \{0.05, 0.2, 0.5, 1.0, 2.0\}; specificity \{off, on\} & \path{configs/poc.yaml}, \path{src/tune.py} \\
+Best configuration & Damping 0.5, weight 2.0, specificity on (weight at the grid edge) & Sec.~\ref{sec:poc} \\
+Search trials and method & Full grid, 20 trials, selected by all-gold@5 on the tuning split; no test data used & \path{src/tune.py} \\
+Expected performance & Seed means with s.d.; paired 95\% bootstrap CIs; individual seeds in the run JSONs & Tables~\ref{tab:poc}, \ref{tab:tests}, \ref{tab:gen}; Fig.~\ref{fig:curve} \\
+Data statistics, split, processing & HotpotQA dev (distractor) bridge, 600 questions, seed 2026, ID hash \texttt{3aca96e4\ldots}; paragraphs pooled and deduplicated by title (5,958); comparison questions excluded; tuning split disjoint by ID & Sec.~\ref{sec:eda}, \ref{sec:poc}; \path{data/processed/} \\
+Data download & Script with SHA-256 verification of every file & \path{scripts/download_data.sh}, \path{data/raw/SHA256SUMS} \\
+New data & PoC sample and corpus (committed); perturbations as code with seeds; human labels from Phase~3, with protocol & Sec.~\ref{sec:data}, Table~\ref{tab:data} \\
+Languages & English (HotpotQA, GraphRAG-Bench Novel) & Table~\ref{tab:data} \\
+API snapshot, date, prompts & \texttt{gpt-5.4-mini-2026-03-17} and \texttt{gpt-4o-mini-2024-07-18}, requests 17--18.11.2026; temperature 0, 32 output tokens, seed 2026; full prompt templates, no few-shot examples & \path{src/generate.py}, \path{configs/poc.yaml} \\
+Outputs and traceability & Per-question predictions with gold, EM and F1; per-run JSON with metrics, tests, cost, hardware; typed errors with the selection rule & \path{results/tables/predictions.csv}, \path{results/poc/runs/}, \path{results/poc/error_analysis_targeted25_s0.csv} \\
+\end{longtable}
+}
+
+\textbf{Missing steps and assumptions we found and fixed.} (i) Four result files behind Tables~\ref{tab:tests}, \ref{tab:gen} and \ref{tab:runtime} had been overwritten or deleted on 18.11; they are restored from git history into \path{results/poc/runs/phase2_report/}. (ii) The control-v2 seeds 1--2 came from a separate run; \path{src/poc.py} now runs them. (iii) The code crashed on Windows (Unix-only \texttt{resource} module, system default file encoding); it now uses \texttt{psutil} and UTF-8 explicitly. (iv) The download script rewrote the checksum file instead of verifying it; it now verifies. (v) Predictions did not store the retrieved passages; new runs store the top-5 passage IDs. (vi) Two report cells differed in the last digit from the saved outputs (random 25\% R@5 and the closed-book gap); both are corrected.
+
+\textbf{Remaining gaps.} Encoder revisions on Hugging Face are not pinned, and the GraphRAG-Bench files come from its \texttt{main} branch (the checksum detects a change but cannot restore the old file). Transitive dependencies are not pinned yet. The graph-only checks have no dense-seed counterpart (Phase~3). Temperature 0 does not guarantee identical API answers later; the committed answer cache is the reproducible record.
+
+\section{Judge prompt}
+\label{app:prompt}
+
+CORRECT maps to 1, INCORRECT to 0; a malformed reply is retried once, then counted as INCORRECT and logged.
+
+{\footnotesize
+\begin{verbatim}
+SYSTEM: You are a strict grader for a QA benchmark. Judge only whether the CANDIDATE
+  ANSWER
+is correct with respect to the REFERENCE ANSWER. Do not use outside knowledge. Do not
+  reward
+length or style.
+
+USER:
+QUESTION: {question}
+REFERENCE ANSWER: {gold_answer}
+CANDIDATE ANSWER: {system_answer}
+
+Grading rules:
+- CORRECT: the candidate states the same key facts as the reference. Paraphrases,
+  synonyms and
+  extra correct detail are allowed. For summary questions, it must cover the main
+    points of the
+  reference and contradict none.
+- INCORRECT: any key fact is missing, wrong or contradicted, or the candidate refuses
+  or says it
+  does not know.
+
+Reply with one JSON object and nothing else:
+{"label": "CORRECT" | "INCORRECT", "reason": "<one sentence>"}
+\end{verbatim}
+}
+
+\end{document}
