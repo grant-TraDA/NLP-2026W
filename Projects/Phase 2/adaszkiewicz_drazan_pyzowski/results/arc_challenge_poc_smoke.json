@@ -1,0 +1,285 @@
+{
+  "status": "complete",
+  "run": "smoke",
+  "benchmark": "arc-challenge",
+  "model": {
+    "model_type": "qwen3",
+    "model_name_or_path": "Qwen/Qwen3-0.6B",
+    "num_loops": 1,
+    "layer_start": 15,
+    "layer_end": 18,
+    "preset_block": "middle",
+    "mode": "naive",
+    "prefill_only": true,
+    "halt_eps": null,
+    "ouro_exit_threshold": 1.0,
+    "torch_dtype": "float32",
+    "device_map": "cpu",
+    "load_in_4bit": false,
+    "load_in_8bit": false,
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "loop_counts": [
+    1,
+    2
+  ],
+  "dataset": {
+    "id": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "config": "ARC-Challenge",
+    "split": "test",
+    "seed": 42
+  },
+  "examples": [
+    {
+      "id": "Mercury_7043820",
+      "question": "When cold temperatures are produced in a chemical reaction, the reaction is known as",
+      "choices": [
+        {
+          "label": "A",
+          "text": "exothermic."
+        },
+        {
+          "label": "B",
+          "text": "endothermic."
+        },
+        {
+          "label": "C",
+          "text": "suspension."
+        },
+        {
+          "label": "D",
+          "text": "vaporization."
+        }
+      ],
+      "reference": "B"
+    },
+    {
+      "id": "MCAS_2003_5_33",
+      "question": "Air has no color and cannot be seen, yet it takes up space. What could be done to show that air takes up space?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "observe clouds forming"
+        },
+        {
+          "label": "B",
+          "text": "measure the air temperature"
+        },
+        {
+          "label": "C",
+          "text": "blow up a beach ball or balloon"
+        },
+        {
+          "label": "D",
+          "text": "weigh a glass before and after it is filled with water"
+        }
+      ],
+      "reference": "C"
+    },
+    {
+      "id": "Mercury_7219678",
+      "question": "Desalination removes salt from water. Removing salt from water can be risky because the process is expensive and slow. Sometimes the technology does not work. A beach community's surface and ground water was decreasing. The community decided to construct a large-scale plant to remove salt from the bay water. The plan to construct a salt-removing plant was accepted because the community",
+      "choices": [
+        {
+          "label": "A",
+          "text": "needed increased resources."
+        },
+        {
+          "label": "B",
+          "text": "had access to advanced technology."
+        },
+        {
+          "label": "C",
+          "text": "had unlimited financial resources."
+        },
+        {
+          "label": "D",
+          "text": "needed to ease social pressures."
+        }
+      ],
+      "reference": "A"
+    }
+  ],
+  "prompt_template": "{question}\n\nChoices:\n{choices}\n\nChoose the best answer and give a brief explanation. End with a separate line that starts with `Final answer:` followed by only the chosen letter.",
+  "enable_thinking": false,
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "logits_to_keep": 1,
+    "max_new_tokens": 128
+  },
+  "flops_estimate": {
+    "method": "Qwen3 causal matmuls with KV cache",
+    "flops_per_mac": 2,
+    "includes": [
+      "attention projections",
+      "causal attention score and value matmuls",
+      "MLP",
+      "LM head"
+    ],
+    "excludes": [
+      "elementwise ops",
+      "quantization overhead",
+      "kernel overhead"
+    ]
+  },
+  "device": "CPU",
+  "gpu_total_memory_mib": null,
+  "cuda_version": null,
+  "python_version": "3.13.5",
+  "package_versions": {
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.4.0",
+    "accelerate": "1.16.0"
+  },
+  "predictions": [
+    {
+      "id": "Mercury_7043820",
+      "K": 1,
+      "completion": "Final answer: A. exothermic.\n\nWhen cold temperatures are produced in a chemical reaction, the reaction is known as **exothermic**. This means the reaction releases heat, resulting in a decrease in temperature.",
+      "answer": "A",
+      "reference": "B",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 80,
+      "output_tokens": 45,
+      "latency_sec": 4.767973278999989,
+      "peak_vram_mib": null,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "estimated_flops": 124999761920,
+      "estimated_prefill_flops": 71518650368,
+      "estimated_decode_flops": 53481111552
+    },
+    {
+      "id": "MCAS_2003_5_33",
+      "K": 1,
+      "completion": "Final answer: **C. blow up a beach ball or balloon**\n\nThis choice demonstrates that air takes up space by physically displacing the volume of the object it is placed in.",
+      "answer": "C",
+      "reference": "C",
+      "correct": true,
+      "format_compliant": false,
+      "input_tokens": 107,
+      "output_tokens": 37,
+      "latency_sec": 4.114510960999951,
+      "peak_vram_mib": null,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "estimated_flops": 139829706752,
+      "estimated_prefill_flops": 95882510336,
+      "estimated_decode_flops": 43947196416
+    },
+    {
+      "id": "Mercury_7219678",
+      "K": 1,
+      "completion": "Final answer: `D. needed to ease social pressures.`\n\nThe community needed to ease social pressures because the salt-removing plant was a necessary solution to address the decreasing water levels in the beach community. The plan was accepted due to its potential to help with the community's needs. \n\nFinal answer: `D. needed to ease social pressures.`",
+      "answer": "D",
+      "reference": "A",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 146,
+      "output_tokens": 72,
+      "latency_sec": 7.866875062999952,
+      "peak_vram_mib": null,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "estimated_flops": 218963738624,
+      "estimated_prefill_flops": 131369959424,
+      "estimated_decode_flops": 87593779200
+    },
+    {
+      "id": "Mercury_7043820",
+      "K": 2,
+      "completion": "Final answer: A. exothermic.\n\nThe reaction is known as exothermic when cold temperatures are produced in a chemical reaction. This means the reaction releases heat, which is a key characteristic of exothermic processes. \n\nFinal answer: A. exothermic.",
+      "answer": "A",
+      "reference": "B",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 80,
+      "output_tokens": 56,
+      "latency_sec": 6.3387889260000065,
+      "peak_vram_mib": null,
+      "prefill_loops": 2,
+      "prefill_depth": 32,
+      "estimated_flops": 148611923968,
+      "estimated_prefill_flops": 81691148288,
+      "estimated_decode_flops": 66920775680
+    },
+    {
+      "id": "MCAS_2003_5_33",
+      "K": 2,
+      "completion": "Final answer: D\n\nThe best answer is D. Weighing a glass filled with air before and after shows that air does take up space.",
+      "answer": "D",
+      "reference": "C",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 107,
+      "output_tokens": 31,
+      "latency_sec": 3.4780473300002086,
+      "peak_vram_mib": null,
+      "prefill_loops": 2,
+      "prefill_depth": 32,
+      "estimated_flops": 146137579520,
+      "estimated_prefill_flops": 109535559680,
+      "estimated_decode_flops": 36602019840
+    },
+    {
+      "id": "Mercury_7219678",
+      "K": 2,
+      "completion": "Final answer: `D. needed to ease social pressures.`\n\nThe best answer is **D**. The community needed to ease social pressures because they were facing a decrease in their water supply, and they wanted to address the issue with a salt-removing plant. This shows that the community was concerned about their water availability and needed a solution to manage it. \n\nFinal answer: `D. needed to ease social pressures.`",
+      "answer": "D",
+      "reference": "A",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 146,
+      "output_tokens": 87,
+      "latency_sec": 9.71690079200016,
+      "peak_vram_mib": null,
+      "prefill_loops": 2,
+      "prefill_depth": 32,
+      "estimated_flops": 256340099072,
+      "estimated_prefill_flops": 150092644352,
+      "estimated_decode_flops": 106247454720
+    }
+  ],
+  "summary": {
+    "conditions": [
+      {
+        "K": 1,
+        "questions": 3,
+        "correct": 1,
+        "accuracy": 0.3333333333333333,
+        "format_deviations": 3,
+        "unparseable": 0,
+        "median_latency_sec": 4.767973278999989,
+        "mean_output_tokens": 51.333333333333336,
+        "peak_vram_mib": null,
+        "prefill_depth": 28,
+        "mean_estimated_flops": 161264402432,
+        "total_estimated_flops": 483793207296
+      },
+      {
+        "K": 2,
+        "questions": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "format_deviations": 3,
+        "unparseable": 0,
+        "median_latency_sec": 6.3387889260000065,
+        "mean_output_tokens": 58,
+        "peak_vram_mib": null,
+        "prefill_depth": 32,
+        "mean_estimated_flops": 183696534186.66666,
+        "total_estimated_flops": 551089602560
+      }
+    ],
+    "accuracy_delta": -0.3333333333333333,
+    "wrong_to_right": 0,
+    "right_to_wrong": 1
+  },
+  "unwrapped_k1_matches": 3
+}

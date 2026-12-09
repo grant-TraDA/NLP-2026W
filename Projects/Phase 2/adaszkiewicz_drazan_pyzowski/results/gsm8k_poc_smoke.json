@@ -1,0 +1,231 @@
+{
+  "status": "complete",
+  "run": "smoke",
+  "model": {
+    "model_type": "qwen3",
+    "model_name_or_path": "Qwen/Qwen3-4B",
+    "num_loops": 1,
+    "layer_start": 15,
+    "layer_end": 18,
+    "preset_block": "middle",
+    "mode": "naive",
+    "prefill_only": true,
+    "halt_eps": null,
+    "ouro_exit_threshold": 1.0,
+    "torch_dtype": "bfloat16",
+    "device_map": "cuda:0",
+    "load_in_4bit": true,
+    "load_in_8bit": false,
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "loop_counts": [
+    1,
+    2
+  ],
+  "dataset": {
+    "id": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "config": "main",
+    "split": "test",
+    "seed": 42
+  },
+  "examples": [
+    {
+      "id": 1309,
+      "question": "The girls are trying to raise money for a carnival. Kim raises $320 more than Alexandra, who raises $430, and Maryam raises $400 more than Sarah, who raises $300. How much money, in dollars, did they all raise in total?",
+      "reference": "2280"
+    },
+    {
+      "id": 228,
+      "question": "Kalinda is working on a 360 piece puzzle with her mom. Kalinda can normally add 4 pieces per minute. Her mom can typically place half as many pieces per minute as Kalinda.  How many hours will it take them to complete this puzzle?",
+      "reference": "1"
+    },
+    {
+      "id": 51,
+      "question": "Tom's ship can travel at 10 miles per hour.  He is sailing from 1 to 4 PM.  He then travels back at a rate of 6 mph.  How long does it take him to get back?",
+      "reference": "5"
+    }
+  ],
+  "prompt_template": "{question}\n\nSolve the problem briefly. End with a plain-text line in the format Final answer: <number>. Give just the number on that line, with no units or Markdown.",
+  "enable_thinking": false,
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "logits_to_keep": 1
+  },
+  "flops_estimate": {
+    "method": "Qwen3 causal matmuls with KV cache",
+    "flops_per_mac": 2,
+    "includes": [
+      "attention projections",
+      "causal attention score and value matmuls",
+      "MLP",
+      "LM head"
+    ],
+    "excludes": [
+      "elementwise ops",
+      "quantization overhead",
+      "kernel overhead"
+    ]
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "gpu_total_memory_mib": 12287.5,
+  "cuda_version": "12.8",
+  "python_version": "3.12.4",
+  "package_versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.23.0",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.4.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.50.2"
+  },
+  "predictions": [
+    {
+      "id": 1309,
+      "K": 1,
+      "completion": "Kim raises $320 more than Alexandra, who raises $430.  \nSo, Kim raises $430 + $320 = $750.\n\nMaryam raises $400 more than Sarah, who raises $300.  \nSo, Maryam raises $300 + $400 = $700.\n\nTotal amount raised:  \n$750 (Kim) + $430 (Alexandra) + $700 (Maryam) + $300 (Sarah) = $2180.\n\nFinal answer: 2180",
+      "answer": "2180",
+      "reference": "2280",
+      "correct": false,
+      "format_compliant": true,
+      "input_tokens": 108,
+      "output_tokens": 130,
+      "latency_sec": 12.330620700027794,
+      "peak_vram_mib": 2776.041015625,
+      "prefill_loops": 1,
+      "prefill_depth": 36,
+      "estimated_flops": 1839955116032,
+      "estimated_prefill_flops": 789045837824,
+      "estimated_decode_flops": 1050909278208
+    },
+    {
+      "id": 228,
+      "K": 1,
+      "completion": "Kalinda adds 4 pieces per minute.  \nHer mom adds half that, so 2 pieces per minute.  \nTogether, they add 4 + 2 = 6 pieces per minute.  \n\nThey need to complete 360 pieces.  \nTime = 360 ÷ 6 = 60 minutes.  \n\nFinal answer: 1",
+      "answer": "1",
+      "reference": "1",
+      "correct": true,
+      "format_compliant": true,
+      "input_tokens": 102,
+      "output_tokens": 75,
+      "latency_sec": 7.235397199983709,
+      "peak_vram_mib": 2764.1201171875,
+      "prefill_loops": 1,
+      "prefill_depth": 36,
+      "estimated_flops": 1346457698304,
+      "estimated_prefill_flops": 745072689152,
+      "estimated_decode_flops": 601385009152
+    },
+    {
+      "id": 51,
+      "K": 1,
+      "completion": "To solve this, we need to know the distance of the trip or the time taken to go out. However, the problem only provides speed and time for the out trip, but not the return trip's distance.\n\nLet's assume the trip out is from 1 PM to 4 PM, which is 3 hours. At a speed of 10 mph, the distance is:\n\n$$\n\\text{Distance} = \\text{speed} \\times \\text{time} = 10 \\times 3 = 30 \\text{ miles}\n$$\n\nNow, the return trip is at 6 mph. To find the time to return:\n\n$$\n\\text{Time} = \\frac{\\text{distance}}{\\text{speed}} = \\frac{30}{6} = 5 \\text{ hours}\n$$\n\nFinal answer: 5",
+      "answer": "5",
+      "reference": "5",
+      "correct": true,
+      "format_compliant": true,
+      "input_tokens": 96,
+      "output_tokens": 180,
+      "latency_sec": 17.326413000002503,
+      "peak_vram_mib": 2784.8994140625,
+      "prefill_loops": 1,
+      "prefill_depth": 36,
+      "estimated_flops": 2160731750400,
+      "estimated_prefill_flops": 701120774144,
+      "estimated_decode_flops": 1459610976256
+    },
+    {
+      "id": 1309,
+      "K": 2,
+      "completion": "Kim: $320 + $430 = $750  \nSarah: $300  \nMaryam: $300 + $400 = $700  \n\nTotal: $750 + $300 + $700 = 1750  \n\nFinal answer: 1750",
+      "answer": "1750",
+      "reference": "2280",
+      "correct": false,
+      "format_compliant": true,
+      "input_tokens": 108,
+      "output_tokens": 74,
+      "latency_sec": 7.407915199990384,
+      "peak_vram_mib": 2765.09814453125,
+      "prefill_loops": 2,
+      "prefill_depth": 40,
+      "estimated_flops": 1470126161920,
+      "estimated_prefill_flops": 876631162880,
+      "estimated_decode_flops": 593494999040
+    },
+    {
+      "id": 228,
+      "K": 2,
+      "completion": "Kalinda's rate: 4 pieces per minute.  \nHer mom's rate: 4 / 2 = 2 pieces per minute.  \nCombined rate: 4 + 2 = 6 pieces per minute.  \nTime to complete 360 pieces: 360 / 6 = 60 minutes.  \n60 minutes = 1 hour.  \n\nFinal answer: 1",
+      "answer": "1",
+      "reference": "1",
+      "correct": true,
+      "format_compliant": true,
+      "input_tokens": 102,
+      "output_tokens": 84,
+      "latency_sec": 8.138587299967185,
+      "peak_vram_mib": 2765.87890625,
+      "prefill_loops": 2,
+      "prefill_depth": 40,
+      "estimated_flops": 1502518837248,
+      "estimated_prefill_flops": 827772108800,
+      "estimated_decode_flops": 674746728448
+    },
+    {
+      "id": 51,
+      "K": 2,
+      "completion": "To solve the problem, we need to determine how long it takes Tom to return to his starting point, given his speed on the way out and the speed on the way back.\n\nLet's assume the distance from the starting point to the destination is $ d $ miles.\n\n1. **Outbound trip:**\n   - Speed = 10 mph\n   - Time = 3 hours (from 1 PM to 4 PM)\n   - Distance = speed × time = $ 10 \\times 3 = 30 $ miles\n\n2. **Return trip:**\n   - Speed = 6 mph\n   - Distance = 30 miles (same as the outbound trip)\n   - Time = distance ÷ speed = $ 30 \\div 6 = 5 $ hours\n\nSo, it takes Tom **5** hours to return.\n\nFinal answer: 5",
+      "answer": "5",
+      "reference": "5",
+      "correct": true,
+      "format_compliant": true,
+      "input_tokens": 96,
+      "output_tokens": 182,
+      "latency_sec": 17.215079199988395,
+      "peak_vram_mib": 2785.21240234375,
+      "prefill_loops": 2,
+      "prefill_depth": 40,
+      "estimated_flops": 2254962884608,
+      "estimated_prefill_flops": 778936647680,
+      "estimated_decode_flops": 1476026236928
+    }
+  ],
+  "summary": {
+    "conditions": [
+      {
+        "K": 1,
+        "questions": 3,
+        "correct": 2,
+        "accuracy": 0.6666666666666666,
+        "format_deviations": 0,
+        "unparseable": 0,
+        "median_latency_sec": 12.330620700027794,
+        "mean_output_tokens": 128.33333333333334,
+        "peak_vram_mib": 2784.8994140625,
+        "prefill_depth": 36,
+        "mean_estimated_flops": 1782381521578.6667,
+        "total_estimated_flops": 5347144564736
+      },
+      {
+        "K": 2,
+        "questions": 3,
+        "correct": 2,
+        "accuracy": 0.6666666666666666,
+        "format_deviations": 0,
+        "unparseable": 0,
+        "median_latency_sec": 8.138587299967185,
+        "mean_output_tokens": 113.33333333333333,
+        "peak_vram_mib": 2785.21240234375,
+        "prefill_depth": 40,
+        "mean_estimated_flops": 1742535961258.6667,
+        "total_estimated_flops": 5227607883776
+      }
+    ],
+    "accuracy_delta": 0.0,
+    "wrong_to_right": 0,
+    "right_to_wrong": 0
+  },
+  "unwrapped_k1_matches": 3
+}
