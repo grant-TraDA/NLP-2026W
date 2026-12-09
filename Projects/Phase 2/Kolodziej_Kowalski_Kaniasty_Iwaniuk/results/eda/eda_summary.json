@@ -1,0 +1,274 @@
+{
+  "webis17_waterfall": [
+    {
+      "stage": "raw_joined",
+      "rows_removed": 0,
+      "rows_remaining": 19538
+    },
+    {
+      "stage": "empty_teaser",
+      "rows_removed": 54,
+      "rows_remaining": 19484
+    },
+    {
+      "stage": "repeated_teaser",
+      "rows_removed": 411,
+      "rows_remaining": 19073
+    },
+    {
+      "stage": "repeated_article_title",
+      "rows_removed": 391,
+      "rows_remaining": 18682
+    },
+    {
+      "stage": "boundary_near_duplicate",
+      "rows_removed": 3,
+      "rows_remaining": 18679
+    }
+  ],
+  "webis17_monthly_audited": {
+    "2016-12": {
+      "n": 3832,
+      "positive": 1012,
+      "positive_rate": 0.264092
+    },
+    "2017-01": {
+      "n": 3847,
+      "positive": 883,
+      "positive_rate": 0.22953
+    },
+    "2017-02": {
+      "n": 3503,
+      "positive": 814,
+      "positive_rate": 0.232372
+    },
+    "2017-03": {
+      "n": 3918,
+      "positive": 908,
+      "positive_rate": 0.231751
+    },
+    "2017-04": {
+      "n": 3579,
+      "positive": 830,
+      "positive_rate": 0.231908
+    }
+  },
+  "webis17_word_length": [
+    {
+      "class": "non_clickbait",
+      "n": 14232,
+      "mean": 12.06,
+      "median": 12.0,
+      "p25": 10.0,
+      "p75": 14.0,
+      "p95": 18.0
+    },
+    {
+      "class": "clickbait",
+      "n": 4447,
+      "mean": 10.3,
+      "median": 10.0,
+      "p25": 8.0,
+      "p75": 13.0,
+      "p95": 17.0
+    }
+  ],
+  "webis17_char_length": [
+    {
+      "class": "non_clickbait",
+      "n": 14232,
+      "mean": 74.58,
+      "median": 74.0,
+      "p25": 62.0,
+      "p75": 87.0,
+      "p95": 110.0
+    },
+    {
+      "class": "clickbait",
+      "n": 4447,
+      "mean": 59.86,
+      "median": 61.0,
+      "p25": 46.0,
+      "p75": 75.0,
+      "p95": 96.0
+    }
+  ],
+  "webis17_agreement_strata": {
+    "0": {
+      "3-2_borderline": 3077,
+      "4-1_or_5-0_clear": 11155
+    },
+    "1": {
+      "3-2_borderline": 2046,
+      "4-1_or_5-0_clear": 2401
+    }
+  },
+  "webis17_context_coverage": {
+    "nonempty_title_count": 18679,
+    "nonempty_body_count": 18679,
+    "body_lt_10_words": 34,
+    "body_lt_20_words": 128,
+    "body_lt_50_words": 490,
+    "body_lt_1000_chars": 2888,
+    "body_ge_50_words_rate": 0.9738,
+    "body_ge_1000_chars_rate": 0.8454,
+    "median_body_words": 432.0
+  },
+  "boundary_leakage": [
+    {
+      "boundary": "temporal_main/train-test",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 0,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 51
+    },
+    {
+      "boundary": "temporal_main/train-val",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 0,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 42
+    },
+    {
+      "boundary": "temporal_main/val-test",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 1,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 31
+    },
+    {
+      "boundary": "temporal_w1_dec_jan_feb/train-test",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 0,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 9
+    },
+    {
+      "boundary": "temporal_w1_dec_jan_feb/train-val",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 1,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 43
+    },
+    {
+      "boundary": "temporal_w1_dec_jan_feb/val-test",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 1,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 28
+    },
+    {
+      "boundary": "temporal_w2_decjan_feb_mar/train-test",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 0,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 28
+    },
+    {
+      "boundary": "temporal_w2_decjan_feb_mar/train-val",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 1,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 37
+    },
+    {
+      "boundary": "temporal_w2_decjan_feb_mar/val-test",
+      "ids": 0,
+      "exact_teaser": 0,
+      "exact_title": 0,
+      "exact_body": 0,
+      "confirmed_pairs": 0,
+      "confirmed_pairs_remaining_after_exclusion": 0,
+      "uncertain_pairs": 14
+    }
+  ],
+  "webis16_comparison": [
+    {
+      "dataset": "Webis-17 (audited v5)",
+      "rows": 18679,
+      "positives": 4447,
+      "positive_rate": 0.2381,
+      "median_words_pos": 10.0,
+      "median_words_neg": 12.0
+    },
+    {
+      "dataset": "Webis-16 (all, URL-stripped)",
+      "rows": 2992,
+      "positives": 767,
+      "positive_rate": 0.2564,
+      "median_words_pos": 11.0,
+      "median_words_neg": 13.0
+    },
+    {
+      "dataset": "Webis-16 (all, raw with URLs)",
+      "rows": 2992,
+      "positives": 767,
+      "positive_rate": 0.2564,
+      "median_words_pos": 13.0,
+      "median_words_neg": 15.0
+    },
+    {
+      "dataset": "Webis-16 (retained, URL-stripped)",
+      "rows": 2988,
+      "positives": 767,
+      "positive_rate": 0.2567,
+      "median_words_pos": 11.0,
+      "median_words_neg": 13.0
+    }
+  ],
+  "webis16_internal": {
+    "posts_with_urls": 2978,
+    "posts_with_urls_rate": 0.9953,
+    "webis17_posts_with_urls": 1425,
+    "exact_repeated_teasers_raw": 15,
+    "exact_repeated_teasers_url_stripped": 90,
+    "missing_titles": 341,
+    "repeated_nonempty_titles": 371
+  },
+  "webis16_audit": {
+    "confirmed_pairs": 4,
+    "exact_body": 0,
+    "exact_teaser_normalized": 0,
+    "exact_teaser_urls_stripped": 1,
+    "exact_title": 3,
+    "excluded_webis16_rows": 4,
+    "near_pairs_recorded": 17,
+    "retained_positive": 767,
+    "retained_webis16_rows": 2988,
+    "shared_ids": 0,
+    "uncertain_pairs": 13,
+    "webis16_pages_with_text": 2775,
+    "webis16_positive": 767,
+    "webis16_rows": 2992,
+    "webis17_reference_rows": 18682
+  },
+  "figures": [
+    "results/eda/monthly_prevalence.png",
+    "results/eda/teaser_length_distribution.png",
+    "results/eda/webis17_vs_webis16.png"
+  ]
+}
