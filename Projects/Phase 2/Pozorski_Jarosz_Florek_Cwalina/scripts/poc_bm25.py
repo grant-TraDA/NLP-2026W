@@ -1,0 +1,76 @@
+"""Run the BM25 proof of concept on MultiClaim v2; print JSON (scores only).
+
+Usage: uv run python scripts/poc_bm25.py [data/raw] [language[:n] ...] [--results CSV]
+Monolingual slices (default pol eng); ``eng:3000`` samples 3000 queries. The query
+set is the dated posts with a gold fact-check, scored under the random,
+size-matched and causal pools. Reports wall time and peak memory too. Post text
+is read locally and never printed. ``--results`` appends one row per pool and seed.
+"""
+
+import argparse
+import csv
+import json
+import sys
+from collections.abc import Callable, Sequence
+from pathlib import Path
+
+from temporal_fact_checked_retrieval_eval.dataset import DatedCorpus
+from temporal_fact_checked_retrieval_eval.dataset.multiclaim import load_multiclaim
+from temporal_fact_checked_retrieval_eval.poc import bm25_score_fn, run_languages
+
+
+def _texts(
+    path: Path,
+    key: str,
+    columns: tuple[str, ...],
+    parse: Callable[[str], str] = str,
+) -> dict[str, str]:
+    """Map an id column to the joined, ``parse``d text of ``columns``."""
+    csv.field_size_limit(sys.maxsize)
+    with path.open(newline="", encoding="utf-8") as handle:
+        return {
+            row[key]: " ".join(parse(row[c]) for c in columns)
+            for row in csv.DictReader(handle)
+        }
+
+
+def load_v2(root: Path) -> tuple[DatedCorpus, dict[str, str], dict[str, str]]:
+    """Return the MultiClaim v2 corpus with its fact-check and post texts."""
+    folder = root / "multiclaim_v2"
+    corpus = load_multiclaim(
+        fact_checks_csv=folder / "fact_checks.csv",
+        posts_csv=folder / "posts.csv",
+        mapping_csv=folder / "fact_check_post_mapping.csv",
+    )
+    fc_texts = _texts(folder / "fact_checks.csv", "fact_check_id", ("claim", "title"))
+    return corpus, fc_texts, _texts(folder / "posts.csv", "post_id", ("post_body",))
+
+
+def parser(
+    description: str | None, parents: Sequence[argparse.ArgumentParser] = ()
+) -> argparse.ArgumentParser:
+    """Return the arguments shared by the proof-of-concept scripts."""
+    args = argparse.ArgumentParser(description=description, parents=parents)
+    args.add_argument("root", type=Path, nargs="?", default=Path("data/raw"))
+    args.add_argument("languages", nargs="*", default=["pol", "eng"])
+    args.add_argument("--results", type=Path, help="CSV to append the result rows to")
+    return args
+
+
+def main() -> None:
+    """Print the summary of each language, one run per size-matched seed."""
+    args = parser(__doc__).parse_args()
+    corpus, fc_texts, post_texts = load_v2(args.root)
+    out = run_languages(
+        corpus,
+        args.languages,
+        lambda sub, _queries: bm25_score_fn(sub, fc_texts, post_texts),
+        system="bm25",
+        model_id="bm25s default, \\w+ tokens",
+        results=args.results,
+    )
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == "__main__":
+    main()

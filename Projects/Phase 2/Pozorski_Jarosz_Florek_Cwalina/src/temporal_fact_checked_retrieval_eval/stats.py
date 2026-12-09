@@ -1,0 +1,144 @@
+"""Descriptive statistics of a dated corpus: class balance, order, answerability."""
+
+import re
+import unicodedata
+from collections import Counter
+from collections.abc import Mapping, Sequence
+from datetime import datetime, timedelta
+from statistics import median
+
+import numpy as np
+
+from temporal_fact_checked_retrieval_eval.dataset import DatedCorpus, earliest_time
+from temporal_fact_checked_retrieval_eval.poc import tokenize
+
+_URL = re.compile(r"(?:https?://|www\.)\S+")
+"""URLs differ between reposts of one text, so they are dropped before hashing."""
+
+
+def normalise_text(text: str) -> str:
+    """Fold width and case, drop URLs and collapse whitespace, for duplicate checks."""
+    text = _URL.sub(" ", unicodedata.normalize("NFKC", text).casefold())
+    return " ".join(text.split())
+
+
+def token_lengths(texts: Sequence[str]) -> list[int]:
+    """Word-token count of each normalised text."""
+    return [len(tokenize(normalise_text(t))) for t in texts]
+
+
+def text_stats(texts: Sequence[str]) -> dict[str, float]:
+    """Count, token length (median, p90) and duplicates of normalised ``texts``.
+
+    Returns:
+        ``duplicate_groups``: normalised texts that occur more than once;
+        ``duplicated_texts``: texts in those groups.
+    """
+    normalised = [normalise_text(t) for t in texts]
+    lengths = token_lengths(texts)
+    repeats = [n for n in Counter(normalised).values() if n > 1]
+    return {
+        "count": len(texts),
+        "tokens_median": float(np.median(lengths)),
+        "tokens_p90": float(np.percentile(lengths, 90)),
+        "duplicate_groups": len(repeats),
+        "duplicated_texts": sum(repeats),
+    }
+
+
+def cross_overlap(a: Sequence[str], b: Sequence[str]) -> float:
+    """Share of ``a`` whose normalised text also occurs in ``b``; 0 for empty ``a``."""
+    seen = {normalise_text(t) for t in b}
+    return sum(normalise_text(t) in seen for t in a) / len(a) if a else 0.0
+
+
+def text_summary(
+    corpus: DatedCorpus,
+    post_texts: Mapping[str, str],
+    fc_texts: Mapping[str, str],
+    claims: Mapping[str, str],
+) -> dict[str, object]:
+    """Text statistics of posts and fact-checks, and the count of identical pairs.
+
+    Args:
+        corpus: Corpus or slice whose items are summarised; missing texts count
+            as empty.
+        post_texts: Post id to text.
+        fc_texts: Fact-check id to the text that is retrieved (claim and title).
+        claims: Fact-check id to the claim alone; a post never repeats claim and
+            title together, so identical pairs are judged on the claim.
+    """
+    identical = sum(
+        bool(post := normalise_text(post_texts.get(p.post_id, "")))
+        and post == normalise_text(claims.get(p.fact_check_id, ""))
+        for p in corpus.pairs
+    )
+    return {
+        "post_text": text_stats([post_texts.get(k, "") for k in corpus.posts]),
+        "fact_check_text": text_stats([
+            fc_texts.get(k, "") for k in corpus.fact_checks
+        ]),
+        "identical_pairs": identical,
+    }
+
+
+def corpus_summary(
+    corpus: DatedCorpus,
+    *,
+    language: str | None = None,
+    margins_days: tuple[int, ...] = (0, 1, 7),
+) -> dict[str, float]:
+    """Summarise ``corpus``, optionally as the monolingual slice of ``language``.
+
+    Args:
+        corpus: The dated corpus.
+        language: Keep only posts and fact-checks of this language and the pairs
+            between them; None keeps everything.
+        margins_days: A pair is answerable at margin m when the fact-check is
+            earlier than the post by more than m days.
+
+    Returns:
+        Counts, gold links per post, share of fact-checks with a linked post,
+        pair order (post first, same day), and answerable pairs and posts per
+        margin (``_m<days>`` keys). Posts with no pair are excluded from the
+        answerable post share.
+    """
+    sub = corpus if language is None else corpus.language_slice(language)
+    posts, fcs, pairs = sub.posts, sub.fact_checks, sub.pairs
+    per_post = Counter(p.post_id for p in pairs)
+    timed: list[tuple[str, datetime, datetime]] = []
+    for p in pairs:
+        pt = earliest_time(posts[p.post_id].instances)
+        ft = earliest_time(fcs[p.fact_check_id].instances)
+        if pt is not None and ft is not None:
+            timed.append((p.post_id, pt, ft))
+    out: dict[str, float] = {
+        "posts": len(posts),
+        "fact_checks": len(fcs),
+        "pairs": len(pairs),
+        "dated_fact_checks": sum(bool(f.instances) for f in fcs.values()),
+        "multi_instance_posts": sum(len(p.instances) > 1 for p in posts.values()),
+        "multi_instance_fact_checks": sum(len(f.instances) > 1 for f in fcs.values()),
+        "gold_per_post_mean": sum(per_post.values()) / len(per_post)
+        if per_post
+        else 0.0,
+        "gold_per_post_median": median(per_post.values()) if per_post else 0.0,
+        "posts_gold_1": sum(n == 1 for n in per_post.values()),
+        "posts_gold_2": sum(n == 2 for n in per_post.values()),
+        "posts_gold_3plus": sum(n >= 3 for n in per_post.values()),
+        "fc_linked_share": (
+            len({p.fact_check_id for p in pairs}) / len(fcs) if fcs else 0.0
+        ),
+        "post_first_pairs": sum(pt < ft for _, pt, ft in timed),
+        "same_day_pairs": sum(pt.date() == ft.date() for _, pt, ft in timed),
+    }
+    for days in margins_days:
+        hits = {i for i, pt, ft in timed if ft < pt - timedelta(days=days)}
+        out[f"answerable_pairs_m{days}"] = sum(
+            ft < pt - timedelta(days=days) for _, pt, ft in timed
+        )
+        out[f"answerable_posts_m{days}"] = len(hits)
+        out[f"answerable_post_share_m{days}"] = (
+            len(hits) / len(per_post) if per_post else 0.0
+        )
+    return out

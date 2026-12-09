@@ -1,0 +1,7 @@
+data/*
+!data/README.md
+.venv/
+__pycache__/
+mlruns/
+mlruns.db*
+.pytest_cache/
