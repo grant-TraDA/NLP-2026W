@@ -1,0 +1,8 @@
+{
+  "question": "Which datasets are employed for South African languages LID?",
+  "reply": "Based on the provided context, the following datasets and resources are employed or mentioned for Language Identification (LID) of South African languages:\n\n*   **NCHLT text corpora:** This is identified as a likely starting point for a shared LID task dataset. It contains enough data to support 3500 training samples and 600 testing samples of 300+ character sentences per language.\n*   **Existing test sets from previous works:** These are used to evaluate algorithms, specifically referenced in Source (4).\n*   **DSL 2015 and DSL 2017 shared tasks:** Test sets from these specific shared tasks are utilized for evaluation purposes.\n\nThe context also mentions that \"recently published datasets\" exist but does not name them explicitly beyond the NCHLT corpora.",
+  "gold_answers": [
+    "DSL 2015 DSL 2017 JW300 parallel corpus NCHLT text corpora"
+  ],
+  "reply_time": 1.914353400003165
+}

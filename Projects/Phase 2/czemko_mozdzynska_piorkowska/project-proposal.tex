@@ -1,0 +1,707 @@
+%
+% File main.tex
+%
+% NLP course project-proposal template, Warsaw University of Technology.
+% Prepared by Anna Wróblewska, adapted from the ACL 2015 conference
+% formatting template (acl2015.sty), originally by the ACL 2015
+% organizers and earlier ACL/EACL format authors (see acl2015.pdf
+% for the full credits chain).
+
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage{times}
+\usepackage{url}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{tikz,booktabs,array}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+
+%\setlength\titlebox{5cm}
+
+% You can expand the title box if you need extra space
+% to show all the authors. Please do not make the title box
+% smaller than 5cm (the original size); we will check this
+% in the camera-ready version and ask you to change it back.
+
+
+\title{21. When Does a RAG Framework Actually Matter? A Systematic Review
+and Controlled Experimental Comparison
+\\Project Proposal for NLP Course, Winter 2026/27}
+% https://www.overleaf.com/project/63440c16442dba647b52a1ae
+\author{Jan Czemko \\
+  354872 \\\And
+  Karolina Móżdżyńska \\
+  322939 \\ \And
+  Anna Piórkowska \\
+  354873  \\ \AND
+  supervisor: Filip Kucia\\
+  Warsaw University of Technology \\
+  {\tt filip.kucia.dokt@pw.edu.pl}}
+\date{}
+
+\begin{document}
+\maketitle
+
+{\small\em Template: Anna Wróblewska (Warsaw University of Technology), adapted from the ACL 2015 conference formatting template.}
+\vspace{4pt}
+
+\section{Introduction}
+Retrieval-augmented generation (RAG) is a technique that helps large language models to retrieve and incorporate new information from external data sources, that supplement knowledge from the LLM's pre-existing training data \cite{lewis2020rag}. 
+% albo inne nazwy frameworków które będziemy badać
+Many frameworks such as LangChain, LlamaIndex, Haystack, offer seemingly similar capabilities. They have different level of abstraction, default pipelines, component choices. Benchmarks comparing some frameworks usually changes it together with embedding model, retrieved context, prompts and some other parameters. Then it is unclear what caused the performance to differ, the framework itself, or its default settings. The project tests how different retrieval and answer quality of popular RAG frameworks is, when everything except their models, context, embeddings and prompts held constant.
+\section{Data}
+\subsection{Qasper}
+Question-answering systems make it easier to find answers when someone is searching for information. However, developing such tools requires appropriate test datasets that accurately reflect the complexity of the problems involved. Many existing datasets for question-based information retrieval are limited to simple, factual queries. Qasper \cite{dasigi2021qasper} is a dataset designed to bridge this gap, it contains 5,049 questions based on 1,585 scientific papers in the field of natural language processing. The questions and answers were prepared by individuals with expertise in NLP. First, they read the title and abstract of a paper and formulated a question concerning the work as a whole. Subsequently, a different group provided answers, complete with justifications and references to specific excerpts from the text. The results indicate that models performing well on other datasets achieve significantly lower scores on this one. Consequently, this dataset serves as an effective tool for evaluating and comparing various RAG (Retrieval-Augmented Generation) frameworks. The data includes the `id ` and the following labels: `title`, and `abstract` (of type string) and `full\_text`, `qas` (of type sequence). Each document contains an average of 3.2 questions. 
+Within qas, each question has multiple reference annotations: categorized into four classes: unanswerable (questions not answered in the paper), extractive (verbatim text spans from the paper), yes/no (boolean answers), free\_form\_answers (summaries synthesized by the annotator).
+In qas there are also evidence labels, specifying the exact paragraphs to support the answer.
+The `qasper-dev-v0.1.json` file, which contains 281 papers and 1,005 questions in total, will be used as a benchmark set. The class balance across answer types is 51.8\% extractive (521 questions), 24.8\% abstractive (249), 14.1\% yes/no (142), and 9.3\% unanswerable (93). We evaluate generation quality (Exact Match and Token F1) across all 1,005 questions without dropping unanswerable items—retaining as a valid target label to test framework abstention—while retrieval metrics (Recall@5, MRR, and nDCG@10) are computed over the 912 answerable questions that have non-empty gold evidence paragraphs.
+It is licensed under CC BY 4.0 and was obtained from Hugging Face.
+\subsection{HotpotQA}
+HotpotQA \cite{yang2018hotpotqa} is a dataset containing 113,000 question-answer pairs that require multi-hop reasoning across multiple documents, based on Wikipedia. It was created by an NLP research team. Each instance contains the unique identifier id, the input question, a context field comprising 10 Wikipedia paragraphs, supporting facts, reasoning type (bridge or comparison), difficulty level. Across the 90,447 training examples, the difficulty distribution is 19.9\% easy, 62.8\% medium, and 17.3\% hard, while the reasoning type balance is 80.7\% bridge and 19.3\% comparison.
+From the "distractors" subset which contains 7,405 questions, we select 150 questions for the fixed test set using stratified random sampling by type with a fixed random seed (seed = 42). This contains 120 bridge and 30 comparison questions. The HotpotQA dataset is distributed under the CC BY-SA 4.0 license, and the data was obtained from the Hugging Face platform.
+
+\subsection{MuSiQue}
+MuSiQue \cite{trivedi2022} (Multihop Questions via Single-hop Question Composition) is a 2-4 multi-hop question-answering dataset of 24,814 answerable questions. Each record contains the unique identifier id, question, a paragraphs list of 20 candidate Wikipedia passages, answer aliases, question decomposition: an ordered sequence of single-hop sub-questions, intermediate answers, and paragraph indices specifying the reasoning chain, answer, answer aliases and answerable which can be true or false. Across the 2,417 validation examples, the class balance is 51.8\% 2-hop, 31.4\% 3-hop and 16.8\% 4-hop. To stress-test framework retrieval beyond two-document hops, we sample a fixed benchmark subset of 150 questions from the MuSiQue-Ans validation split using stratified random sampling by hop count (seed = 42), yielding 78 2-hop, 47 3-hop, and 25 4-hop questions. All 20 candidate paragraphs per sampled question are deduplicated and pooled into a single shared retrieval index, and retrieval metrics are evaluated against the is\_supporting paragraph set. The dataset is obtained from Hugging Face under the CC BY 4.0 license.
+
+\subsection{RAGTruth}
+RAGTruth \cite{niu2024} is a human-annotated hallucination and faithfulness corpus comprising 17,790 RAG responses generated by multiple LLMs across 2,965 prompts (15,090 train and 2,700 test instances) spanning three tasks: Question Answering, Data to Text and Summarization.
+Each record includes the id, input query, retrieved context passages, output, task type, quality, model, temperature, hallucination labels processed and input string. Across the full corpus, the binary class balance is 60.3\% faithful and 39.7\% hallucinated; within the Question Answering subset (989 prompts / 5,934 responses), 67.8\% of responses are faithful and 32.2\% contain hallucinations.
+We use QA test split (900 responses from 150 prompts) as a benchmark to validate our ARES Answer Faithfulness judge. The dataset is obtained from Hugging Face the MIT License.
+
+\subsection{Explanation of the dataset selection}
+Rather than evaluating frameworks on a single corpus, we select QASPER and HotpotQA as our primary experimental benchmarks because they stress-test complementary failure modes of a RAG pipeline, while RAGTruth and MuSiQue serve targeted auxiliary and scoping roles.
+Using specialized scientific literature from QASPER with encyclopedic Wikipedia articles HotpotQA directly makes concrete our hypothesis: measuring whether retrieval yields a substantially larger uplift over a no-retrieval LLM when the target facts are absent from the generator's parametric pre-training knowledge.
+RAGTruth is included specifically for evaluator validation rather than pipeline benchmarking. Its human-annotated QA hallucination labels provide an unbiased reference to verify that our zero-training ARES faithfulness judge achieves sufficient human agreement before scoring Haystack and RAGFlow outputs.
+
+\section{Exploratory data analysis}
+\begin{table*}[t]\centering\small\caption{QASPER label distribution: count, share (\%) and median answer length per answer type.}
+\begin{tabular}{ |p{2.2cm}|p{1cm}|p{1.2cm}|p{2cm}| } 
+\hline
+ \textbf{Label} & \textbf{Count} & \textbf{Percent} & \textbf{Median}\\
+\hline
+Abstractive  & 264   & 26.3  & 14.0 \\
+Extractive   & 530   & 52.7  & 8.0 \\
+Unanswerable & 95    & 9.5   & 0.0 \\
+Yes/No       & 116   & 11.5  & 1.0 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering\small\caption{QASPER length distribution (median and 95th percentile).}
+\begin{tabular}{ |p{2.5cm}|p{2cm}|p{2.5cm}| } 
+\hline
+ \textbf{Unit} & \textbf{Median} & \textbf{95th percentile}\\
+\hline
+ Full Papers 281    &    3445.0       &       6379.0\\
+Paragraphs 13875    &     63.0        &       175.0\\
+  Questions 1005    &       7.0       &         14.0\\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering\small\caption{QASPER duplicates audit.}
+\begin{tabular}{|p{0.4\linewidth}|p{0.13\linewidth}|p{0.15\linewidth}|p{0.15\linewidth}|}
+\hline
+\textbf{Check} & \textbf{Total items} & \textbf{Duplicate count} & \textbf{Duplicate (\%)} \\
+\hline
+Papers: duplicate paper ID              & 281    & 0   & 0.00 \\
+Papers: duplicate normalized title      & 281    & 0   & 0.00 \\
+Questions: duplicate question ID        & 1,005  & 0   & 0.00 \\
+Questions: duplicate normalized text    & 1,005  & 66  & 6.57 \\
+Paragraphs: empty strings               & 13,875 & 328 & 2.36 \\
+Paragraphs: duplicate within same paper & 13,547 & 74  & 0.55 \\
+Paragraphs: repeated across papers      & 12,921 & 0   & 0.00 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering\small\caption{HotpotQA label distribution in the 150-question sample.}
+\begin{tabular}{|p{0.20\linewidth}|p{0.13\linewidth}|p{0.12\linewidth}|p{0.13\linewidth}|p{0.18\linewidth}|}
+\hline
+\textbf{Type} & \textbf{Level} & \textbf{Count} & \textbf{Share (\%)} & \textbf{Median Length (words)} \\
+\hline
+Bridge     & Hard & 120 & 80.0 & 2.0 \\
+Comparison & Hard & 30  & 20.0 & 2.0 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering\small\caption{HotpotQA length distribution (words).}
+\begin{tabular}{|p{0.34\linewidth}|p{0.12\linewidth}|p{0.16\linewidth}|p{0.16\linewidth}|}
+\hline
+\textbf{Unit} & \textbf{Count} & \textbf{Median Length (words)} & \textbf{95th Percentile (words)} \\
+\hline
+Unique Pooled Wikipedia Paragraphs & 1,489 & 84.0 & 184.6 \\
+Questions                        & 150   & 15.0 & 25.5 \\
+Gold Answers                     & 150   & 2.0  & 6.0 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering\small\caption{HotpotQA duplicates audit.}
+\begin{tabular}{|p{0.4\linewidth}|p{0.12\linewidth}|p{0.13\linewidth}|p{0.13\linewidth}|}
+\hline
+\textbf{Check} & \textbf{Total items} & \textbf{Duplicate count} & \textbf{Duplicate (\%)} \\
+\hline
+Questions: duplicate ID                                        & 150   & 0  & 0.00 \\
+Questions: duplicate normalized text                           & 150   & 0  & 0.00 \\
+Context slots: duplicate paragraph within same question        & 1,500 & 0  & 0.00 \\
+Context slots: duplicate paragraph across sampled questions    & 1,500 & 11 & 0.73 \\
+Context slots: same Wikipedia title with differing text        & 1,489 & 0  & 0.00 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]\centering\small\caption{HotpotQA split leakage check (training set versus the 150-question sample and versus the full distractor validation set).}
+\begin{tabular}{|p{0.16\linewidth}|p{0.22\linewidth}|p{0.12\linewidth}|p{0.10\linewidth}|p{0.08\linewidth}|p{0.10\linewidth}|}
+\hline
+\textbf{Split pair} & \textbf{Artifact} & \textbf{Split 1 unique} & \textbf{Split 2 unique} & \textbf{Overlap count} & \textbf{Leakage (\%)} \\
+\hline
+Train vs.\ val sample (150) & Question IDs               & 90,447  & 150   & 0   & 0.000  \\
+Train vs.\ val sample (150) & Normalized Question Text   & 90,439  & 150   & 0   & 0.000  \\
+Train vs.\ val sample (150) & Normalized Answer Strings  & 52,998 & 147   & 61  & 41.497 \\
+Train vs.\ val sample (150) & Wikipedia Paragraph Hashes & 482,011& 1,489 & 995 & 66.823 \\
+Train vs.\ full val (7,405) & Question IDs               & 90,447  & 7,405 & 0   & 0.000  \\
+Train vs.\ full val (7,405) & Normalized Question Text   & 90,439  & 7,405 & 0   & 0.000  \\
+\hline
+\end{tabular}
+\end{table*}
+% \scriptsize
+% \setlength{\tabcolsep}{2.8pt}
+\begin{table*}[t]
+\centering
+\caption{Split leakage audit across the QASPER splits (\texttt{train}, \texttt{validation}, and \texttt{test}).}
+\label{tab:qasper-leakage}
+\begin{tabular}{|p{0.17\textwidth}|p{0.21\textwidth}|p{0.11\textwidth}|p{0.11\textwidth}|p{0.11\textwidth}|p{0.11\textwidth}|}
+\hline
+\textbf{Split pair} & \textbf{Artifact} & \textbf{Split 1} & \textbf{Split 2} & \textbf{Overlap} & \textbf{Leakage \%} \\
+\hline
+Train vs.\ val. & Paper IDs            & 888    & 281    & 0  & 0.000 \\
+Train vs.\ val. & Norm.\ Paper Titles  & 888    & 281    & 0  & 0.000 \\
+Train vs.\ val. & Question IDs         & 2,593  & 1,005  & 0  & 0.000 \\
+Train vs.\ val. & Norm.\ Question Text & 2,436  & 939    & 67 & 7.135 \\
+Train vs.\ val. & Paragraph Hashes     & 43,367 & 12,623 & 8  & 0.063 \\
+\hline
+Val.\ vs.\ test & Paper IDs            & 281    & 416    & 0  & 0.000 \\
+Val.\ vs.\ test & Norm.\ Paper Titles  & 281    & 416    & 0  & 0.000 \\
+Val.\ vs.\ test & Question IDs         & 1,005  & 1,451  & 0  & 0.000 \\
+Val.\ vs.\ test & Norm.\ Question Text & 939    & 1,344  & 50 & 5.325 \\
+Val.\ vs.\ test & Paragraph Hashes     & 12,623 & 18,677 & 0  & 0.000 \\
+\hline
+Train vs.\ test & Paper IDs            & 888    & 416    & 0  & 0.000 \\
+Train vs.\ test & Norm.\ Paper Titles  & 888    & 416    & 0  & 0.000 \\
+Train vs.\ test & Question IDs         & 2,593  & 1,451  & 0  & 0.000 \\
+Train vs.\ test & Norm.\ Question Text & 2,436  & 1,344  & 70 & 5.208 \\
+Train vs.\ test & Paragraph Hashes     & 43,367 & 18,677 & 5  & 0.027 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{Cross-dataset comparison: QASPER vs.\ HotpotQA.}
+\label{tab:dataset-comparison}
+\begin{tabular}{|p{0.34\textwidth}|p{0.30\textwidth}|p{0.30\textwidth}|}
+\hline
+\textbf{Metric} & \textbf{QASPER (\texttt{dev})} & \textbf{HotpotQA (\texttt{distractor-dev} sample)} \\
+\hline
+Domain \& Source                                 & NLP scientific papers                              & Wikipedia encyclopedic articles \\
+License                                          & CC BY 4.0                                          & CC BY-SA 4.0 \\
+Evaluated Questions  & 1,005 (910 answerable + 95 unanswerable)  & 150 (stratified, $\text{seed} = 42$) \\
+Pooled Corpus Size                               & 281 full papers (13,875 paragraphs)                & 1,489 unique paragraphs (from 1,500 raw) \\
+Estimated Chunks at size = 512 (10\% overlap)    & 3,281                                              & 1,496 \\
+Class / Reasoning Distribution                   & 52.7\% extr / 26.3\% abstr / 11.5\% y/n / 9.5\% unans & 80.0\% bridge / 20.0\% comparison (0\% unans) \\
+Source Unit Length (BGE tokens: median / p95)    & 4,858 / 9,231 (paper)                              & 115 / 251 (paragraph) \\
+Question Length (Qwen2.5 tokens: median / p95)   & 9 / 17                                             & 20 / 36 \\
+Gold Answer Length (Qwen2.5 tokens: median / p95)& 13 / 62                                            & 4 / 10 \\
+Answers Exceeding 256-Token Cap (\%)             & 0.00\%                                             & 0.00\% \\
+Mean Gold Evidence Paragraphs per Question       & 1.75                                               & 2.00 \\
+Mean Query--Evidence Lexical Overlap (BM25 proxy)& 0.418                                              & 0.835 \\
+Train vs.\ Eval Question Text Leakage            & 67 (7.135\%)                             & 0 \\
+\hline
+\end{tabular}
+\end{table*}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=1\textwidth]{eda_outputs/eda_comparison_w4.png}
+\caption{Structural comparison between the QASPER validation split (\texttt{dev}, $n = 1{,}005$) and the stratified HotpotQA \texttt{distractor-dev} benchmark sample ($n = 150$, $\text{seed} = 42$): (A)/ distribution of query-to-evidence content-word overlap and (B) median token lengths alongside mean lexical overlap.}
+\end{figure*}
+
+\subsection{Findings from Exploratory Data Analysis}
+Both benchmarks show no ID leakage across splits. In QASPER (281 papers, 1,005 questions) paper IDs, titles and question IDs do not overlap between train, validation and test, and paragraph overlap is at most 0.06\%; however, 5.2\%--7.1\% of normalized question texts recur in another split. Because the papers are disjoint, these are most likely generic questions that recur across different papers; we did not inspect every case. In HotpotQA the 150-question sample shares no question ID or question text with the training set, but 41.5\% of its answer strings and 66.8\% of its paragraphs also occur in training. This is expected for questions drawn from one Wikipedia and does not share any question, but a generator pretrained on Wikipedia may have seen these paragraphs, which is why the retrieval-helps-more result is only a descriptive side result (Section~6.1). The stratified sample yields $1{,}489$ unique paragraphs with zero duplicate questions.
+\\
+Token distributions validate our experimental grid: long QASPER papers (median $4{,}858$ BGE tokens) produce $3{,}281$ chunks at size $512$, whereas compact HotpotQA paragraphs (median $115$ tokens) map nearly one-to-one into $1{,}496$ chunks, and $0.00\%$ of gold answers in either dataset exceed the $256$-token output cap. Finally, their complementary roles: QASPER exhibits low lexical overlap (mean $0.418$, with ${\sim}20\%$ zero-overlap queries) and longer answers (median $13$ Qwen2.5 tokens), stressing semantic retrieval and faithfulness, whereas HotpotQA pairs high overlap ($0.835$) with short entity answers ($4$ tokens), isolating two-hop evidence aggregation.
+
+\section{Frameworks}
+
+\subsection{Haystack}
+Haystack is an open-source framework for building AI agents and RAG applications \cite{haystackdocs}. Its core characteristic is an architecture based on pipelines, which together with components (nodes) and other elements such as Agents provide basis for an observable, clean structure. The connections between components are strongly typed, which further supports that goal. The framework also offers built-in tracing support. It also features its own RAG evaluators while simultaneously supporting adding external ones.
+
+\subsection{ARES: An Automated Evaluation Framework for RAGs}
+ARES is a publicly sourced framework designed for evaluating RAG performance \cite{ares}. The scoring and comparisons it makes grounds for are based on context relevance, answer faithfulness, and answer relevance. ARES uses light-weight LLM judges and prediction-powered inference (PPI). It is designed to rely on synthetic training data and only a small set of human-made annotations. In their work the original researchers have compared ARES to RAGAS and GPT-3.5 Judge. They compared these judges against selected datasets (among them Natural Questions and HotpotQA). Only a couple hundred human-made annotations needed to be used. They found ARES had achieved the most accurate evaluation results of the three RAG judges across all of the explored datasets. Other reviewers have mentioned excellent precision of the framework but also noted that the remaining reliance on human-made annotations might possibly restrict scalability \cite{brown2025}.
+
+\subsection{RAGAs: Automated Evaluation of Retrieval Augmented Generation}
+
+RAGAs (Retrieval Augmented Generation Assessment) is an open-source framework for evaluating Retrieval Augmented Generation pipelines \cite{ragas}. It uses three metrics to describe the RAG in question, that is: faithfulness, answer relevance and context relevance, similar to the aforementioned ARES. A crucial difference between the two is that RAGAs doesn't need human-made annotations to work and instead relies on cosine similarity for measuring relationships between queries, retrieved contexts and LLM responses. \\The authors tested this framework using a self-made dataset named WikiEval, consisting of selected Wikipedia pages. ChatGPT was used to generate questions and answers based on the dataset. This data was in turn human-annotated by two people. Agreement with human annotators was then compared for RAGAs and ChatGPT, taking the three aforementioned metrics into account. RAGAs was found to score better on all of these metric. Other researchers have mentioned that the approach RAGAs takes features a trade-off between increased efficiency and decreased depth of insight \cite{brown2025}.
+
+\subsection{RAGFlow}
+RAGFlow \cite{ragflow} is an open-source RAG engine based on deep document understanding. When combined with an LLM, it provides answers to questions, complete with substantiated citations from various data formats. RAGFlow enables developers to transform data into high-fidelity, production-ready AI systems with high efficiency and precision. The model analyzes the question and, if it needed, breaks it down, retrieves knowledge, and verifies evidence. It complete context through many rounds of retrieval and reasoning to help generate well-grounded answers. It choose between thinking modes to control retrieval and reasoning depth according to question complexity. RAGFlow supports text, presentations, images PDFs and other data types.
+
+\subsection{DSPy: Declarative Self-improving Python}
+DSPy \cite{dspy} is an opensource framework for programming—rather than prompting—language models.
+It helps build AI systems and optimize their prompts and weights—from simple classifiers to complex RAG pipelines and agents. DSPy stands for Declarative Self-improving Python. It can be used to Python code and then teach LM to deliver high-quality output. It compose programs with  primitives such as signatures, modules and optimizers. \cite{dspy_repo}
+
+\subsection{Revised state of the art}
+Table~\ref{tab:sota-comparison} synthesizes published retrieval, answer-quality, faithfulness, and efficiency numbers across our target benchmarks, extending the Phase-1 review with dataset-split annotations and Phase-2 Proof-of-Concept baseline. While foundational retriever and end-to-end RAG studies report standardized Recall@k and EM/F1 scores on QASPER, HotpotQA, and MuSiQue, evaluation frameworks as ARES, RAGAS report judge agreement rather than end-to-end QA accuracy, and orchestration systems (Haystack, RAGFlow) lack controlled cross-dataset benchmarks under matched components. Our initial BM25 + Qwen3.5-9B PoC on a 50-question QASPER subset ($0.2011$ Token F1, $48.0\%$ paper hit rate, $0.911\,\text{s}$ steady-state latency).
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Extended state-of-the-art comparison across RAG architectures, evaluation judges, frameworks, and our Phase-2 PoC baseline, specifying dataset and split for every reported metric.}
+\label{tab:sota-comparison}
+\begin{tabular}{|p{0.23\textwidth}|p{0.18\textwidth}|p{0.13\textwidth}|p{0.14\textwidth}|p{0.22\textwidth}|}
+\hline
+\textbf{Work / System} & \textbf{Dataset \& Split} & \textbf{Retrieval} & \textbf{Answer (EM / F1)} & \textbf{Faithfulness / Latency} \\
+\hline
+LED-base (Dasigi et al., 2021) & QASPER (\texttt{test}) & 38.9 Evid.\ F1 & -- / 32.8 F1 & (full-doc baseline) \\
+Human Ceiling (Dasigi et al., 2021) & QASPER (\texttt{test}) & 55.1 Evid.\ F1 & -- / 60.9 F1 & Human reference \\
+\hline
+BiDAF++ Self-Attn (Yang et al., 2018) & HotpotQA (\texttt{distractor-dev}) & 59.0 Sup.\ F1 & 45.6 EM / 59.0 F1 & -- \\
+RAG-Sequence (Lewis et al., 2020) & HotpotQA (\texttt{open-test}) & -- & 25.4 EM / -- & (parametric + DPR) \\
+DPR (Karpukhin et al., 2020) & Natural Questions (\texttt{test}) & 78.4 R@20 & 41.5 EM / -- & $\sim 0.10\,\text{s}$ / query (retrieval) \\
+Select+Answer (Trivedi et al., 2022) & MuSiQue-Ans (\texttt{test}) & -- & 30.6 EM / 43.2 F1 & (multi-hop baseline) \\
+\hline
+DSPy Compiled (Khattab et al., 2024a) & HotpotQA (\texttt{dev}) & -- & 42.8 EM / -- & Prompt-compiled pipeline \\
+RAGAS (Es et al., 2024) & WikiEval (\texttt{eval}) & -- & -- & 0.95 faith.\ human agr.\ \\
+ARES (Saad-Falcon et al., 2024) & HotpotQA / NQ (\texttt{test}) & -- & -- & Outperforms RAGAS (PPI) \\
+RAGTruth (Niu et al., 2024) & RAGTruth QA (\texttt{test}) & -- & -- & 67.8\% human faithful rate \\
+\hline
+\textbf{Our PoC (BM25 + Qwen3.5-9B)} & \textbf{QASPER (\texttt{dev}, $n=50$)} & \textbf{48.0\% Paper Hit} & \textbf{-- / 0.2011 F1} & \textbf{0.911\,s steady (1.02\,s tot.)} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Data statement}
+The QASPER, HotpotQA, MuSiQue and RAGTruth are open-access datasets licensed. QASPER and MuSiQue are licensed under CC BY 4.0, HotpotQA under CC BY-SA 4.0 and RAGTruth under MIT.
+Because HotpotQA is governed by the CC BY-SA 4.0 license our public repository did not redistribute raw dataset files. It provides deterministic download and preprocessing scripts together with fixed question-ID split files. And other implementation will be distributed under CC BY-SA 4.0 or CC BY 4.0 depends on task. 
+The datasets contain no private personal data. We process and use them in accordance with data privacy standards. Concrete measures: the PoC calls its generator through a paid API (Hugging Face serverless inference), while the final runs use a local model, and the cost of any paid call is logged and reported (Section~6.4, Cost). API tokens are read from environment variables and are never committed (\texttt{.env} is in \texttt{.gitignore}; the README asks the reader to supply their own token). Human faithfulness labels and LLM-judge scores are kept in separate files and never mixed.
+The Haystack, ARES, RAGFlow, DSPy frameworks are open source and on public repositories on GitHub.
+
+\section{Solution concept and plan}
+
+\subsection{Research question and hypotheses}
+\textbf{Research question.} We compare \emph{RAG frameworks} (the orchestration layer), not retrieval methods: retrieval methods (chunking, retriever, reranker) are factors of the experimental grid, not objects of comparison. The question is: when the generator, embedding model, prompt and data are matched, do retrieval/answer quality, faithfulness and cost still depend on the framework, and how do the results change when each framework is run in its own recommended native configuration instead? RAG toolkits \cite{jin2025flashrag} and benchmarks \cite{chen2024rgb} exist, but they do not separate framework from configuration. The rag-frameworks-benchmark repository compares LangChain, LlamaIndex, Haystack and DSPy with plain Python on one frozen corpus. We add a separation of matched (A) and native (B) configurations, a full configuration grid run with several seeds, paired confidence intervals with an equivalence test, RAGFlow as an engine with its own parser, and an attribution of errors to pipeline stages.
+
+We answer it with two experiments:
+\begin{itemize}
+    \item \textbf{Experiment A (matched configuration):} Haystack and RAGFlow run on the identical grid, with the same chunker, embedder, retriever, reranker, $k$, prompt and generator. The two baselines are not part of the grid: they run fixed, predefined reference configurations (BM25-only RAG: 512-token chunks, $k=5$, no reranker, same prompt and generator; no-retrieval LLM: same prompt and generator without context) \cite{robertson2009bm25}.
+    \item \textbf{Experiment B (framework-native):} Haystack and RAGFlow each run the pipeline recommended in their documentation with its default components and parameters. Only the questions, the corpus and the generator are shared; the two baselines are run unchanged as reference points. The difference between Experiments B and A measures the effect of using a framework's recommended native configuration instead of the matched one; since B changes several settings at once, and in A the matching of parsing, indexing and integration is imperfect (Section~6.3), we do not attribute the difference to a single component. Differences between frameworks under Experiment A provide evidence about framework orchestration under controlled settings. For every native pipeline we record in the repository the framework version, the selected pipeline, the changes made to connect the shared generator, and a saved configuration file. The effect of a single default cannot be separated from this bundle in the main design; if B$-$A is significant, the defaults are switched one at a time for Haystack in the week-8 buffer.
+\end{itemize}
+
+\textbf{Hypotheses.}
+\begin{itemize}
+    \item \textbf{H1 (main):} with a matched configuration, differences between the tested frameworks (Haystack and RAGFlow) are (i) practically negligible, i.e. within a pre-specified equivalence margin $\delta$, and (ii) comparable to run-to-run spread, i.e. no larger than the standard deviation over seeds of a single framework; and configuration explains more variance than framework identity (Experiment A). The test is described in Section~6.4.
+    \item \textbf{H2:} the absolute between-framework difference under framework-native configurations (Experiment B) is larger than under the matched configuration (Experiment A). The quantity from A is the mean absolute difference over the grid cells supported by both frameworks; the best cell is reported as a sensitivity check. The statistic is the difference of the two differences, bootstrapped over questions. With a single contrast between two frameworks, H2 is descriptive and is not a general claim about native defaults.
+    \item \textbf{H3:} frameworks differ clearly in cost (indexing time, query latency, peak memory, tokens, API cost) even when quality is equal.
+    \item \textbf{Side result (not part of the research question):} retrieval helps over a no-retrieval LLM more on Qasper (specialised scientific papers) than on HotpotQA (Wikipedia, likely seen in pre-training).
+\end{itemize}
+
+\subsection{Frameworks and scope}
+We implement Haystack and RAGFlow, plus two baselines: a no-retrieval LLM and a BM25-only RAG written without any framework. We narrow the five frameworks of the topic card for three reasons. (i) The project is carried out by three people in eleven weeks, and both frameworks must be run on the full grid with at least 3 seeds in Experiment A and in their native configuration in Experiment B. (ii) LangChain and LlamaIndex are already covered by the other team working on this topic, in a retriever-only comparison on HotpotQA, so implementing them here would duplicate their work. (iii) Haystack (typed, pipeline-based) and RAGFlow (engine with its own document parser and retrieval logic) differ most in their level of abstraction, which makes the comparison informative. DSPy is described in the review and its taxonomy but is not part of the main experiments; an adapter for Experiment B is added in the week-8 buffer of Table~\ref{tab:plan} once all main runs have finished. If the DSPy adapter is added, its optimiser is off in Experiment A (shared fixed prompt) and on in Experiment B, compiled on a subset of the QASPER training split disjoint from the evaluation questions, with the optimisation cost (calls, time) reported; otherwise DSPy stays described-only. Besides the two baselines we report a full-paper-in-context reference (the whole paper, median 4,858 BGE tokens, or all ten distractor paragraphs for HotpotQA), which separates knowing the paper from retrieving within it; it is not counted among the two baselines of D1. Selecting questions that are answerable from memory is not done, because there is no reliable label for it.
+
+\subsection{Pipeline}
+Figure~\ref{fig:pipeline} shows the pipeline. Questions come from Qasper and HotpotQA (Sections~2.1 and 2.2); MuSiQue (Section~2.3) is out of scope for the main comparison. RAGTruth is used only to validate the ARES judge, as described in Section~2.4. HotpotQA uses one shared index of all pooled paragraphs, so that retrieval is a real search rather than a choice among a few paragraphs; Qasper uses the paper-scoped setting described below. A pooled index mixes retrieval failures with questions that cannot be answered without the right paper, so on Qasper the primary setting is \emph{paper-scoped}: the index of a question contains only its own paper, which matches how the dataset was built. The pooled index of all 281 papers is run only on the reference cell (BM25, 512-token chunks, no reranker, $k=5$) as a secondary result, with a variant that prepends the paper title to the query. ``Wrong paper retrieved'' is a failure category of its own, distinct from ``right paper, wrong chunk''. The PoC used the pooled setting (Section~7, Table~\ref{tab:poc-dev}).
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=10mm,
+  box/.style={draw, rounded corners=2pt, minimum height=11mm, minimum width=3.1cm, align=center, font=\footnotesize, fill=blue!6},
+  var/.style={box, fill=orange!14},
+  ev/.style={box, fill=green!10},
+  arr/.style={-{Latex[length=2mm]}, thick},
+  lab/.style={font=\scriptsize, gray, above}]
+  \node[box] (data) {Data\\[-1pt]\scriptsize Qasper, HotpotQA};
+  \node[var, right=of data] (ret) {Retrieval\\[-1pt]\scriptsize chunking, retriever, reranker};
+  \node[box, right=of ret] (gen) {Generator LLM\\[-1pt]\scriptsize fixed model, prompt};
+  \node[ev, right=of gen] (eval) {Evaluation\\[-1pt]\scriptsize metrics, ARES, cost};
+  \draw[arr] (data)--(ret) node[lab,midway]{question};
+  \draw[arr] (ret)--(gen) node[lab,midway]{chunks};
+  \draw[arr] (gen)--(eval) node[lab,midway]{answer};
+  \draw[arr] (ret.south) -- ++(0,-6mm) -| ([xshift=-4mm]eval.south) node[lab,below,pos=0.35]{retrieved chunks};
+  \draw[arr] (data.south) -- ++(0,-11mm) -| ([xshift=4mm]eval.south) node[lab,below,pos=0.35]{gold answers};
+  \begin{scope}[on background layer]
+    \node[draw=gray, dashed, rounded corners, fit=(ret)(gen), inner sep=3mm,
+          label={[font=\scriptsize, gray]above:\emph{run in each framework}}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Experimental pipeline. The orange stage is varied in a grid; blue stages are fixed. Haystack and RAGFlow are run on the identical grid with the same data and metrics. Retrieval metrics use the retrieved chunks, answer metrics, ARES and cost use the generated answers. Baselines (no retrieval, BM25 only) run fixed reference configurations and are described in the text.}
+\label{fig:pipeline}
+\end{figure*}
+
+\textbf{Fixed components} (frozen with the analysis-plan tag before the full grid is launched): generator LLM Qwen2.5-7B-Instruct \cite{yang2024qwen25}, run locally (no API calls), decoding temperature 0.2, maximum output length 256 tokens, embedding model BAAI/bge-small-en-v1.5, and one prompt template for all systems in Experiment A (Experiment B uses each framework's native prompt and default components, so these fixed components apply to it only for the generator). Reasons for this generator: open weights, so results are reproducible without API cost or rate limits; local execution lets us measure memory and latency ourselves (H3); and its 32k-token context holds $k=10$ chunks of 1,024 tokens. A single generator is a limitation (see Limitations in Section~6.5). The PoC used a different generator (Table~\ref{tab:poc-dev}), so its F1 is not comparable with final results; the PoC is rerun with the fixed generator once the local setup exists.
+
+\textbf{Grid:} chunk size $\in\{256, 512, 1024\}$ tokens with 10\% overlap; retriever $\in\{$BM25, dense, hybrid$\}$\cite{karpukhin2020dpr}; reranker $\in\{$none, BAAI/bge-reranker-base$\}$; $k\in\{3, 5, 10\}$, where $k$ is the number of chunks passed to the generator \cite{xiao2024bge}. A framework that does not support a grid cell is reported as ``not supported'' and not silently replaced. The grid is full factorial and not tuned: $3\times3\times2\times3=54$ cells per framework, of which 18 are distinct for retrieval metrics (they do not depend on $k$); with 2 frameworks, 2 datasets and 3 seeds this is at most 648 runs. The values are common literature defaults fixed before any result in the analysis-plan tag, so no framework is favoured by tuning. Unsupported cells and cells unfinished at the results freeze are reported as such, Qasper first.
+
+\textbf{Retrieval depth.} Retrieval metrics are computed on a fixed ranked list of the top 10 chunks per question, independent of the $k$ passed to the generator; therefore $k$ changes only the answer, faithfulness and cost metrics. We check in the W4 parity check that RAGFlow lets us extract this ranking; if it exposes a shorter list, its retrieval metrics are computed on that depth and reported as such.
+
+\textbf{What ``matched'' means.} Matching means the specified components and parameters (chunk size and overlap, retriever type, reranker model, $k$, embedder, prompt, generator). Differences that cannot be standardised, in particular document parsing, indexing and integration code, especially in RAGFlow, are documented as part of the framework implementation. Any gap between Experiments A and B therefore includes these differences as well. Table~\ref{tab:residual} lists what remains different and how each difference is logged; a measured gap in Experiment A is attributed to this bundle, not to a single item.
+
+\begin{table*}[t]
+\centering\footnotesize
+\begin{tabular}{@{}p{3.3cm}p{6.6cm}p{5.2cm}@{}}
+\toprule
+\textbf{Difference} & \textbf{What can still differ when embedder, retriever, generator and prompt are matched} & \textbf{How it is logged}\\
+\midrule
+Parsing and chunk boundaries & RAGFlow's own parser versus Haystack's splitter, and how overlap is implemented & chunk counts and boundaries per framework\\
+Index and scoring & BM25 variant and tokenisation, score normalisation, how hybrid results are fused & index settings in the saved configuration file\\
+Reranker integration & input truncation, batching & reranker input lengths and truncation counts\\
+Prompt assembly & chunk order, separators, whether titles or metadata are included & final prompt dumped for every inspected example; prompt token counts\\
+\bottomrule
+\end{tabular}
+\caption{Framework-specific differences that remain after matching, and how each is logged.}
+\label{tab:residual}
+\end{table*}
+
+
+\textbf{Seeds.} The prompt and decoding settings are fixed, so a seed changes only: (i) the sampling of the generator (temperature is non-zero, otherwise there is no run-to-run spread to compare frameworks against in H1), (ii) the initialisation of approximate indexes and the ingestion order, and (iii) the resampling in the bootstrap. The question lists are fixed and do not depend on the seed. The ``within run-to-run spread'' criterion of H1(ii) depends on the temperature, so it is stated as conditional on $T=0.2$ and checked by a sensitivity run of the reference cell at $T=0$ and $T=0.7$; the equivalence criterion does not depend on it and remains the primary test of H1.
+
+\subsection{Metrics}
+\begin{itemize}
+    \item \textbf{Retrieval:} on the fixed top-10 ranking (Section~6.3): Recall@5 (primary), MRR (mean reciprocal rank), nDCG@10 (normalised discounted cumulative gain). Relevance: the relevant set of a question is the union of the evidence paragraphs of all non-unanswerable annotator answers, and a chunk is relevant if it overlaps one of them; evidence that is only a figure or a table is excluded and its count is reported (Section~2.1). Recall@5 is the share of evidence paragraphs covered by the top 5 chunks (partial credit); we also report the strict ``all evidence covered'' rate, which is what a multi-evidence answer needs. HotpotQA is treated the same way with its two supporting paragraphs. MRR and nDCG@10 use binary relevance.
+    \item \textbf{Answer:} exact match (EM) and token F1 (primary). Both are reported per answer type (extractive, abstractive, yes/no, unanswerable) and next to mean answer length, because long abstractive gold answers make F1 a lower bound. For an unanswerable question the model gets F1 $=1$ for abstaining (``Insufficient context'') and 0 otherwise; abstaining on an answerable question scores 0. Abstention precision and recall are reported separately, and overall F1 is given with and without the unanswerable questions.
+    \item \textbf{Faithfulness:} the ARES answer-faithfulness judge \cite{ares}, the same evaluator for all frameworks (not Haystack's built-in ones). It is used as a zero-training judge: we do not fine-tune it and do not use prediction-powered inference, so no calibration set is needed. It is validated on the RAGTruth QA test split (Section~2.4) against its human hallucination labels, and against 150 system outputs labelled by the team. These 150 items are generated answers (question, retrieved context, answer) sampled, stratified over systems (Haystack, RAGFlow, BM25-only baseline), from the outputs available in W5, i.e. the W4 pilot-grid outputs and the first seed-1 outputs. Both annotators label all 150 items independently as faithful or unfaithful to the retrieved context. ARES is used only if Cohen's $\kappa\ge0.6$ between its output and the human labels, with $\kappa$ also reported between the two annotators. The labels are produced by the team and kept separate from LLM judgements. Fallback, fixed in advance: if $\kappa<0.6$ on the 150 labelled items, the judge prompt is adjusted once using a separate 50-item labelled development set (not the 150) and $\kappa$ is recomputed; if it is still below 0.6, ARES scores are reported only descriptively and faithfulness is reported from the human labels with intervals. The primary results (Recall@5, token F1, H1--H3) do not depend on the judge. The judge backbone is not from the Qwen family of the generator and is named in the analysis-plan tag before the 150 items are scored; since the generator is shared, self-preference cannot favour one framework and can only shift absolute scores. For length bias we report the Spearman correlation between answer length and judge score, repeat the comparison within length strata, and check judge--human agreement separately for short and long answers.
+    \item \textbf{Cost:} indexing time, query latency, peak memory, tokens per query and API cost in the currency of the provider (zero for local models, reported explicitly). Timing protocol: idle machine, the same hardware for all systems, 10 warm-up questions discarded, model weights kept loaded; cold-start time (model load, first query) and indexing time are reported separately from steady-state latency, and each measurement is repeated 3 times with the median reported. Time is taken with \texttt{perf\_counter}, memory with \texttt{psutil} (peak RSS) and \texttt{torch.cuda.max\_memory\_allocated} for the GPU. Two scopes are reported and labelled: (a) the query-time process only, and (b) the whole system, i.e.\ all services RAGFlow needs (document store, database, cache, object storage) summed with \texttt{docker stats}, against the Haystack process plus its store; generator time is measured separately and subtracted to give the framework overhead per query. We record prompt, output, embedding and reranker tokens. The prompt template is identical in Experiment A but the prompt token count is not (it depends on chunk boundaries and assembly), so in A similar counts check that matching worked; tokens are an H3 finding only in Experiment B.
+    \item \textbf{Aggregation:} macro-average per dataset and split; failures score 0. A failure is a question for which no answer string is produced (a crash, a timeout of 120 s per question to be checked in the pilot, or an empty output); each is retried up to twice (week 9 of Table~\ref{tab:plan}) before scoring 0, and the failure rate per framework is reported as its own metric. An answer such as ``Insufficient context'' is a valid abstention, not a failure.
+    \item \textbf{Uncertainty:} mean $\pm$ std over at least 3 seeds with 95\% bootstrap confidence intervals. The bootstrap is \emph{paired over questions}: the same resampled question set is used for every system, and the interval is computed on the per-question difference between two systems. Per-question scores are first averaged over seeds, so the interval covers question variance only; seed variance is reported separately as the standard deviation over seeds, is the reference spread in H1, and is also checked with a two-level bootstrap (seeds, then questions) as a robustness check. A difference between frameworks is claimed only if the interval excludes 0.
+    \item \textbf{Equivalence (H1):} because an interval that contains 0 does not show equivalence, H1 is tested separately. The primary test is aggregated: for each dataset and primary metric (Recall@5, token F1), the per-question difference between the two frameworks is averaged over the grid cells supported by both. The frameworks are called practically equivalent on that metric only if the whole paired 95\% interval lies within $\pm\delta$, with $\delta = 0.02$ fixed in the analysis plan before any results are seen, and the difference is no larger than the standard deviation over seeds; otherwise the result is reported as inconclusive. The four primary tests (two datasets, two metrics) are corrected with the Holm method. Per-cell results are reported descriptively, including the share of cells that are equivalent, and are not used as separate tests. Power: for paired per-question differences with standard deviation $s$, the minimum detectable difference at 5\% significance and 80\% power is about $2.8\,s/\sqrt{n}$. With $s=0.3$ (to be replaced by the value measured in the W4 pilot) this is 0.027 token F1 for the 1,005 QASPER questions and 0.069 for the 150 HotpotQA questions. Showing equivalence within $\delta=0.02$ needs about 860 questions, which is possible on QASPER but not on HotpotQA, so on HotpotQA we use $\delta=0.05$ (about 140 questions needed), fixed in the analysis plan, or report the result as inconclusive. Seeds do not reduce question-level variance.
+    \item \textbf{Variance decomposition (H1):} per dataset and metric, a factorial ANOVA-style decomposition of the score per grid cell and seed, with framework, chunk size, retriever, reranker and $k$ as factors and their two-way interactions with framework; we report eta-squared per factor, with the seed variation as the residual. $k$ is not a factor for retrieval metrics, which do not depend on it. The design is unbalanced where cells are not supported, so type II sums of squares are used. Framework has only two levels, i.e. one degree of freedom, so its eta-squared describes a single contrast and is descriptive.
+\end{itemize}
+
+\subsection{Success deliverables}
+\begin{itemize}
+    \item \textbf{D1:} one reproducible repository running at least 2 frameworks (full grid in Experiment A, native configuration in Experiment B) and 2 baselines (fixed reference configurations) on at least 2 datasets, with at least 3 seeds, from which a stranger reproduces one result using the README alone.
+    \item \textbf{D2:} a quantified answer to H1--H3 (effect sizes with paired intervals), a decision rule (``use a framework / use plain RAG / skip retrieval'') and an error analysis of at least 50 inspected disagreements between systems. Each disagreement is attributed to exactly one of: missing evidence (the gold evidence is not in the corpus or chunking), retrieval (evidence exists but is not retrieved), context assembly (retrieved but lost in truncation, ordering or reranking) or generation (correct context, wrong answer). Within these classes the failures are grouped into named types. Decision rule, fixed in advance: use retrieval if the token-F1 gain over the no-retrieval baseline exceeds 0.05 with a paired interval above 0, per answer type; reliability is judged by faithfulness and the abstention rate on unanswerable questions, cost by extra indexing time, latency and tokens per query, shown in a quality--cost plot (gain per second of latency and per 1,000 tokens). The BM25 baseline uses the same chunking (512 tokens, 10\% overlap), $k=5$, prompt and generator as the framework cell it is compared with, so the comparison is paired; if it is within $\delta$ of the frameworks on token F1 and cheaper, the recommendation for that dataset is ``use plain RAG''. Assembly versus generation errors: for items whose gold evidence is in the retrieved top $k$, it is an assembly error if the evidence is missing or damaged in the stored final prompt (cut by a chunk boundary, truncated, mis-ordered or lost in formatting), and a generation error if intact evidence is in the prompt and the answer is still wrong; the generator is rerun with only the gold evidence, and if the answer is then correct the error was upstream. Both annotators label the 50 items and $\kappa$ is reported.
+    \item \textbf{D3:} the systematic-review protocol (databases, query strings, inclusion/exclusion criteria, PRISMA-style counts) and a capability taxonomy of the frameworks linked to their published claims.
+\end{itemize}
+
+\textbf{Limitations.} A single generator (Qwen2.5-7B-Instruct) is used, so conclusions may not transfer to other models. Two frameworks and two datasets limit generality, H2 rests on one contrast between two frameworks, and the unmatched parsing and indexing of RAGFlow remain part of any measured gap (Table~\ref{tab:residual}).
+
+\subsection{Work plan and owners}
+Jan owns the pipeline core, the grid runner, compute and the Haystack adapter; Karolina the data, the RAGFlow adapter, the review protocol and the error analysis; Anna the metrics, ARES, statistics and the report. Each result is reviewed by the next person in the cycle Jan $\rightarrow$ Karolina $\rightarrow$ Anna $\rightarrow$ Jan. Table~\ref{tab:plan} gives the week-by-week plan.
+
+The W4 pilot (10\% of the questions, 1 seed, both frameworks) is a feasibility gate. From it we estimate inference time, indexing time, memory and storage for the full grid, and decide what fits before the full runs start. The priority order is fixed in advance: all cells on Qasper first, then HotpotQA; cells that are not finished by the results freeze are reported as incomplete in the same way as unsupported cells.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Jan} & \textbf{Karolina} & \textbf{Anna}\\
+\midrule
+W1: 5--11 Nov & repository, config schema, Haystack pipeline end to end on 5 questions & Qasper and HotpotQA loaders, fixed seeded question lists & metric code (token F1, exact match, Recall@5, MRR, nDCG@10), unit tests on toy data\\
+\addlinespace
+W2: 12--18 Nov\newline\textit{18 Nov: mid-term video} & BM25-only baseline; proof of concept: Haystack and BM25 on 50 Qasper questions with token F1 and latency & Qasper evidence-to-chunk mapping, EDA start, literature table & video script and recording; check on a sample of 50 Qasper questions that the shared index retrieves the right paper\\
+\addlinespace
+W3: 19--25 Nov\newline\textit{25 Nov: Q\&A} & no-retrieval baseline; \textbf{budget estimate} (calls, hours, cost) for the full grid & RAGFlow adapter (pair session with Jan) & ARES setup (zero-training judge); rebuttal; draft analysis plan (tests, equivalence margin, variance decomposition for H1)\\
+\addlinespace
+W4: 26 Nov--2 Dec\newline\textit{2 Dec: report} & pilot grid (10\% of questions, 1 seed) for both frameworks as a feasibility gate (inference time, indexing time, memory, storage); runner resumes after failure; README draft & parity check of both frameworks and the own baseline under the matched configuration (H1), including that RAGFlow returns the top-10 ranking; EDA report; revised literature; review protocol (databases, query strings, inclusion/exclusion criteria) & \textbf{freeze analysis plan} (tag in repo: metrics, tests, variance method); report\\
+\addlinespace
+W5: 3--9 Dec\newline\textit{9 Dec: feedback meeting} & launch the full grid (Exp.~A), seed 1, Qasper; Haystack native-config pipeline from its documentation (Exp.~B) & sample 150 system outputs for faithfulness labelling (stratified over systems); label; run the review queries and screen titles and abstracts & label the same 150 outputs independently; ARES validation on RAGTruth QA\\
+\addlinespace
+W6: 10--16 Dec & full grid (Exp.~A), seed 1, HotpotQA; first sanity table; Exp.~B run for Haystack, seed 1 & error analysis on seed-1 outputs, draft of failure types; RAGFlow native-config pipeline from its documentation (Exp.~B) & $\kappa$ computed; \textbf{gate 16 Dec}: ARES used only if $\kappa\ge0.6$; dry run of the statistics on seed 1\\
+\addlinespace
+W7: 17--23 Dec & seeds 2--3 launched (Exp.~A); Exp.~B run for RAGFlow, seed 1, then seeds 2--3 for both frameworks; cost measurements on an idle machine & error analysis of at least 20 preliminary failures, with the final analysis covering at least 50 inspected disagreements between systems, attributed to the predefined error categories & statistics on seed 1; draft tables and figures for H1--H3\\
+\addlinespace
+W8: 24--30 Dec & buffer: runs continue unattended, Jan monitors; DSPy adapter for Exp.~B once all main runs are finished & full-text screening, PRISMA-style counts and capability taxonomy of the frameworks; related-work text from the literature table & backup for the runs\\
+\addlinespace
+W9: 31 Dec--6 Jan\newline\textit{6 Jan: results freeze} & seeds finished, reruns of failures, tag the frozen results & error analysis finalised on the frozen results & final statistics: effect sizes, intervals, equivalence tests (H1), Exp.~B vs Exp.~A (H2), decision rule\\
+\addlinespace
+W10: 7--13 Jan\newline\textit{13 Jan: report, video, Q\&A} & final README; stranger test (a classmate reproduces one result); demonstration notebook & final literature, quiz, check of the data statement, error-analysis section & report, slides, video, LLM declaration, contribution table\\
+\addlinespace
+W11: 14--20 Jan\newline\textit{20 Jan: rebuttals} & own answers to final Q\&A & own answers to final Q\&A & own answers to final Q\&A\\
+\bottomrule
+\end{tabular}
+\caption{Weekly plan with named owners, aligned with the course deadlines (in italics). D1 and D2 are due on 13 Jan. Everyone logs hours weekly for the contribution table.}
+\label{tab:plan}
+\end{table*}
+
+\section{Proof of Concept}
+
+A simple PoC pipeline has been constructed based on our initial ideas. The data it is tested on is 50 questions from the Qasper dataset. It uses BM25 for the retriever part of the pipeline and Qwen3.5-9B as the Generator LLM. The tracked evaluation metrics are the token F1, answer latency and paper hit rate. The hit rate measures if out of the documents retrieved at least one comes from the source paper from which the question originated.
+
+The best result we have achieved is provided in the table below.
+
+\begin{center}
+\small
+\begin{tabular}{lr}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+Mean Token F1 & 0.2011 \\
+Paper Hit Rate & 48.0\% \\
+Latency (excl.\ setup) & 0.911\,s / query \\
+Latency (incl.\ setup) & 1.020\,s / query \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\subsection{Hardware, Runtime and Memory}
+
+The tests were conducted on a machine with the following specifications:
+
+\begin{itemize}[before=\small, noitemsep, topsep=6pt]
+	\item RAM: 15.85 GB
+	\item Processor: Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz (4 cores, 8 logical processors)
+	\item Available graphics cards: Radeon Pro WX 3100, Intel(R) UHD Graphics 620
+\end{itemize}
+
+Locally available code was run using Visual Studio Code version 1.150.0. The LLM model queries were performed using the Hugging Face API and the provided Qwen3.5-9B model. 
+
+The pipeline setup and the loading of the Qasper data took 5.30s.
+The total time it took to perform setup and answer all of the 50 questions was 50.85s. If we don't subtract the loading time, this averages out to 1.02s per question. After subtracting this average comes down to 0.911s.
+Pre-data loading the RAM baseline was 146.1 MB. Post data loading it was 228.4 MB, 82.3 MB were added.
+Peak process RAM was 231.9 MB.
+
+
+Something to note when trying to reproduce these results is the time needed to download the Qasper dataset. The provided code does so automatically and caches the dataset after the first download. The provided statistical data was not gathered on the first download but after the dataset has already been cached. The reason for that is that the download time might overshadow the time it takes for the program to run. An unstable Internet connection might bring in more variability than fine-tuning the program would.
+
+Another thing to note reproducibility-wise is that the LLM model introduces a non-deterministic element to the pipeline and thus makes it impossible to perfectly recreate the results just by running the code. We provide a summary of the calculated statistics and a set of bundled questions, golden and model-predicted answers based on which some of the statistical results can be exactly replicated. These were saved in the JSON format and are provided together with the codebase.
+
+\textbf{Differences between the PoC and the final design.} The PoC is deliberately simpler than the planned experiments, so its numbers are a first measurement of the pipeline and not a result for H1--H3. Table~\ref{tab:poc-dev} lists what differs, taken from the code in \texttt{poc\_pipeline/}. The 48\% hit rate (24 of 50 questions) shows that a pooled BM25 index often retrieves no chunk from the question's own paper, which is why the primary Qasper setting is paper-scoped (Section~6.3).
+
+\begin{table*}[t]
+\centering\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{6.4cm}p{6.2cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{PoC (as implemented)} & \textbf{Final design}\\
+\midrule
+Generator & Qwen3.5-9B, Hugging Face serverless API, $T=0$, 128 output tokens & Qwen2.5-7B-Instruct, local, $T=0.2$, 256 tokens\\
+Retrieval unit & whole paragraphs as documents, no chunking & 256/512/1024-token chunks, 10\% overlap\\
+Retriever & Haystack \texttt{InMemoryBM25Retriever}, top 5, no reranker & BM25/dense/hybrid, optional reranker, $k\in\{3,5,10\}$\\
+Index & pooled over all 281 validation papers & paper-scoped (primary), pooled on the reference cell\\
+Questions & 50 sampled with seed 42 among questions with at least one answerable gold answer; unanswerable skipped & all 1,005, abstention scored\\
+Gold answer & per annotator the free-form answer, else the extractive spans, else yes/no; maximum token F1 over annotators & same, reported per answer type\\
+Metrics & token F1, latency, paper hit rate & adds EM, Recall@5, MRR, nDCG@10, faithfulness\\
+Runs & one run, one seed, no retry or timeout handling, timing includes network latency to the API & at least 3 seeds, retries, warm-up and 3 repeats\\
+\bottomrule
+\end{tabular}
+\caption{PoC as implemented versus the final design.}
+\label{tab:poc-dev}
+\end{table*}
+
+
+\subsection{Division of work with other team}
+The project is conducted in coordination with the Kruk\_Serafin\_Żywicki team, which investigates a complementary aspect of RAG systems. Our team focuses on end-to-end framework comparisons, including retrieval and generation, whereas the other team focuses on retrieval-oriented comparisons without LLM-based generation. Their experiments use HotpotQA. The teams coordinate the use of the shared frozen corpus and ensure that their evaluation questions are disjoint to avoid overlap between results. The final division of responsibilities (Team A and Team B) is agreed upon with the supervisor and documented in the final report.
+
+
+\section{Contribution table}
+\begin{tabular}{ |p{3cm}|p{3cm}|p{1cm}| } 
+\hline
+Student & Work & Hours \\
+\hline
+Jan Czemko & Solution concept and plan + rebuttals & 8h \\ 
+Karolina Móżdżyńska & RAGAs, ARES, Haystack + PoC pipeline, runtime and memory checks & 13h \\ Anna Piórkowska & Introduction, Data, RAGFLow and DSPy + EDA, some rebuttals from Supervisors’ written reviews, revised state of art & 16h \\ 
+\hline
+\end{tabular}
+
+\section{Declaration of LLM use}
+AI was used for creating LaTeX tables and figures, as well as general spell checking and grammar correction/improvement. It was used to search for literature and sources of knowledge. It helps to fix the references. It was also used when looking for the best prompt to give to the LLM in the PoC pipeline. It was used to make some diagrams and data analysis. Gemini 4 Hydrogen and Claude Sonnet 5.5 were used.
+
+\section{Rebuttal to the supervisors' reviews and Q\&A questions}
+Status tags: \textbf{Fixed} (the change is in the report at the named place), \textbf{Deferred} (planned, with the week in Table~\ref{tab:plan}), \textbf{Rejected} (with the reason), \textbf{Open} (not done yet). Points that depend on code say whether the PoC code does it or only the final grid runner will (Table~\ref{tab:poc-dev}).
+
+\subsection{Supervisors' written reviews}
+\begin{itemize}
+    \item \textbf{[Fixed in Section~9 and the title page]} Name every LLM tool and its use, correct the supervisor line, report realistic hours. The declaration in Section~9 names both tools and their uses (tables and figures, spelling and grammar, literature search, references, the PoC prompt); the supervisor line on the title page reads Filip Kucia.
+
+    \item \textbf{[Fixed in Section~4, W8 of Table~\ref{tab:plan}]} Related work with at least 15 works and an extended SOTA table with the dataset and split named for every number. Section~4 describes the frameworks and the two evaluation methods, and Section~2 describes the datasets, but the SOTA table is not in the report yet. It is the remaining part of criterion 2.5, owner Karolina (literature table, week 8 in Table~\ref{tab:plan}), and will be added as a table in Section~4.
+
+    \item \textbf{[Deferred: Section~6.5 (D3) and Table~\ref{tab:plan}, W4, W5, W8]} Systematic-review protocol. Section~6.5 (D3) defines the deliverable, and Table~\ref{tab:plan} schedules the queries and title screening for W5 and the PRISMA-style counts and taxonomy for W8. The databases, query strings and inclusion criteria are not yet written in the report; they are added after the W5 screening.
+
+    \item \textbf{[Fixed in Sections~6.1, 6.2, 6.3 and Table~\ref{tab:plan}, W5--W9]} Plan Experiment B and justify or extend the framework set. Experiment B is defined in Section~6.1; the narrowing to Haystack and RAGFlow is justified in Section~6.2, which also states what happens to DSPy (optional adapter in the week-8 buffer, optimiser off in A and on in B); the schedule is in Table~\ref{tab:plan}, W5--W9.
+
+    \item \textbf{[Fixed in Sections~2.1, 2.2, 3 and 6.4]} Rewrite the data section with label definitions, class balance in numbers, the exact benchmark size and the sampling. Sections~2.1 and~2.2 give the answer types and evidence (QASPER) and the answer and supporting facts (HotpotQA), the class balance, 1,005 QASPER questions (912 with gold evidence) and 150 HotpotQA questions (120 bridge, 30 comparison, stratified sample, seed 42). Section~3 adds the distributions. The 150 human labels are described in Section~6.4, Faithfulness (two annotators, binary label, sampled and labelled in W5--W6 of Table~\ref{tab:plan}). \textbf{Rejected:} ``ARES synthetic training data'': ARES is used zero-training, without fine-tuning or prediction-powered inference, so no synthetic training data is generated.
+
+    \item \textbf{[Fixed in Sections~6.4, 6.5 and Table~\ref{tab:plan}, W7]} Error analysis of at least 50 inspected disagreements, paired bootstrap, indexing time and API cost. Section~6.5, D2 (50 disagreements, four categories, assembly versus generation test); Section~6.4, Uncertainty (bootstrap paired over questions) and Cost (indexing time, API cost).
+
+    \item \textbf{[Fixed in Section~5]} Rewrite the data statement. Section~5: sources, the correct HotpotQA licence (CC BY-SA 4.0) and its redistribution consequence, the personal-data reasoning, and concrete measures (API use, paid services, keys kept out of the repository, human and LLM judgements kept separate).
+
+    \item \textbf{[Fixed in Sections~7.1 and 6.2; Team A/B labels deferred to the final report]} State the division of work with Kruk\_Serafin\_Żywicki. Section~7.1 states the end-to-end versus retrieval-only split, the shared frozen corpus and the disjoint questions; Section~6.2 states that LangChain and LlamaIndex are covered by the other team. The Team A/Team B labels are agreed with the supervisor and added to the final report.
+
+    \item \textbf{[Fixed in the references and Section~6.1]} Fix the references. Venues are given for ARES (NAACL-HLT 2024), Brown et al.\ (BDCC 2025), DSPy (ICLR 2024) and the QASPER title is corrected; software entries carry access dates; the Haystack entry now gives the version pinned in \texttt{requirements.txt} (3.5.0); FlashRAG and RGB are now cited in Section~6.1. The RAGFlow and DSPy versions are checked against the installed versions when their adapters exist.
+
+    \item \textbf{[Fixed in Section~1]} No abstract: the report starts with Section~1, the introduction.
+
+    \item \textbf{[Fixed in Section~2.5]} Explanation of the dataset selection: Section~2.5.
+
+    \item \textbf{[Done]} Rebuttal answering every point with its place in the report: this section.
+\end{itemize}
+
+\subsection{Q\&A questions from the other teams}
+\begin{itemize}
+    \item \textbf{Q1: what framework-specific functionality remains different once embedder, retriever, generator and prompt are matched? [Accepted; Fixed in Section~6.3, ``What matched means'', Table~\ref{tab:residual}]} Four things: document parsing and chunk boundaries, index and scoring details, reranker integration, and prompt assembly. The table gives how each is logged (chunk counts and boundaries, saved configuration, final prompt dumps, prompt token counts). A measured gap in Experiment A is attributed to this bundle, not to a single item. This logging is part of the grid runner; the PoC has a single framework and logs none of it.
+
+    \item \textbf{Q2: which QASPER chunks are relevant when an answer needs evidence from several places? [Fixed in Section~6.4, Retrieval]} Relevant set = union of the evidence paragraphs of all non-unanswerable annotator answers; partial-credit Recall@5 plus the strict ``all evidence covered'' rate; figure-only and table-only evidence excluded and counted. The PoC measures only the paper hit rate; the paragraph-level mapping is the W1--W2 task of Karolina (Table~\ref{tab:plan}).
+
+    \item \textbf{Q3: what is the fallback if the judge does not reach $\kappa\ge0.6$ by 16 December? [Fixed in Section~6.4, Faithfulness]} Adjust the prompt once on a separate 50-item development set; if $\kappa$ is still below 0.6, report ARES descriptively and faithfulness from the human labels. The main results do not depend on the judge.
+
+    \item \textbf{Q4: how is the grid chosen, how many combinations, how is bias avoided? [Fixed in Section~6.3, Grid]} Full factorial, 54 cells per framework (18 distinct for retrieval metrics), at most 648 runs, common defaults fixed before any result, not tuned on either framework; unsupported or unfinished cells are reported as such.
+
+    \item \textbf{Q5: what difference can 150 HotpotQA and 1,005 QASPER questions detect? [Fixed in Section~6.4, Equivalence]} Correction accepted: QASPER has 281 papers but 1,005 questions. Minimum detectable difference about $2.8\,s/\sqrt{n}$: 0.027 (QASPER) and 0.069 (HotpotQA) at $s=0.3$, to be replaced by the W4 pilot value. Decision: $\delta=0.02$ on QASPER, $\delta=0.05$ on HotpotQA or ``inconclusive''.
+
+    \item \textbf{Q6: how do you decide whether RAG improves quality and reliability, and whether the cost is worth it? [Fixed in Section~6.5, D2]} Rule fixed in advance: use retrieval if the token-F1 gain over the no-retrieval baseline exceeds 0.05 with a paired interval above 0; reliability from faithfulness and abstention; cost from latency and tokens, in a quality--cost plot. Decision: the 0.05 threshold is confirmed.
+
+    \item \textbf{Q7 and Q10: which generator and why? [Fixed in Section~6.3, Fixed components; PoC rerun Deferred]} Qwen2.5-7B-Instruct, local, $T=0.2$, 256 tokens; reasons and the single-generator limitation are stated (limitations in Section~6.5). The PoC code uses Qwen3.5-9B through the Hugging Face API at $T=0$ and 128 tokens (\texttt{pipeline.py}); this is stated in Table~\ref{tab:poc-dev}. The PoC F1 is therefore not comparable with the final results, and the PoC is rerun with the fixed generator once the local setup exists (W4--W5).
+
+    \item \textbf{Q8: how does the retriever know which paper a QASPER question is about in a pooled index? [Accepted; Fixed in Section~6.3 and in the error taxonomy of D2]} It does not. Experiment A on QASPER is paper-scoped; the pooled index runs only on the reference cell, with a title-prepended variant; ``wrong paper retrieved'' is its own failure category. The PoC code is pooled and measures the paper hit rate (\texttt{paper\_hit} in \texttt{run\_poc.py}): 24 of 50 questions (48\%), reported in Section~7. Decision: paper-scoped is primary.
+
+    \item \textbf{Q9: what counts as a failed run? [Fixed in Section~6.4, Aggregation]} No answer string (crash, 120 s timeout, empty output), retried twice, then scored 0; ``Insufficient context'' is a valid abstention. This is implemented in the grid runner (W9); the PoC code has no retry or timeout handling (Table~\ref{tab:poc-dev}).
+
+    \item \textbf{Q11: is the DSPy optimiser disabled in the matched experiment? [Accepted; Fixed in Section~6.2; adapter Deferred to W8]} Yes: off in A with the shared prompt, on in B compiled on a disjoint training subset with its cost reported; otherwise DSPy stays described-only.
+
+    \item \textbf{Q12: what does a seed change, and does the H1(ii) verdict depend on the temperature? [Accepted; Fixed in Section~6.3, Seeds, and Section~6.4, Equivalence]} A seed changes generator sampling, approximate-index initialisation and ingestion order, and the bootstrap. The run-to-run criterion is conditional on $T=0.2$ and checked at $T=0$ and $T=0.7$ on the reference cell; the paired-interval criterion is temperature-independent and stays primary.
+
+    \item \textbf{Q13: are caches cleared or warmed up before timing? [Fixed in Section~6.4, Cost]} Protocol: idle machine, 10 warm-up questions discarded, cold start and indexing reported separately, 3 repeats with the median. The PoC timings in Section~7 are a single run without warm-up and include network latency to the API; they are labelled as client-side only.
+
+    \item \textbf{Q14: is the retrieval-helps-more-on-QASPER result guaranteed by dataset design? [Accepted in part; Fixed in Section~6.1 and Section~6.2]} Yes for the no-retrieval baseline, so the statement is a descriptive side result in Section~6.1, and a full-paper-in-context reference is added in Section~6.2 (QASPER paper median 4,858 BGE tokens, Table~\ref{tab:dataset-comparison}). \textbf{Rejected:} selecting questions answerable from memory, for lack of a reliable label.
+
+    \item \textbf{Q15: per-answer-type results and unanswerable questions? [Fixed in Section~6.4, Answer]} Per-type F1 and EM, answer length, abstention scoring (F1 $=1$ for correct abstention), abstention precision and recall, F1 with and without unanswerable questions. The PoC skips unanswerable questions (\texttt{data\_loader.py}), so the PoC F1 covers answerable questions only (Table~\ref{tab:poc-dev}).
+
+    \item \textbf{Q16: fair memory and latency for RAGFlow (full stack) versus Haystack (library)? [Fixed in Section~6.4, Cost]} Two labelled scopes (query-time process; whole system via \texttt{docker stats}) and generator time subtracted to give framework overhead. The PoC reports the first scope only, for Haystack (peak process RAM 231.9 MB).
+
+    \item \textbf{Q17: does the BM25 baseline use the same chunking, $k$ and prompt, and how does it enter the decision rule? [Fixed in Section~6.2 and Section~6.5, D2]} Same 512-token chunks with 10\% overlap, $k=5$, no reranker, prompt and generator; compared pairwise with the framework cell of the same configuration; ``use plain RAG'' if it is within $\delta$ and cheaper.
+
+    \item \textbf{Q18: how is a context-assembly error told apart from a generation error? [Fixed in Section~6.5, D2]} Check the stored final prompt for missing or damaged evidence; rerun the generator with gold evidence only; both annotators label the 50 items and $\kappa$ is reported. Storing the final prompt is part of the grid runner (Table~\ref{tab:residual}).
+
+    \item \textbf{Q19: can the effect of a single default be separated from the bundle? [Accepted in part; Fixed in Section~6.1; ablation Deferred to W8]} Not in the main design: B$-$A measures the bundle. If it is significant, defaults are switched one at a time for Haystack in the week-8 buffer.
+
+    \item \textbf{Q20: could the judge favour its own model family or longer answers? [Fixed in Section~6.4, Faithfulness; judge name Deferred to the analysis-plan tag]} The judge backbone is constrained to a non-Qwen family and named before scoring; self-preference cannot favour a framework because the generator is shared; length bias is checked with Spearman correlation, length strata and per-length judge--human agreement.
+
+    \item \textbf{Q21: if the prompt is identical, is the token count identical? What is measured? [Fixed in Section~6.4, Cost]} No: prompt tokens depend on the chunks and assembly. We record prompt, output, embedding and reranker tokens; in Experiment A similar counts check that matching worked, and tokens are an H3 finding only in Experiment B.
+\end{itemize}
+
+
+% \\Detailed description (\textbf{max. 4 meaningful pages}) in English, including the following information:
+% \begin{enumerate}
+% \item scientific goal of the project (description of the problem to be solved, research questions and hypotheses);
+% \item significance of the project (state of the art, justification for tackling a specific scientific problem, justification for the pioneering nature of the project, the impact of the project results on the development of the research field and scientific discipline);
+% \item concept and work plan (general work plan - with a timeline, specific research goals, results of preliminary research, risk analysis);
+% \item approach \& research methodology (underlying scientific methodology, methods, techniques and research tools, methods of results analysis, equipment and devices to be used in research);
+% \item well-justified project literature (a reference list for publications included in the project description, with full bibliographic data);
+% \item \textbf{data statement} (new for 2026/27) -- source of the data, licence, whether it contains personal data, and what you do about it. Six lines are enough;
+% \item \textbf{contribution table} -- each team member, what they did, workload in hours. \textbf{Required in this and every later phase report; a report submitted without it is not accepted for grading, not just marked down};
+% \item \textbf{declaration of LLM use} -- which tools, for what. \textbf{A report without this is not accepted for grading} (new for 2026/27).
+% \end{enumerate}
+
+% \textbf{Reminder: place this and every later submission in a folder named \texttt{surname\_surname\_surname\_surname} (all team members). The order set here must not change for the rest of the semester -- a mismatch costs 5 points.}
+
+
+\begin{thebibliography}{15}
+
+\bibitem[Dasigi et al., 2021]{dasigi2021qasper}
+Pradeep Dasigi, Kyle Lo, Iz Beltagy, Arman Cohan, Noah A. Smith, and Matt Gardner. 2021.
+QASPER: A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers.
+In \emph{Proceedings of NAACL-HLT 2021}.
+
+\bibitem[Yang et al., 2018]{yang2018hotpotqa}
+Zhilin Yang, Peng Qi, Saizheng Zhang, Yoshua Bengio, William W. Cohen, Ruslan Salakhutdinov, and Christopher D. Manning. 2018.
+HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering.
+In \emph{Proceedings of EMNLP 2018}.
+
+\bibitem[Trivedi et al., 2022]{trivedi2022}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. 2022.
+MuSiQue: Multihop Questions via Single-hop Question Composition.
+In \emph{Transactions of the Association for Computational Linguistics (TACL)}, 10:539--554.
+
+\bibitem[Niu et al., 2024]{niu2024}
+Cheng Niu, Yuanhao Wu, Juno Zhu, Siliang Xu, Kashun Shum, Randy Zhong, Juntong Song, and Tong Zhang. 2024.
+RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models.
+In \emph{Proceedings of ACL 2024}.
+
+\bibitem[Brown et al., 2025]{brown2025}
+Andrew Brown, Muhammad Roman, and Barry Devereux. 2025.
+A Systematic Literature Review of Retrieval-Augmented Generation: Techniques, Metrics, and Challenges.
+In \emph{Big Data and Cognitive Computing (BDCC)}, 2025.
+
+\bibitem[Saad-Falcon et al., 2024]{ares}
+Jon Saad-Falcon, Omar Khattab, Christopher Potts, and Matei Zaharia. 2024.
+ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems.
+In \emph{Proceedings of NAACL-HLT 2024}.
+
+\bibitem[Es et al., 2024]{ragas}
+Shahul Es, Jithin James, Luis Espinosa-Anke, and Steven Schockaert. 2024.
+RAGAS: Automated Evaluation of Retrieval Augmented Generation.
+In \emph{Proceedings of EACL 2024: System Demonstrations}.
+
+\bibitem[Khattab et al., 2024a]{dspy}
+Omar Khattab, Arnav Singhvi, Paridhi Maheshwari, Zhiyuan Zhang, Keshav Santhanam, Sri Vardhamanan, Saiful Haq, Ashutosh Sharma, Thomas T. Joshi, Hanna Moazam, Heather Miller, Matei Zaharia, and Christopher Potts. 2024.
+DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines.
+In \emph{Proceedings of ICLR 2024}.
+
+\bibitem[Khattab et al., 2024b]{dspy_repo}
+Omar Khattab and Stanford NLP. 2024.
+DSPy: The Framework for Programming---Not Prompting---Language Models (Version 2.5) [Software].
+GitHub. \url{https://github.com/stanfordnlp/dspy} (Accessed: December 1, 2026).
+
+\bibitem[Pietsch et al., 2024]{haystackdocs}
+Malte Pietsch, Tanay Soni, Branden Chan, Timo M{\"o}ller, and Bogdan Kosti{\'c}. 2024.
+Haystack (Version 3.5.0) [Software].
+GitHub. \url{https://github.com/deepset-ai/haystack} (Accessed: December 1, 2026).
+
+\bibitem[InfiniFlow, 2024]{ragflow}
+InfiniFlow. 2024.
+RAGFlow: An Open-Source Retrieval-Augmented Generation Engine Based on Deep Document Understanding (Version 0.13) [Software].
+GitHub. \url{https://github.com/infiniflow/ragflow} (Accessed: December 1, 2026).
+
+\bibitem[\protect\citename{Lewis et al.}2020]{lewis2020rag}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock 2020.
+\newblock Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS 2020)}, 33:9459--9474.
+
+\bibitem[\protect\citename{Karpukhin et al.}2020]{karpukhin2020dpr}
+Vladimir Karpukhin, Barlas Oguz, Sewon Min, Patrick Lewis, Ledell Wu, Sergey Edunov, Danqi Chen, and Wen-tau Yih.
+\newblock 2020.
+\newblock Dense Passage Retrieval for Open-Domain Question Answering.
+\newblock In {\em Proceedings of EMNLP 2020}, pages 6769--6781.
+
+\bibitem[\protect\citename{Robertson and Zaragoza}2009]{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza.
+\newblock 2009.
+\newblock The Probabilistic Relevance Framework: BM25 and Beyond.
+\newblock {\em Foundations and Trends in Information Retrieval}, 3(4):333--389.
+
+\bibitem[\protect\citename{Xiao et al.}2024]{xiao2024bge}
+Shitao Xiao, Zheng Liu, Peitian Zhang, Niklas Muennighoff, Defu Lian, and Jian-Yun Nie.
+\newblock 2024.
+\newblock C-Pack: Packed Resources for General Chinese Embeddings.
+\newblock In {\em Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR 2024)}, pages 641--649.
+
+\bibitem[\protect\citename{Yang et al.}2024]{yang2024qwen25}
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, et al.
+\newblock 2024.
+\newblock Qwen2.5 Technical Report.
+\newblock {\em arXiv preprint arXiv:2412.15115}.
+
+\bibitem[\protect\citename{Chen et al.}2024]{chen2024rgb}
+Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun.
+\newblock 2024.
+\newblock Benchmarking Large Language Models in Retrieval-Augmented Generation.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2024)}, 38(16):17754--17762.
+
+\bibitem[\protect\citename{Jin et al.}2025]{jin2025flashrag}
+Jiajie Jin, Yutao Zhu, Xinyu Yang, Chenghao Zhang, and Zhicheng Dou.
+\newblock 2025.
+\newblock FlashRAG: A Modular Toolkit for Efficient Retrieval-Augmented Generation Research.
+\newblock In {\em Companion Proceedings of the ACM Web Conference 2025 (WWW Companion '25)}, pages 737--740.
+
+\end{thebibliography}
+
+
+% include your bib file like this:
+%\bibliographystyle{acl}
+%\bibliography{acl2015}
+
+\end{document}

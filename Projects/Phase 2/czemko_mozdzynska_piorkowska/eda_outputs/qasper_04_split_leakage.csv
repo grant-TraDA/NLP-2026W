@@ -1,0 +1,16 @@
+split_pair,artifact,train_unique,validation_unique,overlap_count,leakage_pct,test_unique
+train vs validation,Paper IDs,888.0,281.0,0,0.0,
+train vs validation,Normalized Paper Titles,888.0,281.0,0,0.0,
+train vs validation,Question IDs,2593.0,1005.0,0,0.0,
+train vs validation,Normalized Question Text,2436.0,939.0,67,7.135,
+train vs validation,Paragraph Hashes,43367.0,12623.0,8,0.063,
+validation vs test,Paper IDs,,281.0,0,0.0,416.0
+validation vs test,Normalized Paper Titles,,281.0,0,0.0,416.0
+validation vs test,Question IDs,,1005.0,0,0.0,1451.0
+validation vs test,Normalized Question Text,,939.0,50,5.325,1344.0
+validation vs test,Paragraph Hashes,,12623.0,0,0.0,18677.0
+train vs test,Paper IDs,888.0,,0,0.0,416.0
+train vs test,Normalized Paper Titles,888.0,,0,0.0,416.0
+train vs test,Question IDs,2593.0,,0,0.0,1451.0
+train vs test,Normalized Question Text,2436.0,,70,5.208,1344.0
+train vs test,Paragraph Hashes,43367.0,,5,0.027,18677.0

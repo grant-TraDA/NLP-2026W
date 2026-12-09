@@ -1,0 +1,10 @@
+{
+  "num_questions": 50,
+  "seed": 42,
+  "mean_token_f1": 0.2011,
+  "paper_hit_rate": 0.48,
+  "mean_reply_time": 1.017,
+  "setup_time": 5.3,
+  "added_ram": 82.3,
+  "peak_ram": 231.9
+}
