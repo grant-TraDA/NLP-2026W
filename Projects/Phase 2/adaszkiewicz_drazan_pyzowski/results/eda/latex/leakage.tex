@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Overlap between a source split and an evaluation (test) split: for each test item, its most similar item in the source split.}
+\label{tab:eda_leakage}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrr}
+\toprule
+ & test items & exact matches & max cos >= 0.9 & max cos >= 0.8 & median max cos \\
+comparison &  &  &  &  &  \\
+\midrule
+GSM8K train $\rightarrow$ GSM8K test & 1319 & 0 & 0 & 1 & 0.179 \\
+MATH train $\rightarrow$ MATH-500 & 500 & 0 & 22 & 43 & 0.430 \\
+ARC-C train+val $\rightarrow$ ARC-C test & 1172 & 0 & 2 & 4 & 0.152 \\
+ARC-Easy (all splits) $\rightarrow$ ARC-C test & 1172 & 0 & 0 & 2 & 0.184 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,230 @@
+{
+  "status": "complete",
+  "run": "smoke",
+  "model": {
+    "model_type": "qwen3",
+    "model_name_or_path": "Qwen/Qwen3-0.6B",
+    "num_loops": 1,
+    "layer_start": 15,
+    "layer_end": 18,
+    "preset_block": "middle",
+    "mode": "naive",
+    "prefill_only": true,
+    "halt_eps": null,
+    "ouro_exit_threshold": 1.0,
+    "torch_dtype": "float32",
+    "device_map": "cpu",
+    "load_in_4bit": false,
+    "load_in_8bit": false,
+    "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+  },
+  "loop_counts": [
+    1,
+    2
+  ],
+  "dataset": {
+    "id": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "config": "main",
+    "split": "test",
+    "seed": 42
+  },
+  "examples": [
+    {
+      "id": 1309,
+      "question": "The girls are trying to raise money for a carnival. Kim raises $320 more than Alexandra, who raises $430, and Maryam raises $400 more than Sarah, who raises $300. How much money, in dollars, did they all raise in total?",
+      "reference": "2280"
+    },
+    {
+      "id": 228,
+      "question": "Kalinda is working on a 360 piece puzzle with her mom. Kalinda can normally add 4 pieces per minute. Her mom can typically place half as many pieces per minute as Kalinda.  How many hours will it take them to complete this puzzle?",
+      "reference": "1"
+    },
+    {
+      "id": 51,
+      "question": "Tom's ship can travel at 10 miles per hour.  He is sailing from 1 to 4 PM.  He then travels back at a rate of 6 mph.  How long does it take him to get back?",
+      "reference": "5"
+    }
+  ],
+  "prompt_template": "{question}\n\nSolve the problem briefly. End with a plain-text line in the format Final answer: <number>. Give just the number on that line, with no units or Markdown.",
+  "enable_thinking": false,
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "logits_to_keep": 1
+  },
+  "flops_estimate": {
+    "method": "Qwen3 causal matmuls with KV cache",
+    "flops_per_mac": 2,
+    "includes": [
+      "attention projections",
+      "causal attention score and value matmuls",
+      "MLP",
+      "LM head"
+    ],
+    "excludes": [
+      "elementwise ops",
+      "quantization overhead",
+      "kernel overhead"
+    ]
+  },
+  "device": "CPU",
+  "gpu_total_memory_mib": null,
+  "cuda_version": null,
+  "python_version": "3.13.5",
+  "package_versions": {
+    "torch": "2.15.0",
+    "transformers": "5.23.0",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.4.0",
+    "accelerate": "1.16.0"
+  },
+  "predictions": [
+    {
+      "id": 1309,
+      "K": 1,
+      "completion": "Final answer: 320 + 430 + 400 + 300 = 1450",
+      "answer": null,
+      "reference": "2280",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 108,
+      "output_tokens": 29,
+      "latency_sec": 3.2836439380007505,
+      "peak_vram_mib": null,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "estimated_flops": 130949971968,
+      "estimated_prefill_flops": 96788086784,
+      "estimated_decode_flops": 34161885184
+    },
+    {
+      "id": 228,
+      "K": 1,
+      "completion": "Final answer: 12",
+      "answer": "12",
+      "reference": "1",
+      "correct": false,
+      "format_compliant": true,
+      "input_tokens": 102,
+      "output_tokens": 7,
+      "latency_sec": 0.8772879420002937,
+      "peak_vram_mib": null,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "estimated_flops": 98655076352,
+      "estimated_prefill_flops": 91358068736,
+      "estimated_decode_flops": 7297007616
+    },
+    {
+      "id": 51,
+      "K": 1,
+      "completion": "Final answer: 2 hours.",
+      "answer": "2",
+      "reference": "5",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 96,
+      "output_tokens": 8,
+      "latency_sec": 0.9681081569997332,
+      "peak_vram_mib": null,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "estimated_flops": 94440652800,
+      "estimated_prefill_flops": 85936308224,
+      "estimated_decode_flops": 8504344576
+    },
+    {
+      "id": 1309,
+      "K": 2,
+      "completion": "Final answer: 320 + 430 + 400 + 300 = 1490.",
+      "answer": null,
+      "reference": "2280",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 108,
+      "output_tokens": 30,
+      "latency_sec": 3.428962228999808,
+      "peak_vram_mib": null,
+      "prefill_loops": 2,
+      "prefill_depth": 32,
+      "estimated_flops": 145955782656,
+      "estimated_prefill_flops": 110570504192,
+      "estimated_decode_flops": 35385278464
+    },
+    {
+      "id": 228,
+      "K": 2,
+      "completion": "Final answer: 12 hours.",
+      "answer": "12",
+      "reference": "1",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 102,
+      "output_tokens": 9,
+      "latency_sec": 1.1141838550001921,
+      "peak_vram_mib": null,
+      "prefill_loops": 2,
+      "prefill_depth": 32,
+      "estimated_flops": 114095947776,
+      "estimated_prefill_flops": 104364769280,
+      "estimated_decode_flops": 9731178496
+    },
+    {
+      "id": 51,
+      "K": 2,
+      "completion": "Final answer: 12 hours.",
+      "answer": "12",
+      "reference": "5",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 96,
+      "output_tokens": 9,
+      "latency_sec": 1.1239995430005365,
+      "peak_vram_mib": null,
+      "prefill_loops": 2,
+      "prefill_depth": 32,
+      "estimated_flops": 107888640000,
+      "estimated_prefill_flops": 98168471552,
+      "estimated_decode_flops": 9720168448
+    }
+  ],
+  "summary": {
+    "conditions": [
+      {
+        "K": 1,
+        "questions": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "format_deviations": 2,
+        "unparseable": 1,
+        "median_latency_sec": 0.9681081569997332,
+        "mean_output_tokens": 14.666666666666666,
+        "peak_vram_mib": null,
+        "prefill_depth": 28,
+        "mean_estimated_flops": 108015233706.66667,
+        "total_estimated_flops": 324045701120
+      },
+      {
+        "K": 2,
+        "questions": 3,
+        "correct": 0,
+        "accuracy": 0.0,
+        "format_deviations": 3,
+        "unparseable": 1,
+        "median_latency_sec": 1.1239995430005365,
+        "mean_output_tokens": 16,
+        "peak_vram_mib": null,
+        "prefill_depth": 32,
+        "mean_estimated_flops": 122646790144,
+        "total_estimated_flops": 367940370432
+      }
+    ],
+    "accuracy_delta": 0.0,
+    "wrong_to_right": 0,
+    "right_to_wrong": 0
+  },
+  "unwrapped_k1_matches": 3
+}

@@ -1,0 +1,457 @@
+{
+  "math500_upstream_licences": {
+    "openai/prm800k (source of the MATH-500 subset)": "MIT",
+    "hendrycks/math (original MATH problems)": "MIT"
+  },
+  "revisions": {
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "HuggingFaceH4/MATH-500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "allenai/ai2_arc": "210d026faf9955653af8916fad021475a3f00453",
+    "EleutherAI/hendrycks_math": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+    "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "overview": [
+    {
+      "dataset": "GSM8K",
+      "source": "openai/gsm8k (main)",
+      "train": 7473,
+      "validation": "-",
+      "test": 1319,
+      "licence (HF card)": "mit"
+    },
+    {
+      "dataset": "MATH-500",
+      "source": "HuggingFaceH4/MATH-500",
+      "train": "-",
+      "validation": "-",
+      "test": 500,
+      "licence (HF card)": "not declared on card"
+    },
+    {
+      "dataset": "ARC-Challenge",
+      "source": "allenai/ai2_arc (ARC-Challenge)",
+      "train": 1119,
+      "validation": 299,
+      "test": 1172,
+      "licence (HF card)": "cc-by-sa-4.0"
+    },
+    {
+      "dataset": "ARC-Easy (comparison)",
+      "source": "allenai/ai2_arc (ARC-Easy)",
+      "train": 2251,
+      "validation": 570,
+      "test": 2376,
+      "licence (HF card)": "cc-by-sa-4.0"
+    },
+    {
+      "dataset": "MATH full (comparison)",
+      "source": "EleutherAI/hendrycks_math",
+      "train": 7500,
+      "validation": "-",
+      "test": 5000,
+      "licence (HF card)": "mit"
+    }
+  ],
+  "arc_challenge_labels": {
+    "raw_answerKey_test": {
+      "1": 3,
+      "2": 10,
+      "3": 7,
+      "4": 2,
+      "A": 263,
+      "B": 301,
+      "C": 303,
+      "D": 283,
+      "E": 0
+    },
+    "position_counts_test": {
+      "1": 266,
+      "2": 311,
+      "3": 310,
+      "4": 285,
+      "5": 0
+    },
+    "n_choices_test": {
+      "3": 4,
+      "4": 1165,
+      "5": 3
+    },
+    "label_scheme_test": {
+      "digits": 22,
+      "letters": 1150
+    },
+    "chi2_uniform_4opt_test": 5.0841201716738205,
+    "p_value": 0.16574007081216796,
+    "majority_position_acc_4opt_test": 0.2652360515021459,
+    "random_guess_acc_test": 0.25015642775881686
+  },
+  "gsm8k_answers": [
+    {
+      "split": "train",
+      "n": 7473,
+      "unparseable answers": 0,
+      "integer %": 100.0,
+      "negative %": 0.04,
+      "median answer": 44.0,
+      "max answer": 192000000,
+      "steps mean": 3.17,
+      "steps median": 3.0,
+      "steps max": 9,
+      "solution lines mean": 3.58
+    },
+    {
+      "split": "test",
+      "n": 1319,
+      "unparseable answers": 0,
+      "integer %": 100.0,
+      "negative %": 0.15,
+      "median answer": 42.0,
+      "max answer": 2880000,
+      "steps mean": 3.25,
+      "steps median": 3.0,
+      "steps max": 8,
+      "solution lines mean": 3.66
+    }
+  ],
+  "math500": {
+    "subject_counts": {
+      "Algebra": 124,
+      "Intermediate Algebra": 97,
+      "Prealgebra": 82,
+      "Number Theory": 62,
+      "Precalculus": 56,
+      "Geometry": 41,
+      "Counting & Probability": 38
+    },
+    "level_counts": {
+      "1": 43,
+      "2": 90,
+      "3": 105,
+      "4": 128,
+      "5": 134
+    },
+    "answer_types": {
+      "integer": 311,
+      "radical / pi / power expression": 62,
+      "fraction": 50,
+      "symbolic (variables)": 23,
+      "tuple / interval": 19,
+      "text": 10,
+      "list of values": 9,
+      "other": 9,
+      "decimal": 7
+    }
+  },
+  "lengths_qwen3_tokens": [
+    {
+      "dataset": "GSM8K test",
+      "field": "question",
+      "mean": 61.3,
+      "median": 57.0,
+      "p95": 105.0,
+      "max": 188
+    },
+    {
+      "dataset": "GSM8K test",
+      "field": "full PoC prompt (chat template)",
+      "mean": 108.3,
+      "median": 104.0,
+      "p95": 152.0,
+      "max": 235
+    },
+    {
+      "dataset": "GSM8K test",
+      "field": "reference solution",
+      "mean": 119.4,
+      "median": 110.0,
+      "p95": 216.0,
+      "max": 406
+    },
+    {
+      "dataset": "GSM8K train",
+      "field": "question",
+      "mean": 59.6,
+      "median": 56.0,
+      "p95": 101.0,
+      "max": 212
+    },
+    {
+      "dataset": "MATH-500",
+      "field": "problem",
+      "mean": 70.9,
+      "median": 50.0,
+      "p95": 201.0999999999999,
+      "max": 791
+    },
+    {
+      "dataset": "MATH-500",
+      "field": "reference solution",
+      "mean": 219.3,
+      "median": 165.0,
+      "p95": 594.5999999999995,
+      "max": 1389
+    },
+    {
+      "dataset": "ARC-Challenge test",
+      "field": "question + options",
+      "mean": 60.6,
+      "median": 57.0,
+      "p95": 104.0,
+      "max": 191
+    },
+    {
+      "dataset": "ARC-Easy test",
+      "field": "question + options",
+      "mean": 50.9,
+      "median": 47.0,
+      "p95": 91.0,
+      "max": 187
+    }
+  ],
+  "share_reference_longer_than_budget": {
+    "GSM8K test reference solutions": 0.0,
+    "MATH-500 reference solutions": 0.082
+  },
+  "duplicates_within_split": [
+    {
+      "split": "GSM8K train",
+      "items": 7473,
+      "exact duplicates": 0,
+      "pairs cos >= 0.9": 3,
+      "pairs cos >= 0.8": 25
+    },
+    {
+      "split": "GSM8K test",
+      "items": 1319,
+      "exact duplicates": 0,
+      "pairs cos >= 0.9": 1,
+      "pairs cos >= 0.8": 1
+    },
+    {
+      "split": "MATH-500",
+      "items": 500,
+      "exact duplicates": 0,
+      "pairs cos >= 0.9": 0,
+      "pairs cos >= 0.8": 1
+    },
+    {
+      "split": "MATH train",
+      "items": 7500,
+      "exact duplicates": 1,
+      "pairs cos >= 0.9": 208,
+      "pairs cos >= 0.8": 606
+    },
+    {
+      "split": "ARC-Challenge train",
+      "items": 1119,
+      "exact duplicates": 1,
+      "pairs cos >= 0.9": 1,
+      "pairs cos >= 0.8": 1
+    },
+    {
+      "split": "ARC-Challenge validation",
+      "items": 299,
+      "exact duplicates": 0,
+      "pairs cos >= 0.9": 0,
+      "pairs cos >= 0.8": 0
+    },
+    {
+      "split": "ARC-Challenge test",
+      "items": 1172,
+      "exact duplicates": 0,
+      "pairs cos >= 0.9": 2,
+      "pairs cos >= 0.8": 4
+    }
+  ],
+  "leakage": [
+    {
+      "comparison": "GSM8K train \u2192 GSM8K test",
+      "test items": 1319,
+      "exact matches": 0,
+      "max cos >= 0.9": 0,
+      "max cos >= 0.8": 1,
+      "median max cos": 0.179
+    },
+    {
+      "comparison": "MATH train \u2192 MATH-500",
+      "test items": 500,
+      "exact matches": 0,
+      "max cos >= 0.9": 22,
+      "max cos >= 0.8": 43,
+      "median max cos": 0.43
+    },
+    {
+      "comparison": "ARC-C train+val \u2192 ARC-C test",
+      "test items": 1172,
+      "exact matches": 0,
+      "max cos >= 0.9": 2,
+      "max cos >= 0.8": 4,
+      "median max cos": 0.152
+    },
+    {
+      "comparison": "ARC-Easy (all splits) \u2192 ARC-C test",
+      "test items": 1172,
+      "exact matches": 0,
+      "max cos >= 0.9": 0,
+      "max cos >= 0.8": 2,
+      "median max cos": 0.184
+    }
+  ],
+  "arc_near_duplicate_pairs": [
+    {
+      "cos": 0.972,
+      "test id": "Mercury_406136",
+      "twin id": "Mercury_7107380 (train)",
+      "test answer": "an inference made from observations.",
+      "twin answer": "an inference made from observations.",
+      "same answer": true
+    },
+    {
+      "cos": 0.951,
+      "test id": "Mercury_410026",
+      "twin id": "Mercury_7175455 (validation)",
+      "test answer": "behavioral adaptation",
+      "twin answer": "behavioral adaptations",
+      "same answer": true
+    },
+    {
+      "cos": 0.977,
+      "test id": "LEAP__8_10365",
+      "twin id": "LEAP_2000_8_2 (test)",
+      "test answer": "Erosion is slower than uplift at El Cajon Pass.",
+      "twin answer": "Erosion is slower than uplift at El Cajon Pass.",
+      "same answer": true
+    },
+    {
+      "cos": 0.958,
+      "test id": "LEAP_2002_4_10247",
+      "twin id": "LEAP__4_10225 (test)",
+      "test answer": "Earth rotates on its axis.",
+      "twin answer": "Earth rotates on its axis.",
+      "same answer": true
+    }
+  ],
+  "math500_near_duplicates": {
+    "items_cos_ge_0.9": 22,
+    "items_same_answer": [
+      "test/intermediate_algebra/279.json",
+      "test/intermediate_algebra/337.json",
+      "test/precalculus/819.json"
+    ]
+  },
+  "math500_vs_math_test": {
+    "found_in_math_test": 500,
+    "subject_chi2_p": 0.5238675288589765,
+    "level_chi2_p": 0.9188076929865728
+  },
+  "benchmark_comparison": [
+    {
+      "benchmark": "GSM8K",
+      "test items": 1319,
+      "answer format": "integer (open)",
+      "scoring": "numeric match",
+      "median input tokens": 57,
+      "median reference solution tokens": 110,
+      "random-guess accuracy": "\u22480"
+    },
+    {
+      "benchmark": "MATH-500",
+      "test items": 500,
+      "answer format": "LaTeX expression (open)",
+      "scoring": "symbolic equivalence",
+      "median input tokens": 50,
+      "median reference solution tokens": 165,
+      "random-guess accuracy": "\u22480"
+    },
+    {
+      "benchmark": "ARC-Challenge",
+      "test items": 1172,
+      "answer format": "option label (closed)",
+      "scoring": "exact label match",
+      "median input tokens": 57,
+      "median reference solution tokens": "-",
+      "random-guess accuracy": "25.0%"
+    },
+    {
+      "benchmark": "ARC-Easy",
+      "test items": 2376,
+      "answer format": "option label (closed)",
+      "scoring": "exact label match",
+      "median input tokens": 47,
+      "median reference solution tokens": "-",
+      "random-guess accuracy": "25.0%"
+    }
+  ],
+  "poc_sample": {
+    "indices": [
+      1309,
+      228,
+      51,
+      563,
+      501,
+      457,
+      285,
+      209,
+      1116,
+      178,
+      1209,
+      864,
+      65,
+      61,
+      191,
+      447,
+      476,
+      1034,
+      1232,
+      54,
+      1149,
+      407,
+      859,
+      451,
+      919,
+      1206,
+      569,
+      13,
+      326,
+      865
+    ],
+    "comparison": {
+      "full test (n=1319)": {
+        "median prompt tokens": 104.0,
+        "mean calculator steps": 3.25,
+        "median reference-solution tokens": 110.0
+      },
+      "PoC sample (n=30)": {
+        "median prompt tokens": 103.5,
+        "mean calculator steps": 3.03,
+        "median reference-solution tokens": 100.0
+      }
+    }
+  },
+  "ci_halfwidths": [
+    {
+      "setting": "GSM8K PoC sample",
+      "n": 30,
+      "accuracy assumed": 0.867,
+      "95% CI half-width (pp)": 12.2
+    },
+    {
+      "setting": "GSM8K test",
+      "n": 1319,
+      "accuracy assumed": 0.867,
+      "95% CI half-width (pp)": 1.8
+    },
+    {
+      "setting": "MATH-500",
+      "n": 500,
+      "accuracy assumed": 0.6,
+      "95% CI half-width (pp)": 4.3
+    },
+    {
+      "setting": "ARC-Challenge test",
+      "n": 1172,
+      "accuracy assumed": 0.8,
+      "95% CI half-width (pp)": 2.3
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Comparison of the evaluation benchmarks and ARC-Easy (test splits).}
+\label{tab:eda_benchmark_comparison}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrllrll}
+\toprule
+ & test items & answer format & scoring & median input tokens & median reference solution tokens & random-guess accuracy \\
+benchmark &  &  &  &  &  &  \\
+\midrule
+GSM8K & 1319 & integer (open) & numeric match & 57 & 110 & $\approx$0 \\
+MATH-500 & 500 & LaTeX expression (open) & symbolic equivalence & 50 & 165 & $\approx$0 \\
+ARC-Challenge & 1172 & option label (closed) & exact label match & 57 & - & 25.0\% \\
+ARC-Easy & 2376 & option label (closed) & exact label match & 47 & - & 25.0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

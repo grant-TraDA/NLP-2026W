@@ -1,0 +1,241 @@
+% Exploratory data analysis (Phase 2, criterion 2.2).
+% Every number below comes from notebooks/eda.ipynb; the machine-readable
+% copy is results/eda/eda_summary.json and the full tables are in
+% results/eda/latex/.
+
+\section{Exploratory Data Analysis}
+\label{sec:eda}
+
+We evaluate models only on the test splits of the three benchmarks and
+train nothing. The remaining splits serve two purposes. They are
+\emph{leakage sources}, whose items should not reappear in a test split.
+They are also \emph{comparison sets}: the full MATH test split
+(5,000 problems, \texttt{EleutherAI/hendrycks\_math}) for MATH-500,
+and ARC-Easy for ARC-Challenge.
+The analysis is in \texttt{notebooks/eda.ipynb}. It loads every dataset
+and the Qwen3-4B tokenizer at a fixed Hugging Face commit and needs no
+GPU. It writes all figures, tables and a JSON summary to
+\texttt{results/eda/}.
+
+\subsection{Labels and answers}
+
+\paragraph{ARC-Challenge.}
+Answer keys are option labels. 1,150 test items use letters and 22 use
+digits, so we map both to the position of the correct option
+(Table~\ref{tab:eda_arc}). Of the test items, 1,165 have four options,
+4 have three and 3 have five. Among the four-option items, the
+distribution is close to uniform ($\chi^2 = 5.08$, $p = 0.17$).
+On those items, always choosing the most frequent position would
+score $26.5\%$, compared with $25.0\%$ for uniform guessing.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Correct option & Train (\%) & Validation (\%) & Test $n$ (\%) \\
+\midrule
+1 (A) & 21.4 & 21.4 & 266 (22.7) \\
+2 (B) & 26.5 & 24.4 & 311 (26.5) \\
+3 (C) & 26.0 & 26.1 & 310 (26.5) \\
+4 (D) & 26.2 & 27.8 & 285 (24.3) \\
+5 (E) & 0.0 & 0.3 & 0 (0.0) \\
+\midrule
+Items & 1,119 & 299 & 1,172 \\
+\bottomrule
+\end{tabular}
+\caption{ARC-Challenge: position of the correct option per split
+(digit labels 1--4 are mapped to A--D).}
+\label{tab:eda_arc}
+\end{table}
+
+\paragraph{GSM8K.}
+All 1,319 test answers are integers (median 42; 0.15\% negative), so
+numeric exact match is a sufficient grader. Reference solutions contain
+3.25 calculator steps on average (median 3, maximum 8). The training
+split is almost identical (3.17 steps).
+
+\paragraph{MATH-500.}
+The 500 problems cover seven subjects. Algebra (124) and Intermediate
+Algebra (97) are the largest, and Counting \& Probability is the
+smallest (38). The problems are skewed towards harder levels: levels 4
+and 5 account for 128 and 134 problems ($52.4\%$), level~1 for only 43.
+Only $62.2\%$ of the reference answers are integers. The rest are
+radicals or expressions with $\pi$ ($12.4\%$), fractions ($10.0\%$),
+symbolic expressions, tuples, intervals or text. String matching would
+therefore mark many correct answers as wrong, which is why we grade
+MATH-500 by symbolic equivalence (Math-Verify).
+
+\subsection{Lengths}
+
+Table~\ref{tab:eda_lengths} gives lengths in Qwen3-4B tokens.
+Questions are short in all three benchmarks (median 50--57 tokens). The
+full GSM8K prompt, including the chat template and the answer-format
+instruction, has a median of 104 tokens. Reference solutions are
+longer than the questions: 110 tokens for GSM8K and 165 for MATH-500.
+No GSM8K reference solution exceeds 512 tokens, but $8.2\%$ of the
+MATH-500 ones do, and the longest has 1,389 tokens. A budget of 512
+generated tokens, as in the GSM8K evaluations, would truncate many MATH-500
+solutions, so MATH-500 runs use a budget of 1,024 tokens.
+Since the prompt is short and the answer is long, most of the compute
+for one question is spent on decoding rather than on the prompt. This
+limits how much prefill-only looping can add to the total cost, and it
+is why we report prefill and decoding FLOPs separately.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Test split & Field & Median & p95 & Max \\
+\midrule
+GSM8K & question & 57 & 105 & 188 \\
+GSM8K & full prompt & 104 & 152 & 235 \\
+GSM8K & reference solution & 110 & 216 & 406 \\
+MATH-500 & problem & 50 & 201 & 791 \\
+MATH-500 & reference solution & 165 & 595 & 1,389 \\
+ARC-Challenge & question + options & 57 & 104 & 191 \\
+ARC-Easy & question + options & 47 & 91 & 187 \\
+\bottomrule
+\end{tabular}
+\caption{Lengths in Qwen3-4B tokens (test splits). The full prompt
+includes the chat template and the GSM8K answer-format instruction.}
+\label{tab:eda_lengths}
+\end{table}
+
+\subsection{Duplicates and leakage}
+
+We lowercase all texts and collapse whitespace. Items whose texts then
+match exactly are exact duplicates. Near duplicates are pairs with a
+TF-IDF cosine similarity of at least 0.9 (words and punctuation as
+tokens), and we inspect every such pair manually.
+
+\paragraph{Within a split.}
+No evaluated test split contains an exact duplicate. The GSM8K test
+split has one near-duplicate pair, but its two questions ask different
+things. The ARC-Challenge test split has two pairs that ask the same
+question with the same answer (items \texttt{LEAP\_\_8\_10365} and
+\texttt{LEAP\_2002\_4\_10247} and their twins). Together they
+contribute at most 0.2~pp to accuracy.
+
+\paragraph{Between splits.}
+For each test item we take the most similar item of the leakage source
+(Table~\ref{tab:eda_leakage}). No test item appears verbatim in a
+source split.
+\begin{itemize}\setlength\itemsep{0pt}
+\item GSM8K is clean. The closest train--test pair (cosine 0.81) uses
+  the same template with different names and numbers.
+\item In ARC-Challenge, two test items have a near-identical twin with
+  the same answer in train (\texttt{Mercury\_406136}) or validation
+  (\texttt{Mercury\_410026}). No ARC-Easy question is a near duplicate
+  of an ARC-Challenge test question.
+\item In MATH-500, 22 problems have a training problem with cosine
+  $\ge 0.9$. Similarities are generally higher here (median 0.43 vs.\
+  0.15--0.18) because MATH problems share \LaTeX{} notation and
+  diagram code. Manual inspection shows that 21 of the 22 only share a
+  diagram or a template and ask a different question; three of them
+  have the same answer by coincidence. Only one problem
+  (\texttt{test/intermediate\_algebra/\allowbreak 337.json}) is a reworded copy of
+  a training problem.
+\end{itemize}
+The three true twins (two in ARC-Challenge, one in MATH-500) can change
+accuracy by at most 0.2~pp. We keep them and do not build filtered test
+sets. If few-shot examples are used, they must not be taken from the
+twins.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Source $\rightarrow$ test split & Exact & $\ge 0.9$ & $\ge 0.8$ & Median \\
+\midrule
+GSM8K train $\rightarrow$ test & 0 & 0 & 1 & 0.18 \\
+MATH train $\rightarrow$ MATH-500 & 0 & 22 & 43 & 0.43 \\
+ARC-C train+val $\rightarrow$ test & 0 & 2 & 4 & 0.15 \\
+ARC-Easy $\rightarrow$ ARC-C test & 0 & 0 & 2 & 0.18 \\
+\bottomrule
+\end{tabular}
+\caption{Leakage between splits: number of test items whose most
+similar source item is an exact match or has a TF-IDF cosine of at
+least 0.9 or 0.8, and the median of that maximum similarity.
+Test sizes: GSM8K 1,319, MATH-500 500, ARC-Challenge 1,172.}
+\label{tab:eda_leakage}
+\end{table}
+
+\subsection{Comparison with other datasets}
+
+We explicitly compare our chosen benchmarks against two larger or easier
+reference datasets (full MATH and ARC-Easy) to justify each dataset
+selection as a deliberate experimental design choice.
+
+\paragraph{MATH-500 vs.\ full MATH.}
+All 500 problems of MATH-500 occur in the 5,000-problem MATH test
+split. Their subject and level proportions do not differ from those of
+the full test split ($\chi^2$ tests: $p = 0.52$ for subjects,
+$p = 0.92$ for levels). For example, levels 4--5 make up $52.4\%$ of
+MATH-500 and $50.8\%$ of MATH test. Choosing MATH-500 over full MATH is
+therefore a deliberate compute-efficiency design choice: it preserves
+the full difficulty distribution while reducing inference cost by
+$10\times$.
+
+\paragraph{ARC-Challenge vs.\ ARC-Easy.}
+Both come from the same source and share the multiple-choice format, but
+ARC-Easy questions are shorter (median 47 vs.\ 57 tokens with options)
+and were solved by simple retrieval and co-occurrence baselines, whereas
+ARC-Challenge retains only the harder residual questions
+\cite{clark2018arc}. Selecting ARC-Challenge over ARC-Easy is therefore
+an intentional design choice to avoid ceiling effects on trivial lookup
+items and test iterative reasoning where extra computation has room to
+help; ARC-Easy serves strictly as a leakage source and reference
+distribution. GSM8K has no separate subset/difficulty split of its own
+and is instead compared directly against MATH-500 and ARC-Challenge in
+length and answer structure (Table~\ref{tab:eda_lengths}).
+
+\subsection{Consequences for the evaluation}
+
+\paragraph{Sample size.}
+Training-free looping is expected to change accuracy by 1--3~pp.
+Table~\ref{tab:eda_ci} gives the half-width of a 95\% Wilson interval
+for a single accuracy. With 30 questions it is $\pm 12.2$~pp.
+The midterm NF4 pilot used naive looping and scored 26/30 at both
+$K=1$ and $K=2$. This sample is too small to resolve gains of
+1--3~pp, even though the 30 questions are representative of the
+GSM8K test split (Kolmogorov--Smirnov tests on prompt length,
+$p = 0.70$, and on the number of calculator steps, $p = 0.59$). Even on the full test
+splits a single accuracy has an interval of 1.8--4.3~pp. Because every
+configuration answers the same questions, we compare each $K>1$ with
+$K=1$ by McNemar's test on the discordant questions. This paired test
+is more sensitive than comparing two separate intervals.
+Greedy decoding is deterministic, so we estimate uncertainty by
+bootstrapping over questions rather than by repeated runs.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Setting & $n$ & Assumed acc. & $\pm$pp \\
+\midrule
+Midterm NF4 pilot & 30 & 0.867 & 12.2 \\
+GSM8K test & 1,319 & 0.867 & 1.8 \\
+MATH-500 & 500 & 0.600 & 4.3 \\
+ARC-Challenge test & 1,172 & 0.800 & 2.3 \\
+\bottomrule
+\end{tabular}
+\caption{Half-width of the 95\% Wilson confidence interval of a single
+accuracy (test splits).}
+\label{tab:eda_ci}
+\end{table}
+
+\paragraph{Contamination.}
+The pretraining corpora of Qwen3, Ouro and Huginn are not public, so we
+cannot measure their overlap with the three benchmarks. All three have
+been public since 2018--2021 and probably appear in web-scale training
+data. Our main comparisons are made within one model ($K$ loops vs.\
+$K=1$ with the same weights), so memorisation affects both sides of a
+comparison equally. We interpret comparisons across models with more
+caution.

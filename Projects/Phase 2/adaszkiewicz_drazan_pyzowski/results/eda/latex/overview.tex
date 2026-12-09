@@ -1,0 +1,15 @@
+\begin{table}[t]
+\caption{Evaluation benchmarks and comparison sets: number of items per split and the licence declared on the Hugging Face dataset card.}
+\label{tab:eda_overview}
+\resizebox{\linewidth}{!}{\begin{tabular}{llllrl}
+\toprule
+dataset & source & train & validation & test & licence (HF card) \\
+\midrule
+GSM8K & openai/gsm8k (main) & 7473 & - & 1319 & mit \\
+MATH-500 & HuggingFaceH4/MATH-500 & - & - & 500 & not declared on card \\
+ARC-Challenge & allenai/ai2\_arc (ARC-Challenge) & 1119 & 299 & 1172 & cc-by-sa-4.0 \\
+ARC-Easy (comparison) & allenai/ai2\_arc (ARC-Easy) & 2251 & 570 & 2376 & cc-by-sa-4.0 \\
+MATH full (comparison) & EleutherAI/hendrycks\_math & 7500 & - & 5000 & mit \\
+\bottomrule
+\end{tabular}}
+\end{table}

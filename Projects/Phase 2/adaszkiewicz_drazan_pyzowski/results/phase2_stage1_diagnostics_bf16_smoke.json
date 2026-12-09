@@ -1,0 +1,963 @@
+{
+  "status": "complete",
+  "stage": "stage1_diagnostics",
+  "model": {
+    "model_type": "qwen3",
+    "model_name_or_path": "Qwen/Qwen3-4B",
+    "num_loops": 1,
+    "layer_start": 15,
+    "layer_end": 18,
+    "preset_block": "middle",
+    "mode": "damped_euler",
+    "prefill_only": true,
+    "halt_eps": null,
+    "ouro_exit_threshold": 1.0,
+    "torch_dtype": "bfloat16",
+    "device_map": "cuda:0",
+    "load_in_4bit": false,
+    "load_in_8bit": false,
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "dataset": {
+    "id": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "config": "main",
+    "split": "test",
+    "seed": 42
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "gpu_total_memory_mib": 12287.5,
+  "cuda_version": "12.6",
+  "python_version": "3.12.4",
+  "package_versions": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.23.0",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.4.0",
+    "accelerate": "1.16.0"
+  },
+  "prompt_template": "{question}\n\nSolve the problem briefly. End with a plain-text line in the format Final answer: <number>. Give just the number on that line, with no units or Markdown.",
+  "enable_thinking": false,
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "logits_to_keep": 1
+  },
+  "num_prompts": 2,
+  "example_ids": [
+    1309,
+    228
+  ],
+  "elapsed_sec": 5.610465600002499,
+  "records": [
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "baseline",
+      "K": 1,
+      "effective_depth": 36.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2017.22998046875,
+      "logit_norm_std": 241.99693785160585,
+      "logit_norm_pct_vs_k1": 0.0,
+      "kl_div_vs_k1_mean": 0.0,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.3745392635464668,
+      "block_cos_sim_to_k1_mean": 1.0,
+      "block_rel_shift_from_k1_mean": 0.0,
+      "block_rel_shift_from_x0_mean": 0.6942157745361328,
+      "final_hidden_cos_sim_to_k1_mean": 1.0,
+      "effective_rank_mean": 72.11125619125923,
+      "effective_rank_norm_mean": 0.6869997947321284,
+      "step_deltas_mean": [],
+      "step_deltas_std": [],
+      "mean_latency_ms": 71.53850000031525,
+      "peak_vram_mib": 7746.62548828125
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "naive",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2059.234619140625,
+      "logit_norm_std": 8.252916694678733,
+      "logit_norm_pct_vs_k1": 2.0822929997359174,
+      "kl_div_vs_k1_mean": 0.028788349591195583,
+      "kl_div_vs_k1_std": 0.021239515765805336,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.3524179942905903,
+      "block_cos_sim_to_k1_mean": 0.9491401016712189,
+      "block_rel_shift_from_k1_mean": 0.3921854496002197,
+      "block_rel_shift_from_x0_mean": 0.9653853476047516,
+      "final_hidden_cos_sim_to_k1_mean": 0.9770013093948364,
+      "effective_rank_mean": 72.02401263314812,
+      "effective_rank_norm_mean": 0.6861740254235942,
+      "step_deltas_mean": [
+        0.6942158043384552,
+        0.3921854496002197
+      ],
+      "step_deltas_std": [
+        0.005520014896320302,
+        0.0029355279987837695
+      ],
+      "mean_latency_ms": 87.03300000343006,
+      "peak_vram_mib": 7759.75927734375
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "naive",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1443.8958129882812,
+      "logit_norm_std": 125.9728166666476,
+      "logit_norm_pct_vs_k1": -28.421854376130245,
+      "kl_div_vs_k1_mean": 5.253366112709045,
+      "kl_div_vs_k1_std": 4.799736213449736,
+      "top1_agreement_vs_k1": 0.0,
+      "predictive_entropy_mean": 0.5309141576290131,
+      "block_cos_sim_to_k1_mean": 0.8239002823829651,
+      "block_rel_shift_from_k1_mean": 0.9513944685459137,
+      "block_rel_shift_from_x0_mean": 1.505627691745758,
+      "final_hidden_cos_sim_to_k1_mean": 0.9024575054645538,
+      "effective_rank_mean": 71.60243819581709,
+      "effective_rank_norm_mean": 0.6822233406308373,
+      "step_deltas_mean": [
+        0.6942158043384552,
+        0.3921854496002197,
+        0.28057335317134857,
+        0.23701468855142593
+      ],
+      "step_deltas_std": [
+        0.005520014896320302,
+        0.0029355279987837695,
+        0.0039684418886645045,
+        0.0039150734417375856
+      ],
+      "mean_latency_ms": 94.98460000031628,
+      "peak_vram_mib": 7767.96240234375
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "naive",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1217.904541015625,
+      "logit_norm_std": 80.16771341655033,
+      "logit_norm_pct_vs_k1": -39.62490381326691,
+      "kl_div_vs_k1_mean": 14.270827770233154,
+      "kl_div_vs_k1_std": 2.0240703681308174,
+      "top1_agreement_vs_k1": 0.0,
+      "predictive_entropy_mean": 2.070451498031616,
+      "block_cos_sim_to_k1_mean": 0.617934912443161,
+      "block_rel_shift_from_k1_mean": 2.326735496520996,
+      "block_rel_shift_from_x0_mean": 3.0180617570877075,
+      "final_hidden_cos_sim_to_k1_mean": 0.7289373576641083,
+      "effective_rank_mean": 72.58860178816512,
+      "effective_rank_norm_mean": 0.691655209483649,
+      "step_deltas_mean": [
+        0.6942158043384552,
+        0.3921854496002197,
+        0.28057335317134857,
+        0.23701468855142593,
+        0.21820875257253647,
+        0.2088509425520897,
+        0.2002418115735054,
+        0.19223341345787048
+      ],
+      "step_deltas_std": [
+        0.005520014896320302,
+        0.0029355279987837695,
+        0.0039684418886645045,
+        0.0039150734417375856,
+        0.004089982863057795,
+        0.0038676160903143185,
+        0.004000821205032999,
+        0.005426554259747395
+      ],
+      "mean_latency_ms": 123.61044999852311,
+      "peak_vram_mib": 7784.36865234375
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "damped_euler",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1964.2246704101562,
+      "logit_norm_std": 145.8458663077247,
+      "logit_norm_pct_vs_k1": -2.6276285089852145,
+      "kl_div_vs_k1_mean": 0.029893959872424603,
+      "kl_div_vs_k1_std": 7.178793681519623e-05,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.4037781357765198,
+      "block_cos_sim_to_k1_mean": 0.9861783087253571,
+      "block_rel_shift_from_k1_mean": 0.16210955381393433,
+      "block_rel_shift_from_x0_mean": 0.5803517997264862,
+      "final_hidden_cos_sim_to_k1_mean": 0.9930105209350586,
+      "effective_rank_mean": 72.59393787992153,
+      "effective_rank_norm_mean": 0.6916482772208294,
+      "step_deltas_mean": [
+        0.3470805734395981,
+        0.24806198477745056
+      ],
+      "step_deltas_std": [
+        0.0027408306320876943,
+        0.0004858688696335864
+      ],
+      "mean_latency_ms": 77.193150002131,
+      "peak_vram_mib": 7772.41845703125
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "damped_euler",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1946.1310424804688,
+      "logit_norm_std": 145.69170459981464,
+      "logit_norm_pct_vs_k1": -3.5245826542673018,
+      "kl_div_vs_k1_mean": 0.09267904050648212,
+      "kl_div_vs_k1_std": 0.04303623921070501,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 0.45153312385082245,
+      "block_cos_sim_to_k1_mean": 0.9778295159339905,
+      "block_rel_shift_from_k1_mean": 0.20471277832984924,
+      "block_rel_shift_from_x0_mean": 0.5508078932762146,
+      "final_hidden_cos_sim_to_k1_mean": 0.9890871047973633,
+      "effective_rank_mean": 72.74471531787498,
+      "effective_rank_norm_mean": 0.6931020654139797,
+      "step_deltas_mean": [
+        0.1735781654715538,
+        0.14783231914043427,
+        0.12538456171751022,
+        0.10782221332192421
+      ],
+      "step_deltas_std": [
+        0.0013735341828336534,
+        0.0009104772949565884,
+        0.00021396901317768127,
+        0.00035859065548675027
+      ],
+      "mean_latency_ms": 96.65929999755463,
+      "peak_vram_mib": 7768.46044921875
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "damped_euler",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1948.4810791015625,
+      "logit_norm_std": 141.98638565499104,
+      "logit_norm_pct_vs_k1": -3.40808445406964,
+      "kl_div_vs_k1_mean": 0.1761905811727047,
+      "kl_div_vs_k1_std": 0.1316191762244202,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 0.4262993335723877,
+      "block_cos_sim_to_k1_mean": 0.9736508429050446,
+      "block_rel_shift_from_k1_mean": 0.22296375781297684,
+      "block_rel_shift_from_x0_mean": 0.5389600694179535,
+      "final_hidden_cos_sim_to_k1_mean": 0.9873025417327881,
+      "effective_rank_mean": 72.77184648852881,
+      "effective_rank_norm_mean": 0.6933722126489394,
+      "step_deltas_mean": [
+        0.08678172156214714,
+        0.08050636947154999,
+        0.07428880408406258,
+        0.06850141286849976,
+        0.06322992593050003,
+        0.05856166034936905,
+        0.05444730632007122,
+        0.050925180315971375
+      ],
+      "step_deltas_std": [
+        0.0006876837853719386,
+        0.0006190423742158839,
+        0.00044149350650767884,
+        0.0002735119734114468,
+        8.412510962774449e-05,
+        5.9058271475890265e-06,
+        0.00021855511713127294,
+        0.00031216063349593666
+      ],
+      "mean_latency_ms": 124.93414999698871,
+      "peak_vram_mib": 7784.86669921875
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "uniform_avg",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1964.5143432617188,
+      "logit_norm_std": 191.74859379726558,
+      "logit_norm_pct_vs_k1": -2.6132685770802175,
+      "kl_div_vs_k1_mean": 0.16298149852082133,
+      "kl_div_vs_k1_std": 0.2180712245537078,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.20899059996008873,
+      "block_cos_sim_to_k1_mean": 0.980520486831665,
+      "block_rel_shift_from_k1_mean": 0.19322723150253296,
+      "block_rel_shift_from_x0_mean": 0.5384005010128021,
+      "final_hidden_cos_sim_to_k1_mean": 0.9908085465431213,
+      "effective_rank_mean": 72.60674582934209,
+      "effective_rank_norm_mean": 0.6918018862769353,
+      "step_deltas_mean": [
+        0.6942158043384552,
+        0.3921854496002197
+      ],
+      "step_deltas_std": [
+        0.005520014896320302,
+        0.0029355279987837695
+      ],
+      "mean_latency_ms": 72.24569999743835,
+      "peak_vram_mib": 7772.41845703125
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "uniform_avg",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1849.0525512695312,
+      "logit_norm_std": 58.503159717425525,
+      "logit_norm_pct_vs_k1": -8.337047873943398,
+      "kl_div_vs_k1_mean": 0.21544075571000576,
+      "kl_div_vs_k1_std": 0.2590740567893238,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 0.34687722474336624,
+      "block_cos_sim_to_k1_mean": 0.9445457756519318,
+      "block_rel_shift_from_k1_mean": 0.3750135898590088,
+      "block_rel_shift_from_x0_mean": 0.8418507874011993,
+      "final_hidden_cos_sim_to_k1_mean": 0.9741327464580536,
+      "effective_rank_mean": 72.37611429119147,
+      "effective_rank_norm_mean": 0.6895473338241325,
+      "step_deltas_mean": [
+        0.6942158043384552,
+        0.3921854496002197,
+        0.28057335317134857,
+        0.23701468855142593
+      ],
+      "step_deltas_std": [
+        0.005520014896320302,
+        0.0029355279987837695,
+        0.0039684418886645045,
+        0.0039150734417375856
+      ],
+      "mean_latency_ms": 96.02045000065118,
+      "peak_vram_mib": 7768.46044921875
+    },
+    {
+      "preset_block": "middle",
+      "layer_range": [
+        15,
+        18
+      ],
+      "mode": "uniform_avg",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1394.4473266601562,
+      "logit_norm_std": 124.71863435089558,
+      "logit_norm_pct_vs_k1": -30.873160712388177,
+      "kl_div_vs_k1_mean": 6.051368772983551,
+      "kl_div_vs_k1_std": 6.015001225104856,
+      "top1_agreement_vs_k1": 0.0,
+      "predictive_entropy_mean": 0.7357024028897285,
+      "block_cos_sim_to_k1_mean": 0.8164107501506805,
+      "block_rel_shift_from_k1_mean": 0.9467599093914032,
+      "block_rel_shift_from_x0_mean": 1.4551490545272827,
+      "final_hidden_cos_sim_to_k1_mean": 0.8927330672740936,
+      "effective_rank_mean": 71.98542419701448,
+      "effective_rank_norm_mean": 0.6857684524081606,
+      "step_deltas_mean": [
+        0.6942158043384552,
+        0.3921854496002197,
+        0.28057335317134857,
+        0.23701468855142593,
+        0.21820875257253647,
+        0.2088509425520897,
+        0.2002418115735054,
+        0.19223341345787048
+      ],
+      "step_deltas_std": [
+        0.005520014896320302,
+        0.0029355279987837695,
+        0.0039684418886645045,
+        0.0039150734417375856,
+        0.004089982863057795,
+        0.0038676160903143185,
+        0.004000821205032999,
+        0.005426554259747395
+      ],
+      "mean_latency_ms": 114.80269999810844,
+      "peak_vram_mib": 7784.86669921875
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "baseline",
+      "K": 1,
+      "effective_depth": 36.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2017.22998046875,
+      "logit_norm_std": 241.99693785160585,
+      "logit_norm_pct_vs_k1": 0.0,
+      "kl_div_vs_k1_mean": 0.0,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.3745392635464668,
+      "block_cos_sim_to_k1_mean": 1.0,
+      "block_rel_shift_from_k1_mean": 0.0,
+      "block_rel_shift_from_x0_mean": 4.297307252883911,
+      "final_hidden_cos_sim_to_k1_mean": 1.0,
+      "effective_rank_mean": 72.11125619125923,
+      "effective_rank_norm_mean": 0.6869997947321284,
+      "step_deltas_mean": [],
+      "step_deltas_std": [],
+      "mean_latency_ms": 72.07579999885638,
+      "peak_vram_mib": 7769.78173828125
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "naive",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 982.9680480957031,
+      "logit_norm_std": 401.25508853936975,
+      "logit_norm_pct_vs_k1": -51.271394059526735,
+      "kl_div_vs_k1_mean": 10.339061737060547,
+      "kl_div_vs_k1_std": 0.7648513353943532,
+      "top1_agreement_vs_k1": 0.0,
+      "predictive_entropy_mean": 8.408846855163574,
+      "block_cos_sim_to_k1_mean": 0.5148657262325287,
+      "block_rel_shift_from_k1_mean": 2.3715678453445435,
+      "block_rel_shift_from_x0_mean": 11.36505651473999,
+      "final_hidden_cos_sim_to_k1_mean": 0.6778032779693604,
+      "effective_rank_mean": 54.04564335616962,
+      "effective_rank_norm_mean": 0.515369424591763,
+      "step_deltas_mean": [
+        4.297308921813965,
+        2.3715678453445435
+      ],
+      "step_deltas_std": [
+        0.1022725310721712,
+        0.25926296686688377
+      ],
+      "mean_latency_ms": 73.86015000156476,
+      "peak_vram_mib": 7759.75927734375
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "naive",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 240.1339340209961,
+      "logit_norm_std": 0.6124065215052376,
+      "logit_norm_pct_vs_k1": -88.09585737144381,
+      "kl_div_vs_k1_mean": 11.998540878295898,
+      "kl_div_vs_k1_std": 0.6195586731101422,
+      "top1_agreement_vs_k1": 0.0,
+      "predictive_entropy_mean": 11.77681827545166,
+      "block_cos_sim_to_k1_mean": 0.17531798034906387,
+      "block_rel_shift_from_k1_mean": 667.3615112304688,
+      "block_rel_shift_from_x0_mean": 1610.6912841796875,
+      "final_hidden_cos_sim_to_k1_mean": 0.16112727671861649,
+      "effective_rank_mean": 27.62869629721194,
+      "effective_rank_norm_mean": 0.26218489830800207,
+      "step_deltas_mean": [
+        4.297308921813965,
+        2.3715678453445435,
+        64.22539329528809,
+        13.447114944458008
+      ],
+      "step_deltas_std": [
+        0.1022725310721712,
+        0.25926296686688377,
+        6.682483309489099,
+        1.103575778807554
+      ],
+      "mean_latency_ms": 93.31965000092168,
+      "peak_vram_mib": 7767.96240234375
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "naive",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 230.64295196533203,
+      "logit_norm_std": 0.2813170639934823,
+      "logit_norm_pct_vs_k1": -88.56635315762377,
+      "kl_div_vs_k1_mean": 12.218311786651611,
+      "kl_div_vs_k1_std": 0.6785082900105714,
+      "top1_agreement_vs_k1": 0.0,
+      "predictive_entropy_mean": 11.783815383911133,
+      "block_cos_sim_to_k1_mean": 0.11083665490150452,
+      "block_rel_shift_from_k1_mean": 2750.646484375,
+      "block_rel_shift_from_x0_mean": 6574.885986328125,
+      "final_hidden_cos_sim_to_k1_mean": 0.07569466903805733,
+      "effective_rank_mean": 23.13435101504991,
+      "effective_rank_norm_mean": 0.21961572332455814,
+      "step_deltas_mean": [
+        4.297308921813965,
+        2.3715678453445435,
+        64.22539329528809,
+        13.447114944458008,
+        2.0102005004882812,
+        0.7851568907499313,
+        0.933436781167984,
+        0.299022912979126
+      ],
+      "step_deltas_std": [
+        0.1022725310721712,
+        0.25926296686688377,
+        6.682483309489099,
+        1.103575778807554,
+        0.05096902684119437,
+        0.43613350212173013,
+        0.811599060329242,
+        0.031131643212026345
+      ],
+      "mean_latency_ms": 111.61640000136686,
+      "peak_vram_mib": 7784.36865234375
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "damped_euler",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1866.5816650390625,
+      "logit_norm_std": 73.36284644857881,
+      "logit_norm_pct_vs_k1": -7.46807834943445,
+      "kl_div_vs_k1_mean": 0.4780750572681427,
+      "kl_div_vs_k1_std": 0.6599505689958912,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 0.5330529101192951,
+      "block_cos_sim_to_k1_mean": 0.9092160165309906,
+      "block_rel_shift_from_k1_mean": 0.40212805569171906,
+      "block_rel_shift_from_x0_mean": 4.328320741653442,
+      "final_hidden_cos_sim_to_k1_mean": 0.9321769177913666,
+      "effective_rank_mean": 68.25649672049806,
+      "effective_rank_norm_mean": 0.6508039726745098,
+      "step_deltas_mean": [
+        2.1478806734085083,
+        0.6000206470489502
+      ],
+      "step_deltas_std": [
+        0.05101066792752314,
+        0.0023506983288466036
+      ],
+      "mean_latency_ms": 71.37774999864632,
+      "peak_vram_mib": 7772.41845703125
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "damped_euler",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1539.3624877929688,
+      "logit_norm_std": 4.537585007348098,
+      "logit_norm_pct_vs_k1": -23.68929161784209,
+      "kl_div_vs_k1_mean": 2.619755230844021,
+      "kl_div_vs_k1_std": 3.464966647217538,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 0.4254385232925415,
+      "block_cos_sim_to_k1_mean": 0.9058699309825897,
+      "block_rel_shift_from_k1_mean": 0.5229088366031647,
+      "block_rel_shift_from_x0_mean": 4.646396160125732,
+      "final_hidden_cos_sim_to_k1_mean": 0.9540623426437378,
+      "effective_rank_mean": 71.39970397989069,
+      "effective_rank_norm_mean": 0.6807375338704541,
+      "step_deltas_mean": [
+        1.0754898190498352,
+        0.3627350628376007,
+        0.2798768877983093,
+        0.3549361974000931
+      ],
+      "step_deltas_std": [
+        0.025612555546373282,
+        0.0028181911725294402,
+        0.002382814227411905,
+        0.14196409384963884
+      ],
+      "mean_latency_ms": 91.94505000050412,
+      "peak_vram_mib": 7768.46044921875
+    },
+    {
+      "preset_block": "early",
+      "layer_range": [
+        3,
+        6
+      ],
+      "mode": "damped_euler",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1371.251220703125,
+      "logit_norm_std": 154.98085382722584,
+      "logit_norm_pct_vs_k1": -32.02305964218898,
+      "kl_div_vs_k1_mean": 4.21586493588984,
+      "kl_div_vs_k1_std": 5.918777301532139,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 0.04225902212783694,
+      "block_cos_sim_to_k1_mean": 0.8773319125175476,
+      "block_rel_shift_from_k1_mean": 4.1058509349823,
+      "block_rel_shift_from_x0_mean": 13.98668909072876,
+      "final_hidden_cos_sim_to_k1_mean": 0.9200727939605713,
+      "effective_rank_mean": 71.62822143231321,
+      "effective_rank_norm_mean": 0.6829054713021863,
+      "step_deltas_mean": [
+        0.5370041728019714,
+        0.21836425364017487,
+        0.1805848926305771,
+        0.15536831319332123,
+        0.1422995999455452,
+        0.18903867155313492,
+        0.6327402293682098,
+        0.29528434574604034
+      ],
+      "step_deltas_std": [
+        0.012770832273588979,
+        0.0015052325477180695,
+        0.001755163359387671,
+        0.0012836665650962995,
+        0.004710321252865389,
+        0.0624949781870292,
+        0.3005865609858145,
+        0.11662823236373958
+      ],
+      "mean_latency_ms": 120.54239999997662,
+      "peak_vram_mib": 7784.86669921875
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "baseline",
+      "K": 1,
+      "effective_depth": 36.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2017.22998046875,
+      "logit_norm_std": 241.99693785160585,
+      "logit_norm_pct_vs_k1": 0.0,
+      "kl_div_vs_k1_mean": 0.0,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.3745392635464668,
+      "block_cos_sim_to_k1_mean": 1.0,
+      "block_rel_shift_from_k1_mean": 0.0,
+      "block_rel_shift_from_x0_mean": 1.1140530109405518,
+      "final_hidden_cos_sim_to_k1_mean": 1.0,
+      "effective_rank_mean": 72.11125619125923,
+      "effective_rank_norm_mean": 0.6869997947321284,
+      "step_deltas_mean": [],
+      "step_deltas_std": [],
+      "mean_latency_ms": 63.19860000076005,
+      "peak_vram_mib": 7769.78173828125
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "naive",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2495.4232177734375,
+      "logit_norm_std": 168.88026676190694,
+      "logit_norm_pct_vs_k1": 23.70543973342932,
+      "kl_div_vs_k1_mean": 0.927405864931643,
+      "kl_div_vs_k1_std": 1.2839399703855008,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.03426593169569969,
+      "block_cos_sim_to_k1_mean": 0.9747754335403442,
+      "block_rel_shift_from_k1_mean": 0.5110885500907898,
+      "block_rel_shift_from_x0_mean": 1.9925076365470886,
+      "final_hidden_cos_sim_to_k1_mean": 0.9636527597904205,
+      "effective_rank_mean": 73.76778767377195,
+      "effective_rank_norm_mean": 0.7029010916665706,
+      "step_deltas_mean": [
+        1.1140527725219727,
+        0.5110885500907898
+      ],
+      "step_deltas_std": [
+        0.01893337587545786,
+        0.004760402245608459
+      ],
+      "mean_latency_ms": 73.62284999908297,
+      "peak_vram_mib": 7759.75927734375
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "naive",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2202.2452392578125,
+      "logit_norm_std": 100.896852541979,
+      "logit_norm_pct_vs_k1": 9.171748416413578,
+      "kl_div_vs_k1_mean": 3.0253562927246094,
+      "kl_div_vs_k1_std": 3.962553636752745,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.3409963803132996,
+      "block_cos_sim_to_k1_mean": 0.8869117796421051,
+      "block_rel_shift_from_k1_mean": 1.4987974166870117,
+      "block_rel_shift_from_x0_mean": 3.704463005065918,
+      "final_hidden_cos_sim_to_k1_mean": 0.8336289823055267,
+      "effective_rank_mean": 79.3652951701348,
+      "effective_rank_norm_mean": 0.7562932886074918,
+      "step_deltas_mean": [
+        1.1140527725219727,
+        0.5110885500907898,
+        0.3481738120317459,
+        0.2753332704305649
+      ],
+      "step_deltas_std": [
+        0.01893337587545786,
+        0.004760402245608459,
+        0.005606858477677,
+        0.005885828467970607
+      ],
+      "mean_latency_ms": 93.00619999703486,
+      "peak_vram_mib": 7767.96240234375
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "naive",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 2157.801025390625,
+      "logit_norm_std": 226.88943574340342,
+      "logit_norm_pct_vs_k1": 6.968518527035279,
+      "kl_div_vs_k1_mean": 5.486372709274292,
+      "kl_div_vs_k1_std": 4.684790462205127,
+      "top1_agreement_vs_k1": 0.5,
+      "predictive_entropy_mean": 1.0488143563270569,
+      "block_cos_sim_to_k1_mean": 0.7176734507083893,
+      "block_rel_shift_from_k1_mean": 3.7393373250961304,
+      "block_rel_shift_from_x0_mean": 7.658680200576782,
+      "final_hidden_cos_sim_to_k1_mean": 0.6011925637722015,
+      "effective_rank_mean": 86.03715002117828,
+      "effective_rank_norm_mean": 0.8198357832805541,
+      "step_deltas_mean": [
+        1.1140527725219727,
+        0.5110885500907898,
+        0.3481738120317459,
+        0.2753332704305649,
+        0.23297390341758728,
+        0.20419058948755264,
+        0.1834830865263939,
+        0.16798124462366104
+      ],
+      "step_deltas_std": [
+        0.01893337587545786,
+        0.004760402245608459,
+        0.005606858477677,
+        0.005885828467970607,
+        0.005608143956556582,
+        0.0047182870072339485,
+        0.0036830971875336247,
+        0.002890083159376898
+      ],
+      "mean_latency_ms": 129.023050001706,
+      "peak_vram_mib": 7784.36865234375
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "damped_euler",
+      "K": 2,
+      "effective_depth": 40.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1939.7948608398438,
+      "logit_norm_std": 303.0322856223625,
+      "logit_norm_pct_vs_k1": -3.8386857412714246,
+      "kl_div_vs_k1_mean": 0.03398110647685826,
+      "kl_div_vs_k1_std": 0.044842467099058425,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.3412201702594757,
+      "block_cos_sim_to_k1_mean": 0.9950868189334869,
+      "block_rel_shift_from_k1_mean": 0.09749698266386986,
+      "block_rel_shift_from_x0_mean": 1.0444961190223694,
+      "final_hidden_cos_sim_to_k1_mean": 0.9947865903377533,
+      "effective_rank_mean": 71.95302264519222,
+      "effective_rank_norm_mean": 0.6855219990382508,
+      "step_deltas_mean": [
+        0.5570281445980072,
+        0.36363065242767334
+      ],
+      "step_deltas_std": [
+        0.009525482791401628,
+        7.363054434853188e-05
+      ],
+      "mean_latency_ms": 72.68115000260877,
+      "peak_vram_mib": 7772.41845703125
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "damped_euler",
+      "K": 4,
+      "effective_depth": 48.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1879.8768920898438,
+      "logit_norm_std": 307.890882607156,
+      "logit_norm_pct_vs_k1": -6.8089949935698,
+      "kl_div_vs_k1_mean": 0.08819533209316432,
+      "kl_div_vs_k1_std": 0.11958431650006777,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.29485534131526947,
+      "block_cos_sim_to_k1_mean": 0.9894174635410309,
+      "block_rel_shift_from_k1_mean": 0.14068417996168137,
+      "block_rel_shift_from_x0_mean": 1.0251445770263672,
+      "final_hidden_cos_sim_to_k1_mean": 0.9889783561229706,
+      "effective_rank_mean": 72.02839489316142,
+      "effective_rank_norm_mean": 0.6862627929069838,
+      "step_deltas_mean": [
+        0.2785263657569885,
+        0.22451017051935196,
+        0.18464598059654236,
+        0.15664757043123245
+      ],
+      "step_deltas_std": [
+        0.004655245858573779,
+        0.0018137580155299414,
+        0.00019886990469865349,
+        0.0006328033202546907
+      ],
+      "mean_latency_ms": 91.43530000073952,
+      "peak_vram_mib": 7768.46044921875
+    },
+    {
+      "preset_block": "late",
+      "layer_range": [
+        28,
+        31
+      ],
+      "mode": "damped_euler",
+      "K": 8,
+      "effective_depth": 64.0,
+      "num_prompts": 2,
+      "logit_norm_mean": 1867.9407348632812,
+      "logit_norm_std": 318.6008917863631,
+      "logit_norm_pct_vs_k1": -7.400705276588143,
+      "kl_div_vs_k1_mean": 0.16097189346328378,
+      "kl_div_vs_k1_std": 0.2209117601413931,
+      "top1_agreement_vs_k1": 1.0,
+      "predictive_entropy_mean": 0.24384436011314392,
+      "block_cos_sim_to_k1_mean": 0.9855849742889404,
+      "block_rel_shift_from_k1_mean": 0.16265995055437088,
+      "block_rel_shift_from_x0_mean": 1.0189642310142517,
+      "final_hidden_cos_sim_to_k1_mean": 0.9851272106170654,
+      "effective_rank_mean": 72.12753955453485,
+      "effective_rank_norm_mean": 0.6872089275739883,
+      "step_deltas_mean": [
+        0.13926409929990768,
+        0.1252998448908329,
+        0.11270800605416298,
+        0.10207431763410568,
+        0.09302129969000816,
+        0.08553550764918327,
+        0.07919039577245712,
+        0.07367364317178726
+      ],
+      "step_deltas_std": [
+        0.002381286404153385,
+        0.001605852880181765,
+        0.0008674822411194126,
+        0.000518121745456548,
+        0.0001651050106853635,
+        0.0001358340243945476,
+        0.00025356597735366624,
+        0.0005350542418457998
+      ],
+      "mean_latency_ms": 116.78234999635606,
+      "peak_vram_mib": 7784.86669921875
+    }
+  ]
+}

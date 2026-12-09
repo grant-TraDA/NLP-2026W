@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Exact and near duplicates (TF-IDF cosine similarity) within each split.}
+\label{tab:eda_duplicates}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+ & items & exact duplicates & pairs cos >= 0.9 & pairs cos >= 0.8 \\
+split &  &  &  &  \\
+\midrule
+GSM8K train & 7473 & 0 & 3 & 25 \\
+GSM8K test & 1319 & 0 & 1 & 1 \\
+MATH-500 & 500 & 0 & 0 & 1 \\
+MATH train & 7500 & 1 & 208 & 606 \\
+ARC-Challenge train & 1119 & 1 & 1 & 1 \\
+ARC-Challenge validation & 299 & 0 & 0 & 0 \\
+ARC-Challenge test & 1172 & 0 & 2 & 4 \\
+\bottomrule
+\end{tabular}}
+\end{table}

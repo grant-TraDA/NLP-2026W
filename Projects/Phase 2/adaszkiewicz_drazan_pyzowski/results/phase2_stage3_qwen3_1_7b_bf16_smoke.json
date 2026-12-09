@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "stage": "STAGE 3 (Priority 3A: Qwen3-1.7B Dense Baseline)",
+  "use_cache_actual": true,
+  "prompt_mode": "chat_template_nothink",
+  "model": {
+    "model_type": "qwen3",
+    "model_name_or_path": "Qwen/Qwen3-1.7B",
+    "num_loops": 1,
+    "layer_start": 15,
+    "layer_end": 18,
+    "preset_block": "middle",
+    "mode": "damped_euler",
+    "prefill_only": true,
+    "halt_eps": null,
+    "ouro_exit_threshold": 1.0,
+    "torch_dtype": "bfloat16",
+    "device_map": "cuda:0",
+    "load_in_4bit": false,
+    "load_in_8bit": false,
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "dataset": {
+    "id": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "config": "main",
+    "split": "test",
+    "seed": 42
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "gpu_total_memory_mib": 12287.5,
+  "cuda_version": "12.6",
+  "python_version": "3.12.4",
+  "package_versions": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.23.0",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.4.0",
+    "accelerate": "1.16.0"
+  },
+  "prompt_template": "{question}\n\nSolve the problem briefly. End with a plain-text line in the format Final answer: <number>. Give just the number on that line, with no units or Markdown.",
+  "enable_thinking": false,
+  "generation": {
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "logits_to_keep": 1
+  },
+  "elapsed_sec": 296.423558399998,
+  "conditions_planned": [
+    {
+      "name": "qwen3_1_7b_dense_k1",
+      "preset_block": "middle",
+      "mode": "damped_euler",
+      "K": 1
+    }
+  ],
+  "examples": [
+    {
+      "id": 1309,
+      "question": "The girls are trying to raise money for a carnival. Kim raises $320 more than Alexandra, who raises $430, and Maryam raises $400 more than Sarah, who raises $300. How much money, in dollars, did they all raise in total?",
+      "reference": "2280"
+    },
+    {
+      "id": 228,
+      "question": "Kalinda is working on a 360 piece puzzle with her mom. Kalinda can normally add 4 pieces per minute. Her mom can typically place half as many pieces per minute as Kalinda.  How many hours will it take them to complete this puzzle?",
+      "reference": "1"
+    }
+  ],
+  "predictions": [
+    {
+      "condition": "qwen3_1_7b_dense_k1",
+      "model_type": "qwen3",
+      "K": 1,
+      "id": 1309,
+      "completion": "Final answer: 1560",
+      "answer": "1560",
+      "reference": "2280",
+      "correct": false,
+      "format_compliant": true,
+      "input_tokens": 108,
+      "output_tokens": 9,
+      "latency_sec": 0.5057403999962844,
+      "peak_vram_mib": 3307.310546875,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "decode_depth": 28,
+      "rel_deltas": [],
+      "estimated_flops": 334111899648,
+      "estimated_prefill_flops": 306378244096,
+      "estimated_decode_flops": 27733655552
+    },
+    {
+      "condition": "qwen3_1_7b_dense_k1",
+      "model_type": "qwen3",
+      "K": 1,
+      "id": 228,
+      "completion": "Let's calculate the combined rate:\n\nKalinda's rate: 4 pieces/minute  \nMom's rate: 2 pieces/minute (half of Kalinda's)  \nCombined rate: 4 + 2 = 6 pieces/minute\n\nTotal pieces: 360  \nTime in minutes: 360 / 6 = 60 minutes  \nTime in hours: 60 / 60 = 1 hour\n\nFinal answer: 1",
+      "answer": "1",
+      "reference": "1",
+      "correct": true,
+      "format_compliant": true,
+      "input_tokens": 102,
+      "output_tokens": 97,
+      "latency_sec": 4.977787099996931,
+      "peak_vram_mib": 3312.99365234375,
+      "prefill_loops": 1,
+      "prefill_depth": 28,
+      "decode_depth": 28,
+      "rel_deltas": [],
+      "estimated_flops": 622962245632,
+      "estimated_prefill_flops": 289321615360,
+      "estimated_decode_flops": 333640630272
+    }
+  ],
+  "summary": {
+    "conditions": [
+      {
+        "condition": "qwen3_1_7b_dense_k1",
+        "K": 1,
+        "questions": 2,
+        "correct": 1,
+        "accuracy": 0.5,
+        "parseable_accuracy": 0.5,
+        "format_deviations": 0,
+        "format_deviation_rate": 0.0,
+        "unparseable": 0,
+        "unparseable_rate": 0.0,
+        "median_latency_sec": 2.7417637499966077,
+        "mean_latency_sec": 2.7417637499966077,
+        "mean_output_tokens": 53,
+        "peak_vram_mib": 3312.99365234375,
+        "prefill_depth": 28,
+        "decode_depth": 28,
+        "mean_prefill_flops": 297849929728,
+        "mean_decode_flops": 180687142912,
+        "mean_total_flops": 478537072640,
+        "preset_block": "middle",
+        "layer_range": [
+          15,
+          18
+        ],
+        "mode": "baseline"
+      }
+    ]
+  }
+}

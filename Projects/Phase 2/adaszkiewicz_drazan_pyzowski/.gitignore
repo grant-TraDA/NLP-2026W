@@ -1,0 +1,115 @@
+# LaTeX auxiliary files
+*.aux
+*.lof
+*.lot
+*.toc
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex.gz(busy)
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.lb
+
+# Bibliography (BibTeX / Biber)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.bbl-SAVE-ERROR
+
+# Index and glossary
+*.idx
+*.ilg
+*.ind
+*.ist
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.xdy
+
+# Beamer
+*.nav
+*.snm
+*.vrb
+
+# Other generated files
+*.dvi
+*.ps
+*.xdv
+*.synctex
+*.synctex(busy)
+*.pdfsync
+*.auxlock
+
+# Minted / PythonTeX
+_minted-*/
+*.pyg
+pythontex-files-*/
+*.pytxcode
+
+# TikZ externalization
+*.dpth
+*.md5
+
+# Editors
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# TeXstudio
+*.txss
+*.txss2
+
+# Temporary files
+*.bak
+*.tmp
+*.temp
+
+# Build directories
+build/
+out/
+tmp/
+
+# Uncomment to ignore generated PDFs
+# *.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+.venv-cu124/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+
+# Experiments & Checkpoints
+outputs/
+cache/
+*.pt
+*.pth
+*.safetensors
+.env

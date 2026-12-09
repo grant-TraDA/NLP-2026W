@@ -1,0 +1,146 @@
+{
+  "status": "in_progress",
+  "stage": "STAGE 4B (Priority 3B: Huginn-3.5B Native Recurrent)",
+  "use_cache_actual": false,
+  "prompt_mode": "4shot_base",
+  "model": {
+    "model_type": "huginn",
+    "model_name_or_path": "tomg-group-umd/huginn-0125",
+    "num_loops": 1,
+    "layer_start": 15,
+    "layer_end": 18,
+    "preset_block": null,
+    "mode": "damped_euler",
+    "prefill_only": true,
+    "halt_eps": null,
+    "ouro_exit_threshold": 1.0,
+    "torch_dtype": "bfloat16",
+    "device_map": "cuda:0",
+    "load_in_4bit": false,
+    "load_in_8bit": false,
+    "model_revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c"
+  },
+  "dataset": {
+    "id": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "config": "main",
+    "split": "test",
+    "seed": 42
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "gpu_total_memory_mib": 12287.5,
+  "cuda_version": "12.6",
+  "python_version": "3.12.4",
+  "package_versions": {
+    "torch": "2.14.1+cu126",
+    "transformers": "5.23.0",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.4.0",
+    "accelerate": "1.16.0"
+  },
+  "conditions_planned": [
+    {
+      "name": "huginn_r1",
+      "K": 1
+    },
+    {
+      "name": "huginn_r4",
+      "K": 4
+    },
+    {
+      "name": "huginn_r8",
+      "K": 8
+    },
+    {
+      "name": "huginn_r16",
+      "K": 16
+    },
+    {
+      "name": "huginn_r32",
+      "K": 32
+    }
+  ],
+  "examples": [
+    {
+      "id": 1309,
+      "question": "The girls are trying to raise money for a carnival. Kim raises $320 more than Alexandra, who raises $430, and Maryam raises $400 more than Sarah, who raises $300. How much money, in dollars, did they all raise in total?",
+      "reference": "2280"
+    },
+    {
+      "id": 228,
+      "question": "Kalinda is working on a 360 piece puzzle with her mom. Kalinda can normally add 4 pieces per minute. Her mom can typically place half as many pieces per minute as Kalinda.  How many hours will it take them to complete this puzzle?",
+      "reference": "1"
+    }
+  ],
+  "predictions": [
+    {
+      "condition": "huginn_r1",
+      "model_type": "huginn",
+      "K": 1,
+      "id": 1309,
+      "completion": "",
+      "answer": null,
+      "reference": "2280",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 371,
+      "output_tokens": 4,
+      "latency_sec": 10.004394999996293,
+      "peak_vram_mib": 12054.27587890625,
+      "prefill_loops": 1,
+      "prefill_depth": 8,
+      "decode_depth": 8,
+      "rel_deltas": [],
+      "estimated_flops": 2380489098240,
+      "estimated_prefill_flops": 2359246264320,
+      "estimated_decode_flops": 21242833920
+    },
+    {
+      "condition": "huginn_r1",
+      "model_type": "huginn",
+      "K": 1,
+      "id": 228,
+      "completion": "A few ways to solve this puzzle.",
+      "answer": null,
+      "reference": "1",
+      "correct": false,
+      "format_compliant": false,
+      "input_tokens": 360,
+      "output_tokens": 11,
+      "latency_sec": 27.319459699996514,
+      "peak_vram_mib": 12052.6171875,
+      "prefill_loops": 1,
+      "prefill_depth": 8,
+      "decode_depth": 8,
+      "rel_deltas": [],
+      "estimated_flops": 2359778319360,
+      "estimated_prefill_flops": 2288981544960,
+      "estimated_decode_flops": 70796774400
+    }
+  ],
+  "summary": {
+    "conditions": [
+      {
+        "condition": "huginn_r1",
+        "K": 1,
+        "questions": 2,
+        "correct": 0,
+        "accuracy": 0.0,
+        "parseable_accuracy": 0.0,
+        "format_deviations": 2,
+        "format_deviation_rate": 1.0,
+        "unparseable": 2,
+        "unparseable_rate": 1.0,
+        "median_latency_sec": 18.661927349996404,
+        "mean_latency_sec": 18.661927349996404,
+        "mean_output_tokens": 7.5,
+        "peak_vram_mib": 12054.27587890625,
+        "prefill_depth": 8,
+        "decode_depth": 8,
+        "mean_prefill_flops": 2324113904640,
+        "mean_decode_flops": 46019804160,
+        "mean_total_flops": 2370133708800
+      }
+    ]
+  }
+}

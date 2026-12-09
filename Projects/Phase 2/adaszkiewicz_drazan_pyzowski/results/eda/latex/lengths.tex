@@ -1,0 +1,18 @@
+\begin{table}[t]
+\caption{Length in Qwen3-4B tokens of the inputs and reference solutions (test splits unless stated otherwise).}
+\label{tab:eda_lengths}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+dataset & field & mean & median & p95 & max \\
+\midrule
+GSM8K test & question & 61.3 & 57 & 105 & 188 \\
+GSM8K test & full PoC prompt (chat template) & 108.3 & 104 & 152 & 235 \\
+GSM8K test & reference solution & 119.4 & 110 & 216 & 406 \\
+GSM8K train & question & 59.6 & 56 & 101 & 212 \\
+MATH-500 & problem & 70.9 & 50 & 201.1 & 791 \\
+MATH-500 & reference solution & 219.3 & 165 & 594.6 & 1389 \\
+ARC-Challenge test & question + options & 60.6 & 57 & 104 & 191 \\
+ARC-Easy test & question + options & 50.9 & 47 & 91 & 187 \\
+\bottomrule
+\end{tabular}}
+\end{table}
