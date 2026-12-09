@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "corpus": {
+    "topic": "EXAMPLE - replace with the authorised topic",
+    "files": ["01_example.pdf"]
+  },
+  "items": [
+    {
+      "id": "q001",
+      "question": "What does the inverse document frequency term in BM25 penalise?",
+      "answerability": "answerable",
+      "answer_points": [
+        {"point_id": "p1", "text": "Terms that occur in many documents receive a lower weight", "supported": true}
+      ],
+      "spans": [
+        {"doc_name": "01_example.pdf", "page": 3, "quote": "inverse document frequency down-weights terms that appear in many documents"}
+      ],
+      "split": "validation",
+      "annotations": [
+        {"annotator": "GK", "answerability": "answerable", "date": "2026-11-15"},
+        {"annotator": "WK", "answerability": "answerable", "date": "2026-11-15"}
+      ],
+      "adjudicated_by": null,
+      "notes": "Example item - delete before the real set is used."
+    },
+    {
+      "id": "q002",
+      "question": "How does BM25 compare with a dense retriever on this course corpus?",
+      "answerability": "partial",
+      "answer_points": [
+        {"point_id": "p1", "text": "BM25 is a lexical method scoring term overlap", "supported": true},
+        {"point_id": "p2", "text": "The measured comparison on this corpus", "supported": false}
+      ],
+      "spans": [
+        {"doc_name": "01_example.pdf", "page": 3, "quote": "BM25 ranks documents by weighted term overlap"}
+      ],
+      "split": "test",
+      "annotations": [
+        {"annotator": "GK", "answerability": "partial", "date": "2026-11-15"},
+        {"annotator": "WK", "answerability": "answerable", "date": "2026-11-15"}
+      ],
+      "adjudicated_by": "MV",
+      "notes": "Annotators disagreed; adjudicated as partial because no comparison is in the corpus."
+    },
+    {
+      "id": "q003",
+      "question": "Which optimiser settings were used to train the lecturer's own retrieval model?",
+      "answerability": "unanswerable",
+      "answer_points": [],
+      "spans": [],
+      "split": "test",
+      "annotations": [
+        {"annotator": "GK", "answerability": "unanswerable", "date": "2026-11-15"},
+        {"annotator": "WK", "answerability": "unanswerable", "date": "2026-11-15"}
+      ],
+      "adjudicated_by": null,
+      "notes": "Nothing in the corpus describes such a model."
+    }
+  ]
+}

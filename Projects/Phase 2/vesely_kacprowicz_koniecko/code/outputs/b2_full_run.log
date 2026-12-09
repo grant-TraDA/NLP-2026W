@@ -1,0 +1,230 @@
+step 1: loading corpus vidore_v3/computer_science...
+vidore_v3/computer_science: 1360 pages over 2 documents, 508697 words, 4 pages below 15 characters
+step 2: splitting into passages of <= 256 whitespace-words, overlap 32...
+2758 passages from 1358 non-empty units (2 empty), mean 200.7 words
+step 3: indexing 2758 passages with BM25 (k1=1.5, b=0.75)...
+215 english queries (languages available: english, french, german, italian, portuguese, spanish)
+step 4: retrieving top-5 for 215 queries...
+wrote retrieval_vidore_computer_science_bm25_top5.jsonl
+retrieval sanity check (not a proposal metric): queries_with_qrels 215, hit@5 0.893, mrr@5 0.739, queries_with_a_grade2_page 127, hit@5_full_of_eligible 0.772
+arm B1 (classical, tau_1=None)...
+B1: 215 answers, 0 abstentions
+using qwen/qwen-2.5-72b-instruct over https://openrouter.ai/api/v1
+arm B2 (plain RAG, qwen/qwen-2.5-72b-instruct, api, seed 0)...
+  [1/215]   1.9s  No, a variable name cannot start with a digit in Python according to t
+  [2/215]   4.2s  The key differences between the Waterfall and V-model in terms of test
+  [3/215]   4.5s  The TCP three-way handshake mechanism, as described in the document, i
+  [4/215]   0.8s  The materials do not contain the answer.
+  [5/215]   7.6s  The evolution of high-level programming languages (HLLs) can be divide
+  [6/215]   2.8s  If the if __name__ == "__main__": idiom is not used in a Python module
+  [7/215]   2.3s  The fillna() function replaces all Null values with a provided substit
+  [8/215]   1.0s  The sorting algorithm that utilizes a binary heap data structure with 
+  [9/215]   7.0s  In the Scrum framework, the main roles are the Scrum master, the produ
+  [10/215]   2.0s  The primary differences between XML and relational data in terms of da
+  [11/215]   3.9s  The key differences between data warehouses and data lakes include the
+  [12/215]   0.8s  The materials do not contain the answer.
+  [13/215]   1.4s  A non-fungible token (NFT) is used for secure ownership tracking in hy
+  [14/215]   3.7s  In Python, function names that begin with an underscore are intended t
+  [15/215]   4.6s  Java and Python are important for mission-critical applications in ind
+  [16/215]   1.5s  The Python statement that shows the docstring for a specific function 
+  [17/215]   1.1s  Yes, using the global keyword in Python allows a function to modify a 
+  [18/215]   0.8s  The materials do not contain the answer.
+  [19/215]   2.4s  Binary search achieves the efficiency of O(log N) because, in the wors
+  [20/215]   2.1s  To use Bootstrap and Web3 in a React app, you must install the followi
+  [21/215]   6.7s  In Python, reading from and writing to files are common operations tha
+  [22/215]   9.6s  Process synchronization is a critical aspect of process management tha
+  [23/215]   1.9s  Yes, in the Pandas library, the tail(n) function returns the last n ro
+  [24/215]   4.5s  The specific Java function signature used to pay an employee is: `publ
+  [25/215]   2.8s  A logical OR operator is a logical operator that returns True if at le
+  [26/215]   6.9s  A while loop is a code construct that runs a set of statements, known 
+  [27/215]   2.3s  The built-in Python function that facilitates the implementation of a 
+  [28/215]   5.2s  Cognitive computing is the computing approach that combines the use of
+  [29/215]   2.7s  The properties shown in computational integrity proofs are not directl
+  [30/215]   3.7s  The primary benefit of a breadth-first search over a depth-first searc
+  [31/215]   1.5s  OpenStax uses the OER Commons platform for Community Hubs [3][4]. Beyo
+  [32/215]   1.1s  NumPy uses the ndarray object to enable efficient manipulation of homo
+  [33/215]   1.8s  The materials do not contain the answer.
+  [34/215]   3.0s  The specific code for the desired output "Today? is? Monday!!I like st
+  [35/215]   6.0s  The specific ranges of mechanisms in IPC (Inter-Process Communication)
+  [36/215]   6.5s  The first pillar of responsible computing, responsible data centers, f
+  [37/215]   2.3s  If a recursive algorithm does not include a base case, it may result i
+  [38/215]   5.3s  The provided passages do not contain specific characteristics of dicti
+  [39/215]   3.0s  The command that installs the package needed to parse JSON requests is
+  [40/215]   4.7s  To build a Todo application using React Native and Node, the following
+  [41/215]   8.4s  Authentication, authorization, and access enforcement are three critic
+  [42/215]   6.4s  To set up the Android emulator, follow these steps:  1. Launch Android
+  [43/215]   3.8s  Hierarchical inheritance in Python is a pattern where multiple classes
+  [44/215]   1.3s  The correct order of the phases of the Waterfall model for software de
+  [45/215]   2.2s  A stack overflow in recursion occurs when a function calls itself repe
+  [46/215]   3.4s  Functions in Python can have any number of parameters. They can be cal
+  [47/215]   3.3s  The registers in an assembly language program, specifically in x86, ar
+  [48/215]   4.0s  The three stages of the compilation process in High-Level Languages (H
+  [49/215]   3.4s  A lambda function in Python is a small anonymous function defined with
+  [50/215]   7.0s  Binary search trees (BSTs) and binary heaps are both tree-based data s
+  [51/215]   1.2s  Yes, server virtualization enables the creation of VMs, with each beha
+  [52/215]   3.8s  The range() function in Python is used within for loops to generate a 
+  [53/215]   1.3s  Some object types in Python that cannot be modified after creation inc
+  [54/215]   3.0s  Usability testing significantly impacts user adoption in software deve
+  [55/215]   3.8s  Unified Modeling Language (UML) is important in requirements modeling 
+  [56/215]   3.8s  The five phases of relational database design (RDD) are: 1. Requiremen
+  [57/215]   2.1s  The nodes in the Tor network are operated by volunteers located worldw
+  [58/215]   5.9s  The role of cache in determining a computer’s average memory access ti
+  [59/215]   7.5s  Magic methods for operator overloading in Python include:  - `__add__`
+  [60/215]   2.0s  The kinds of object files that relate to the executable and linkable m
+  [61/215]   2.5s  Compilers for high-level languages such as Python, Java, and C# are im
+  [62/215]   4.7s  A virtual data warehouse has several advantages and disadvantages. One
+  [63/215]   2.0s  The ALU is used after the instruction has been translated into 1s and 
+  [64/215]   2.5s  The commands used to generate the tanzu-key-pair in AWS are as follows
+  [65/215]   2.1s  The primary advantage of parallel computing over traditional serial co
+  [66/215]   2.3s  Extensibility is a measure of the amount of work and cost required to 
+  [67/215]   1.0s  The materials do not contain the answer.
+  [68/215]   2.4s  The ten steps in designing parallel computing programs are not fully l
+  [69/215]   6.1s  Yes, a minimum spanning tree algorithm can be used to solve the munici
+  [70/215]   0.7s  The materials do not contain the answer.
+  [71/215]   1.1s  Back-office operations handle trade confirmation and reconciliation in
+  [72/215]   9.4s  File system architectures are crucial for organizing and managing data
+  [73/215]   2.2s  The importance of having an ASCII code across all machines lies in ena
+  [74/215]   4.0s  The `continue` statement and the `loop else` statement serve different
+  [75/215]   6.7s  In Web 2.0, the architecture is based on a centralized client-server m
+  [76/215]   2.4s  Three examples of invalid variable names according to the Python progr
+  [77/215]   3.0s  No, pointers in C++ do not demonstrate high-level memory management. A
+  [78/215]   2.2s  A semaphore is a data type used by the operating system to control acc
+  [79/215]   6.7s  In Python, the `break` and `continue` statements are used to control t
+  [80/215]   1.3s  Yes, the multimedia DBMS provides storage of multimedia data such as t
+  [81/215]   2.5s  The provided passages do not explicitly list the three capabilities of
+  [82/215]   1.8s  The data science life cycle has four stages, not five: 1) data acquisi
+  [83/215]   5.3s  The provided passages do not directly address SQL or database operatio
+  [84/215]   3.0s  OLAP (Online Analytical Processing) is used in Business Intelligence (
+  [85/215]   3.5s  The range(1, 5) generates a sequence of numbers starting at 1 and endi
+  [86/215]   3.5s  Yes, race conditions can occur if shared data is not protected during 
+  [87/215]   1.1s  The math module is part of Python's Standard Library [4].
+  [88/215]   0.8s  The materials do not contain the answer.
+  [89/215]   3.1s  Logical operators enhance the flexibility of decision-making in a prog
+  [90/215]   1.1s  The four essential front-end libraries integrated in base.html are Boo
+  [91/215]   6.2s  The key differences between DRAM and SRAM are as follows:  1. **Speed*
+  [92/215]   1.2s  Booleans represent a value of True or False [3].
+  [93/215]   3.9s  When an enterprise invests in technology, the desired expectations and
+  [94/215]   1.7s  The function used to create a histogram in Matplotlib is `plt.hist(x)`
+  [95/215]   2.7s  F-strings, or formatted string literals, function to provide a conveni
+  [96/215]   1.7s  The impact of GDPR on solution architecture management is significant,
+  [97/215]   2.0s  The type of error raised to indicate invalid input in Python is a Valu
+  [98/215]   3.1s  Solid-state drives (SSDs) and hard disk drives (HDDs) differ significa
+  [99/215]   1.5s  Yes, in binary addition, when 1 + 1 is added, it results in 0 with a c
+  [100/215]   1.2s  The function `count(element)` returns the number of times the element 
+  [101/215]   4.7s  The ENIAC, or Electronic Numerical Integrator and Computer, was comple
+  [102/215]   6.0s  Hierarchical inheritance is a type of inheritance where multiple class
+  [103/215]   7.4s  A quantum computer is a machine that performs calculations based on th
+  [104/215]   0.9s  The PEP 8 style guide recommends spacing around operators [1][2].
+  [105/215]   2.6s  In Python, displaying "Hello, World!" is achieved with a single line o
+  [106/215]   8.8s  In cryptographic systems, key exchange and key derivation are two dist
+  [107/215]   4.5s  Short-circuit evaluation improves efficiency in conditional statements
+  [108/215]   4.0s  Some secure coding practices mentioned for preventing buffer overflows
+  [109/215]   9.1s  To prevent buffer overflow vulnerabilities in C programs, secure codin
+  [110/215]   1.8s  In the late 1970s, the key method used to achieve concurrency in opera
+  [111/215]   4.9s  The symbol, examples, and output for left, right, and centered string 
+  [112/215]   2.5s  Unstructured programming languages are characterized by the lack of co
+  [113/215]   3.9s  Software engineering focuses on the application of engineering princip
+  [114/215]   2.8s  The API Google uses for customizing map content display on webpages is
+  [115/215]   1.0s  The materials do not contain the answer.
+  [116/215]   1.4s  The Refactor menu in the NetBeans IDE contains the option to rename a 
+  [117/215]   0.9s  React Native is used for developing native applications for mobile dev
+  [118/215]   2.0s  Tools like GitHub support iterative workflows in software development 
+  [119/215]   1.6s  The benefits of using a line plot in data visualization for data scien
+  [120/215]   6.6s  The sandwich-making analogy is not provided in the given passages, so 
+  [121/215]   3.8s  YouTube made a mistake by choosing the `int` data type for the view co
+  [122/215]   1.0s  No, Linux uses forward slashes for file path syntax in Python [2].
+  [123/215]   1.0s  Python uses the `open()` function to open a file [2].
+  [124/215]   5.7s  The principles of string immutability and the use of string methods su
+  [125/215]   2.1s  The SQL function used to select a particular name is `SELECT`. This is
+  [126/215]   4.0s  Parentheses in Python are used to manage the order of operations in Bo
+  [127/215]   2.4s  Heuristics are rules of thumb that emerge when process patterns, which
+  [128/215]   6.8s  Two-factor authentication (2FA) adds an additional layer of security c
+  [129/215]   5.3s  In Python, type conversion can be either implicit or explicit.   Impli
+  [130/215]   3.9s  A weak early architecture can have a profound impact on the developmen
+  [131/215]   5.4s  Relational databases typically store data in tables with a structure o
+  [132/215]   6.2s  Relational databases model data in a tabular format, with a focus on t
+  [133/215]   1.6s  The document explicitly lists 2 built-in Python modules as examples fo
+  [134/215]   7.1s  Two-dimensional data structures, such as matrices, can be effectively 
+  [135/215]   6.8s  In Python, the `format()` method is used for string formatting, allowi
+  [136/215]   1.4s  The specific error that occurs when attempting to access a non-existen
+  [137/215]   5.7s  Lexical analysis and semantic analysis are two distinct phases in the 
+  [138/215]   7.1s  The fundamental differences between schema-on-write and schema-on-read
+  [139/215]   8.5s  In software engineering, the high-level design (HLD) and detail-level 
+  [140/215]   4.9s  The Query Processor acts as an intermediary between users and the DBMS
+  [141/215]   7.8s  In object-oriented programming, a subclass can extend and customize th
+  [142/215]   6.0s  In programming, loops can be categorized as top-tested or bottom-teste
+  [143/215]   2.5s  The find() method returns -1 when the substring is not found [4], wher
+  [144/215]   4.1s  The four fundamental components of computational thinking mentioned th
+  [145/215]   1.7s  The Python package for image manipulation is called `pillow`, which su
+  [146/215]   2.4s  The text alignment specifiers commonly used in dynamic string formatti
+  [147/215]   7.5s  Platform as a Service (PaaS) and Function as a Service (FaaS) are both
+  [148/215]   7.5s  Decentralized applications (DApps) in Web 3.0 can significantly enhanc
+  [149/215]   2.3s  No, a function in Python cannot modify a global variable's value witho
+  [150/215]   1.8s  The materials do not contain the answer.
+  [151/215]   0.9s  The materials do not contain the answer.
+  [152/215]   0.8s  The materials do not contain the answer.
+  [153/215]   5.1s  When handling file paths in Python across different operating systems,
+  [154/215]   0.8s  The materials do not contain the answer.
+  [155/215]   1.5s  Lists in Python are mutable, which means they can be modified after cr
+  [156/215]   4.5s  The average memory access time (AMAT) can be calculated using the form
+  [157/215]   7.8s  When comparing the scalability characteristics of algorithms with line
+  [158/215]   3.4s  The process of heap sort involves building a binary heap from the inpu
+  [159/215]   4.2s  Inaccuracies in mathematical computations when using programming langu
+  [160/215]   2.0s  The magic method that enables a Python class to define custom behavior
+  [161/215]   6.0s  In traditional data warehouses, the schema is applied at the time of d
+  [162/215]   2.6s  The design principle in operating systems that ensures controlled acce
+  [163/215]  10.0s  The three-stage compilation process, consisting of the front end, midd
+  [164/215]   5.1s  Exception handling improves software reliability in file operations by
+  [165/215]   4.1s  The text mentions the following Python exception types that should be 
+  [166/215]   3.1s  The math module functions, such as `sqrt()`, require the math module t
+  [167/215]   1.0s  The materials do not contain the answer.
+  [168/215]   2.2s  No, not all process scheduling algorithms prioritize fairness over min
+  [169/215]   2.2s  The result of 'banjo' * 3 in Python is 'banjobanjobanjo'. This is beca
+  [170/215]   3.2s  White box testing, also known as glass box, clear box, and structural 
+  [171/215]   4.7s  The ethical implications of unlimited data storage in modern data mana
+  [172/215]   3.0s  The main difference between compilers and interpreters regarding execu
+  [173/215]   5.8s  Variable scope in Python significantly affects function behavior by de
+  [174/215]   4.9s  The implementation of virtual memory systems in modern operating syste
+  [175/215]   1.3s  Yes, Python treats the result of dividing two integers as a floating-p
+  [176/215]   3.1s  When accessing dictionary values in Python, using the `get()` method i
+  [177/215]   2.8s  Application software is designed to help users perform specific tasks,
+  [178/215]   6.9s  Traditional process models, such as the Unified Process (UP) model, ar
+  [179/215]   6.8s  Different process scheduling algorithms balance efficiency and fairnes
+  [180/215]   0.9s  The materials do not contain the answer.
+  [181/215]   3.0s  Tuples and lists in Python have distinct properties that affect their 
+  [182/215]   1.4s  The function used in Python to call a parent class's method from a sub
+  [183/215]   1.3s  The kernel mode layer of an operating system's architecture handles di
+  [184/215]   3.0s  The best practice for managing variable scope in Python to prevent uni
+  [185/215]   4.0s  The provided passages do not explicitly detail how multiple inheritanc
+  [186/215]   5.4s  Relational databases ensure data consistency through the ACID (Atomici
+  [187/215]   4.4s  The trade-offs between volatility and persistence in memory technologi
+  [188/215]   2.1s  An example of a data control language (DCL) command is used to control
+  [189/215]   0.7s  The materials do not contain the answer.
+  [190/215]   7.6s  In Python, the handling of mutable and immutable data types during fun
+  [191/215]   0.9s  The materials do not contain the answer.
+  [192/215]   6.0s  Apache Spark and traditional MapReduce are both powerful tools for lar
+  [193/215]   5.1s  Low-level programming languages have a low level of abstraction, meani
+  [194/215]   7.3s  Binary search trees (BSTs) and binary heaps are both tree-based data s
+  [195/215]   5.3s  Tree data structures and graph data structures both use hierarchical n
+  [196/215]   3.9s  In healthcare, biased algorithms can lead to inequitable treatment whe
+  [197/215]   1.4s  The materials do not contain the answer.
+  [198/215]   2.3s  The newline escape sequence (`\n`) indicates the end of a line of text
+  [199/215]   2.9s  Using specific exception handling in Python, as opposed to a broad exc
+  [200/215]   4.0s  According to asymptotic analysis principles, the order of growth of bi
+  [201/215]   2.5s  Pandas implements two primary data structures: Series and DataFrame. A
+  [202/215]   7.0s  String indexing in Python allows you to access individual characters i
+  [203/215]   6.3s  Data Definition Language (DDL) and Data Manipulation Language (DML) se
+  [204/215]   2.5s  The provided passages do not explicitly mention MongoDB or its primary
+  [205/215]   4.0s  Python lists and tuples are both used to store collections of items, b
+  [206/215]   1.6s  The IP protocol lacks built-in authentication and encryption, making i
+  [207/215]   5.1s  To format numbers with leading zeros and decimal precision in Python, 
+  [208/215]   6.9s  SRAM (Static Random Access Memory) and DRAM (Dynamic Random Access Mem
+  [209/215]   1.7s  The passage provided does not list all types of NoSQL databases, nor d
+  [210/215]   3.2s  The synchronized keyword in Java guarantees that only one thread can e
+  [211/215]   8.2s  Buffer overflows enable code injection by allowing an attacker to writ
+  [212/215]   4.6s  Programming languages handle the order of operations in mathematical e
+  [213/215]   1.3s  The database transaction manager ensures four ACID properties: atomici
+  [214/215]   3.2s  UML diagrams provide clear, compact means of communicating among devel
+  [215/215]   0.9s  The materials do not contain the answer.
+B2: 215 answers, 18 abstentions
+outputs in C:\Users\Mateusz\nlp-abstaining-ai-tutor\outputs

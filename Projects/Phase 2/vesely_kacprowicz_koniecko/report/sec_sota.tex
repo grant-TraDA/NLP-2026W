@@ -1,0 +1,128 @@
+Large language models (LLMs) can generate fluent answers without supporting evidence. We review retrieval-augmented generation (RAG), abstention and attribution separately.
+
+\sotaheading{Foundations of retrieval and selective answering}
+\citet{lewis2020rag} combine a dense Wikipedia retriever with a
+sequence-to-sequence generator. On Natural Questions, TriviaQA, WebQuestions
+and CuratedTREC, RAG improves open-domain question answering (QA) over strong
+parametric or extractive baselines. However, answer correctness does not
+establish support in the retrieved evidence. \citet{rajpurkar2018squad2}
+introduce SQuAD~2.0, adding adversarial, human-written unanswerable questions
+to Wikipedia paragraphs. Readers perform substantially below humans
+(Table~\ref{tab:sota}), establishing a useful model for constructing plausible
+unsupported questions.
+
+\citet{geifman2017selective} attach a rejection rule to neural classifiers and
+evaluate on CIFAR-10, CIFAR-100 and ImageNet. Their experiments show that
+rejecting uncertain cases reduces error while retaining substantial coverage,
+with statistical risk control under their assumptions.
+\citet{kamath2020selective} train a correctness calibrator on in-domain and
+known out-of-domain QA. On mixtures of SQuAD and unseen QA domains, it answers
+more questions at a fixed accuracy than maximum model probability. This
+supports reporting the complete risk--coverage curve.
+
+\sotaheading{Evidence sufficiency and adaptive retrieval}
+\citet{slobodkin2023curious} probe hidden states and vary prompts on
+SQuAD~2.0, Natural Questions and MuSiQue. On the paper-defined SQuAD~2.0 test, an unanswerability hint raises Flan-UL2 classification F1 from 46.3 to 92.3 (Table~\ref{tab:sota}). \citet{joren2025sufficient} define
+sufficient context and validate an automatic judge on a human-labelled mixture
+of PopQA, FreshQA, Natural Questions and EntityQuestions. Their judge reliably
+detects sufficiency; selective generation on HotpotQA and MuSiQue improves
+correctness among answered questions. This is the closest conceptual precedent
+for our gate.
+
+\citet{jeong2024adaptiverag} use a question-complexity classifier to route
+SQuAD, Natural Questions, TriviaQA, MuSiQue, HotpotQA and 2WikiMultiHopQA
+queries to no, single-step or iterative retrieval. Adaptive-RAG improves the
+accuracy--cost trade-off, motivating a query-only control rather than an
+evidence-sufficiency claim. \citet{moskvoretskii2025adaptive} compare adaptive
+retrieval pipelines and uncertainty estimators on test subsets of the same six
+datasets. On the Natural Questions 500-query test, lexical-similarity uncertainty gives answer-inclusion accuracy 0.512 with 0.58 retrieval calls per query, versus 0.496 and 1.00 for always retrieving (Table~\ref{tab:sota}).
+
+\citet{asai2024selfrag} train Self-RAG to retrieve and critique relevance,
+support and utility. Experiments on PopQA, TriviaQA, PubHealth, ARC,
+biographies and ASQA show improved QA and citation quality. Its trained
+generation-time critic is a stronger architectural intervention than a
+standalone gate. \citet{vesely2026retriever} predict retrieval sufficiency from
+score-distribution features on the Visual Document Retrieval (ViDoRe) benchmark and a private Czech regulatory corpus.
+GeneralQPP outperforms classic predictors and a local multimodal judge on
+ViDoRe. The publisher abstract confirms 0.856; the public companion
+(\url{https://arxiv.org/html/2609.11646v1}, Table~4) supplies the detailed
+evaluation. The paywalled chapter's table numbering remains unverified.
+The citation follows Springer's 2027 volume year (first online August 2026).
+
+\sotaheading{Faithfulness evaluation and educational systems}
+\citet{ming2025faitheval} introduce FaithEval with unanswerable, conflicting
+and counterfactual contexts derived from established QA datasets. Even strong
+models frequently fail its unanswerable-context task, motivating explicit
+missing-evidence evaluation. \citet{gao2023alce} introduce Automatic LLMs' Citation Evaluation (ALCE), evaluating
+correctness and citation support on ASQA, QAMPARI and ELI5. Response reranking
+improves citation quality, while substantial support gaps remain.
+
+\citet{niu2024ragtruth} annotate hallucinated spans in RAGTruth responses for
+QA, summarization and data-to-text generation. A fine-tuned detector improves
+response selection and reduces hallucinations; the reported benefit depends on
+how many responses are retained. \citet{fernandez2024syllabusqa} introduce
+SyllabusQA, course-logistics questions over real syllabi, including
+insufficient-information cases. Fine-tuning plus retrieval improves
+factuality, but remains below the separately evaluated human reference.
+\citet{ostrowska2026surface} integrate a grounded tutor into Moodle and
+evaluate internal STEM and humanities materials and user feedback. Section~5 reports faithfulness 0.97/0.98 (the abstract says up to 0.97); unspecified dataset and split prevent using these scores as a comparison point for our system.
+
+\paragraph{Project gap.}
+These works justify a controlled comparison of score-based, small-reader and
+language-model sufficiency gates on a fixed course corpus. The intended contribution is
+this comparison under answerable, partial and missing evidence, with
+human-validated support at matched coverage; it is not the invention of
+abstention or sufficient-context judging.
+
+\paragraph{Published quantitative evidence.}
+Each row of Table~\ref{tab:sota} identifies the evaluation data and split.
+Comparisons are within rows; different metrics, models and datasets do not form
+a common leaderboard. Percentages and fractions retain the papers' scales.
+References point to published versions; the GeneralQPP row explicitly identifies the public companion used to inspect its table.
+
+\begin{table*}[htbp]
+\centering\scriptsize
+\caption{Published quantitative evidence. Comparisons are valid within a row
+only. $^{*}$FaithEval source datasets: BioASQ, DROP, HotpotQA, Natural
+Questions, NewsQA, RACE, SQuAD, SearchQA, TextbookQA and TriviaQA. QPP: query
+performance prediction. AUROC: area under the receiver operating characteristic curve. MRQA: Machine Reading for Question Answering. DPR: Dense Passage Retrieval. RAGAS:
+Retrieval-Augmented Generation Assessment. OOD: out of domain.}
+\label{tab:sota}
+\begin{tabularx}{\textwidth}{@{}L{2.45cm} L{4.6cm} Y@{}}
+\toprule
+\textbf{Work / metric} & \textbf{Dataset and evaluation split} & \textbf{Published result and interpretation} \\
+\midrule
+RAG \citep{lewis2020rag}\newline Exact match & Natural Questions open-domain test, using the paper's QA protocol; Table~1. & RAG-Sequence 44.5\,\%; DPR baseline 41.5\,\%. Retrieval improves correctness; this is not a faithfulness or abstention score. \\
+\addlinespace[1.5pt]
+SQuAD~2.0 \citep{rajpurkar2018squad2}\newline Answer F1 & SQuAD~2.0 (SQuADRun), official test; Table~3. & DocQA+ELMo 66.3; human 89.5. Both answerable and unanswerable items contribute to this metric. \\
+\addlinespace[1.5pt]
+Selective prediction \citep{geifman2017selective}\newline Risk / coverage & CIFAR-10, reserved half of the validation set (about 5,000 images), used as test; Table~1. & At target risk 0.01, observed test error 0.0092 and coverage 0.7856. Vision result; not a tutor risk guarantee. \\
+\addlinespace[1.5pt]
+Selective QA \citep{kamath2020selective}\newline Coverage & Paper-defined test: 4,000 SQuAD + 4,000 unseen-domain items, sampled from disjoint MRQA validation data. Mean over 20 ordered domain pairings; Table~1. & At 80\,\% exact-match accuracy, calibrator answers 56.1\,\%, versus MaxProb 48.2\,\%. OOD domains: NewsQA, TriviaQA, SearchQA, HotpotQA and Natural Questions. \\
+\addlinespace[1.5pt]
+Unanswerability \citep{slobodkin2023curious}\newline Classification F1 & Paper-defined test constructed from SQuAD~2.0 development, 11,873 items; Table~2(a), zero-shot. & Flan-UL2: 46.3 with ordinary prompt, 92.3 with unanswerability hint. This is classification F1, not answer-token F1. \\
+\addlinespace[1.5pt]
+Sufficient Context \citep{joren2025sufficient}\newline Accuracy; F1 & Dedicated 115-item evaluation set, sampled from PopQA, FreshQA, Natural Questions and EntityQuestions; Table~1. Demonstration held out. & Gemini~1.5~Pro, one-shot: accuracy 0.930, F1 0.935; zero-shot: 0.870 and 0.878. Evaluates the judge, not end-to-end tutor risk. \\
+\addlinespace[1.5pt]
+Adaptive-RAG \citep{jeong2024adaptiverag}\newline Answer F1 & Natural Questions, paper's 500-query evaluation/test subset; FLAN-T5-XL; Table~2. & Adaptive-RAG 47.30; iterative retrieval 47.80; single-step retrieval 47.30. Adaptive routing does not always improve accuracy. \\
+\addlinespace[1.5pt]
+Uncertainty routing \citep{moskvoretskii2025adaptive}\newline In-Accuracy (answer inclusion) & Natural Questions, 500-query test subset; Llama-3.1-8B; Table~1. & Lexical-similarity uncertainty: 0.512, with 0.58 retrieval calls/query; always retrieve: 0.496, with 1.00 call/query. \\
+\addlinespace[1.5pt]
+Self-RAG \citep{asai2024selfrag}\newline Answer inclusion & PopQA long-tail evaluation subset, 1,399 rare-entity questions; Table~2. & Self-RAG 13B: 55.8\,\%; retrieval-augmented Llama2-chat 13B: 51.8\,\%. Gold-answer inclusion is less strict than exact match. \\
+\addlinespace[1.5pt]
+GeneralQPP \citep{vesely2026retriever}\newline AUROC & ViDoRe, eight domains; held-out 20\,\% per domain from stratified 80/20 splits, seed 42; weighted mean, Hit@10 target; public companion arXiv:2609.11646v1, Table~4. Chapter table number unverified. & GeneralQPP 0.856; Classic Full 0.835; local multimodal judge 0.649. Predicts fully relevant evidence in top retrieved pages, not final-answer support. \\
+\addlinespace[1.5pt]
+FaithEval \citep{ming2025faitheval}\newline Strict accuracy & FaithEval Unanswerable Context evaluation set; Table~4, AVG across ten source datasets.$^{*}$ & GPT-4o 0.597; Claude~3.5~Sonnet 0.621. Success means recognizing that the provided context cannot answer the question. \\
+\addlinespace[1.5pt]
+ALCE \citep{gao2023alce}\newline Citation recall / precision & ALCE-ASQA evaluation sample of 1,000 ASQA development questions; Table~4. & ChatGPT, five-passage prompt: 73.6 / 72.5; with response reranking: 84.8 / 81.6. Reranking uses generated candidates, unlike a pre-generation gate. \\
+\addlinespace[1.5pt]
+RAGTruth \citep{niu2024ragtruth}\newline Hallucination rate & RAGTruth 450-instance test, 150 per task (QA, summarization, data-to-text); Table~7, Llama-2-7B/Mistral-7B response pair. & Random selection: 52.4\,\% over 450 responses; select fewer detected spans: 41.1\,\% over 450; accept only zero detected spans: 19.3\,\% over 328. The last comparison changes coverage. \\
+\addlinespace[1.5pt]
+SyllabusQA \citep{fernandez2024syllabusqa}\newline Fact-QA F1 & Model: SyllabusQA test; human: 20\,\% subset of test; syllabi disjoint across train/validation/test; Table~4. & LLaMA-2-13B + supervised fine-tuning + RAG + chain of thought: 0.597; human 0.685. The human figure is not on the full model-evaluation split. \\
+\addlinespace[1.5pt]
+Moodle tutor \citep{ostrowska2026surface}\newline RAGAS faithfulness & Internal STEM and humanities evaluation; dataset identity, size and train/test split not reported in the demo paper; Section~5. & STEM 0.97; humanities 0.98. Section~5 automatic scores (abstract: up to 0.97); not comparable to our system, not an abstention result. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\input{sota-review-additions}

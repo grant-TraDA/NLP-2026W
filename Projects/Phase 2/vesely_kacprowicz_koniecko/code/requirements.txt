@@ -1,0 +1,32 @@
+# Tested on Python 3.11.2 with the versions listed in README.md.
+
+# Retrieval pipeline (textual configuration, CPU)
+pypdf>=6.0
+pyarrow>=16.0
+numpy>=1.26
+rank-bm25>=0.2.2
+
+# Fetching and hash-verifying the public fallback corpus
+# (scripts/fetch_vidore.py)
+huggingface_hub>=0.34
+
+# Arm B2 plain RAG (Qwen2.5-3B-Instruct, 4-bit on one consumer GPU) and
+# arm G3 self-judge (same model, same weights)
+torch>=2.5
+transformers>=4.57
+accelerate>=1.0
+bitsandbytes>=0.43   # required for the 4-bit load; 4 GB of VRAM is not enough without it
+
+# Arm G2 small reader (deepset/deberta-v3-base-squad2): its tokenizer is
+# SentencePiece-based (DebertaV2Tokenizer), independent of the bitsandbytes
+# 4-bit path above.
+sentencepiece>=0.2
+
+# Exploratory data analysis notebook (notebooks/eda_course_dataset.ipynb):
+# plots, a Jupyter kernel, and nbconvert to execute it headlessly
+matplotlib>=3.8
+ipykernel>=6.29
+nbconvert>=7.16
+# Statistical evaluation and GeneralQPP
+scipy>=1.11
+scikit-learn>=1.3
