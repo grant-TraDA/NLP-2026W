@@ -1,0 +1,8 @@
+edges_removed,share_of_bridge_edges,all_gold@5_random,all_gold@5_targeted,F1_random,F1_targeted
+0%,0%,64.3,64.3,63.3,63.3
+1%,27%,64.8,61.2,63.6,62.0
+2%,55%,64.6,57.8,63.7,61.0
+3%,82%,64.4,56.2,63.7,60.3
+4%,100%,64.6,54.9,63.9,59.7
+25%,100%,63.2,54.4,63.0,60.1
+# source: poc_gpt-5.4-mini_n600.json

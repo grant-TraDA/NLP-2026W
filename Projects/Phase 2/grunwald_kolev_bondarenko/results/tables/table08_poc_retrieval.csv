@@ -1,0 +1,13 @@
+condition,R@2,R@5,all_gold@5
+BM25,55.0,68.9,41.8
+Dense (bge-base),70.7,85.8,72.5
+Dense + rerank,80.1,90.4,81.2
+"Graph, clean",51.3,81.3,64.3
+"Graph, random 10%",51.1,81.1,64.3
+"Graph, random 25%",50.7,80.3,63.2
+"Graph, targeted 10%",46.7,75.8,55.1
+"Graph, targeted 25%",45.9,75.3,54.4
+"Graph, control v1 25%",53.8,84.2,70.0
+"Graph, control v2 25%",49.8,81.2,64.5
+"Graph, control v2 25%, all-gold@5 over seeds 0-2",,,64.9
+# source: poc_gpt-5.4-mini_n600.json; phase2_report/control_v2_seeds.json

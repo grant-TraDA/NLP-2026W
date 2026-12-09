@@ -1,0 +1,374 @@
+{
+  "config": {
+    "n": 600,
+    "sample_seed": 2026,
+    "k": 5,
+    "perturb_seeds": [
+      0,
+      1,
+      2
+    ],
+    "fracs": [
+      0.1,
+      0.25
+    ],
+    "ids_sha256": "3aca96e4e6eaac620f939b53a6a66243b4896c17d37ef92e0e3bb1aeae353246",
+    "generator": null
+  },
+  "corpus_passages": 5958,
+  "graph": {
+    "passages": 5958,
+    "entities": 42206,
+    "edges": 77589,
+    "mean_entities_per_passage": 13.02,
+    "entities_in_>=2_passages": 6843,
+    "isolated_passages": 0
+  },
+  "perturbations": [
+    {
+      "mode": "random",
+      "frac": 0.1,
+      "seed": 0,
+      "removed": 7759,
+      "total": 77589
+    },
+    {
+      "mode": "random",
+      "frac": 0.1,
+      "seed": 1,
+      "removed": 7759,
+      "total": 77589
+    },
+    {
+      "mode": "random",
+      "frac": 0.1,
+      "seed": 2,
+      "removed": 7759,
+      "total": 77589
+    },
+    {
+      "mode": "random",
+      "frac": 0.25,
+      "seed": 0,
+      "removed": 19397,
+      "total": 77589
+    },
+    {
+      "mode": "random",
+      "frac": 0.25,
+      "seed": 1,
+      "removed": 19397,
+      "total": 77589
+    },
+    {
+      "mode": "random",
+      "frac": 0.25,
+      "seed": 2,
+      "removed": 19397,
+      "total": 77589
+    },
+    {
+      "mode": "targeted",
+      "frac": 0.1,
+      "seed": 0,
+      "removed": 7759,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "bridge_edges_removed": 2847
+    },
+    {
+      "mode": "targeted",
+      "frac": 0.1,
+      "seed": 1,
+      "removed": 7759,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "bridge_edges_removed": 2847
+    },
+    {
+      "mode": "targeted",
+      "frac": 0.1,
+      "seed": 2,
+      "removed": 7759,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "bridge_edges_removed": 2847
+    },
+    {
+      "mode": "targeted",
+      "frac": 0.25,
+      "seed": 0,
+      "removed": 19397,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "bridge_edges_removed": 2847
+    },
+    {
+      "mode": "targeted",
+      "frac": 0.25,
+      "seed": 1,
+      "removed": 19397,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "bridge_edges_removed": 2847
+    },
+    {
+      "mode": "targeted",
+      "frac": 0.25,
+      "seed": 2,
+      "removed": 19397,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "bridge_edges_removed": 2847
+    },
+    {
+      "mode": "control",
+      "frac": 0.25,
+      "seed": 0,
+      "removed": 19397,
+      "total": 77589,
+      "eligible_edges": 46066
+    },
+    {
+      "mode": "control_v2",
+      "frac": 0.25,
+      "seed": 0,
+      "removed": 19397,
+      "total": 77589,
+      "bridge_edges": 2847,
+      "matched_edges_removed": 2847,
+      "eligible_edges": 7703,
+      "unmatched_filled": 573
+    }
+  ],
+  "retrieval": {
+    "bm25": {
+      "recall@2": 0.55,
+      "all_gold@2": 0.2133,
+      "recall@5": 0.6892,
+      "all_gold@5": 0.4183,
+      "recall@10": 0.8167,
+      "all_gold@10": 0.64
+    },
+    "dense": {
+      "recall@2": 0.7067,
+      "all_gold@2": 0.4467,
+      "recall@5": 0.8583,
+      "all_gold@5": 0.725,
+      "recall@10": 0.92,
+      "all_gold@10": 0.845
+    },
+    "dense_rerank": {
+      "recall@2": 0.8008,
+      "all_gold@2": 0.615,
+      "recall@5": 0.9042,
+      "all_gold@5": 0.8117,
+      "recall@10": 0.9342,
+      "all_gold@10": 0.8717
+    },
+    "graph_clean": {
+      "recall@2": 0.5133,
+      "all_gold@2": 0.185,
+      "recall@5": 0.8125,
+      "all_gold@5": 0.6433,
+      "recall@10": 0.9208,
+      "all_gold@10": 0.8467
+    },
+    "graph_random10_s0": {
+      "recall@2": 0.5042,
+      "all_gold@2": 0.1717,
+      "recall@5": 0.8117,
+      "all_gold@5": 0.6417,
+      "recall@10": 0.9167,
+      "all_gold@10": 0.8383
+    },
+    "graph_random10_s1": {
+      "recall@2": 0.5175,
+      "all_gold@2": 0.1917,
+      "recall@5": 0.8125,
+      "all_gold@5": 0.6483,
+      "recall@10": 0.9208,
+      "all_gold@10": 0.8483
+    },
+    "graph_random10_s2": {
+      "recall@2": 0.5108,
+      "all_gold@2": 0.1867,
+      "recall@5": 0.8092,
+      "all_gold@5": 0.64,
+      "recall@10": 0.9208,
+      "all_gold@10": 0.8467
+    },
+    "graph_random25_s0": {
+      "recall@2": 0.5058,
+      "all_gold@2": 0.1733,
+      "recall@5": 0.8,
+      "all_gold@5": 0.6233,
+      "recall@10": 0.9075,
+      "all_gold@10": 0.82
+    },
+    "graph_random25_s1": {
+      "recall@2": 0.5083,
+      "all_gold@2": 0.185,
+      "recall@5": 0.8142,
+      "all_gold@5": 0.6567,
+      "recall@10": 0.915,
+      "all_gold@10": 0.8367
+    },
+    "graph_random25_s2": {
+      "recall@2": 0.5083,
+      "all_gold@2": 0.1933,
+      "recall@5": 0.7933,
+      "all_gold@5": 0.615,
+      "recall@10": 0.9133,
+      "all_gold@10": 0.83
+    },
+    "graph_targeted10_s0": {
+      "recall@2": 0.4683,
+      "all_gold@2": 0.145,
+      "recall@5": 0.76,
+      "all_gold@5": 0.5517,
+      "recall@10": 0.895,
+      "all_gold@10": 0.795
+    },
+    "graph_targeted10_s1": {
+      "recall@2": 0.4692,
+      "all_gold@2": 0.1333,
+      "recall@5": 0.7533,
+      "all_gold@5": 0.545,
+      "recall@10": 0.8917,
+      "all_gold@10": 0.7883
+    },
+    "graph_targeted10_s2": {
+      "recall@2": 0.4642,
+      "all_gold@2": 0.1317,
+      "recall@5": 0.76,
+      "all_gold@5": 0.5567,
+      "recall@10": 0.8942,
+      "all_gold@10": 0.7933
+    },
+    "graph_targeted25_s0": {
+      "recall@2": 0.4658,
+      "all_gold@2": 0.16,
+      "recall@5": 0.7458,
+      "all_gold@5": 0.5317,
+      "recall@10": 0.89,
+      "all_gold@10": 0.785
+    },
+    "graph_targeted25_s1": {
+      "recall@2": 0.4558,
+      "all_gold@2": 0.12,
+      "recall@5": 0.755,
+      "all_gold@5": 0.5517,
+      "recall@10": 0.885,
+      "all_gold@10": 0.7783
+    },
+    "graph_targeted25_s2": {
+      "recall@2": 0.4567,
+      "all_gold@2": 0.1233,
+      "recall@5": 0.7567,
+      "all_gold@5": 0.5483,
+      "recall@10": 0.8908,
+      "all_gold@10": 0.7883
+    },
+    "graph_control25_s0": {
+      "recall@2": 0.5375,
+      "all_gold@2": 0.2167,
+      "recall@5": 0.8417,
+      "all_gold@5": 0.7,
+      "recall@10": 0.9342,
+      "all_gold@10": 0.8733
+    },
+    "graph_control25_v2_s0": {
+      "recall@2": 0.4975,
+      "all_gold@2": 0.1883,
+      "recall@5": 0.8117,
+      "all_gold@5": 0.645,
+      "recall@10": 0.9217,
+      "all_gold@10": 0.8467
+    }
+  },
+  "generation": {},
+  "tests": {
+    "all_gold@5: targeted25 - random25 (H1 core)": {
+      "diff": -0.0878,
+      "ci95": [
+        -0.1111,
+        -0.065
+      ]
+    },
+    "all_gold@5: targeted25 - clean": {
+      "diff": -0.0994,
+      "ci95": [
+        -0.1267,
+        -0.0733
+      ]
+    },
+    "all_gold@5: random25 - clean": {
+      "diff": -0.0117,
+      "ci95": [
+        -0.0328,
+        0.0089
+      ]
+    },
+    "all_gold@5: control25 - clean (negative control v1)": {
+      "diff": 0.0567,
+      "ci95": [
+        0.0383,
+        0.075
+      ]
+    },
+    "all_gold@5: control25_v2 - clean (degree-matched control)": {
+      "diff": 0.0017,
+      "ci95": [
+        -0.025,
+        0.0283
+      ]
+    },
+    "all_gold@5: targeted25_s0 - control25_v2 (bridge effect)": {
+      "diff": -0.1133,
+      "ci95": [
+        -0.1483,
+        -0.0783
+      ]
+    },
+    "all_gold@5: graph_clean - dense_rerank": {
+      "diff": -0.1683,
+      "ci95": [
+        -0.205,
+        -0.1317
+      ]
+    },
+    "all_gold@5: graph_targeted25 - dense_rerank (H4)": {
+      "diff": -0.2678,
+      "ci95": [
+        -0.3039,
+        -0.2317
+      ]
+    }
+  },
+  "usage": null,
+  "cost_usd": null,
+  "time_s": {
+    "index_bm25": 0.16,
+    "index_dense_embed": 37.05,
+    "index_graph_ner": 46.96,
+    "retrieve_bm25": 6.09,
+    "retrieve_dense": 7.28,
+    "retrieve_dense_rerank": 163.82,
+    "retrieve_graph_clean": 12.5,
+    "perturb_and_retrieve_graph": 184.69,
+    "total": 462.46
+  },
+  "memory": {
+    "peak_rss_gb": 1.69,
+    "mps_driver_allocated_gb": 3.01
+  },
+  "hardware": {
+    "machine": "arm64",
+    "os": "macOS-27.2.1-arm64-arm-64bit",
+    "cpu": "Apple M1 Max",
+    "ram_gb": 32.0,
+    "python": "3.12.16",
+    "cpu_count": 10
+  }
+}

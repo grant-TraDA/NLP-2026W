@@ -1,0 +1,9 @@
+W1117 22:29:10.041000 65921 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+600 questions, 5958 passages
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8313.83it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9207.38it/s]
+graph {'passages': 5958, 'entities': 42206, 'edges': 77589, 'mean_entities_per_passage': 13.02, 'entities_in_>=2_passages': 6843, 'isolated_passages': 0}
+tests {'all_gold@5: targeted25 - random25 (H1 core)': {'diff': -0.0878, 'ci95': [-0.1111, -0.065]}, 'all_gold@5: targeted25 - clean': {'diff': -0.0994, 'ci95': [-0.1267, -0.0733]}, 'all_gold@5: random25 - clean': {'diff': -0.0117, 'ci95': [-0.0328, 0.0089]}, 'all_gold@5: control25 - clean (negative control v1)': {'diff': 0.0567, 'ci95': [0.0383, 0.075]}, 'all_gold@5: control25_v2 - clean (degree-matched control)': {'diff': 0.0017, 'ci95': [-0.025, 0.0283]}, 'all_gold@5: targeted25_s0 - control25_v2 (bridge effect)': {'diff': -0.1133, 'ci95': [-0.1483, -0.0783]}, 'all_gold@5: graph_clean - dense_rerank': {'diff': -0.1683, 'ci95': [-0.205, -0.1317]}, 'all_gold@5: graph_targeted25 - dense_rerank (H4)': {'diff': -0.2678, 'ci95': [-0.3039, -0.2317]}}
+time {'index_bm25': 0.16, 'index_dense_embed': 37.05, 'index_graph_ner': 46.96, 'retrieve_bm25': 6.09, 'retrieve_dense': 7.28, 'retrieve_dense_rerank': 163.82, 'retrieve_graph_clean': 12.5, 'perturb_and_retrieve_graph': 184.69, 'total': 462.46} memory {'peak_rss_gb': 1.69, 'mps_driver_allocated_gb': 3.01} cost None
+saved ../results/poc/poc_retrieval_n600_curves.pdf

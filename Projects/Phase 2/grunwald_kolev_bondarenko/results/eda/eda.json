@@ -1,0 +1,248 @@
+{
+  "hotpotqa": {
+    "train": {
+      "n": 90447,
+      "type": {
+        "comparison": 17456,
+        "bridge": 72991
+      },
+      "level": {
+        "medium": 56814,
+        "hard": 15661,
+        "easy": 17972
+      },
+      "yes_no_share": 0.0606,
+      "question_words": {
+        "n": 90447,
+        "mean": 17.82,
+        "median": 15.0,
+        "p90": 28.0,
+        "max": 108,
+        "min": 3
+      },
+      "answer_words": {
+        "n": 90447,
+        "mean": 2.23,
+        "median": 2.0,
+        "p90": 4.0,
+        "max": 89,
+        "min": 1
+      },
+      "n_supporting_titles": {
+        "2": 90447
+      },
+      "duplicate_questions_within_split": 12,
+      "unique_ids": 90447
+    },
+    "dev": {
+      "n": 7405,
+      "type": {
+        "comparison": 1487,
+        "bridge": 5918
+      },
+      "level": {
+        "hard": 7405
+      },
+      "yes_no_share": 0.0619,
+      "question_words": {
+        "n": 7405,
+        "mean": 15.72,
+        "median": 15.0,
+        "p90": 23.0,
+        "max": 46,
+        "min": 6
+      },
+      "answer_words": {
+        "n": 7405,
+        "mean": 2.46,
+        "median": 2.0,
+        "p90": 4.0,
+        "max": 29,
+        "min": 1
+      },
+      "n_supporting_titles": {
+        "2": 7405
+      },
+      "duplicate_questions_within_split": 0,
+      "unique_ids": 7405,
+      "passage_words": {
+        "n": 73700,
+        "mean": 90.12,
+        "median": 80.0,
+        "p90": 153.0,
+        "max": 1378,
+        "min": 5
+      },
+      "passages_per_question": {
+        "10": 7345,
+        "2": 21,
+        "5": 6,
+        "8": 4,
+        "4": 9,
+        "6": 8,
+        "9": 3,
+        "7": 2,
+        "3": 7
+      }
+    },
+    "leakage_train_dev": {
+      "shared_ids": 0,
+      "dev_questions_also_in_train": 0,
+      "dev_qa_pairs_also_in_train": 0,
+      "dev_questions_with_>=1_gold_title_in_train_gold": 6026,
+      "dev_questions_with_both_gold_titles_in_train_gold": 3080
+    }
+  },
+  "graphrag_bench_novel": {
+    "n_questions": 2010,
+    "question_type": {
+      "Fact Retrieval": 971,
+      "Complex Reasoning": 610,
+      "Contextual Summarize": 362,
+      "Creative Generation": 67
+    },
+    "by_type": {
+      "Complex Reasoning": {
+        "n": 610,
+        "answer_words": {
+          "n": 610,
+          "mean": 16.43,
+          "median": 15.0,
+          "p90": 25.0,
+          "max": 50,
+          "min": 3
+        },
+        "question_words": {
+          "n": 610,
+          "mean": 22.99,
+          "median": 20.0,
+          "p90": 37.0,
+          "max": 61,
+          "min": 8
+        },
+        "evidence_items": {
+          "n": 610,
+          "mean": 2.6,
+          "median": 2.0,
+          "p90": 4.0,
+          "max": 13,
+          "min": 1
+        }
+      },
+      "Contextual Summarize": {
+        "n": 362,
+        "answer_words": {
+          "n": 362,
+          "mean": 23.04,
+          "median": 23.0,
+          "p90": 33.0,
+          "max": 69,
+          "min": 6
+        },
+        "question_words": {
+          "n": 362,
+          "mean": 39.08,
+          "median": 39.0,
+          "p90": 51.0,
+          "max": 76,
+          "min": 9
+        },
+        "evidence_items": {
+          "n": 362,
+          "mean": 3.49,
+          "median": 3.0,
+          "p90": 5.0,
+          "max": 9,
+          "min": 1
+        }
+      },
+      "Creative Generation": {
+        "n": 67,
+        "answer_words": {
+          "n": 67,
+          "mean": 66.67,
+          "median": 66.0,
+          "p90": 84.4,
+          "max": 113,
+          "min": 43
+        },
+        "question_words": {
+          "n": 67,
+          "mean": 24.12,
+          "median": 23.0,
+          "p90": 32.0,
+          "max": 48,
+          "min": 13
+        },
+        "evidence_items": {
+          "n": 67,
+          "mean": 7.12,
+          "median": 7.0,
+          "p90": 10.0,
+          "max": 14,
+          "min": 4
+        }
+      },
+      "Fact Retrieval": {
+        "n": 971,
+        "answer_words": {
+          "n": 971,
+          "mean": 7.14,
+          "median": 6.0,
+          "p90": 11.0,
+          "max": 54,
+          "min": 1
+        },
+        "question_words": {
+          "n": 971,
+          "mean": 20.02,
+          "median": 20.0,
+          "p90": 26.0,
+          "max": 52,
+          "min": 7
+        },
+        "evidence_items": {
+          "n": 971,
+          "mean": 1.4,
+          "median": 1.0,
+          "p90": 2.0,
+          "max": 13,
+          "min": 1
+        }
+      }
+    },
+    "duplicate_questions": 0,
+    "duplicate_ids": 1,
+    "corpus": {
+      "n_novels": 20,
+      "tokens_o200k_total": 1116795,
+      "tokens_per_novel": {
+        "n": 20,
+        "mean": 55839.75,
+        "median": 53170.0,
+        "p90": 77983.6,
+        "max": 108871,
+        "min": 22806
+      }
+    },
+    "questions_per_novel": {
+      "n": 20,
+      "mean": 100.5,
+      "median": 102.5,
+      "p90": 126.4,
+      "max": 137,
+      "min": 71
+    },
+    "novels_with_questions": 20
+  },
+  "comparison": {
+    "answer_words_median": {
+      "hotpotqa_dev": 2.0,
+      "grb_novel": 11.0
+    },
+    "question_words_median": {
+      "hotpotqa_dev": 15.0,
+      "grb_novel": 21.0
+    }
+  }
+}

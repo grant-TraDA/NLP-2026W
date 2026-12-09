@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    "results/poc/runs/example/poc_gpt-5.4-mini_n600.json",
+    "results/poc/runs/phase2_report/poc_retrieval_n600.json",
+    "results/poc/runs/phase2_report/poc_gpt-4o-mini_n600.json",
+    "results/poc/runs/phase2_report/poc_gpt-5.4-mini_n600_M1Max.json",
+    "results/poc/runs/phase2_report/control_v2_seeds.json",
+    "results/poc/extra_checks.json"
+  ],
+  "outputs_sha256": {
+    "table08_poc_retrieval.csv": "82950391bfd6a41708d182388d4bcb5ef24c5c792a06b8bdc4f1d432b615ad94",
+    "table09_dose_response.csv": "2416d08f9003ac6c9ca5905bacd7a632d188b28f100ac53bf3f6581007401d43",
+    "table10_paired_tests.csv": "681f4860f299f3cb08f330ad4ac8739a3d8de48f4d0848b335f2e46161e290b1",
+    "table11_poc_answers.csv": "be38c27afbb780592b025812246a198669cb2fe02b6a4177d64e4666eaef9546",
+    "table12_graph_only.csv": "f8d3d3d4ff2df1cc59372fb4968965d31b0769f0d18f4292ecc861911efd7ea5",
+    "table13_error_types.csv": "b397004a2f205484d1bc5bc414d577759f166a88a75da954aeec3e4ccaca48b0",
+    "table18_runtime.csv": "dffe7798e64378c966e2512b9d1c4d3d84deb1cfb7670021dadeee9acc4c7475",
+    "predictions.csv": "9fcf3a58f2a8d21f36e68209ea1d52620336f35a80fa51a4d6814f65b2d4a5ae"
+  }
+}

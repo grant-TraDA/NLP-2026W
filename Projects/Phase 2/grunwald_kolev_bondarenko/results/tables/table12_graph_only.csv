@@ -1,0 +1,12 @@
+condition,all_gold@5
+Clean,34.0
+Random 4%,32.8
+Random 25%,24.4
+Targeted 4%,10.9
+Targeted 25%,8.2
+"All bridge edges, all questions at once",11.0
+"Own bridge edges, one question at a time",10.8
+"Bridge edges to question entities (1,249)",26.2
+"Bridge edges to other entities (1,249)",19.5
+"Non-bridge edges of gold passages (1,249)",31.5
+# source: extra_checks.json

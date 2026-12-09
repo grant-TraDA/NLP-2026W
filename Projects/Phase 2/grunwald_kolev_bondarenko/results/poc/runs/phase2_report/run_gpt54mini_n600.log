@@ -1,0 +1,28 @@
+W1117 22:16:26.975000 58135 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+600 questions, 5958 passages
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7703.86it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8525.18it/s]
+graph {'passages': 5958, 'entities': 42206, 'edges': 77589, 'mean_entities_per_passage': 13.02, 'entities_in_>=2_passages': 6843, 'isolated_passages': 0}
+closed_book              EM  21.50  F1  31.70
+bm25                     EM  42.83  F1  56.19
+dense                    EM  53.83  F1  68.63
+dense_rerank             EM  55.67  F1  70.44
+graph_clean              EM  47.33  F1  63.29
+graph_random10_s0        EM  48.17  F1  63.75
+graph_random10_s1        EM  48.33  F1  64.14
+graph_random10_s2        EM  49.50  F1  63.98
+graph_random25_s0        EM  46.83  F1  62.37
+graph_random25_s1        EM  48.83  F1  64.86
+graph_random25_s2        EM  47.33  F1  61.88
+graph_targeted10_s0      EM  43.67  F1  58.96
+graph_targeted10_s1      EM  42.83  F1  58.25
+graph_targeted10_s2      EM  44.50  F1  59.30
+graph_targeted25_s0      EM  43.67  F1  59.27
+graph_targeted25_s1      EM  46.50  F1  60.61
+graph_targeted25_s2      EM  45.33  F1  60.30
+graph_control25_s0       EM  51.33  F1  66.05
+graph_control25_v2_s0    EM  48.67  F1  63.21
+tests {'F1: targeted25 - random25 (H1 core)': {'diff': -0.0298, 'ci95': [-0.0469, -0.0131]}, 'F1: targeted25 - clean': {'diff': -0.0322, 'ci95': [-0.0513, -0.0132]}, 'F1: random25 - clean': {'diff': -0.0025, 'ci95': [-0.0181, 0.0132]}, 'F1: control25 - clean (negative control v1)': {'diff': 0.0276, 'ci95': [0.0102, 0.0459]}, 'F1: control25_v2 - clean (degree-matched control)': {'diff': -0.0008, 'ci95': [-0.0205, 0.0193]}, 'F1: targeted25_s0 - control25_v2 (bridge effect)': {'diff': -0.0394, 'ci95': [-0.0642, -0.0143]}, 'F1: graph_clean - dense_rerank': {'diff': -0.0715, 'ci95': [-0.1006, -0.0423]}, 'F1: graph_targeted25 - dense_rerank (H4)': {'diff': -0.1038, 'ci95': [-0.1316, -0.0761]}, 'EM McNemar: graph_clean vs graph_targeted25_s0': {'a_only': 40, 'b_only': 18, 'p': 0.00535}, 'EM McNemar: graph_clean vs dense_rerank': {'a_only': 25, 'b_only': 75, 'p': 0.0}}
+time {'index_bm25': 0.17, 'index_dense_embed': 37.72, 'index_graph_ner': 47.18, 'retrieve_bm25': 7.02, 'retrieve_dense': 8.07, 'retrieve_dense_rerank': 238.83, 'retrieve_graph_clean': 12.77, 'perturb_and_retrieve_graph': 187.54, 'load_generator': 0.2, 'generate': 217.49, 'total': 760.88} memory {'peak_rss_gb': 1.66, 'mps_driver_allocated_gb': 3.01} cost 4.4245
+saved ../results/poc/poc_gpt-5.4-mini_n600_curves.pdf

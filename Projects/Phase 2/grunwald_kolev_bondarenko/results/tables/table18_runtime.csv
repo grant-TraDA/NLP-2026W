@@ -1,0 +1,24 @@
+item,value
+index_bm25,0.17
+index_dense_embed,37.72
+index_graph_ner,47.18
+retrieve_bm25,7.02
+retrieve_dense,8.07
+retrieve_dense_rerank,238.83
+retrieve_graph_clean,12.77
+perturb_and_retrieve_graph,187.54
+load_generator,0.2
+generate,217.49
+total,760.88
+peak_rss_gb,1.66
+mps_allocated_gb,3.01
+new_api_calls,8090
+cached_prompts,3310
+prompt_tokens,5583427
+completion_tokens,52653
+mean_latency_s,0.78
+cost_usd_gpt54mini_new_calls,4.4245
+cost_usd_gpt4omini_new_calls_initial_run,0.4008
+cost_usd_gpt4omini_new_calls_control_rerun,0.0435
+hardware,"Apple M1 Max, 32.0 GB, macOS-27.2.1-arm64-arm-64bit"
+# source: phase2_report/poc_gpt-5.4-mini_n600_M1Max.json

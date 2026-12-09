@@ -1,0 +1,16 @@
+# Python 3.12. Tested on macOS 15 / Apple M1 Max (MPS).
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+networkx==3.7
+matplotlib==3.11.2
+psutil==7.2.2
+rank-bm25==0.2.2
+torch==2.15.0
+transformers==5.23.0
+sentence-transformers==6.3.0
+spacy==3.8.18
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+tiktoken==0.14.0
+openai==3.52.0

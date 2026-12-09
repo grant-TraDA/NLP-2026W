@@ -1,0 +1,44 @@
+.venv/
+.env
+data/raw/*.parquet
+data/raw/*.json
+__pycache__/
+*.pyc
+.DS_Store
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+
+# generated per-run outputs (each poc.py run writes a timestamped folder)
+results/poc/runs/*
+!results/poc/runs/example/
+!results/poc/runs/phase2_report/
+results/cache/*.backup.jsonl
+
+# Office / OS temp and lock files
+~$*
+.~lock.*#
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# AI-assistant scratch outputs (not part of the submission)
+Claude outputs/
+*_study_notes.pdf
+.claude/settings.local.json
+
+# LaTeX build files in every report folder (keep main.pdf, it is submitted)
+report/**/*.aux
+report/**/*.log
+report/**/*.bbl
+report/**/*.blg
+report/**/*.out
+report/**/*.toc
+report/**/*.synctex.gz
+report/**/*.fls
+report/**/*.fdb_latexmk
+
+# Notebooks
+.ipynb_checkpoints/
