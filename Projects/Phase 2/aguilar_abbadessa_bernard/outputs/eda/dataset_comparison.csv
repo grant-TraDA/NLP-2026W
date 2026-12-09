@@ -1,0 +1,5 @@
+Dataset,Venues & Years,Corpus Size,Gold Sample,Requirements,Pre-mandate Lim / Eth Rate
+Ours (NAACL),NAACL 2021-2025 (4 editions),2199 pop. / 120 PoC sample,150 (planned),"4 dimensions (Lim, Eth, Code, Comp)",Lim: 13.3% (rule baseline) | Eth (21-22): 35.0% (rule baseline)
+Thaepprasit et al. (2026),"ACL, EMNLP (2020-2025)","16,067 Limitations sections",150 papers,Limitations only,Lim: <10% voluntary pre-mandate
+Benotti & Blackburn (2022),"ACL (2021-2022, long)",572 (ACL 2021),90 ECS manually coded,Ethics section only,"Eth: 15.7% (2021), 23.3% (2022)"
+Karamolegkou et al. (2025) EthiCon,ACL Anthology (multi-year),"1,580 ethics statements",Survey (N=200),Ethics statements only,N/A (ethics-only corpus)

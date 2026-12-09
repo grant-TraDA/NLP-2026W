@@ -1,0 +1,33 @@
+anthology_id,year,flags
+2021.naacl-main.29,2021,compute=2 without hardware word -> check FP
+2021.naacl-main.276,2021,Limitations heading before any mandate -> check FP | compute=2 without hardware word -> check FP
+2021.naacl-main.304,2021,repo link without release context -> own code or cited tool?
+2021.naacl-main.258,2021,repo link without release context -> own code or cited tool?
+2021.naacl-main.261,2021,repo link without release context -> own code or cited tool?
+2021.naacl-main.423,2021,repo link without release context -> own code or cited tool?
+2021.naacl-main.152,2021,compute=2 without hardware word -> check FP
+2021.naacl-main.473,2021,repo link without release context -> own code or cited tool?
+2021.naacl-main.169,2021,repo link without release context -> own code or cited tool?
+2021.naacl-main.73,2021,Limitations heading before any mandate -> check FP
+2021.naacl-main.450,2021,repo link without release context -> own code or cited tool?
+2022.naacl-main.146,2022,repo link without release context -> own code or cited tool?
+2022.naacl-main.211,2022,repo link without release context -> own code or cited tool?
+2022.naacl-main.336,2022,repo link without release context -> own code or cited tool?
+2024.naacl-long.421,2024,repo link without release context -> own code or cited tool?
+2024.naacl-long.29,2024,repo link without release context -> own code or cited tool?
+2024.naacl-long.412,2024,compute=2 without hardware word -> check FP
+2024.naacl-long.315,2024,compute=2 without hardware word -> check FP
+2024.naacl-long.249,2024,repo link without release context -> own code or cited tool?
+2024.naacl-long.242,2024,repo link without release context -> own code or cited tool?
+2024.naacl-long.281,2024,no Limitations heading although mandatory (ARR) -> likely FN
+2024.naacl-long.271,2024,repo link without release context -> own code or cited tool?
+2024.naacl-long.269,2024,compute=2 without hardware word -> check FP
+2024.naacl-long.203,2024,no Limitations heading although mandatory (ARR) -> likely FN
+2024.naacl-long.150,2024,repo link without release context -> own code or cited tool?
+2025.naacl-long.554,2025,compute=2 without hardware word -> check FP
+2025.naacl-long.531,2025,repo link without release context -> own code or cited tool?
+2025.naacl-long.552,2025,repo link without release context -> own code or cited tool?
+2025.naacl-long.440,2025,repo link without release context -> own code or cited tool? | compute=2 without hardware word -> check FP
+2025.naacl-long.36,2025,compute=2 without hardware word -> check FP
+2025.naacl-short.27,2025,repo link without release context -> own code or cited tool?
+2025.naacl-short.19,2025,repo link without release context -> own code or cited tool?

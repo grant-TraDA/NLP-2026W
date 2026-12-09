@@ -1,0 +1,6 @@
+# Downloaded data (re-created by `python -m poc.run`)
+data/
+__pycache__/
+*.pyc
+.venv/
+.vscode/

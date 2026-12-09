@@ -1,0 +1,151 @@
+anthology_id,conference,year,track,volume,title,pdf_url,annotator_1,annotator_2
+2021.naacl-main.16,naacl,2021,main,2021.naacl-main,Improving the Lexical Ability of Pretrained Language Models for Unsupervised Neural Machine Translation,https://aclanthology.org/2021.naacl-main.16.pdf,member_1,member_2
+2021.naacl-main.22,naacl,2021,main,2021.naacl-main,Paragraph-level Rationale Extraction through Regularization: A case study on European Court of Human Rights Cases,https://aclanthology.org/2021.naacl-main.22.pdf,member_2,member_3
+2021.naacl-main.66,naacl,2021,main,2021.naacl-main,Self-Training with Weak Supervision,https://aclanthology.org/2021.naacl-main.66.pdf,member_2,member_4
+2021.naacl-main.67,naacl,2021,main,2021.naacl-main,Neural Language Modeling for Contextualized Temporal Graph Generation,https://aclanthology.org/2021.naacl-main.67.pdf,member_2,member_3
+2021.naacl-main.82,naacl,2021,main,2021.naacl-main,Improving Cross-Modal Alignment in Vision Language Navigation via Syntactic Information,https://aclanthology.org/2021.naacl-main.82.pdf,member_1,member_2
+2021.naacl-main.92,naacl,2021,main,2021.naacl-main,The Curious Case of Hallucinations in Neural Machine Translation,https://aclanthology.org/2021.naacl-main.92.pdf,member_1,member_4
+2021.naacl-main.97,naacl,2021,main,2021.naacl-main,Explainable Multi-hop Verbal Reasoning Through Internal Monologue,https://aclanthology.org/2021.naacl-main.97.pdf,member_1,member_2
+2021.naacl-main.124,naacl,2021,main,2021.naacl-main,Adding Chit-Chat to Enhance Task-Oriented Dialogues,https://aclanthology.org/2021.naacl-main.124.pdf,member_1,member_4
+2021.naacl-main.125,naacl,2021,main,2021.naacl-main,Incorporating Syntax and Semantics in Coreference Resolution with Heterogeneous Graph Attention Network,https://aclanthology.org/2021.naacl-main.125.pdf,member_3,member_4
+2021.naacl-main.129,naacl,2021,main,2021.naacl-main,Did they answer? Subjective acts and intents in conversational discourse,https://aclanthology.org/2021.naacl-main.129.pdf,member_2,member_3
+2021.naacl-main.148,naacl,2021,main,2021.naacl-main,Target-Aware Data Augmentation for Stance Detection,https://aclanthology.org/2021.naacl-main.148.pdf,member_3,member_4
+2021.naacl-main.167,naacl,2021,main,2021.naacl-main,ASAP: A Chinese Review Dataset Towards Aspect Category Sentiment Analysis and Rating Prediction,https://aclanthology.org/2021.naacl-main.167.pdf,member_2,member_4
+2021.naacl-main.168,naacl,2021,main,2021.naacl-main,Are NLP Models really able to Solve Simple Math Word Problems?,https://aclanthology.org/2021.naacl-main.168.pdf,member_3,member_4
+2021.naacl-main.172,naacl,2021,main,2021.naacl-main,Blow the Dog Whistle: A Chinese Dataset for Cant Understanding with Common Sense and World Knowledge,https://aclanthology.org/2021.naacl-main.172.pdf,member_1,member_3
+2021.naacl-main.174,naacl,2021,main,2021.naacl-main,Framing Unpacked: A Semi-Supervised Interpretable Multi-View Model of Media Frames,https://aclanthology.org/2021.naacl-main.174.pdf,member_2,member_3
+2021.naacl-main.177,naacl,2021,main,2021.naacl-main,WikiTalkEdit: A Dataset for modeling Editors’ behaviors on Wikipedia,https://aclanthology.org/2021.naacl-main.177.pdf,member_1,member_4
+2021.naacl-main.194,naacl,2021,main,2021.naacl-main,Improving Generation and Evaluation of Visual Stories via Semantic Consistency,https://aclanthology.org/2021.naacl-main.194.pdf,member_1,member_4
+2021.naacl-main.219,naacl,2021,main,2021.naacl-main,Learning from Executions for Semantic Parsing,https://aclanthology.org/2021.naacl-main.219.pdf,member_2,member_4
+2021.naacl-main.220,naacl,2021,main,2021.naacl-main,Learning to Synthesize Data for Semantic Parsing,https://aclanthology.org/2021.naacl-main.220.pdf,member_2,member_4
+2021.naacl-main.224,naacl,2021,main,2021.naacl-main,Incorporating External Knowledge to Enhance Tabular Reasoning,https://aclanthology.org/2021.naacl-main.224.pdf,member_2,member_3
+2021.naacl-main.233,naacl,2021,main,2021.naacl-main,Outside Computation with Superior Functions,https://aclanthology.org/2021.naacl-main.233.pdf,member_2,member_4
+2021.naacl-main.271,naacl,2021,main,2021.naacl-main,Better Feature Integration for Named Entity Recognition,https://aclanthology.org/2021.naacl-main.271.pdf,member_1,member_4
+2021.naacl-main.277,naacl,2021,main,2021.naacl-main,Controllable Text Simplification with Explicit Paraphrasing,https://aclanthology.org/2021.naacl-main.277.pdf,member_2,member_4
+2021.naacl-main.283,naacl,2021,main,2021.naacl-main,X-METRA-ADA: Cross-lingual Meta-Transfer learning Adaptation to Natural Language Understanding and Question Answering,https://aclanthology.org/2021.naacl-main.283.pdf,member_3,member_4
+2021.naacl-main.285,naacl,2021,main,2021.naacl-main,Cross-lingual Cross-modal Pretraining for Multimodal Retrieval,https://aclanthology.org/2021.naacl-main.285.pdf,member_1,member_4
+2021.naacl-main.317,naacl,2021,main,2021.naacl-main,Restoring and Mining the Records of the Joseon Dynasty via Neural Language Modeling and Machine Translation,https://aclanthology.org/2021.naacl-main.317.pdf,member_1,member_2
+2021.naacl-main.332,naacl,2021,main,2021.naacl-main,Multi-source Neural Topic Modeling in Multi-view Embedding Spaces,https://aclanthology.org/2021.naacl-main.332.pdf,member_3,member_4
+2021.naacl-main.348,naacl,2021,main,2021.naacl-main,Language in a (Search) Box: Grounding Language Learning in Real-World Human-Machine Interaction,https://aclanthology.org/2021.naacl-main.348.pdf,member_1,member_3
+2021.naacl-main.354,naacl,2021,main,2021.naacl-main,On Biasing Transformer Attention Towards Monotonicity,https://aclanthology.org/2021.naacl-main.354.pdf,member_1,member_3
+2021.naacl-main.370,naacl,2021,main,2021.naacl-main,Scalar Adjective Identification and Multilingual Ranking,https://aclanthology.org/2021.naacl-main.370.pdf,member_1,member_4
+2021.naacl-main.371,naacl,2021,main,2021.naacl-main,ESC: Redesigning WSD with Extractive Sense Comprehension,https://aclanthology.org/2021.naacl-main.371.pdf,member_2,member_3
+2021.naacl-main.392,naacl,2021,main,2021.naacl-main,A Simple and Efficient Multi-Task Learning Approach for Conditioned Dialogue Generation,https://aclanthology.org/2021.naacl-main.392.pdf,member_1,member_3
+2021.naacl-main.399,naacl,2021,main,2021.naacl-main,Evaluating Saliency Methods for Neural Language Models,https://aclanthology.org/2021.naacl-main.399.pdf,member_2,member_4
+2021.naacl-main.405,naacl,2021,main,2021.naacl-main,Limitations of Autoregressive Models and Their Alternatives,https://aclanthology.org/2021.naacl-main.405.pdf,member_3,member_4
+2021.naacl-main.435,naacl,2021,main,2021.naacl-main,Do RNN States Encode Abstract Phonological Alternations?,https://aclanthology.org/2021.naacl-main.435.pdf,member_1,member_2
+2021.naacl-main.445,naacl,2021,main,2021.naacl-main,Unsupervised Concept Representation Learning for Length-Varying Text Similarity,https://aclanthology.org/2021.naacl-main.445.pdf,member_2,member_3
+2021.naacl-main.452,naacl,2021,main,2021.naacl-main,Open Hierarchical Relation Extraction,https://aclanthology.org/2021.naacl-main.452.pdf,member_2,member_3
+2021.naacl-main.465,naacl,2021,main,2021.naacl-main,Improving Zero-Shot Cross-lingual Transfer for Multilingual Question Answering over Knowledge Graph,https://aclanthology.org/2021.naacl-main.465.pdf,member_1,member_3
+2022.naacl-main.45,naacl,2022,main,2022.naacl-main,Non-Autoregressive Neural Machine Translation with Consistency Regularization Optimized Variational Framework,https://aclanthology.org/2022.naacl-main.45.pdf,member_3,member_4
+2022.naacl-main.52,naacl,2022,main,2022.naacl-main,Easy Adaptation to Mitigate Gender Bias in Multilingual Text Classification,https://aclanthology.org/2022.naacl-main.52.pdf,member_1,member_3
+2022.naacl-main.60,naacl,2022,main,2022.naacl-main,Teaching BERT to Wait: Balancing Accuracy and Latency for Streaming Disfluency Detection,https://aclanthology.org/2022.naacl-main.60.pdf,member_2,member_3
+2022.naacl-main.80,naacl,2022,main,2022.naacl-main,Inducing and Using Alignments for Transition-based AMR Parsing,https://aclanthology.org/2022.naacl-main.80.pdf,member_2,member_4
+2022.naacl-main.94,naacl,2022,main,2022.naacl-main,Quantifying Synthesis and Fusion and their Impact on Machine Translation,https://aclanthology.org/2022.naacl-main.94.pdf,member_1,member_3
+2022.naacl-main.112,naacl,2022,main,2022.naacl-main,Disentangled Learning of Stance and Aspect Topics for Vaccine Attitude Detection in Social Media,https://aclanthology.org/2022.naacl-main.112.pdf,member_2,member_4
+2022.naacl-main.118,naacl,2022,main,2022.naacl-main,Guiding Visual Question Generation,https://aclanthology.org/2022.naacl-main.118.pdf,member_1,member_4
+2022.naacl-main.125,naacl,2022,main,2022.naacl-main,ValCAT: Variable-Length Contextualized Adversarial Transformations Using Encoder-Decoder Language Model,https://aclanthology.org/2022.naacl-main.125.pdf,member_1,member_3
+2022.naacl-main.129,naacl,2022,main,2022.naacl-main,Non-Autoregressive Machine Translation: It’s Not as Fast as it Seems,https://aclanthology.org/2022.naacl-main.129.pdf,member_1,member_3
+2022.naacl-main.147,naacl,2022,main,2022.naacl-main,Event Schema Induction with Double Graph Autoencoders,https://aclanthology.org/2022.naacl-main.147.pdf,member_1,member_3
+2022.naacl-main.160,naacl,2022,main,2022.naacl-main,Generic and Trend-aware Curriculum Learning for Relation Extraction,https://aclanthology.org/2022.naacl-main.160.pdf,member_1,member_4
+2022.naacl-main.172,naacl,2022,main,2022.naacl-main,LITE: Intent-based Task Representation Learning Using Weak Supervision,https://aclanthology.org/2022.naacl-main.172.pdf,member_2,member_4
+2022.naacl-main.181,naacl,2022,main,2022.naacl-main,Paragraph-based Transformer Pre-training for Multi-Sentence Inference,https://aclanthology.org/2022.naacl-main.181.pdf,member_1,member_4
+2022.naacl-main.197,naacl,2022,main,2022.naacl-main,Gender Bias in Masked Language Models for Multiple Languages,https://aclanthology.org/2022.naacl-main.197.pdf,member_2,member_4
+2022.naacl-main.201,naacl,2022,main,2022.naacl-main,MetaICL: Learning to Learn In Context,https://aclanthology.org/2022.naacl-main.201.pdf,member_1,member_4
+2022.naacl-main.207,naacl,2022,main,2022.naacl-main,Long Context Question Answering via Supervised Contrastive Learning,https://aclanthology.org/2022.naacl-main.207.pdf,member_2,member_4
+2022.naacl-main.211,naacl,2022,main,2022.naacl-main,Modal Dependency Parsing via Language Model Priming,https://aclanthology.org/2022.naacl-main.211.pdf,member_1,member_4
+2022.naacl-main.217,naacl,2022,main,2022.naacl-main,Domain Confused Contrastive Learning for Unsupervised Domain Adaptation,https://aclanthology.org/2022.naacl-main.217.pdf,member_1,member_3
+2022.naacl-main.254,naacl,2022,main,2022.naacl-main,Transparent Human Evaluation for Image Captioning,https://aclanthology.org/2022.naacl-main.254.pdf,member_1,member_2
+2022.naacl-main.260,naacl,2022,main,2022.naacl-main,Improving In-Context Few-Shot Learning via Self-Supervised Training,https://aclanthology.org/2022.naacl-main.260.pdf,member_2,member_3
+2022.naacl-main.262,naacl,2022,main,2022.naacl-main,Zero-shot Sonnet Generation with Discourse-level Planning and Aesthetics Features,https://aclanthology.org/2022.naacl-main.262.pdf,member_2,member_3
+2022.naacl-main.264,naacl,2022,main,2022.naacl-main,When is BERT Multilingual? Isolating Crucial Ingredients for Cross-lingual Transfer,https://aclanthology.org/2022.naacl-main.264.pdf,member_3,member_4
+2022.naacl-main.295,naacl,2022,main,2022.naacl-main,Bilingual Tabular Inference: A Case Study on Indic Languages,https://aclanthology.org/2022.naacl-main.295.pdf,member_1,member_2
+2022.naacl-main.321,naacl,2022,main,2022.naacl-main,Informativeness and Invariance: Two Perspectives on Spurious Correlations in Natural Language,https://aclanthology.org/2022.naacl-main.321.pdf,member_1,member_4
+2022.naacl-main.327,naacl,2022,main,2022.naacl-main,What company do words keep? Revisiting the distributional semantics of J.R. Firth & Zellig Harris,https://aclanthology.org/2022.naacl-main.327.pdf,member_2,member_3
+2022.naacl-main.332,naacl,2022,main,2022.naacl-main,CHAI: A CHatbot AI for Task-Oriented Dialogue with Offline Reinforcement Learning,https://aclanthology.org/2022.naacl-main.332.pdf,member_1,member_4
+2022.naacl-main.349,naacl,2022,main,2022.naacl-main,EPiDA: An Easy Plug-in Data Augmentation Framework for High Performance Text Classification,https://aclanthology.org/2022.naacl-main.349.pdf,member_3,member_4
+2022.naacl-main.357,naacl,2022,main,2022.naacl-main,Domain-Oriented Prefix-Tuning: Towards Efficient and Generalizable Fine-tuning for Zero-Shot Dialogue Summarization,https://aclanthology.org/2022.naacl-main.357.pdf,member_3,member_4
+2022.naacl-main.376,naacl,2022,main,2022.naacl-main,Cross-modal Contrastive Learning for Speech Translation,https://aclanthology.org/2022.naacl-main.376.pdf,member_2,member_4
+2022.naacl-main.379,naacl,2022,main,2022.naacl-main,KALA: Knowledge-Augmented Language Model Adaptation,https://aclanthology.org/2022.naacl-main.379.pdf,member_3,member_4
+2022.naacl-main.382,naacl,2022,main,2022.naacl-main,Partner Personas Generation for Dialogue Response Generation,https://aclanthology.org/2022.naacl-main.382.pdf,member_3,member_4
+2022.naacl-main.384,naacl,2022,main,2022.naacl-main,Dual-Channel Evidence Fusion for Fact Verification over Texts and Tables,https://aclanthology.org/2022.naacl-main.384.pdf,member_2,member_3
+2022.naacl-main.393,naacl,2022,main,2022.naacl-main,Maximum Bayes Smatch Ensemble Distillation for AMR Parsing,https://aclanthology.org/2022.naacl-main.393.pdf,member_1,member_2
+2022.naacl-main.408,naacl,2022,main,2022.naacl-main,Contrastive Learning for Prompt-based Few-shot Language Learners,https://aclanthology.org/2022.naacl-main.408.pdf,member_2,member_4
+2022.naacl-main.412,naacl,2022,main,2022.naacl-main,Shedding New Light on the Language of the Dark Web,https://aclanthology.org/2022.naacl-main.412.pdf,member_1,member_3
+2022.naacl-main.420,naacl,2022,main,2022.naacl-main,Template-free Prompt Tuning for Few-shot NER,https://aclanthology.org/2022.naacl-main.420.pdf,member_1,member_3
+2022.naacl-main.428,naacl,2022,main,2022.naacl-main,Learning to Win Lottery Tickets in BERT Transfer via Task-agnostic Mask Training,https://aclanthology.org/2022.naacl-main.428.pdf,member_1,member_3
+2022.naacl-main.434,naacl,2022,main,2022.naacl-main,DACSA: A large-scale Dataset for Automatic summarization of Catalan and Spanish newspaper Articles,https://aclanthology.org/2022.naacl-main.434.pdf,member_3,member_4
+2024.naacl-short.11,naacl,2024,main,2024.naacl-short,Unified Examination of Entity Linking in Absence of Candidate Sets,https://aclanthology.org/2024.naacl-short.11.pdf,member_2,member_4
+2024.naacl-short.13,naacl,2024,main,2024.naacl-short,SKICSE: Sentence Knowable Information Prompted by LLMs Improves Contrastive Sentence Embeddings,https://aclanthology.org/2024.naacl-short.13.pdf,member_1,member_3
+2024.naacl-short.20,naacl,2024,main,2024.naacl-short,Unveiling Divergent Inductive Biases of LLMs on Temporal Data,https://aclanthology.org/2024.naacl-short.20.pdf,member_2,member_3
+2024.naacl-short.24,naacl,2024,main,2024.naacl-short,Can LLM’s Generate Human-Like Wayfinding Instructions? Towards Platform-Agnostic Embodied Instruction Synthesis,https://aclanthology.org/2024.naacl-short.24.pdf,member_1,member_3
+2024.naacl-long.31,naacl,2024,main,2024.naacl-long,Query-Efficient Textual Adversarial Example Generation for Black-Box Attacks,https://aclanthology.org/2024.naacl-long.31.pdf,member_1,member_2
+2024.naacl-long.36,naacl,2024,main,2024.naacl-long,R-Spin: Efficient Speaker and Noise-invariant Representation Learning with Acoustic Pieces,https://aclanthology.org/2024.naacl-long.36.pdf,member_1,member_2
+2024.naacl-long.46,naacl,2024,main,2024.naacl-long,Assessing Factual Reliability of Large Language Model Knowledge,https://aclanthology.org/2024.naacl-long.46.pdf,member_3,member_4
+2024.naacl-short.49,naacl,2024,main,2024.naacl-short,Self-Improving for Zero-Shot Named Entity Recognition with Large Language Models,https://aclanthology.org/2024.naacl-short.49.pdf,member_1,member_3
+2024.naacl-long.55,naacl,2024,main,2024.naacl-long,CoUDA: Coherence Evaluation via Unified Data Augmentation,https://aclanthology.org/2024.naacl-long.55.pdf,member_2,member_3
+2024.naacl-long.86,naacl,2024,main,2024.naacl-long,Benchmark Transparency: Measuring the Impact of Data on Evaluation,https://aclanthology.org/2024.naacl-long.86.pdf,member_2,member_4
+2024.naacl-long.91,naacl,2024,main,2024.naacl-long,Causal Inference for Human-Language Model Collaboration,https://aclanthology.org/2024.naacl-long.91.pdf,member_3,member_4
+2024.naacl-long.102,naacl,2024,main,2024.naacl-long,Reasoning or Reciting? Exploring the Capabilities and Limitations of Language Models Through Counterfactual Tasks,https://aclanthology.org/2024.naacl-long.102.pdf,member_2,member_3
+2024.naacl-long.124,naacl,2024,main,2024.naacl-long,Fact Checking Beyond Training Set,https://aclanthology.org/2024.naacl-long.124.pdf,member_1,member_2
+2024.naacl-long.151,naacl,2024,main,2024.naacl-long,UniverSLU: Universal Spoken Language Understanding for Diverse Tasks with Natural Language Instructions,https://aclanthology.org/2024.naacl-long.151.pdf,member_2,member_4
+2024.naacl-long.154,naacl,2024,main,2024.naacl-long,TriSum: Learning Summarization Ability from Large Language Models with Structured Rationale,https://aclanthology.org/2024.naacl-long.154.pdf,member_1,member_4
+2024.naacl-long.159,naacl,2024,main,2024.naacl-long,A Survey of Meaning Representations – From Theory to Practical Utility,https://aclanthology.org/2024.naacl-long.159.pdf,member_3,member_4
+2024.naacl-long.168,naacl,2024,main,2024.naacl-long,What if you said that differently?: How Explanation Formats Affect Human Feedback Efficacy and User Perception,https://aclanthology.org/2024.naacl-long.168.pdf,member_3,member_4
+2024.naacl-long.195,naacl,2024,main,2024.naacl-long,Making Language Models Better Tool Learners with Execution Feedback,https://aclanthology.org/2024.naacl-long.195.pdf,member_1,member_2
+2024.naacl-long.221,naacl,2024,main,2024.naacl-long,Take One Step at a Time to Know Incremental Utility of Demonstration: An Analysis on Reranking for Few-Shot In-Context Learning,https://aclanthology.org/2024.naacl-long.221.pdf,member_1,member_2
+2024.naacl-long.231,naacl,2024,main,2024.naacl-long,Beyond Borders: Investigating Cross-Jurisdiction Transfer in Legal Case Summarization,https://aclanthology.org/2024.naacl-long.231.pdf,member_1,member_4
+2024.naacl-long.234,naacl,2024,main,2024.naacl-long,XNLIeu: a dataset for cross-lingual NLI in Basque,https://aclanthology.org/2024.naacl-long.234.pdf,member_2,member_4
+2024.naacl-long.267,naacl,2024,main,2024.naacl-long,"In-context Learning Generalizes, But Not Always Robustly: The Case of Syntax",https://aclanthology.org/2024.naacl-long.267.pdf,member_3,member_4
+2024.naacl-long.269,naacl,2024,main,2024.naacl-long,Lost in Transcription: Identifying and Quantifying the Accuracy Biases of Automatic Speech Recognition Systems Against Disfluent Speech,https://aclanthology.org/2024.naacl-long.269.pdf,member_2,member_4
+2024.naacl-long.285,naacl,2024,main,2024.naacl-long,Generating Mental Health Transcripts with SAPE (Spanish Adaptive Prompt Engineering),https://aclanthology.org/2024.naacl-long.285.pdf,member_1,member_3
+2024.naacl-long.293,naacl,2024,main,2024.naacl-long,EMONA: Event-level Moral Opinions in News Articles,https://aclanthology.org/2024.naacl-long.293.pdf,member_3,member_4
+2024.naacl-long.298,naacl,2024,main,2024.naacl-long,To Translate or Not to Translate: A Systematic Investigation of Translation-Based Cross-Lingual Transfer to Low-Resource Languages,https://aclanthology.org/2024.naacl-long.298.pdf,member_2,member_3
+2024.naacl-long.337,naacl,2024,main,2024.naacl-long,Backdooring Instruction-Tuned Large Language Models with Virtual Prompt Injection,https://aclanthology.org/2024.naacl-long.337.pdf,member_1,member_2
+2024.naacl-long.348,naacl,2024,main,2024.naacl-long,Grounding Gaps in Language Model Generations,https://aclanthology.org/2024.naacl-long.348.pdf,member_2,member_3
+2024.naacl-long.349,naacl,2024,main,2024.naacl-long,When Does Monolingual Data Help Multilingual Translation: The Role of Domain and Model Scale,https://aclanthology.org/2024.naacl-long.349.pdf,member_1,member_2
+2024.naacl-long.355,naacl,2024,main,2024.naacl-long,Global Gallery: The Fine Art of Painting Culture Portraits through Multilingual Instruction Tuning,https://aclanthology.org/2024.naacl-long.355.pdf,member_1,member_3
+2024.naacl-long.378,naacl,2024,main,2024.naacl-long,Beyond Performance: Quantifying and Mitigating Label Bias in LLMs,https://aclanthology.org/2024.naacl-long.378.pdf,member_1,member_3
+2024.naacl-long.388,naacl,2024,main,2024.naacl-long,UniArk: Improving Generalisation and Consistency for Factual Knowledge Extraction through Debiasing,https://aclanthology.org/2024.naacl-long.388.pdf,member_2,member_4
+2024.naacl-long.391,naacl,2024,main,2024.naacl-long,Are Large Language Model Temporally Grounded?,https://aclanthology.org/2024.naacl-long.391.pdf,member_3,member_4
+2024.naacl-long.409,naacl,2024,main,2024.naacl-long,CERET: Cost-Effective Extrinsic Refinement for Text Generation,https://aclanthology.org/2024.naacl-long.409.pdf,member_2,member_4
+2024.naacl-long.432,naacl,2024,main,2024.naacl-long,Leitner-Guided Memory Replay for Cross-lingual Continual Learning,https://aclanthology.org/2024.naacl-long.432.pdf,member_3,member_4
+2024.naacl-long.449,naacl,2024,main,2024.naacl-long,IterCQR: Iterative Conversational Query Reformulation with Retrieval Guidance,https://aclanthology.org/2024.naacl-long.449.pdf,member_1,member_2
+2024.naacl-long.468,naacl,2024,main,2024.naacl-long,ICLE++: Modeling Fine-Grained Traits for Holistic Essay Scoring,https://aclanthology.org/2024.naacl-long.468.pdf,member_1,member_4
+2025.naacl-long.1,naacl,2025,main,2025.naacl-long,Understanding Figurative Meaning through Explainable Visual Entailment,https://aclanthology.org/2025.naacl-long.1.pdf,member_1,member_3
+2025.naacl-long.6,naacl,2025,main,2025.naacl-long,Improving Retrospective Language Agents via Joint Policy Gradient Optimization,https://aclanthology.org/2025.naacl-long.6.pdf,member_1,member_3
+2025.naacl-long.26,naacl,2025,main,2025.naacl-long,UFO: A UI-Focused Agent for Windows OS Interaction,https://aclanthology.org/2025.naacl-long.26.pdf,member_3,member_4
+2025.naacl-short.42,naacl,2025,main,2025.naacl-short,STAR: Spectral Truncation and Rescale for Model Merging,https://aclanthology.org/2025.naacl-short.42.pdf,member_2,member_4
+2025.naacl-long.149,naacl,2025,main,2025.naacl-long,Benchmarking Failures in Tool-Augmented Language Models,https://aclanthology.org/2025.naacl-long.149.pdf,member_1,member_2
+2025.naacl-long.184,naacl,2025,main,2025.naacl-long,Reasoning Aware Self-Consistency: Leveraging Reasoning Paths for Efficient LLM Sampling,https://aclanthology.org/2025.naacl-long.184.pdf,member_2,member_4
+2025.naacl-long.187,naacl,2025,main,2025.naacl-long,CluSanT: Differentially Private and Semantically Coherent Text Sanitization,https://aclanthology.org/2025.naacl-long.187.pdf,member_1,member_4
+2025.naacl-long.263,naacl,2025,main,2025.naacl-long,MeNTi: Bridging Medical Calculator and LLM Agent with Nested Tool Calling,https://aclanthology.org/2025.naacl-long.263.pdf,member_2,member_3
+2025.naacl-long.275,naacl,2025,main,2025.naacl-long,Not all Hallucinations are Good to Throw Away When it Comes to Legal Abstractive Summarization,https://aclanthology.org/2025.naacl-long.275.pdf,member_2,member_4
+2025.naacl-long.288,naacl,2025,main,2025.naacl-long,Fine-Tuning Large Language Models with Sequential Instructions,https://aclanthology.org/2025.naacl-long.288.pdf,member_2,member_3
+2025.naacl-long.293,naacl,2025,main,2025.naacl-long,ConQRet: A New Benchmark for Fine-Grained Automatic Evaluation of Retrieval Augmented Computational Argumentation,https://aclanthology.org/2025.naacl-long.293.pdf,member_1,member_4
+2025.naacl-long.306,naacl,2025,main,2025.naacl-long,AEGIS2.0: A Diverse AI Safety Dataset and Risks Taxonomy for Alignment of LLM Guardrails,https://aclanthology.org/2025.naacl-long.306.pdf,member_2,member_3
+2025.naacl-long.310,naacl,2025,main,2025.naacl-long,VisDoM: Multi-Document QA with Visually Rich Elements Using Multimodal Retrieval-Augmented Generation,https://aclanthology.org/2025.naacl-long.310.pdf,member_1,member_2
+2025.naacl-long.320,naacl,2025,main,2025.naacl-long,Decomposition Dilemmas: Does Claim Decomposition Boost or Burden Fact-Checking Performance?,https://aclanthology.org/2025.naacl-long.320.pdf,member_1,member_4
+2025.naacl-long.322,naacl,2025,main,2025.naacl-long,Effective Skill Unlearning through Intervention and Abstention,https://aclanthology.org/2025.naacl-long.322.pdf,member_2,member_3
+2025.naacl-long.325,naacl,2025,main,2025.naacl-long,CoME: An Unlearning-based Approach to Conflict-free Model Editing,https://aclanthology.org/2025.naacl-long.325.pdf,member_1,member_4
+2025.naacl-long.334,naacl,2025,main,2025.naacl-long,tRAG: Term-level Retrieval-Augmented Generation for Domain-Adaptive Retrieval,https://aclanthology.org/2025.naacl-long.334.pdf,member_1,member_2
+2025.naacl-long.344,naacl,2025,main,2025.naacl-long,Identifying Emerging Concepts in Large Corpora,https://aclanthology.org/2025.naacl-long.344.pdf,member_2,member_3
+2025.naacl-long.351,naacl,2025,main,2025.naacl-long,K-COMP: Retrieval-Augmented Medical Domain Question Answering With Knowledge-Injected Compressor,https://aclanthology.org/2025.naacl-long.351.pdf,member_1,member_4
+2025.naacl-long.368,naacl,2025,main,2025.naacl-long,Prompt Compression for Large Language Models: A Survey,https://aclanthology.org/2025.naacl-long.368.pdf,member_3,member_4
+2025.naacl-long.417,naacl,2025,main,2025.naacl-long,Learning vs Retrieval: The Role of In-Context Examples in Regression with Large Language Models,https://aclanthology.org/2025.naacl-long.417.pdf,member_1,member_2
+2025.naacl-long.422,naacl,2025,main,2025.naacl-long,Evaluating Contextualized Representations of (Spanish) Ambiguous Words: A New Lexical Resource and Empirical Analysis,https://aclanthology.org/2025.naacl-long.422.pdf,member_1,member_4
+2025.naacl-long.440,naacl,2025,main,2025.naacl-long,Language Models Can Infer Action Semantics for Symbolic Planners from Environment Feedback,https://aclanthology.org/2025.naacl-long.440.pdf,member_1,member_2
+2025.naacl-long.455,naacl,2025,main,2025.naacl-long,Differentially Private Learning Needs Better Model Initialization and Self-Distillation,https://aclanthology.org/2025.naacl-long.455.pdf,member_1,member_4
+2025.naacl-long.470,naacl,2025,main,2025.naacl-long,Audio Is the Achilles’ Heel: Red Teaming Audio Large Multimodal Models,https://aclanthology.org/2025.naacl-long.470.pdf,member_1,member_2
+2025.naacl-long.494,naacl,2025,main,2025.naacl-long,Coverage-based Fairness in Multi-document Summarization,https://aclanthology.org/2025.naacl-long.494.pdf,member_1,member_2
+2025.naacl-long.515,naacl,2025,main,2025.naacl-long,Ensembling Large Language Models with Process Reward-Guided Tree Search for Better Complex Reasoning,https://aclanthology.org/2025.naacl-long.515.pdf,member_3,member_4
+2025.naacl-long.534,naacl,2025,main,2025.naacl-long,FactEval: Evaluating the Robustness of Fact Verification Systems in the Era of Large Language Models,https://aclanthology.org/2025.naacl-long.534.pdf,member_1,member_4
+2025.naacl-long.540,naacl,2025,main,2025.naacl-long,Handling Missing Entities in Zero-Shot Named Entity Recognition: Integrated Recall and Retrieval Augmentation,https://aclanthology.org/2025.naacl-long.540.pdf,member_3,member_4
+2025.naacl-long.550,naacl,2025,main,2025.naacl-long,Guiding Through Complexity: What Makes Good Supervision for Hard Reasoning Tasks?,https://aclanthology.org/2025.naacl-long.550.pdf,member_1,member_2
+2025.naacl-long.557,naacl,2025,main,2025.naacl-long,Eliciting Critical Reasoning in Retrieval-Augmented Generation via Contrastive Explanations,https://aclanthology.org/2025.naacl-long.557.pdf,member_2,member_4
+2025.naacl-long.561,naacl,2025,main,2025.naacl-long,"One fish, two fish, but not the whole sea: Alignment reduces language models’ conceptual diversity",https://aclanthology.org/2025.naacl-long.561.pdf,member_1,member_3
+2025.naacl-long.573,naacl,2025,main,2025.naacl-long,Self-Generated Critiques Boost Reward Modeling for Language Models,https://aclanthology.org/2025.naacl-long.573.pdf,member_1,member_3
+2025.naacl-long.591,naacl,2025,main,2025.naacl-long,Robust and Unbounded Length Generalization in Autoregressive Transformer-Based Text-to-Speech,https://aclanthology.org/2025.naacl-long.591.pdf,member_2,member_3
+2025.naacl-long.601,naacl,2025,main,2025.naacl-long,Speculative Diffusion Decoding: Accelerating Language Generation through Diffusion,https://aclanthology.org/2025.naacl-long.601.pdf,member_1,member_2
+2025.naacl-long.608,naacl,2025,main,2025.naacl-long,Automatically Discovering How Misogyny is Framed on Social Media,https://aclanthology.org/2025.naacl-long.608.pdf,member_1,member_3
+2025.naacl-long.622,naacl,2025,main,2025.naacl-long,CausalEval: Towards Better Causal Reasoning in Language Models,https://aclanthology.org/2025.naacl-long.622.pdf,member_2,member_3

@@ -1,0 +1,6 @@
+group,dimension,n,count_0,pct_0,count_1,pct_1,count_2,pct_2
+ALL,limitations,120,54,45.0,1,0.8,65,54.2
+ALL,ethics,120,69,57.5,2,1.7,49,40.8
+ALL,code,120,14,11.7,21,17.5,85,70.8
+ALL,compute,120,41,34.2,54,45.0,25,20.8
+ALL,checklist,120,120,100.0,0,0.0,0,0.0

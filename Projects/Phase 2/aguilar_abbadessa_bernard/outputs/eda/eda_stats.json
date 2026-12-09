@@ -1,0 +1,42 @@
+{
+  "duplicates": {
+    "population_size": 2199,
+    "population_exact_id_duplicates": 0,
+    "population_normalized_title_duplicates": 0,
+    "sample_texts_hashed": 120,
+    "sample_exact_text_duplicate_groups": 0,
+    "sample_prefix500_duplicate_groups": 0,
+    "duplicate_text_ids": []
+  },
+  "parsing_audit": {
+    "sample_total": 120,
+    "extracted_ok": 120,
+    "extract_or_download_failed": 0,
+    "failure_rate_pct": 0.0,
+    "short_papers_lt_500_words": 0,
+    "missing_refs_heading": 0,
+    "tokenizer": "regex_fallback (install tiktoken for exact BPE tokens)"
+  },
+  "leakage_check": {
+    "status": "PASS (0 overlaps)",
+    "split_sizes": {
+      "proto": 60,
+      "test": 36,
+      "val": 24
+    },
+    "pairwise_overlaps": {
+      "proto__vs__test": {
+        "n_overlap": 0,
+        "ids": []
+      },
+      "proto__vs__val": {
+        "n_overlap": 0,
+        "ids": []
+      },
+      "test__vs__val": {
+        "n_overlap": 0,
+        "ids": []
+      }
+    }
+  }
+}

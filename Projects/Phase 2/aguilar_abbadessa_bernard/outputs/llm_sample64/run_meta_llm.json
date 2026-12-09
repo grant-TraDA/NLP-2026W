@@ -1,0 +1,31 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "prompt_id": "d9c19b97",
+  "dimensions": [
+    "limitations",
+    "ethics",
+    "code",
+    "compute"
+  ],
+  "n_graded": 64,
+  "n_failed": 0,
+  "n_api_calls": 0,
+  "n_from_cache": 64,
+  "workers": 2,
+  "wall_seconds": 0.2,
+  "waited_for_quota_seconds": 0,
+  "papers_per_minute": 0,
+  "tokens_this_run": {
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0,
+    "total": 0
+  },
+  "tokens_saved_by_cache": {
+    "prompt_tokens": 1031582,
+    "output_tokens": 18814,
+    "thinking_tokens": 0
+  },
+  "retries": 0,
+  "gpu": "none locally - inference runs on Google's servers (not measurable)"
+}

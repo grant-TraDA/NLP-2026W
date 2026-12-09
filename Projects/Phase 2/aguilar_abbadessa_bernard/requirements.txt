@@ -1,0 +1,8 @@
+# PoC rule-based baseline (Python >= 3.10, tested on 3.13)
+requests>=2.31
+pypdf>=5.0
+pandas>=2.0
+matplotlib>=3.8
+tabulate>=0.10.0
+openpyxl>=3.1
+# Phase 2 (optional): docling, krippendorff, an LLM client
