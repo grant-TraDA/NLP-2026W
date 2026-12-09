@@ -1,0 +1,3 @@
+type,level,count,procent,words_median
+bridge,hard,120,80.0,2.0
+comparison,hard,30,20.0,2.0

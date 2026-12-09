@@ -1,0 +1,8 @@
+check,total_items,duplicate_count,duplicate_pct
+Papers: duplicate paper_id,281,0,0.0
+Papers: duplicate normalized title,281,0,0.0
+Questions: duplicate question_id,1005,0,0.0
+Questions: duplicate normalized text,1005,66,6.57
+Paragraphs: empty strings,13875,328,2.36
+Paragraphs: duplicate within same paper,13547,74,0.55
+Paragraphs: repeated across papers,12921,0,0.0

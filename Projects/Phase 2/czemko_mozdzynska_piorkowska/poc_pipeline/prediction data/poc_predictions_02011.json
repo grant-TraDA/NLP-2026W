@@ -1,0 +1,524 @@
+[
+  {
+    "question": "Which stock market sector achieved the best performance?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "Energy with accuracy of 0.538",
+      "Energy"
+    ],
+    "reply_time": 1.0799879999831319,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "What dataset does this approach achieve state of the art results on?",
+    "reply": "SemEval 2010 benchmark dataset",
+    "gold_answers": [
+      "the English-German dataset"
+    ],
+    "reply_time": 0.7456077001988888,
+    "token_f1": 0.3333333333333333,
+    "paper_hit": true
+  },
+  {
+    "question": "what is the size of the real-world civil case dataset?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "100 000 documents",
+      "INLINEFORM1 cases"
+    ],
+    "reply_time": 0.6400663000531495,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "What are the different variations of the attention-based approach which are examined?",
+    "reply": "Multi-attention and single attention models",
+    "gold_answers": [
+      "classic RNN model, avgRNN model, attentionRNN model and multiattention RNN model with and without a projected layer",
+      "four attention mechanisms instead of one a projection layer for the word embeddings"
+    ],
+    "reply_time": 0.7489984999410808,
+    "token_f1": 0.19047619047619047,
+    "paper_hit": true
+  },
+  {
+    "question": "Does the experiments focus on a specific domain?",
+    "reply": "No",
+    "gold_answers": [
+      "No"
+    ],
+    "reply_time": 0.7070826999843121,
+    "token_f1": 1.0,
+    "paper_hit": false
+  },
+  {
+    "question": "How was this data collected?",
+    "reply": null,
+    "gold_answers": [
+      "CrowdFlower",
+      "The crowdsourcing platform CrowdFlower was used to obtain natural dialog data that prompted the user to paraphrase, explain, and/or answer a question from a Simple questions BIBREF7 dataset. The CrowdFlower users were restricted to English-speaking countries to avoid dialogs  with poor English."
+    ],
+    "reply_time": 1.2357314000837505,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "How many participants were trying this communication game?",
+    "reply": null,
+    "gold_answers": [
+      "100",
+      "100 crowdworkers"
+    ],
+    "reply_time": 1.374274999834597,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "What are the qualitative experiments performed on benchmark datasets?",
+    "reply": "Qualitative inspection of extracted keywords and topics.",
+    "gold_answers": [
+      "Spearman correlation values of GM_KL model evaluated on the benchmark word similarity datasets.\nEvaluation results of GM_KL model on the entailment datasets such as entailment pairs dataset created from WordNet, crowdsourced dataset of 79 semantic relations labelled as entailed or not and annotated distributionally similar nouns dataset.",
+      "Given a query word and component id, the set of nearest neighbours along with their respective component ids are listed"
+    ],
+    "reply_time": 0.6832638001069427,
+    "token_f1": 0.16,
+    "paper_hit": false
+  },
+  {
+    "question": "What is the architecture of their model?",
+    "reply": "Two-level architecture",
+    "gold_answers": [
+      "follow the architecture in berard2018end, but have 3 decoder layers like that in pino2019harnessing"
+    ],
+    "reply_time": 1.0953132999129593,
+    "token_f1": 0.13333333333333336,
+    "paper_hit": false
+  },
+  {
+    "question": "What is active learning?",
+    "reply": "Selectively determining which unlabeled samples should be annotated.",
+    "gold_answers": [
+      "A process of training a model when selected unlabeled samples are annotated on each iteration.",
+      "Active learning is a process that selectively determines which unlabeled samples for a machine learning model should be annotated."
+    ],
+    "reply_time": 0.7101934999227524,
+    "token_f1": 0.56,
+    "paper_hit": true
+  },
+  {
+    "question": "What was their system's performance?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "accuracy and F1-score of 89.6% and 89.2%, respectively"
+    ],
+    "reply_time": 1.3663244997151196,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "Where does the data come from?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "crowsourcing platform",
+      "For ins scope data collection:crowd workers which provide questions and commands related to topic domains and additional data the rephrase and scenario crowdsourcing tasks proposed by BIBREF2 is used. \nFor out of scope data collection:  from workers mistakes-queries written for one of the 150 intents that did not actually match any of the intents and using scoping and scenario tasks with prompts based on topic areas found on Quora, Wikipedia, and elsewhere."
+    ],
+    "reply_time": 1.0976925999857485,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "How is segmentation quality evaluated?",
+    "reply": "By comparing with ground-truth segmentation.",
+    "gold_answers": [
+      "Segmentation quality is evaluated by calculating the precision, recall, and F-score of the automatic segmentations in comparison to the segmentations made by expert annotators from the ANNODIS subcorpus.",
+      "we compare the Annodis segmentation with the automatically produced segmentation"
+    ],
+    "reply_time": 0.9361994001083076,
+    "token_f1": 0.3076923076923077,
+    "paper_hit": false
+  },
+  {
+    "question": "what were their performance results?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "the hybrid NER model achieved a F1 score of $0.995$ on synthesized queries and $0.948$ on clinical notes while the i2b2 NER model achieved a F1 score of $0.441$ on synthesized queries and $0.927$ on clinical notes",
+      "hybrid NER model achieved a F1 score of $0.995$ on synthesized queries and $0.948$ on clinical notes"
+    ],
+    "reply_time": 1.3350148000754416,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "what ner models were evaluated?",
+    "reply": "hybrid NER model and i2b2 NER model",
+    "gold_answers": [
+      "Stanford NER spaCy 2.0 recurrent model with a CRF top layer"
+    ],
+    "reply_time": 0.6393511001951993,
+    "token_f1": 0.23529411764705882,
+    "paper_hit": true
+  },
+  {
+    "question": "How big are improvements of small-scale unbalanced datasets when sentence representation is enhanced with topic information?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "7.36% on accuracy and 9.69% on F1 score",
+      "it has 0.024 improvement in accuracy comparing to ELMO Only and  0.006 improvement in F1 score  comparing to ELMO Only too"
+    ],
+    "reply_time": 0.7080243001691997,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "Did they experiment with this new dataset?",
+    "reply": "Yes",
+    "gold_answers": [
+      "No"
+    ],
+    "reply_time": 0.7506579998880625,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "Who are the crowdworkers?",
+    "reply": "Crowdworkers recruited from Amazon Mechanical Turk",
+    "gold_answers": [
+      "people in the US that use Amazon Mechanical Turk",
+      "located in the US hired on the BIBREF22 platform"
+    ],
+    "reply_time": 0.5997872999869287,
+    "token_f1": 0.42857142857142855,
+    "paper_hit": true
+  },
+  {
+    "question": "How do they obtain psychological dimensions of people?",
+    "reply": "Using the LIWC dictionary",
+    "gold_answers": [
+      "using the Meaning Extraction Method"
+    ],
+    "reply_time": 3.6746513000689447,
+    "token_f1": 0.28571428571428575,
+    "paper_hit": false
+  },
+  {
+    "question": "What is the degree of dimension reduction of the efficient aggregation method?",
+    "reply": "few in most cases",
+    "gold_answers": [
+      "The number of dimensions can be reduced by up to 212 times."
+    ],
+    "reply_time": 3.6263673999346793,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "Which demographic dimensions of people do they obtain?",
+    "reply": "Races, genders, and ethnicities",
+    "gold_answers": [
+      "occupation industry profile information language use gender",
+      "density of users gender distribution"
+    ],
+    "reply_time": 0.889698900282383,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "Which languages do they test on for the under-resourced scenario?",
+    "reply": "English and German",
+    "gold_answers": [
+      "English German",
+      "small portion of the large parallel corpus for English-German is used as a simulation"
+    ],
+    "reply_time": 0.9461473003029823,
+    "token_f1": 0.8,
+    "paper_hit": true
+  },
+  {
+    "question": "What are the limitations of existing Vietnamese word segmentation systems?",
+    "reply": "Lack of complete review approaches, datasets, and toolkits.",
+    "gold_answers": [
+      "ambiguous words unknown words",
+      "lacks of complete review approaches, datasets and toolkits"
+    ],
+    "reply_time": 0.7859664997085929,
+    "token_f1": 0.875,
+    "paper_hit": true
+  },
+  {
+    "question": "What is the previous state-of-the-art in summarization?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "BIBREF26"
+    ],
+    "reply_time": 0.7751088999211788,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "Do they recommend translating the premise and hypothesis together?",
+    "reply": "No",
+    "gold_answers": [
+      "No"
+    ],
+    "reply_time": 0.7063239999115467,
+    "token_f1": 1.0,
+    "paper_hit": true
+  },
+  {
+    "question": "Which information about text structure is included in the corpus?",
+    "reply": "Paragraphs and lines",
+    "gold_answers": [
+      "paragraphs lines Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation",
+      "paragraph, lines, textspan element (paragraph segmentation, line segmentation, Information on physical page segmentation(for PDF only))"
+    ],
+    "reply_time": 0.7613552999682724,
+    "token_f1": 0.33333333333333337,
+    "paper_hit": true
+  },
+  {
+    "question": "Does the paper report the performance of the model for each individual language?",
+    "reply": "No",
+    "gold_answers": [
+      "Yes"
+    ],
+    "reply_time": 0.6342976000159979,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "Which datasets are employed for South African languages LID?",
+    "reply": "NCHLT text corpora and DSL shared tasks",
+    "gold_answers": [
+      "DSL 2015 DSL 2017 JW300 parallel corpus NCHLT text corpora"
+    ],
+    "reply_time": 0.8068594997748733,
+    "token_f1": 0.47058823529411764,
+    "paper_hit": true
+  },
+  {
+    "question": "Do they only use adjacent entity mentions or use more than that in some cases (next to adjacent)?",
+    "reply": "They use adjacent clause pairs.",
+    "gold_answers": [
+      "NCEL considers only adjacent mentions.",
+      "More than that in some cases (next to adjacent)"
+    ],
+    "reply_time": 2.2970579001121223,
+    "token_f1": 0.20000000000000004,
+    "paper_hit": false
+  },
+  {
+    "question": "How do they determine if tweets have been used by journalists?",
+    "reply": "By crawling news articles that include tweet quotations.",
+    "gold_answers": [
+      "we look into the archived snapshots of two major news websites (CNN, NBC), and then extract the tweet blocks that are embedded in the news articles"
+    ],
+    "reply_time": 0.8396680001169443,
+    "token_f1": 0.25806451612903225,
+    "paper_hit": true
+  },
+  {
+    "question": "What labels do they create on their dataset?",
+    "reply": "Sentiment, hashtags, and emotional categories",
+    "gold_answers": [
+      "(1) the time the patient has been experiencing the symptom, (2) activities that trigger the symptom (to occur or worsen), (3) the extent of seriousness, (4) the frequency occurrence of the symptom, and (5) the location of symptom No Answer",
+      "the time the patient has been experiencing the symptom activities that trigger the symptom the extent of seriousness the frequency occurrence of the symptom the location of symptom 9 symptoms"
+    ],
+    "reply_time": 0.5777606000192463,
+    "token_f1": 0.05405405405405406,
+    "paper_hit": false
+  },
+  {
+    "question": "What natural language(s) are the recipes written in?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "English"
+    ],
+    "reply_time": 0.7623983002267778,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "Which qualitative metric are used for evaluation?",
+    "reply": "Manual evaluation",
+    "gold_answers": [
+      "Relation Generation (RG) Content Selection (CS) Content Ordering (CO)"
+    ],
+    "reply_time": 0.8486834997311234,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "What are the baselines?",
+    "reply": null,
+    "gold_answers": [
+      "Answer with content missing: (Experimental Setup missing subsections)\nTo be selected: We compared REFRESH against a baseline which simply selects the first m leading sentences from each document (LEAD) and two neural models similar to ours (see left block in Figure 1), both trained with cross-entropy loss.\nAnswer: LEAD"
+    ],
+    "reply_time": 1.2956233001314104,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "How do the authors evidence the claim that many engineers find it a big overhead to choose from multiple frameworks, models and optimization techniques?",
+    "reply": "By noting the need for higher-level abstraction.",
+    "gold_answers": [
+      "By conducting a survey among engineers"
+    ],
+    "reply_time": 1.0797112002037466,
+    "token_f1": 0.1818181818181818,
+    "paper_hit": true
+  },
+  {
+    "question": "How big is dataset for testing?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "30 terms, each term-sanse pair has around 15 samples for testing"
+    ],
+    "reply_time": 0.6723042000085115,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "Does this method help in sentiment classification task improvement?",
+    "reply": "Yes",
+    "gold_answers": [
+      "Yes",
+      "No"
+    ],
+    "reply_time": 0.7853228002786636,
+    "token_f1": 1.0,
+    "paper_hit": false
+  },
+  {
+    "question": "What social media platform did they look at?",
+    "reply": "Twitter, Facebook, Formspring, and Wikipedia",
+    "gold_answers": [
+      "http://www.blogger.com"
+    ],
+    "reply_time": 1.0078249000944197,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "what kinds of male and female words are looked at?",
+    "reply": "Gender-neutral words",
+    "gold_answers": [
+      "gendered word pairs like he and she"
+    ],
+    "reply_time": 0.7282511000521481,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "What dataset was used?",
+    "reply": "Affective Text, Fairy Tales, and ISEAR",
+    "gold_answers": [
+      "news articles in free-text format",
+      "collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators"
+    ],
+    "reply_time": 0.6062313001602888,
+    "token_f1": 0.09523809523809522,
+    "paper_hit": false
+  },
+  {
+    "question": "Does their framework always generate purely attention-based models?",
+    "reply": "No",
+    "gold_answers": [
+      "Yes"
+    ],
+    "reply_time": 0.9305441998876631,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "What languages are evaluated?",
+    "reply": "English, Italian, and all test languages",
+    "gold_answers": [
+      "German, English, Spanish, Finnish, French, Russian,  Swedish."
+    ],
+    "reply_time": 0.6680310000665486,
+    "token_f1": 0.15384615384615383,
+    "paper_hit": false
+  },
+  {
+    "question": "What are the models used for the baseline of the three NLP tasks?",
+    "reply": "VAE baseline",
+    "gold_answers": [
+      "state-of-the-art Transformer architecture Kaldi speech clustergen statistical speech synthesizer",
+      "For speech synthesis, they build a speech clustergen statistical speech synthesizer BIBREF9. For speech recognition, they use Kaldi BIBREF11. For Machine Translation, they use a Transformer architecture from BIBREF15."
+    ],
+    "reply_time": 1.3283151001669466,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "how many articles are in the dataset?",
+    "reply": "2081",
+    "gold_answers": [
+      "244"
+    ],
+    "reply_time": 0.6176900002174079,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "What model did they use for their system?",
+    "reply": "Insufficient context",
+    "gold_answers": [
+      "AllWords model by counting the frequencies of all the remaining words and training a multinomial Naive Bayes classifier"
+    ],
+    "reply_time": 0.7723655998706818,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "Is the system tested on low-resource languages?",
+    "reply": "Yes",
+    "gold_answers": [
+      "Yes"
+    ],
+    "reply_time": 0.7647834001109004,
+    "token_f1": 1.0,
+    "paper_hit": false
+  },
+  {
+    "question": "What tasks are used for evaluation?",
+    "reply": "NER segmentation, NER classification, sentiment classification, and sentiment quantification",
+    "gold_answers": [
+      "four machine translation tasks: German -> English, Japanese -> English, Romanian -> English, English -> German",
+      "four machine translation tasks IWSLT 2017 German $\\rightarrow $ English BIBREF27 KFTT Japanese $\\rightarrow $ English BIBREF28 WMT 2016 Romanian $\\rightarrow $ English BIBREF29 WMT 2014 English $\\rightarrow $ German BIBREF30"
+    ],
+    "reply_time": 0.7328051002696157,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "How big is their created dataset?",
+    "reply": "12,594 unique English hashtags",
+    "gold_answers": [
+      "353 conversations from 40 speakers (11 nurses, 16 patients, and 13 caregivers) we build templates and expression pools using linguistic analysis"
+    ],
+    "reply_time": 0.7391468002460897,
+    "token_f1": 0.0,
+    "paper_hit": false
+  },
+  {
+    "question": "What domains are covered in the corpus?",
+    "reply": "Politics, health, and culture",
+    "gold_answers": [
+      "No specific domain is covered in the corpus."
+    ],
+    "reply_time": 1.8902355004101992,
+    "token_f1": 0.0,
+    "paper_hit": true
+  },
+  {
+    "question": "Where do they get the recipes from?",
+    "reply": "Historical user preferences",
+    "gold_answers": [
+      "from Food.com"
+    ],
+    "reply_time": 0.8456955002620816,
+    "token_f1": 0.0,
+    "paper_hit": true
+  }
+]

@@ -1,0 +1,7 @@
+split_pair,artifact,split1_unique,split2_unique,overlap_count,leakage_pct
+train vs val_sample_150,Question IDs,90447,150,0,0.0
+train vs val_sample_150,Normalized Question Text,90439,150,0,0.0
+train vs val_sample_150,Normalized Answer Strings,52998,147,61,41.497
+train vs val_sample_150,Wikipedia Paragraph Hashes,482011,1489,995,66.823
+train vs full_val_7405,Question IDs,90447,7405,0,0.0
+train vs full_val_7405,Normalized Question Text,90439,7405,0,0.0

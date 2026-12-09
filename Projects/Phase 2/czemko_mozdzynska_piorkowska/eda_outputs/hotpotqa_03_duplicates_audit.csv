@@ -1,0 +1,6 @@
+check,total_items,duplicate_count,duplicate_pct
+Questions: duplicate _id,150,0,0.0
+Questions: duplicate normalized text,150,0,0.0
+Context slots: duplicate paragraph within same question,1500,0,0.0
+Context slots: duplicate paragraph across sampled questions,1500,11,0.73
+Context slots: same Wikipedia title with differing text,1489,0,0.0

@@ -1,0 +1,14 @@
+metric,QASPER,HotpotQA
+Domain & Source,NLP scientific papers,Wikipedia encyclopedic articles
+License,CC BY 4.0,CC BY-SA 4.0
+Evaluated Questions,1005 (910 answerable + 95 unanswerable),"150 (stratified, seed=42)"
+Pooled Corpus Size,281 full papers (13875 paragraphs),1489 unique paragraphs (from 1500 raw)
+Estimated Chunks at size=512 (10% overlap),3281,1496
+Class / Reasoning Distribution,52.7% extr / 26.3% abstr / 11.5% y/n / 9.5% unans,80.0% bridge / 20.0% comparison (0% unans)
+Source Unit Length (BGE tokens: median / p95),4858 / 9231 (paper),115 / 251 (para)
+Question Length (Qwen2.5 tokens: median / p95),9 / 17,20 / 36
+Gold Answer Length (Qwen2.5 tokens: median / p95),13 / 62,4 / 10
+Answers Exceeding 256-Token Cap (%),0.00%,0.00%
+Mean Gold Evidence Paragraphs per Question,1.75,2.00
+Mean Query-Evidence Lexical Overlap (BM25 proxy),0.418,0.835
+Train vs Eval Question Text Leakage,67 (7.135%),0 (0.000%)
