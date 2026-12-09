@@ -1,0 +1,81 @@
+{
+  "comment": "Data contract for the public fallback corpus. Verify with: python scripts/fetch_vidore.py --verify-only",
+  "upstream": {
+    "dataset": "vidore/vidore_v3_computer_science",
+    "repo_type": "dataset",
+    "revision": "d5cc75883d92e294f0c0fc2662551c9708a06ebc",
+    "homepage": "https://huggingface.co/datasets/vidore/vidore_v3_computer_science",
+    "license": "CC BY 4.0 (OpenStax textbook content)",
+    "subset": "computer_science",
+    "pages": 1360,
+    "base_queries": 215,
+    "query_rows": 1290,
+    "allow_patterns": [
+      "corpus/*.parquet",
+      "queries/*.parquet",
+      "qrels/*.parquet",
+      "documents_metadata/*.parquet"
+    ],
+    "files": {
+      "corpus/test-00000-of-00002.parquet": {
+        "sha256": "0de0cecb23bf67ca40bb28df3d3677692f42f03cf538faa533ebe6435c1c3409",
+        "bytes": 228901444,
+        "in_git": false,
+        "note": "page images + markdown; 218 MB, over GitHub's 100 MB per-file limit. Fetch with scripts/fetch_vidore.py."
+      },
+      "corpus/test-00001-of-00002.parquet": {
+        "sha256": "00361cdf2aec14fcf35ec5a00ef63ae9b0c989e2d67417c926a44aeab220b135",
+        "bytes": 283984867,
+        "in_git": false,
+        "note": "page images + markdown; 271 MB, over GitHub's 100 MB per-file limit. Fetch with scripts/fetch_vidore.py."
+      },
+      "queries/test-00000-of-00001.parquet": {
+        "sha256": "86a800279c12f4a607378fc001e89e1d136d5568580c16cc0356eaa0092676f5",
+        "bytes": 419894,
+        "in_git": true,
+        "note": "1290 query rows = 215 base questions x 6 languages."
+      },
+      "qrels/test-00000-of-00001.parquet": {
+        "sha256": "338306ef0bc1f3d40f1a4cdfe56aaefa04f512e8d003da88a28c423c7d0514ad",
+        "bytes": 63107,
+        "in_git": true,
+        "note": "6294 graded pairs; ViDoRe grades 1 partial, 2 fully relevant."
+      },
+      "documents_metadata/test-00000-of-00001.parquet": {
+        "sha256": "f86f8a0e2ecf6e1ba76965d684ec8798cbb7560b34c5308f16256c53c65b3377",
+        "bytes": 5646,
+        "in_git": true,
+        "note": "2 OpenStax textbooks, CC BY 4.0, with source URLs."
+      }
+    }
+  },
+  "derived": {
+    "comment": "Built elsewhere, committed here. The four upstream parquet hashes above are byte-identical to the inputs recorded in both npz provenance blocks, so the caches and this corpus copy are known to describe the same pages.",
+    "files": {
+      "pages_markdown.parquet": {
+        "sha256": "27cafa918c43ca8786c34eec4321f7516e20ca89b734b055044aab272cbb383e",
+        "bytes": 885883,
+        "in_git": true,
+        "note": "OCR/text layer of all 1360 pages, extracted verbatim from the corpus shards (columns corpus_id, doc_id, markdown, page_number_in_doc). 508697 words. Lets the textual configuration run from a clone with no download."
+      },
+      "meta_colpali-v1.3.npz": {
+        "sha256": "00a97731f2b923ac99890353b3c98c55711ffa8661b1d4d1a528af2880e221ff",
+        "bytes": 13129108,
+        "in_git": true,
+        "note": "Cached late-interaction run for vidore/colpali-v1.3: full 1290x1360 similarity matrix, top-20 pages and scores, token-level max/argmax, page geometry."
+      },
+      "meta_nemotron-colembed-vl-8b-v2.npz": {
+        "sha256": "5f53cc150527107f16550dc48328ea3bd70306c6515e5d86c65536cb937ff71c",
+        "bytes": 13659260,
+        "in_git": true,
+        "note": "Same cache for nvidia/nemotron-colembed-vl-8b-v2."
+      },
+      "query_vectors_nemotron-colembed-vl-8b-v2.npy": {
+        "sha256": "99b89084cb7356dfe59c5b35d498ef764d8bf83dd1c42c2d450da6e38e6b7543",
+        "bytes": 424034432,
+        "in_git": false,
+        "note": "Raw per-token query embeddings, 51762x4096 float16, 404 MB: over GitHub's 100 MB per-file limit. No code path in this repo reads it -- the npz cache above already carries every score the pipeline needs."
+      }
+    }
+  }
+}

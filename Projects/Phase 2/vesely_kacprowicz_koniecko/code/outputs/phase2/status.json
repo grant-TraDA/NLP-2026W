@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "automated_runs_complete": true,
+  "generator": "Qwen/Qwen2.5-3B-Instruct, local bf16, not 4-bit",
+  "support_judge_human_validation": "deferred; support labels are automated",
+  "dataset_validation": {
+    "errors": 1,
+    "warnings": 118,
+    "issue": "WK040 evidence quote fails validation on lecture04.pdf page 62; annotation unchanged"
+  },
+  "split_caveat": "EDA flags WK014/WK022 as a near-duplicate pair across validation/test",
+  "export": "Answer text, extracted reader answers, questions, annotation quotes, retrieved passages and raw model replies are excluded",
+  "benchmark": "benchmark.json records the final IDs, labels and splits; the full finalized annotated dataset remains local",
+  "reproduction": "Published answer files contain metadata only and are not inputs to the raw-answer pipeline"
+}

@@ -1,0 +1,20 @@
+{
+  "train_domains": [
+    "physics",
+    "energy",
+    "finance_en",
+    "hr",
+    "industrial",
+    "pharmaceuticals"
+  ],
+  "held_out_domain": "computer_science",
+  "hit_k": 10,
+  "tau": 0.5,
+  "seed": 42,
+  "n_train": 11304,
+  "train_positive_rate": 0.6175690021231423,
+  "train_auroc_in_sample": 0.8336583787136049,
+  "held_out_auroc_tsd_release_embeddings": 0.6481222491372364,
+  "model_type": "MLPClassifier(128,64,alpha=0.1)",
+  "note": "held_out_auroc_tsd_release_embeddings is a sanity check only: computer_science under the TSD release's own Qwen3-VL-Embedding-8B similarity matrix, which this project does not otherwise use. The number this project actually reports scores this same fitted model on our own cached ColPali/Nemotron runs -- see src/qpp_compare.py."
+}

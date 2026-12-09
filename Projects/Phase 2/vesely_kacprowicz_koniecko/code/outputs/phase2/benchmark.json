@@ -1,0 +1,602 @@
+[
+  {
+    "id": "WK001",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "WK002",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK003",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK004",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK005",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK006",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK007",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "WK008",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK009",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK010",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK011",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK012",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK013",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK014",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK015",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK016",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK017",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK018",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "WK019",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "WK020",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "WK021",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK022",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK023",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK024",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK025",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK026",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK027",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "WK028",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK029",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK030",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK031",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK032",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK033",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK034",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK035",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK036",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK037",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK038",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK039",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK040",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK041",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK042",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK043",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK044",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK045",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK046",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK047",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK048",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK049",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "WK050",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK051",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "WK052",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "WK053",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "WK054",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK001",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK002",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK003",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK004",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK005",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK006",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK007",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK008",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK009",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK010",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK011",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK012",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK013",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK014",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK015",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK016",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK017",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK018",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK019",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK020",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK021",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK022",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK023",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK024",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK025",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK026",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK027",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK028",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK029",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK030",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK031",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK032",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK033",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK034",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK035",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK036",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK037",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK038",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK039",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK040",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK041",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK042",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK043",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK044",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK045",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK046",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK047",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK048",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK049",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK050",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK051",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK052",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK053",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK054",
+    "answerability": "partial",
+    "split": "validation"
+  },
+  {
+    "id": "GK055",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK056",
+    "answerability": "unanswerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK057",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK058",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK059",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK060",
+    "answerability": "answerable",
+    "split": "test"
+  },
+  {
+    "id": "GK061",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK062",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK063",
+    "answerability": "answerable",
+    "split": "validation"
+  },
+  {
+    "id": "GK064",
+    "answerability": "partial",
+    "split": "test"
+  },
+  {
+    "id": "GK065",
+    "answerability": "unanswerable",
+    "split": "test"
+  },
+  {
+    "id": "GK066",
+    "answerability": "partial",
+    "split": "validation"
+  }
+]

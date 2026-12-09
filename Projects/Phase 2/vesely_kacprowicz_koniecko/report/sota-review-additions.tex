@@ -1,0 +1,90 @@
+% Literature additions requested in the Phase I review; verified 2 Dec 2026.
+\sotaheading{Abstention, confidence and corpus-specific evaluation}
+\citet{wen2025limits} organize large language model (LLM) abstention around
+the query, model knowledge and human values, and distinguish interventions
+at training and inference time. This survey provides a taxonomy, not a new
+benchmark score: our gates concern evidence sufficiency at inference time,
+whereas B2+conf estimates the generator's confidence. Risk must be reported
+together with coverage; refusing almost everything cannot establish usefulness.
+
+\citet{tian2023calibration} elicit numerical confidence from models trained
+with human feedback on TriviaQA, SciQ and TruthfulQA. On 1,000 TriviaQA
+validation questions, one-stage top-1 verbal confidence reduces ChatGPT's
+expected calibration error (ECE) from 0.140 to 0.068 compared with label
+probability. This motivates B2+conf, but calibration of answer correctness
+does not establish evidence support, and our two-stage prompt is an adaptation.
+\citet{feng2024abstain} compare calibration, prompting and collaborative
+abstention on MMLU, Knowledge Crosswords, HellaSwag and Propaganda.
+On the 1,000-question MMLU test sample, ChatGPT with Compete achieves
+0.947 accuracy among answered questions versus 0.774 with token probability;
+its abstention-decision accuracy is lower (0.602 versus 0.715).
+This illustrates why a single conditional-accuracy score is insufficient.
+
+\citet{peng2025unanswerability} introduce UAEval4RAG, synthesizing six kinds
+of corpus-specific unanswerable requests over TriviaQA, MuSiQue, HotpotQA
+and 2WikiMultihopQA knowledge bases. For GPT-4o with OpenAI embeddings and
+vector retrieval on the TriviaQA setup, correctness on 500 answerable items
+is 88.4\%, but only 49.0\% of responses to 600 synthesized unanswerable
+requests are acceptable. Their taxonomy motivates distinguishing missing
+evidence from underspecified or false-premise questions. Deleting relevant
+ViDoRe pages is a missing-source stress test, not an equivalent substitute
+for authored unanswerable course questions.
+
+\sotaheading{Attribution protocols and visual retrieval}
+\citet{rashkin2023attribution} define Attributable to Identified Sources
+(AIS): annotators first check interpretability and then whether the supplied
+source supports the output. Across conversational QA, summarization and
+table-to-text tasks, this separates fluent text from attributable text.
+On 200 QReCC test examples, fine-tuned T5-Base with evidence has 98.0\%
+interpretability and 87.2\% AIS among interpretable outputs. This supplies
+a human-protocol precedent for our support metric; the natural language
+inference (NLI) citation checks of \citet{gao2023alce} supply an automatic
+alternative. Neither validates our local judge without annotated course outputs.
+
+\citet{es2024ragas} decompose answers into statements and use an LLM to
+check which statements follow from context. On the 50-example WikiEval
+evaluation set, their faithfulness ranking agrees with human pairwise
+preferences in 95\% of cases. This is pairwise agreement, not a guarantee
+that 95\% of individual answers are supported. RAGAs explains the seed
+tutor's automatic faithfulness measure, but cannot replace validation of
+our judge or justify direct comparison with our unsupported-answer rate.
+
+\citet{faysse2025colpali} embed document-page images and use late interaction
+between query and page tokens. On the ten-task Visual Document Retrieval
+(ViDoRe) benchmark, ColPali obtains mean normalized discounted cumulative
+gain at rank five (nDCG@5) of 81.3, versus 67.0 for BGE-M3 with captioning.
+\citet{loison2026vidorev3} extend evaluation to multi-page and visually rich
+professional documents. Across all ten V3 datasets and multilingual queries,
+ColEmbed-3B-v2 reaches nDCG@10 of 59.8, ColPali 43.1 and textual BM25S 20.3.
+These are retrieval results on different benchmark versions and cutoffs,
+not evidence that a visual tutor answers more safely. The ten-domain V3
+average also includes private domains and is not our public-only fallback score.
+
+\begin{table*}[htbp]
+\centering\scriptsize
+\caption{Extension of Table~\ref{tab:sota} requested in the Phase I review.
+All scores retain source scales. The survey has no new experimental split
+or score. Comparisons are within rows only.}
+\label{tab:sota-extension}
+\begin{tabularx}{\textwidth}{@{}L{2.45cm} L{4.6cm} Y@{}}
+\toprule
+\textbf{Work / method} & \textbf{Dataset, split and source locator} & \textbf{Result and limitation} \\
+\midrule
+\citet{wen2025limits}\newline Abstention taxonomy & Survey of methods, benchmarks and metrics; no new train/test experiment. & No new numerical result. Positions evidence gates and confidence-based abstention; not a leaderboard entry. \\
+\addlinespace[2pt]
+\citet{tian2023calibration}\newline Verbal confidence & TriviaQA validation, 1,000 sampled questions; gpt-3.5-turbo; Table~1, Section~3. & ECE: label probability 0.140, one-stage top-1 verbal confidence 0.068. Calibration of correctness, not attribution. \\
+\addlinespace[2pt]
+\citet{feng2024abstain}\newline Multi-LLM collaboration & MMLU, 1,000 questions sampled from official test; ChatGPT; Table~1, Appendix~B.1. & Compete / token probability: accuracy among answered 0.947 / 0.774; abstention-decision accuracy 0.602 / 0.715. Coverage is not matched. \\
+\addlinespace[2pt]
+\citet{peng2025unanswerability}\newline UAEval4RAG & TriviaQA-based evaluation: 500 sampled answerable questions and 600 synthesized unanswerable requests; Section~4.3, Table~2. No standard split claimed for synthetic requests. & GPT-4o, OpenAI embedding, vector retrieval, no reranking/rewriting: 88.4\% correctness (answerable); 49.0\% acceptable and 30.3\% unanswered (unanswerable). Acceptable is not identical to refused. \\
+\addlinespace[2pt]
+\citet{rashkin2023attribution}\newline Human AIS protocol & QReCC test, 200 sampled examples with conversation length $\leq5$ turns; Table~3. & T5-Base fine-tuned with evidence: 98.0\% interpretable; 87.2\% AIS among interpretable outputs. Human attribution, not automatic judge accuracy. \\
+\addlinespace[2pt]
+\citet{es2024ragas}\newline Statement verification & WikiEval, 50 Wikipedia-derived examples, evaluation only; Sections~4--5, Table~4. & Human pairwise-preference agreement: faithfulness 0.95, answer relevance 0.78, context relevance 0.70. Not absolute support-label accuracy. \\
+\addlinespace[2pt]
+\citet{faysse2025colpali}\newline Page-image late interaction & ViDoRe V1, ten released retrieval evaluation tasks (academic test subsets and newly constructed practical evaluation sets); Table~2. & Mean nDCG@5: ColPali 81.3; BGE-M3 with captioning 67.0. Retrieval quality, not answer faithfulness. \\
+\addlinespace[2pt]
+\citet{loison2026vidorev3}\newline Multimodal RAG benchmark & ViDoRe V3 evaluation, ten domains including private Nuclear and Telecom, multilingual queries; Table~1. & Macro nDCG@10: ColEmbed-3B-v2 59.8; ColPali 43.1; BM25S 20.3. Not the eight-domain public-only evaluation. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

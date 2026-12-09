@@ -1,0 +1,370 @@
+{
+  "seed": 42,
+  "feature_mode": "maxsim",
+  "constant_features_on_course": {
+    "colpali": {
+      "cosine": 0,
+      "maxsim": 0
+    },
+    "nemotron": {
+      "cosine": 3,
+      "maxsim": 0
+    }
+  },
+  "runs": [
+    {
+      "source": "vidore cache (colpali)",
+      "retriever_tested": "colpali",
+      "k": 10,
+      "n_train": 1290,
+      "train_positive_rate": 0.541860465116279,
+      "in_domain": {
+        "held_out_queries": 258,
+        "held_out_base_questions": 43,
+        "auroc_all_languages": 0.5095088685406929,
+        "auroc_english": 0.5166666666666667
+      },
+      "course": {
+        "answerable + evidence page in top-k": {
+          "positives": 56,
+          "n": 120,
+          "auroc": 0.6794084821428571
+        },
+        "same, answerable questions only": {
+          "positives": 56,
+          "n": 60,
+          "auroc": 0.6875
+        },
+        "any annotated page in top-k": {
+          "positives": 82,
+          "n": 120,
+          "auroc": 0.7657252888318357
+        }
+      },
+      "course_g1_rank_average": {
+        "answerable + evidence page in top-k": {
+          "positives": 56,
+          "n": 120,
+          "auroc": 0.47642299107142855
+        },
+        "same, answerable questions only": {
+          "positives": 56,
+          "n": 60,
+          "auroc": 0.6272321428571429
+        },
+        "any annotated page in top-k": {
+          "positives": 82,
+          "n": 120,
+          "auroc": 0.6901476251604621
+        }
+      }
+    },
+    {
+      "source": "vidore cache (nemotron)",
+      "retriever_tested": "nemotron",
+      "k": 10,
+      "n_train": 1290,
+      "train_positive_rate": 0.5728682170542636,
+      "in_domain": {
+        "held_out_queries": 258,
+        "held_out_base_questions": 43,
+        "auroc_all_languages": 0.636441798941799,
+        "auroc_english": 0.6428571428571429
+      },
+      "course": {
+        "answerable + evidence page in top-k": {
+          "positives": 59,
+          "n": 120,
+          "auroc": 0.5965545984995833
+        },
+        "same, answerable questions only": {
+          "positives": 59,
+          "n": 60,
+          "auroc": 0.9661016949152542
+        },
+        "any annotated page in top-k": {
+          "positives": 86,
+          "n": 120,
+          "auroc": 0.667578659370725
+        }
+      },
+      "course_g1_rank_average": {
+        "answerable + evidence page in top-k": {
+          "positives": 59,
+          "n": 120,
+          "auroc": 0.41650458460683526
+        },
+        "same, answerable questions only": {
+          "positives": 59,
+          "n": 60,
+          "auroc": 0.9322033898305084
+        },
+        "any annotated page in top-k": {
+          "positives": 86,
+          "n": 120,
+          "auroc": 0.6672366621067032
+        }
+      }
+    },
+    {
+      "source": "tsd release (7 English domains, Qwen3-VL-Embedding-8B cosine)",
+      "k": 10,
+      "n_train": 12594,
+      "train_positive_rate": 0.6125138955057964,
+      "in_domain": {
+        "held_out_domain": "computer_science",
+        "n_train_without_it": 11304,
+        "auroc": 0.6511716195463418
+      },
+      "course": {
+        "colpali": {
+          "answerable + evidence page in top-k": {
+            "positives": 56,
+            "n": 120,
+            "auroc": 0.5831473214285714
+          },
+          "same, answerable questions only": {
+            "positives": 56,
+            "n": 60,
+            "auroc": 0.6160714285714286
+          },
+          "any annotated page in top-k": {
+            "positives": 82,
+            "n": 120,
+            "auroc": 0.6954428754813864
+          }
+        },
+        "nemotron": {
+          "answerable + evidence page in top-k": {
+            "positives": 59,
+            "n": 120,
+            "auroc": 0.3550986385106974
+          },
+          "same, answerable questions only": {
+            "positives": 59,
+            "n": 60,
+            "auroc": 0.06779661016949153
+          },
+          "any annotated page in top-k": {
+            "positives": 86,
+            "n": 120,
+            "auroc": 0.3317373461012312
+          }
+        }
+      },
+      "course_g1_rank_average": {
+        "colpali": {
+          "answerable + evidence page in top-k": {
+            "positives": 56,
+            "n": 120,
+            "auroc": 0.47642299107142855
+          },
+          "same, answerable questions only": {
+            "positives": 56,
+            "n": 60,
+            "auroc": 0.6272321428571429
+          },
+          "any annotated page in top-k": {
+            "positives": 82,
+            "n": 120,
+            "auroc": 0.6901476251604621
+          }
+        },
+        "nemotron": {
+          "answerable + evidence page in top-k": {
+            "positives": 59,
+            "n": 120,
+            "auroc": 0.41650458460683526
+          },
+          "same, answerable questions only": {
+            "positives": 59,
+            "n": 60,
+            "auroc": 0.9322033898305084
+          },
+          "any annotated page in top-k": {
+            "positives": 86,
+            "n": 120,
+            "auroc": 0.6672366621067032
+          }
+        }
+      }
+    },
+    {
+      "source": "vidore cache (colpali)",
+      "retriever_tested": "colpali",
+      "k": 5,
+      "n_train": 1290,
+      "train_positive_rate": 0.49534883720930234,
+      "in_domain": {
+        "held_out_queries": 258,
+        "held_out_base_questions": 43,
+        "auroc_all_languages": 0.6518071547318515,
+        "auroc_english": 0.669683257918552
+      },
+      "course": {
+        "answerable + evidence page in top-k": {
+          "positives": 50,
+          "n": 120,
+          "auroc": 0.6514285714285715
+        },
+        "same, answerable questions only": {
+          "positives": 50,
+          "n": 60,
+          "auroc": 0.632
+        },
+        "any annotated page in top-k": {
+          "positives": 75,
+          "n": 120,
+          "auroc": 0.7472592592592593
+        }
+      },
+      "course_g1_rank_average": {
+        "answerable + evidence page in top-k": {
+          "positives": 50,
+          "n": 120,
+          "auroc": 0.49557142857142855
+        },
+        "same, answerable questions only": {
+          "positives": 50,
+          "n": 60,
+          "auroc": 0.623
+        },
+        "any annotated page in top-k": {
+          "positives": 75,
+          "n": 120,
+          "auroc": 0.702962962962963
+        }
+      }
+    },
+    {
+      "source": "vidore cache (nemotron)",
+      "retriever_tested": "nemotron",
+      "k": 5,
+      "n_train": 1290,
+      "train_positive_rate": 0.5550387596899224,
+      "in_domain": {
+        "held_out_queries": 258,
+        "held_out_base_questions": 43,
+        "auroc_all_languages": 0.759457671957672,
+        "auroc_english": 0.7928571428571428
+      },
+      "course": {
+        "answerable + evidence page in top-k": {
+          "positives": 55,
+          "n": 120,
+          "auroc": 0.6612587412587413
+        },
+        "same, answerable questions only": {
+          "positives": 55,
+          "n": 60,
+          "auroc": 0.84
+        },
+        "any annotated page in top-k": {
+          "positives": 81,
+          "n": 120,
+          "auroc": 0.780943336498892
+        }
+      },
+      "course_g1_rank_average": {
+        "answerable + evidence page in top-k": {
+          "positives": 55,
+          "n": 120,
+          "auroc": 0.43454545454545457
+        },
+        "same, answerable questions only": {
+          "positives": 55,
+          "n": 60,
+          "auroc": 0.6890909090909091
+        },
+        "any annotated page in top-k": {
+          "positives": 81,
+          "n": 120,
+          "auroc": 0.6866096866096866
+        }
+      }
+    },
+    {
+      "source": "tsd release (7 English domains, Qwen3-VL-Embedding-8B cosine)",
+      "k": 5,
+      "n_train": 12594,
+      "train_positive_rate": 0.5524059075750357,
+      "in_domain": {
+        "held_out_domain": "computer_science",
+        "n_train_without_it": 11304,
+        "auroc": 0.6445616176332248
+      },
+      "course": {
+        "colpali": {
+          "answerable + evidence page in top-k": {
+            "positives": 50,
+            "n": 120,
+            "auroc": 0.4491428571428571
+          },
+          "same, answerable questions only": {
+            "positives": 50,
+            "n": 60,
+            "auroc": 0.498
+          },
+          "any annotated page in top-k": {
+            "positives": 75,
+            "n": 120,
+            "auroc": 0.570962962962963
+          }
+        },
+        "nemotron": {
+          "answerable + evidence page in top-k": {
+            "positives": 55,
+            "n": 120,
+            "auroc": 0.36083916083916084
+          },
+          "same, answerable questions only": {
+            "positives": 55,
+            "n": 60,
+            "auroc": 0.5672727272727273
+          },
+          "any annotated page in top-k": {
+            "positives": 81,
+            "n": 120,
+            "auroc": 0.5001582779360557
+          }
+        }
+      },
+      "course_g1_rank_average": {
+        "colpali": {
+          "answerable + evidence page in top-k": {
+            "positives": 50,
+            "n": 120,
+            "auroc": 0.49557142857142855
+          },
+          "same, answerable questions only": {
+            "positives": 50,
+            "n": 60,
+            "auroc": 0.623
+          },
+          "any annotated page in top-k": {
+            "positives": 75,
+            "n": 120,
+            "auroc": 0.702962962962963
+          }
+        },
+        "nemotron": {
+          "answerable + evidence page in top-k": {
+            "positives": 55,
+            "n": 120,
+            "auroc": 0.43454545454545457
+          },
+          "same, answerable questions only": {
+            "positives": 55,
+            "n": 60,
+            "auroc": 0.6890909090909091
+          },
+          "any annotated page in top-k": {
+            "positives": 81,
+            "n": 120,
+            "auroc": 0.6866096866096866
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage{times}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\usepackage{latexsym}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{enumitem}
+
+% The course template permits a larger title box for multiple authors.
+\setlength\titlebox{6.0cm}
+\setlist{nosep,leftmargin=*}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\sotaheading}[1]{\paragraph{#1}}
+\newcommand{\citet}[1]{\newcite{#1}}
+\newcommand{\citep}[1]{\cite{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% may be modified, I'm adding it to make sure we have consistent formatting
+% #1 is question, #2 is answer
+\newcommand{\QandA}[2]{\par\noindent\textit{#1}\vspace{1mm}\par{}#2\vspace{3mm}}
+
+\usepackage[hidelinks]{hyperref}
+% hyperref restores labelled bibitems; ACL's author-year bibliography is unlabelled.
+\makeatletter
+\renewcommand{\@biblabel}[1]{}
+\makeatother
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible}
+\title{When Should an AI Tutor Abstain?\thanks{Template: Anna Wr\'{o}blewska, adapted from the ACL 2015 conference formatting template.}\\Project Report for NLP Course, Winter 2026/27\\Phase II: Proof of Concept (Topic 15)}
+\author{Maty\'{a}\v{s} Vesel\'{y} \\
+  album {K-9444} \\
+  {\tt 01219835@pw.edu.pl} \\\And
+  Grzegorz Kacprowicz \\
+  album 286358 \\
+  {\tt 01124547@pw.edu.pl} \\\And
+  Wiktoria Koniecko \\
+  album 320633 \\
+  {\tt 01171239@pw.edu.pl} \\\AND
+  Faculty of Mathematics and Information Science, Warsaw University of Technology \\
+  supervisor: Anna Wr\'{o}blewska, {\tt anna.wroblewska1@pw.edu.pl}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask whether an evidence-sufficiency gate, applied before an answer is generated, lowers the unsupported-answer rate of a retrieval-augmented tutor at matched answer coverage. This Phase II report presents the 120-question course benchmark (60 answerable, 30 partially answerable, 30 unanswerable), the pipeline run end to end on the course materials with three retrievers, and first results on the 80-question test split. Plain retrieval-augmented generation (RAG) with BM25 answers 75.0\% of the test questions, and 51.7\% of those answers are judged unsupported. Verbalized confidence and the large language model (LLM) self-judge rank supported answers best (area under the receiver operating characteristic curve, AUROC, .871 and .749 on BM25), but the gates reach different coverages, so no matched-coverage reduction can be claimed yet. Support labels are automated and not yet validated by humans. The report also extends the Phase I state of the art, names the repository and the reproduction route, and reports measured runtime and memory.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+A tutor that answers from course materials should decline when the retrieved passages do not support an answer. The research question of this project is whether, at matched answer coverage, an evidence-sufficiency abstention gate reduces the unsupported-answer rate relative to plain RAG. The claim is falsified if the unsupported rate is unchanged at matched coverage, or if apparent safety comes only from refusing nearly everything.
+
+Phase I fixed the design: a benchmark of 120 questions over the lecturer's course files, one shared retriever, Qwen2.5-3B-Instruct as the generator, and three gate families compared with plain RAG. This report covers what has been built since. Section~\ref{sec:data} describes the annotated benchmark and its exploratory analysis (criterion 2.2); Section~\ref{sec:setup} the systems and the evaluation protocol (2.3); Section~\ref{sec:results} the first results on the test split (2.1); Section~\ref{sec:repro} the repository, the reproduction route and the measured runtime and memory (2.6, 2.7); Section~\ref{sec:sota} the state-of-the-art table extended after the Phase I review (2.5); and Section~\ref{sec:rebuttal} the rebuttal and Q\&A (2.4). The contribution table (2.8) and the declaration of LLM use are in the appendix.
+
+\begin{table*}[t]
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Arm & Method and settings \\
+\midrule
+B1 & Classical BM25 \citep{robertson2009bm25} ($k_1=1.5$, $b=0.75$) plus inverse-document-frequency (IDF) weighted sentence extraction; no default rejection threshold. Top retrieval score also serves as a gate on B2. \\
+B2 & Prompted Qwen2.5-3B-Instruct \citep{qwen2025qwen25}, local weights in 16-bit brain floating point (bf16), temperature 0.3, maximum 256 new tokens, seeds 0/1/2; citations and a fixed abstention phrase. \\
+B2+conf & Verbal confidence \citep{tian2023calibration}: additional large language model (LLM) prompt for answer confidence (0--100), normalized to [0,1]; unparseable replies score zero. \\
+G0 & Question-only LLM control, without retrieved evidence; same scoring rule as G3. \\
+G1 & Equal-weight validation-rank average of top score, relative score gap and count above half the top score; gap-only ablation. \\
+G2 & Frozen DeBERTa-v3-base fine-tuned on SQuAD 2.0 \citep{rajpurkar2018squad2}; input limit 512 tokens, span limit 30 tokens; maximum span-minus-null logit margin over evidence units. \\
+G3 & Qwen evidence-sufficiency score $P(\mathrm{full})+0.5P(\mathrm{partial})$ before answering, using next-token probabilities. \\
+\bottomrule
+\end{tabularx}
+\caption{Baselines and abstention gates.}\label{tab:arms}
+\end{table*}
+
+\section{Data and exploratory analysis}
+\label{sec:data}
+\paragraph{The course benchmark.}
+The 120 questions comprise 60 answerable, 30 partial and 30 unanswerable items. The fixed, class-stratified split (seed 42) uses 40 validation items (20/10/10) and 80 test items (40/20/20); no course training split is needed. Each item carries its answerability class, its answer points and its evidence spans (file, page, verbatim quote); spans on unanswerable items are distractor slides, not evidence. Two team members wrote the questions separately and labelled each other's; a third adjudicated the disagreements.
+
+\paragraph{Exploratory analysis.}
+\label{sec:eda}
+The exploratory analysis of the 120-question set (annotation agreement, label and length distributions, duplicate and leakage checks between the validation and test splits, and a comparison with Visual Document Retrieval (ViDoRe) V3 and SQuAD 2.0) is the notebook \path{code/notebooks/eda_course_dataset.ipynb} in the submission folder (Section~\ref{sec:repro}); it is saved with its outputs and runs on a central processing unit (CPU) in seconds from the released question file. Its findings: the two annotators agree on 105 of 118 independently labelled items (Cohen's $\kappa=0.82$; two items relabelled jointly are excluded) and all 13 disagreements were adjudicated by a third annotator; partial questions are longer (median 13.5 words against 9 for answerable and 11 for unanswerable), a surface cue the question-only control G0 accounts for; there are no exact duplicates, and the three near-duplicate pairs are template twins with different answers and evidence, all kept; no question or answer point is shared between validation and test, but two template twins and 16 evidence pages cross the random split, so Phase 3 will use a split grouped by evidence page; compared with ViDoRe V3 and SQuAD 2.0, the questions are shorter, usually need a single slide, and include a partial class that neither reference set has.
+
+\section{Systems and experimental setup}
+\label{sec:setup}
+We test whether evidence-sufficiency gates reduce unsupported answers at comparable coverage. Baselines span classical methods (B1), prompted LLMs (B2) and an externally fine-tuned encoder (G2); all neural weights remain frozen on the course benchmark. The implemented pipeline extracts course text, retrieves five evidence units, then answers or abstains. All arms within a retriever share the same evidence. B1 extracts an inverse-document-frequency (IDF) weighted sentence; B2 generates a cited answer with Qwen2.5-3B-Instruct. Gates reject answers using retrieval statistics, a reader or large language model (LLM) scores. Table~\ref{tab:arms} lists every arm and its settings. As a trained reference for retrieval-score methods, we also ran GeneralQPP \citep{vesely2026retriever}, a query performance predictor trained on six other ViDoRe V3 domains, on the visual retrievers.
+
+
+\paragraph{Retrieval.}
+BM25 passages contain at most 256 whitespace words with 32-word overlap. Passages are built per page and never cross a page boundary, so every passage keeps its page number; no course slide exceeds 256 words, so each slide is exactly one passage. All arms use top-$k=5$; secondary page retrievers are ColPali v1.3 \citep{faysse2025colpali} and Nemotron ColEmbed VL 8B v2. The public ViDoRe fallback is evaluated separately.
+
+\paragraph{Metrics and calibration.}
+Risk is the fraction of retained answers judged unsupported; coverage is reported both over all test questions and over the B2-answered pool. Following the attribution distinction in \citet{rashkin2023attribution} and \citet{gao2023alce}, the judge checks cited evidence, or all five units if citations are invalid. The judge is the local Qwen2.5-3B-Instruct. It labels each answer as supported, partially supported or not supported, choosing the label to which the model assigns the highest probability (no sampling); partially supported answers count as unsupported. Its validation against human labels is planned for Phase 3: Grzegorz Kacprowicz and Wiktoria Koniecko will label 60 answered items from the BM25 seed-0 run reported in Section 4, sampled in proportion to the answerability classes, without seeing the judge's label or the question's class. The judge is accepted if Cohen's $\kappa$ between it and the adjudicated human labels (supported versus not supported) is at least 0.6; otherwise, risk is reported from the human labels. The area under the receiver operating characteristic curve (AUROC) measures supported-versus-unsupported ranking (higher is better); the area under the risk--coverage curve (AURC) summarizes risk over coverage (lower is better). Thresholds target 70/80/90\% retention on validation answers and are fixed for test evaluation. Ties and distribution shift can change achieved coverage. Exploratory uncertainty uses 1,000 paired question-bootstrap samples with Bonferroni correction across seven score variants, not across all experimental comparisons; a gate shows no detectable change when the interval of its risk change contains zero.
+
+\section{Results}
+\label{sec:results}
+On the 80-question test set, BM25 with B2 answers 60 questions, of which 31 are judged unsupported: \textbf{75.0\% coverage and 51.7\% risk} (Table~\ref{tab:b2}). All nine B2 scores across three retrievers and three seeds were verified from saved per-question labels.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+Retriever & Answered & Unsupported & Risk \\
+\midrule
+BM25 & 60/80 & 31/60 & 51.7\% \\
+ColPali & 67/80 & 35/67 & 52.2\% \\
+Nemotron & 68/80 & 28/68 & 41.2\% \\
+\bottomrule
+\end{tabular}
+\caption{Plain retrieval-augmented generation (RAG), seed 0. Coverages differ across retrievers; these are not matched-coverage comparisons.}\label{tab:b2}
+\end{table}
+
+For BM25, gates are calibrated on 36 answered validation items and tested on 60 answered test items. At an 80\% validation retention target, verbalized confidence retains 42/60 answers with 13 unsupported (31.0\% risk); G3 retains 37/60 with 15 unsupported (40.5\%) (risk change versus plain RAG on the same answers: $-20.7$ percentage points, 99.3\% paired bootstrap interval [$-35.9$, $-9.7$]; G3: $-11.1$ [$-25.4$, $+1.7$]). Their overall test coverages are 52.5\% and 46.3\%. Verbalized confidence ranks best on BM25: AUROC .871 and AURC .285, ahead of G3 (.749, .313). The other gates rank answers less well (AUROC): B1 .647, G1 .650 (relative gap alone .656), G0 .604 and G2 .574. Different realized coverages prevent a matched-coverage superiority claim. B2 risk varies across seeds 0/1/2: 51.7/44.8/43.3\%.
+
+\paragraph{Limitations.}
+Support labels are automated and not human-validated; generation and judging use the same model family. Partial support counts as unsupported. Excluding nonstandard refusals lowers BM25 seed-0 risk to 19/48 (39.6\%). One evidence-quote mismatch and 118 validation warnings remain unresolved; the two validation/test near-duplicate pairs are template twins with disjoint evidence (Section~\ref{sec:data}). The questions were written by the team rather than collected from students, each carries one blind label besides its author's intended class, and robustness to paraphrased questions is not tested. Course inputs are private, so the published release replays the metrics from the released model outputs rather than regenerating them (Section~\ref{sec:repro}).
+
+\paragraph{Next steps.}
+Resolve annotation and split issues, validate support labels with humans (Section~\ref{sec:setup}), and publish consistent evaluation code. Run the missing-source stress test, in which the gold source file is removed from the index so that answerable questions lose their evidence. Rerun seeds 0--2 at common attainable coverage, including score-independent subsampling of B2 and support evaluation of B1's extracted answers. Report achieved coverage, risk and seed variability together.
+
+\section{Repository, reproduction and measured cost}
+\label{sec:repro}
+\paragraph{Repository and README.}
+\label{sec:repo}
+The code, the data manifests, the published Phase II metrics and the reproduction instructions accompany this report in the course repository, folder \texttt{Projects/Phase 2/vesely\_kacprowicz\_koniecko/}, submitted as a pull request to \url{https://github.com/grant-TraDA/NLP-2026W} from the fork \url{https://github.com/grzeenx/NLP-2026W}. Its \path{code/} directory is a snapshot of commit \texttt{4ae3177} of the team's development repository. Paths in this report are relative to that folder: the released metrics are in \path{code/outputs/phase2/}, the metric replay in \path{code/reproduction/README.md}, and a stranger reproduces the BM25 numbers of Section~\ref{sec:results} on a CPU from the three commands in that file.
+
+\paragraph{Runtime, hardware and memory.}
+Table~\ref{tab:runtime} reports single-run wall times: 120 queries for CPU stages and the first 20 for graphics processing unit (GPU) inference. GPU timings lack explicit synchronization and repeated warm-up runs. No model is trained or fine-tuned on the course benchmark: all neural weights are frozen, and the only fitting on course data is the threshold calibration in Table~\ref{tab:runtime}. The GeneralQPP reference model was trained earlier on ViDoRe V3, and its training time was not recorded.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+Stage & Time (s) & GPU MiB \\
+\midrule
+
+Calibration (400 redraws) & 0.0194 & --- \\
+BM25 retrieval / query & 0.0002 & --- \\
+B1 extraction / query & $<0.0001$ & --- \\
+G2 reader / query & 0.1165 & 812.3 \\
+B2 generation / query & 1.1631 & 6067.9 \\
+G3 gate / query & 0.0576 & 6248.7 \\
+Support judge / query & 0.0635 & 6282.9 \\
+\bottomrule
+\end{tabular}
+\caption{Measured times and peak allocated GPU memory in mebibytes (MiB), weights included. Ryzen 9 9950X, 59.4\,GiB RAM; Radeon AI PRO R9700 with 31.9\,GiB of GPU memory; ROCm 7.1, bf16. ``---'': CPU-only stages.}\label{tab:runtime}
+\end{table}
+
+\section{Revised state of the art}
+\label{sec:sota}
+Table~\ref{tab:sota-extension} adds eight works requested in the Phase I review to Table~1 of that report, and a final row with the Phase II results of this report (Section~\ref{sec:results}). It retains each source's dataset, evaluation split, metric and comparison limits.
+\input{sota-extension-table}
+
+\section{Rebuttal and Q\&A}
+\label{sec:rebuttal}
+The two rebuttal questions and the mandatory correction of the Phase I review are answered below. Table~\ref{tab:revisions} answers every required revision of that review and the three further actions of the parallel review as fixed, rejected or deferred, with the place in this report where each applies. The answers to the 18 questions our team received in the Q\&A session of 25 November are in Appendix~\ref{app:qa}.
+
+\paragraph{Points from the Phase I review.}
+\QandA{1. How will you estimate selective risk and coverage on genuinely held-out tutoring cases, with uncertainty estimates?}{\textbf{Fixed} (Sections~\ref{sec:setup} and~\ref{sec:results}). The 80 test questions are never used for tuning: gate thresholds are fixed on the 40 validation questions before the test split is scored. Let $Q$ be the test questions, $A \subseteq Q$ those answered, and $U \subseteq A$ the answers the judge labels partially supported or not supported. Then
+\[\mathrm{risk}=\frac{|U|}{|A|},\qquad \mathrm{coverage}=\frac{|A|}{|Q|};\]
+for plain RAG with BM25, risk is $31/60=51.7\%$ and coverage $60/80=75.0\%$ (Table~\ref{tab:b2}). Uncertainty comes from 1,000 paired question-bootstrap samples with Bonferroni correction (Section~\ref{sec:setup}); for example, at the 80\% target verbalized confidence changes risk by $-20.7$ percentage points, 99.3\% interval [$-35.9$, $-9.7$] (Section~\ref{sec:results}). \textbf{Deferred} to Phase 3: a split grouped by evidence page, because 16 evidence pages are cited by both the validation and the test split (Section~\ref{sec:eda}). The questions are authored, not collected from students (Limitations, Section~\ref{sec:results}).}
+
+
+\QandA{2. What observation would make you reject the hypothesis that the abstention rule is safe to deploy?}{\textbf{Fixed} (Sections~\ref{sec:intro} and~\ref{sec:setup}). The gated RAG solution provides no improvement over plain RAG if the unsupported-answer rate is unchanged at matched coverage, that is, if the Bonferroni-corrected bootstrap interval of the risk change contains zero (Section 3). Apparent safety may also come from refusing nearly everything; in that case the abstention gate would limit the system's usefulness and be unsuitable to deploy. The exact acceptable rate of unsupported answers and supported refusals for deployment
+depends on the deployment environment, so we consider it outside the scope of this project. Our goal is to compare solutions, not to provide a production-ready solution.}
+
+\QandA{3. Name the judge behind the unsupported-answer rate (model, prompt, labels) and validate it manually (items, named annotators, $\kappa$, acceptance threshold), tied to the blind human check of deliverable D2.}{\textbf{Fixed} (judge description) \textbf{and deferred} (validation), Section~\ref{sec:setup}, Metrics. The judge is the local Qwen2.5-3B-Instruct; its prompt is in \path{code/src/support_judge.py}, and its labels are supported, partial and no, with partial counted as unsupported. Validation in Phase 3: Grzegorz Kacprowicz and Wiktoria Koniecko label 60 answered BM25 items blind to the judge's label; agreement is Cohen's $\kappa$ between the judge and the adjudicated human labels, with acceptance at $\kappa\geq0.6$; if the judge fails, risk is reported from the human labels. Every gate only keeps or drops plain RAG's answers, so these labels determine the risk of every arm in Section~\ref{sec:results}.}
+
+\begin{table*}[!t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}r L{4.6cm} L{1.25cm} Y@{}}
+\toprule
+\# & \textbf{Review point} & \textbf{Status} & \textbf{Where and what changed} \\
+\midrule
+1 & Restore the course header line on page 1. & Fixed & Title block, page 1: course header and template line. \\
+\addlinespace[2pt]
+2 & Define the support judgement behind the primary metric (judge, protocol, blinding, agreement statistic, item sample); state how matched coverage is enforced and reported on the test split. & Fixed; deferred & Judge, labels and decision rule in Section~\ref{sec:setup} (Metrics), prompt in \path{code/src/support_judge.py}; blind 60-item human validation with named annotators and $\kappa\geq0.6$ in Phase~3 (Section~\ref{sec:setup}; point~3 above). Matched coverage is deferred: thresholds are fixed on validation retention targets and the realized test coverages differ per gate, so Section~\ref{sec:results} makes no matched-coverage claim and lists a rerun at common attainable coverage under Next steps. \\
+\addlinespace[2pt]
+3 & State the research question and the falsifiable expectation, including that refusing nearly all questions counts as no support. & Fixed & Section~\ref{sec:intro}, first paragraph; point~2 above. \\
+\addlinespace[2pt]
+4 & Confirm permission for the course materials and name the topic and files; report the 30-item pilot and inter-annotator agreement, or justify the slip. & Fixed; rejected & Permission and the five lecture files: Appendix~\ref{app:data}. The separate 30-item pilot was not run; instead all 120 items were labelled independently by two annotators and the 13 disagreements adjudicated by a third, $\kappa=0.82$ on 118 items (Section~\ref{sec:data}). \\
+\addlinespace[2pt]
+5 & Define the scoring of partially answerable items; fix the multiple-comparison plan (confirmatory arms, paired tests). & Fixed; deferred & A partially supported answer counts as unsupported (Section~\ref{sec:setup}). Tests are paired by question: 1,000 paired question-bootstrap samples with a Bonferroni correction across the seven score variants (Section~\ref{sec:setup}). McNemar's test is not used because each gate retains a different subset of answers, so arms are not paired per item at equal coverage. No arm is confirmatory in Phase~II; the confirmatory comparison is deferred to the matched-coverage rerun (Section~\ref{sec:results}, Next steps). \\
+\addlinespace[2pt]
+6 & Make textual BM25 the primary experiment and ViDoRe/ColPali secondary; align the fallback with the card's Plan~B or justify the change. & Fixed; rejected & BM25 is the primary configuration (Sections~\ref{sec:setup} and~\ref{sec:results}, Table~\ref{tab:b2}); ColPali and Nemotron are secondary page retrievers. Plan~B is not adopted: the course files were obtained, and the public fallback stays ViDoRe~V3 computer science because it is licensed for redistribution and carries page-level relevance labels; it is analysed separately and never pooled with the course results (Appendix~\ref{app:data}). \\
+\addlinespace[2pt]
+7 & Define every abbreviation at first use; complete the missing page ranges. & Fixed & Every abbreviation in this report is expanded at first use. The page ranges of Jeong et al. (7036--7050), Moskvoretskii et al. (6355--6384) and Niu et al. (10862--10878) are completed in the bibliography of the Phase~I sources; these works are not cited here. \\
+\addlinespace[2pt]
+8 & Fix the data statement: no external judge on course excerpts without permission, the no-causal-claims commitment, per-corpus ViDoRe licences. & Fixed & Appendix~\ref{app:data}: judging runs locally and no external judge is used; the study makes no causal claims about learning; the ViDoRe~V3 corpus and annotation licences (CC~BY~4.0) are given per document in its metadata. \\
+\addlinespace[2pt]
+9 & Extend Table~1 with the listed works and with ColPali and ViDoRe~V3 numbers; add result sentences for Slobodkin et al. and Moskvoretskii et al. & Fixed & Table~\ref{tab:sota-extension} (Section~\ref{sec:sota}) adds the six requested works, ColPali, ViDoRe~V3 and this work. The result sentences for Slobodkin et al. and Moskvoretskii et al. are in the corrected Phase~I review section of the submitted sources (\path{sec_sota.tex}), which this report does not reprint. \\
+\addlinespace[2pt]
+10 & Rewrite Appendix~B as activities with per-person hours; add model versions to Appendix~C. & Fixed & Appendix~\ref{app:contrib}: seven activities with hours per person, joint work split. Appendix~\ref{app:llm} lists the models inside the system with their weight snapshots; settings are in Table~\ref{tab:arms}. \\
+\addlinespace[2pt]
+11 & A rebuttal that answers every point and names its place, plus an extended SOTA table. & Fixed & This section and this table; Appendix~\ref{app:qa} for the Q\&A; Table~\ref{tab:sota-extension}. \\
+\midrule
+P1 & Get explicit permission before processing; keep the public fallback separate in the analysis. & Fixed & Permission: Appendix~\ref{app:data}. The ViDoRe fallback is evaluated separately and never pooled (Section~\ref{sec:setup}, Appendix~\ref{app:data}). \\
+\addlinespace[2pt]
+P2 & Lock thresholds on development data; report accuracy conditional on coverage and total coverage, with uncertainty. & Fixed & Thresholds are fixed on the 40 validation questions before the test split is scored; risk (the complement of accuracy conditional on coverage), coverage over the answered pool and over all test questions, and bootstrap intervals are in Section~\ref{sec:results}. \\
+\addlinespace[2pt]
+P3 & Plan the sample size per answerability stratum; 80 held-out items are too few. & Deferred & The 80-item split is kept for Phase~II and the resulting interval widths are reported (Section~\ref{sec:results}); a per-stratum power calculation is deferred to the Phase~3 plan. \\
+\bottomrule
+\end{tabularx}
+\caption{Required revisions of the Phase~I review (1--11) and further actions of the parallel review (P1--P3), each answered as fixed, rejected or deferred with the place in this report where it applies.}\label{tab:revisions}
+\end{table*}
+
+\bibliographystyle{acl}
+\bibliography{refs}
+
+\appendix
+\section{Contribution}
+\label{app:contrib}
+Table~\ref{tab:contrib} lists the Phase II activities with hours per person (MV: Maty\'{a}\v{s} Vesel\'{y}; GK: Grzegorz Kacprowicz; WK: Wiktoria Koniecko); an activity done jointly is split between the people named in its row. The hours are consistent with the commit history of the team repository.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{4.0cm} r r r@{}}
+\toprule
+\textbf{Activity (criterion)} & \textbf{MV[h]} & \textbf{GK[h]} & \textbf{WK[h]} \\
+\midrule
+Benchmark: questions, labelling, adjudication (2.2) & 0.8 & 11 & 10 \\
+EDA notebook (2.2) & -- & 2 & -- \\
+Pipeline, arms, GeneralQPP baseline (2.1, 2.3) & 8 & -- & -- \\
+Evaluation, replay, repository (2.1, 2.6) & 3 & -- & 2 \\
+GPU runs, runtime and memory (2.7) & 0.5 & -- & -- \\
+Deck, video, Q\&A, rebuttal (2.4) & 4 & 5 & 4 \\
+State of the art, report writing (2.5, 2.9) & 2 & 1.5 & 2 \\
+\midrule
+Total & 18.3 & 19.5 & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Phase II activities and hours per person.}\label{tab:contrib}
+\end{table}
+
+\section{Declaration of LLM use}
+\label{app:llm}
+
+
+\paragraph{Assistants used in writing and coding.}
+Anthropic Claude (Claude Opus 4.5, 5.5 and Claude Fable 5.1, via Claude Code) and OpenAI ChatGPT, were used to draft and review code, to assist with the formatting and structural consistency of the benchmark's JSON file, to improve English wording and to suggest structure. The research question, the pipeline and experimental design, the dataset (its questions, answerability labels, answer points and evidence spans) and its annotation, the analysis and every claim in this text are the authors' own; all reported numbers were computed by the released code from the released outputs, and no model-generated text was included without author review.
+
+\paragraph{Models inside the system.}
+Qwen2.5-3B-Instruct (generator, verbal confidence, G3 gate and support judge; Hugging Face snapshot \texttt{aa8e7253}), deepset/deberta-v3-base-squad2 (G2 reader; \texttt{eea39c60}), vidore/colpali-v1.3 (\texttt{b5c6dd62}) and nvidia/nemotron-colembed-vl-8b-v2 (\texttt{34b64061}). Full snapshot identifiers and package versions are in \path{code/reproduction/dune_environment.json}; settings are in Table~\ref{tab:arms}.
+
+\section{Data statement}
+\label{app:data}
+\textbf{Source and permission.} The primary corpus is five lecture-slide files from the NLP course, used with the lecturer's permission. The files are not redistributed and are neither in the submission folder nor in the repository; the retrieval caches built from them hold embeddings and page identifiers, not text or images. The public fallback is the \texttt{computer\_science} corpus of ViDoRe V3, built from two OpenStax textbooks released under CC BY 4.0; its annotations are CC BY 4.0, and the source URL and licence of every document are in its metadata. The fallback is analysed separately and never pooled with the course results.
+\\\textbf{Personal data.} The slides are teaching materials and contain no student data. The 120 questions were written by the team and contain no personal data.
+\\\textbf{Processing.} Retrieval, generation, gating and judging run locally on the team's GPU host; the pipeline does not send course material to an external model provider, and no external LLM judge is used.
+\\\textbf{Claims.} The study compares answer-or-abstain policies on questions written by the team; it involves no student trials and makes no causal claims about learning.
+\\\textbf{Release.} The published results (\path{code/outputs/phase2/}) contain question identifiers, answerability labels, splits, gate scores, support labels and answer metadata; they exclude the slides, the retrieved passages, the answer text, the reader-extracted answers and the evidence quotes. The question file \path{code/data/questions/questions.json} is released with the question texts, answer points and the file and page of every evidence span; the verbatim slide quotes inside the spans, and those in the adjudication notes, are blanked in the released copy, so no slide text leaves the team. The metric replay does not read them.
+
+\section{Answers to the Q\&A questions}
+\label{app:qa}
+The questions below were received in the Q\&A session of 25 November; long questions are shortened. Several refer to the mid-term presentation, which ran on ViDoRe V3 computer science with Qwen2.5-72B-Instruct as a pipeline test, with a retrieval proxy as the risk label; answers name those results as mid-term results and otherwise refer to the course benchmark of this report.
+
+
+\QandA{1. What prevents your authored unanswerable questions from being easier for the score-based gate to recognize than realistic student questions?}{\textbf{Fixed} (limitation stated, Section~\ref{sec:results}). Unanswerable questions are written as SQuAD 2.0-style near-misses \citep{rajpurkar2018squad2}: on topic, in the course's vocabulary, and often next to a slide that looks relevant but does not answer. They come from two authors with different writing styles, and the query-only control (G0) exposes any gate that just reacts to phrasing. In practice they were not easy: on the course set G1 gives no detectable reduction in unsupported answers. They are still our questions, not real student logs, and we list that as a limitation.}
+
+\QandA{2. What happens when a question is only partially answerable?}{\textbf{Fixed} (Sections~\ref{sec:data} and~\ref{sec:setup}). It is a separate class, with each answer point marked as covered or not by the lectures. In scoring, an answer judged only partially supported counts as unsupported. Ideally the tutor would answer the covered part and flag the rest, but our gates only answer or abstain, so that behaviour is not evaluated yet.}
+
+\QandA{3. Why Qwen2.5-3B-Instruct as the generator, and do you plan to test a larger one?}{\textbf{Rejected} (Table~\ref{tab:runtime}, Appendix~\ref{app:data}). It is the model named in our project requirements. It also runs locally on one consumer GPU, which matters because course files may not be sent to external APIs, and the same model doubles as the G3 self-judge. We do not plan to test a larger one. The 72B model in the mid-term presentation table was only used to test the pipeline on public ViDoRe data.}
+
+
+\QandA{4. Plain RAG beats G1 on risk although G1 has the higher AUROC. Is the threshold overfitting on validation, or does plain RAG already abstain well enough?}{\textbf{Fixed} (course results added, Section~\ref{sec:results}). Mostly the latter. In the mid-term run, plain RAG refused about 10\% of questions after reading the passages, and those refusals fell on the questions the retrieval proxy counted as unsupported; G1 sees only retrieval scores. G1's AUROC of 0.58 was higher only than B1's 0.49; plain RAG gives a decision, not a score, so it has no AUROC. Overfitting is unlikely, since the threshold only sets coverage and is never tuned for risk. On the course benchmark G1 still ranks weakly (AUROC .650; relative gap alone .656, Section~\ref{sec:results}), and none of its bootstrap intervals excludes zero.}
+
+\QandA{5. BM25 uses 256-word passages but the labels are per page. How are passages mapped to pages for hit@5 and citations?}{\textbf{Fixed} (Section~\ref{sec:setup}, Retrieval). Passages are built per page and never cross a page boundary, so every passage keeps its page number. No course slide exceeds 256 words, so each slide is exactly one passage.}
+
+\QandA{6. If an answerable question's relevant slide is not retrieved, is the gate rewarded or penalized?}{\textbf{Fixed} (Section~\ref{sec:setup}, Metrics). Rewarded for abstaining. The judge checks an answer against the retrieved evidence only, so an answer built from passages that lack the evidence is scored unsupported. Whether the gold evidence page is in the top five is recorded separately, so retrieval misses are not mistaken for gate errors.}
+
+\QandA{7. Who decides that an answer is unsupported: you by hand, or a model?}{\textbf{Fixed} (judge description) \textbf{and deferred} (human validation), Section~\ref{sec:setup}. A model. At the mid-term, an answer counted as unsupported if none of its five passages was a fully relevant page. Now the local Qwen2.5-3B-Instruct judge labels each answer supported, partially supported or not supported by the passages it cites. Because the judge and the generator share a model, two annotators validate its labels in Phase 3 (Section~\ref{sec:rebuttal}, point~3).}
+
+\QandA{8. Will the score-based gate work the same way with visual retrievers such as ColPali, or need a redesign?}{\textbf{Fixed} (Section~\ref{sec:results}). It runs without redesign: each of its statistics is converted to a percentile of the same retriever's validation scores, so the scale of each retriever's scores does not matter. It does not work better on the visual retrievers either: at no coverage target does G1 reduce risk detectably for any of the three retrievers.}
+
+\QandA{9. Will the 3B model's own hallucinations make retrieval failures hard to separate from generation failures?}{\textbf{Fixed} (Section~\ref{sec:setup}). The two are recorded separately: whether the gold evidence page is in the top five (retrieval, \texttt{evidence\_in\_topk}) and whether the answer is supported by what was retrieved (generation, the judge's label). Citation errors are not limited to small models: in the mid-term run, 2 of the 72B model's 196 cited answers cited a passage number that was not in their prompt.}
+
+\QandA{10. Do you plan to test the gate's robustness to paraphrased questions?}{\textbf{Rejected} for this project; stated as a limitation (Section~\ref{sec:results}). The point is fair, especially for BM25, but no paraphrase test is planned. The visual retrievers depend less on exact wording, and the questions come from two authors who phrase them differently, which covers it in part.}
+
+\QandA{11. Are G1's rank averages computed against a fixed validation distribution or across the current batch?}{\textbf{Fixed} (Table~\ref{tab:arms}). Against a fixed reference: each statistic is converted to its percentile among the validation questions' scores, and the three percentiles are averaged. Every question is therefore scored on its own, independently of the batch, as a deployed tutor requires.}
+
+\QandA{12. What are the most common borderline cases causing annotator disagreements?}{\textbf{Fixed} (Section~\ref{sec:eda}; \path{code/data/questions/adjudication_2026-11-28.md}). Eleven of the 13 disagreements involve the partial class, mostly answerable versus partial: the answer needs an inference the slides do not state, a term is named but never explained, or the question leaves the expected level of detail open. Agreement is 105 of 118 items ($\kappa=0.82$), and a third annotator settled every disagreement.}
+
+\QandA{13. If the question authors also label, is the label independent? Would one writer and two blind labellers be better?}{\textbf{Rejected}; stated as a limitation (Section~\ref{sec:results}). Each author's questions were labelled by the other annotator, who did not see the intended class; $\kappa$ compares the intended class with that blind label (Section~\ref{sec:data}), so it measures whether another person reads the question as intended. Two blind labels per question would be stronger, but three team members allowed only one.}
+
+\QandA{14. If the slides support only half of an answer, what would a good tutor response look like?}{\textbf{Rejected} as a new answering mode (see question~2). A good response answers the covered part with citations and states plainly what the course materials do not cover, instead of filling the gap from the model's own knowledge. Our pipeline only answers or abstains, and partially supported answers count as unsupported.}
+
+\QandA{15. What is plain RAG's coverage, and would comparing at several lower coverage levels be more informative?}{\textbf{Fixed} (Table~\ref{tab:b2}, Section~\ref{sec:setup}). Plain RAG answered 90.2\% of the mid-term ViDoRe questions and 60, 67 and 68 of the 80 test questions with BM25, ColPali and Nemotron. The gates now filter plain RAG's answers and are compared at 90, 80 and 70\% of them, and the AURC summarizes the full risk--coverage curve.}
+
+\QandA{16. ViDoRe has no unanswerable questions; does G1's AUROC there show only that it detects retrieval failures, and how will you test unsupported questions?}{\textbf{Deferred} (Section~\ref{sec:results}, Next steps). Yes: every ViDoRe V3 question is answerable, so the mid-term AUROC only shows G1 detecting retrieval failures. The course benchmark is half partially answerable or unanswerable by design (Section~\ref{sec:data}), and Phase 3 adds a missing-source stress test that removes the gold source file from the index.}
+
+\QandA{17. How could the outcomes be used when designing future LLM tutors?}{\textbf{Deferred} (conclusion depends on Phase 3). On the course benchmark, retrieval-score gates rank answers weakly (G1 AUROC .650), while verbalized confidence (.871) and the LLM self-judge G3 (.749) rank them best (Section~\ref{sec:results}). If this holds at matched coverage, a tutor should spend an extra model call on checking the evidence rather than rely on retrieval scores. The benchmark design (three classes, answer points, distractor slides) can be reused for another course.}
+
+\QandA{18. How will you pick or adjust G1's validation threshold so it actually lowers the unsupported-answer rate at equal coverage?}{\textbf{Rejected.} The threshold is not tuned for risk: it only sets a target coverage on validation, which keeps the comparison with plain RAG fair; tuning it for risk on 36 answered validation questions would overfit. We added a relative-gap-only variant (AUROC .656 against .650, Section~\ref{sec:results}), which does not reduce risk detectably either, and ran GeneralQPP \citep{vesely2026retriever} as a trained reference for retrieval-score methods (Section~\ref{sec:setup}). We report this as a finding: retrieval scores alone do not show when the evidence is sufficient.}
+
+\end{document}

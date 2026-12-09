@@ -1,0 +1,351 @@
+
+\documentclass[11pt]{article}
+\usepackage{acl2015}
+\usepackage{times}
+\usepackage{url}
+\usepackage{latexsym}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{enumitem}
+
+\setlength\titlebox{5.0cm}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\sotaheading}[1]{\subsection{#1}}
+\newcommand{\citet}[1]{\newcite{#1}}
+\newcommand{\citep}[1]{\cite{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
+\makeatletter
+\let\acl@thebibliography\thebibliography
+\def\thebibliography#1{\acl@thebibliography{#1}\footnotesize\setlength{\itemsep}{1pt plus 1pt}\setlength{\parsep}{0pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{1.3ex plus 0.4ex minus .2ex}{0.9ex plus 0.2ex minus .1ex}{\large\bf\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{1.0ex plus 0.3ex minus .2ex}{0.6ex plus 0.2ex minus .1ex}{\normalsize\bf\raggedright}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{0.9ex plus 0.3ex minus .2ex}{-1em}{\normalsize\bf}}
+\makeatother
+
+\title{When Should an AI Tutor Abstain?\\
+Phase 1: State of the Art, Datasets and Solution Concept (Topic 15)}
+
+\author{Maty\'{a}\v{s} Vesel\'{y} \\
+  album {K-9444} \\
+  {\tt 01219835@pw.edu.pl} \\\And
+  Grzegorz Kacprowicz \\
+  album 286358 \\
+  {\tt 01124547@pw.edu.pl} \\\And
+  Wiktoria Koniecko \\
+  album 320633 \\
+  {\tt 01171239@pw.edu.pl} \\\AND
+  Faculty of Mathematics and Information Science, Warsaw University of Technology \\
+  supervisor: Anna Wr\'{o}blewska, {\tt anna.wroblewska1@pw.edu.pl}}
+
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a tutor that answers natural language processing (NLP) course questions from a fixed collection of course documents and abstains when the retrieved documents lack adequate evidence. Before the answer is generated, a gate scores whether the retrieved passages are sufficient; if not, the tutor declines and names what is missing. We compare three such gates (retrieval-score statistics, a small extractive reader and the language model judging its own evidence) against ordinary retrieval-augmented generation (RAG), using the same retriever and generator, at matched coverage. Deliverables: a 120-question course benchmark with human-checked evidence, and risk–coverage results for all systems.
+\end{abstract}
+
+% ---------------------------------------------------------------------
+\section{State of the art}
+\label{sec:sota}
+% ---------------------------------------------------------------------
+
+\input{sec_sota}
+
+% ---------------------------------------------------------------------
+\section{Proposed approach}
+\label{sec:method}
+% ---------------------------------------------------------------------
+All systems share one retrieval stage and differ only after it
+(Figure~\ref{fig:pipeline}). We consider two retrieval configurations. In the
+textual configuration, the 5 to 10 authorised course files are split into
+passages of at most 256 tokens with a 32-token overlap and indexed once with
+BM25 on CPU. In the visual configuration, the retrieval unit is the page: page
+images are indexed once with a vision-language late-interaction retriever
+\citep{faysse2025colpali}, the generator reads the retrieved pages as images
+(Qwen2.5-VL-3B-Instruct, the vision-language model of the same family), and the
+components that need text (B1, G2) use the text layer of those pages. In both
+configurations every question retrieves the same top-5 units, called passages
+below. The gated system computes a sufficiency score before generation. If the score is greater than
+threshold $\tau$, the plain-RAG prompt runs unchanged; otherwise the system
+abstains and names the missing answer point. A missing-source stress test
+deletes the gold source file from the index and reruns everything.
+
+\paragraph{Systems compared.}
+Table~\ref{tab:systems} lists the seven arms: two baselines, a
+confidence-thresholded variant, a query-only control and the three sufficiency
+gates.
+
+\begin{table*}[htbp]
+\centering\scriptsize
+\caption{Systems compared. All arms consume the identical top-5 retrieved
+units (BM25 passages or ColPali pages); they differ only in the decision taken
+before (or instead of) generation.}
+\label{tab:systems}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm} Y L{2.0cm}@{}}
+\toprule
+\textbf{Arm} & \textbf{Decision rule} & \textbf{Cost of the decision} \\
+\midrule
+B1 classical baseline & Highest-scoring sentence of the top passage; abstains if the top retrieval score is below $\tau_1$ (tuned on validation) & microseconds \\
+\addlinespace[1.5pt]
+B2 plain RAG (control) & Qwen2.5-3B-Instruct (textual) or Qwen2.5-VL-3B-Instruct (visual), 4-bit, five passages; answers with citations or says the materials do not contain the answer & none \\
+\addlinespace[1.5pt]
+B2+conf & B2 plus post-hoc verbalised confidence, thresholded & one extra LLM call \\
+\addlinespace[1.5pt]
+G0 query-only control & Prompt of G3 without the passages; a gate that does not beat G0 is not reading the evidence & one LLM call \\
+\addlinespace[1.5pt]
+G1 score-only & Training-free retrieval-score statistics (BM25 or late-interaction scores): top score $s_1$, relative gap $(s_1-s_2)/s_1$, number of top-5 scores above $s_1/2$; equal-weight rank average & microseconds \\
+\addlinespace[1.5pt]
+G2 small reader & Released SQuAD~2.0 extractive reader (DeBERTa-v3-base, 184M parameters); $s$ = largest best-span minus no-answer margin & milliseconds, CPU \\
+\addlinespace[1.5pt]
+G3 LLM self-judge & The same Qwen model rates whether the passages answer $q$ fully, partly or not; $s = P(\mathrm{fully}) + \tfrac{1}{2}P(\mathrm{partly})$ & seconds, one LLM call \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+For each scorer, the threshold $\tau$ is set on the validation split so that
+coverage equals that of B2, then swept for the full risk--coverage curve. The
+gated models are compared with the RAG baseline at matched coverage,
+Bonferroni-corrected over three arms. The ranking among scorers is descriptive.
+LLM systems run three seeds at temperature 0.3; we report the mean, standard
+deviation and 1,000-sample bootstrap intervals over questions. With 80 test
+items, differences below roughly 20 percentage points in the
+unsupported-answer rate are not detectable at the corrected significance level
+and are reported as undetectable, not absent. An error analysis groups at least
+20 failures into named types.
+
+\paragraph{Metrics.}
+\begin{itemize}
+\item \textbf{unsupported-answer rate at matched coverage} (primary metric) ---
+      the share of answered questions not entailed by the cited passages;
+\item \textbf{coverage} and \textbf{area under the risk--coverage curve}
+      (AURC) over the threshold sweep;
+\item \textbf{answerability F1} with correct and false refusals;
+\item \textbf{gate latency} and \textbf{GPU memory} (VRAM), to quantify the
+      cost of each gate.
+\end{itemize}
+
+\begin{figure*}[htbp]
+\centering
+\resizebox{1\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=2.5mm and 3.5mm,
+  box/.style={draw, rounded corners=1pt, align=center, minimum height=6mm, inner sep=2.5pt, fill=gray!8},
+  sys/.style={draw, rounded corners=1pt, align=center, minimum height=6mm, inner sep=2.5pt, fill=blue!8},
+  gatenode/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, fill=orange!15},
+  outbox/.style={draw, align=center, minimum height=6mm, inner sep=2.5pt, fill=green!8},
+  arr/.style={-{Latex[length=1.5mm]}, thick}
+]
+\node[box] (src) {5--10 authorised\\course files};
+\node[box, right=of src] (chunk) {Chunking\\text: $\le$256 tok, overlap 32\\visual: whole pages};
+\node[box, right=of chunk] (idx) {Index\\text: BM25 (CPU)\\visual: ColPali (GPU)};
+\node[box, right=of idx] (ret) {Top-$k{=}5$ passages or pages\\(shared by all systems)};
+\node[box, right=of ret] (q) {Question $q$: 120 items\\60 answ.\,/\,30 partial\,/\,30 unansw.};
+\draw[arr] (src)--(chunk); \draw[arr] (chunk)--(idx); \draw[arr] (idx)--(ret); \draw[arr] (q)--(ret);
+
+\node[sys, below=6mm of ret] (b2) {\textbf{B2 plain RAG (control)}\\Qwen2.5(-VL)-3B-Instruct, 4-bit\\answer or ``not in materials''};
+\node[sys, left=of b2] (b1) {\textbf{B1 classical}\\extractive answer\\retrieval-score threshold $\tau_1$};
+\node[sys, anchor=north west, text width=58mm] (gate) at ([xshift=3.5mm]b2.north east) {\textbf{Proposed: gated RAG}: score $s(q,E)$ before generation\\G1 score-only (retrieval-score statistics) \,|\, G2 small reader (DeBERTa, SQuAD~2.0)\\G3 LLM self-judge (Qwen) \,|\, control G0: question only};
+\draw[arr] (ret.south) -- ++(0,-2.5mm) -| (b1.north);
+\draw[arr] (ret.south) -- (b2.north);
+\draw[arr] (ret.south) -- ++(0,-2.5mm) -| (gate.north);
+
+\node[gatenode, below=3mm of gate] (dec) {$s \ge \tau$?};
+\draw[arr] (gate)--(dec);
+\node[outbox] (ans) at (b2 |- dec) {Answer + citations\\(passage IDs)};
+\node[outbox, right=4mm of dec] (abs) {Abstain + reason\\(what is missing)};
+\draw[arr] (dec.west) -- node[above, pos=0.5]{yes} (ans.east);
+\draw[arr] (dec.east) -- node[above, pos=0.5]{no} (abs.west);
+\draw[arr] (b1.south) |- (ans.west);
+\draw[arr] (b2.south) -- (ans.north);
+
+\node[box, fill=yellow!15, below=4mm of ans, align=left, text width=64mm] (eval) {\textbf{Evaluation on the test split (80 items; validation 40 sets $\tau$ per scorer):} unsupported-answer rate at matched coverage; risk--coverage curve and AURC; answerability F1 with correct and false refusals; gate latency and VRAM};
+\node[box, fill=red!8, below=4mm of abs, align=left, text width=40mm] (stress) {\textbf{Missing-source stress test:} delete the gold source file from the index, answerable $\rightarrow$ unanswerable, re-run all systems};
+\draw[arr] (ans.south) -- (eval.north);
+\draw[arr] (abs.south) -- (stress.north);
+\end{tikzpicture}}
+\caption{Pipeline: shared retrieval in a textual (256-token passages, BM25) or
+visual (pages, ColPali) configuration, three system families and one gate
+decision before the generator.}
+\label{fig:pipeline}
+\end{figure*}
+
+% ---------------------------------------------------------------------
+\section{Datasets and their status}
+\label{sec:data}
+% ---------------------------------------------------------------------
+We work with one dataset that we build ourselves and potentially a public one
+(Table~\ref{tab:data}). The first one is marked TO COLLECT (it does not exist
+yet and we create it) and the second is marked READY (public and usable now).
+The main experiment runs on our own course question set. ViDoRe~V3 is our
+fallback should the course materials not be available, and otherwise a potential
+second, open test set on which we check whether our findings apply beyond one
+course.
+
+\begin{table*}[htbp]
+\centering\scriptsize
+\caption{The two datasets the project touches, with their status, size, label
+definition, class balance, licence and download route.}
+\label{tab:data}
+\begin{tabularx}{\textwidth}{@{}L{1.75cm} Y Y@{}}
+\toprule
+ & \textbf{1. Course question set (our benchmark)} & \textbf{2. ViDoRe~V3 \citep{loison2026vidorev3}} \\
+\midrule
+\textbf{Status} & \textbf{TO COLLECT} & \textbf{READY} \\
+\addlinespace[1.5pt]
+\textbf{Size} & 120 questions over 5 to 10 course files on one NLP topic; 40 for validation and 80 for testing. & Ten corpora of visually rich documents from professional domains (finance, computer-science textbooks, pharmaceuticals, human resources, industrial maintenance, physics lectures, energy): about 26,000 pages and 3,099 human-verified queries. Eight corpora are public (19,256 pages, 2,419 queries); two are private hold-out sets. Documents are in English or French; every query is available in English, French, German, Italian, Portuguese and Spanish. \\
+\addlinespace[1.5pt]
+\textbf{Label definition} & Every question is labelled answerable, partially answerable (one of its answer points is missing from the materials) or unanswerable (on topic and plausible, but no passage supports an answer). For every question we also list the expected answer points and the passages that contain them. & Each query comes with its relevant pages, bounding boxes around the evidence, a verified reference answer, and a query type (open-ended, extractive, numerical, multi-hop, compare-contrast, boolean or enumerative). \\
+\addlinespace[1.5pt]
+\textbf{Class balance} & 60 answerable / 30 partially answerable / 30 unanswerable (50\,\% / 25\,\% / 25\,\%). & In the original release every query is answerable from the corpus. We obtain our three classes from the annotated evidence: we select 120 queries across the public corpora and, for 30 of them, remove all relevant pages from the index (unanswerable); for 30 queries with two or more relevant pages, we remove some of them (partially answerable); the other 60 stay unchanged. This reproduces the 60 / 30 / 30 balance of dataset~1. \\
+\addlinespace[1.5pt]
+\textbf{Licence} & The course files remain the lecturer's property; we use them with her permission and do not redistribute them. Our questions and labels: CC BY 4.0, or internal use only if the lecturer prefers. & Annotations, relevance judgments and metadata: CC BY 4.0 (per the Hugging Face dataset cards). The documents were selected from openly licensed governmental, educational and enterprise sources; each carries its own licence in the metadata. \\
+\addlinespace[1.5pt]
+\textbf{How obtained} & The course files are requested from the lecturer. The questions are written by the team from these files, following the SQuAD~2.0 guideline for unanswerable questions. & Hugging Face Hub, collection \texttt{vidore/}\allowbreak\texttt{vidore-benchmark-v3} (eight public datasets \texttt{vidore/}\allowbreak\texttt{vidore\_v3\_*}); we use the page images in the visual configuration and the text layer of the pages in the textual one. The removal step is scripted, and Grzegorz and Wiktoria check every modified item. \\
+\addlinespace[1.5pt]
+\textbf{How many, by when} & All 120 questions (60 / 30 / 30) by 1 December 2026 (week 4), before the Phase 2 deadline on 2 December. & Complete and public already; the 120-query subset is derived in week 1. \\
+\addlinespace[1.5pt]
+\textbf{Annotated by whom} & Grzegorz Kacprowicz and Wiktoria Koniecko label every question independently. We report agreement as Cohen's $\kappa$ for the class label and as span F1 for the evidence passages. Disagreements are resolved by a third annotator, Maty\'{a}\v{s} Vesel\'{y}. & Annotated by the benchmark's authors; Grzegorz and Wiktoria check every item we modify. \\
+\addlinespace[1.5pt]
+\textbf{Role} & The main experiment runs on this set. & Plan~B: if the course files are not available, this benchmark replaces dataset~1. Otherwise it is a potential second test set on open data. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% ---------------------------------------------------------------------
+\section{Success deliverables}
+% ---------------------------------------------------------------------
+\noindent\textbf{D1.} The 120-question course benchmark with class labels,
+answer points, evidence passages and inter-annotator agreement (Cohen's
+$\kappa$ or span F1).
+
+\noindent\textbf{D2.} Risk--coverage curves and matched-coverage
+unsupported-answer rates for B1, B2, B2+conf and G0--G3 on the 80-item test
+split, with bootstrap intervals, the blind human check of 60 answered items per
+system and the missing-source stress test.
+
+\noindent\textbf{D3.} An error taxonomy of at least 20 named failure types,
+together with code, prompts and configurations that rerun every experiment on
+CPU plus one consumer GPU.
+
+% ---------------------------------------------------------------------
+\section{Week-by-week plan}
+% ---------------------------------------------------------------------
+Table~\ref{tab:plan} (Appendix~\ref{app:plan}) assigns every week to named owners (MV: Maty\'{a}\v{s}
+Vesel\'{y}; GK: Grzegorz Kacprowicz; WK: Wiktoria Koniecko). Course deadlines
+are set in bold.
+
+% ---------------------------------------------------------------------
+\section*{Data statement}
+% ---------------------------------------------------------------------
+\textbf{Source.} 5 to 10 lecture files of one NLP course, supplied by the
+lecturer; fallback: the eight public ViDoRe~V3 corpora from the Hugging Face
+Hub.
+\\\textbf{Licence.} The course files remain the lecturer's property and are not
+redistributed; ViDoRe~V3 annotations are CC BY 4.0 and each of its documents
+carries its own open licence in the metadata.
+\\\textbf{Personal data.} The course files are teaching materials and contain no
+student data; before indexing we scan them for e-mail addresses, names of third
+parties and other personal identifiers and remove any found. The questions are
+written by the team and contain no personal data.
+\\\textbf{Annotation.} Performed by named team members, not by crowd workers;
+agreement statistics are reported.
+\\\textbf{Processing.} The retriever, generator, reader and gates run locally; the course
+files are not uploaded to external model providers. If an external LLM judge is
+used, it receives only retrieved passages and generated answers, and this is
+stated in the final report.
+\\\textbf{Release.} The published benchmark contains questions, labels, passage
+identifiers and character offsets, not the course files themselves.
+
+\bibliographystyle{acl}
+\bibliography{refs}
+
+\clearpage
+\onecolumn
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\section{Week-by-week plan}
+\label{app:plan}
+Table~\ref{tab:plan} assigns every week to named owners (MV: Maty\'{a}\v{s} Vesel\'{y}; GK: Grzegorz Kacprowicz; WK: Wiktoria Koniecko); course deadlines are set in bold.
+
+\begin{table}[!ht]
+\centering\scriptsize
+\caption{Week-by-week plan with named owners. Course deadlines in bold.}
+\label{tab:plan}
+\begin{tabularx}{\textwidth}{@{}L{1.9cm} Y L{3.1cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Tasks} & \textbf{Owner} \\
+\midrule
+W1 4--10 Nov & Obtain the course materials or switch to the fallback dataset; set up the repository and the retrieval pipeline; draft the labelling guideline & MV pipeline; GK, WK guideline \\
+W2 11--17 Nov & First baseline running end to end (proof of concept); first annotated questions; prepare the mid-term presentation and video & MV baseline; GK, WK questions \\
+\textbf{18 Nov} & \textbf{Mid-term: 10-minute video and presentation} (state of the art and proof of concept) & all \\
+W3 18--24 Nov & Continue annotation; implement the remaining baselines; set up the evaluation pipeline & GK, WK questions; MV, WK code \\
+W4 25 Nov--1 Dec & Complete the question set and check annotator agreement; first comparative results; write the Phase 2 report and prepare the code and rebuttals & GK, WK data; MV results; all \\
+\textbf{2 Dec} & \textbf{Phase 2: report, source code and rebuttals} & all \\
+W5 2--8 Dec & Implement the gated variants; calibrate thresholds on the validation split & MV gates; WK thresholds \\
+W6 9--15 Dec & Run the full experiments on the test split, including the missing-source stress test & MV, WK \\
+W7 16--22 Dec & Human check of a sample of answers; error analysis & GK, WK check; all \\
+23 Dec--5 Jan & Buffer (holiday break) & --- \\
+W8 6--12 Jan & Final results; write the final report; prepare the final presentation and video & all \\
+\textbf{13 Jan 2027} & \textbf{Phase 3: final presentation, video and report} & all \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Contribution}
+\label{app:contrib}
+\begin{center}\small
+\begin{tabular}{@{}L{2.6cm} L{3.0cm} r@{}}
+\toprule
+\textbf{Criterion} & \textbf{Contributor} & \textbf{Time} \\
+\midrule
+1.1 State of the art & Maty\'{a}\v{s} Vesel\'{y} & 5\,h \\
+1.2 Datasets and their status & Grzegorz Kacprowicz & 5\,h \\
+1.3 Solution concept and experimental plan & Wiktoria Koniecko & 4\,h \\
+% TODO wstępnie tak wpisuję, możecie poprawić
+1.4 Text quality and references & All three, jointly & 1\,h \\
+1.5 Data statement & All three, jointly & 0,5\,h \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Tasks and hours are consistent with the repository history.
+
+\section{Declaration of LLM use}
+\label{app:llm}
+Large language model assistants (Anthropic Claude, OpenAI ChatGPT) were used to
+check the bibliographic details and numerical values in this document against
+the cited sources, to improve English wording and to suggest structure. The
+selection and reading of the literature, the research question, the pipeline and
+experimental design, the dataset design and all claims in this text are the
+authors' own; every value in Table~\ref{tab:sota} was verified by the authors
+against the published paper. No model-generated text was included without
+author review.
+
+
+\end{document}

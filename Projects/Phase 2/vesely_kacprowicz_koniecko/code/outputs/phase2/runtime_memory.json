@@ -1,0 +1,94 @@
+{
+  "hardware": {
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "processor": "x86_64",
+    "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+    "cpu_threads": 32,
+    "ram_gib": 59.4,
+    "torch": "2.13.0+rocm7.1",
+    "cuda_available": true,
+    "gpu": "AMD Radeon AI PRO R9700",
+    "gpu_vram_gib": 31.9,
+    "gpu_backend": "rocm 7.1.52802",
+    "transformers": "5.24.1",
+    "numpy": "2.5.4"
+  },
+  "stages": {
+    "load corpus (pypdf text layer)": {
+      "seconds": 1.5784
+    },
+    "split into passages": {
+      "seconds": 0.0008
+    },
+    "build BM25 index": {
+      "seconds": 0.0039
+    },
+    "retrieve top-5, every question": {
+      "seconds": 0.0207,
+      "items": 120,
+      "seconds_per_item": 0.0002
+    },
+    "B1 classical answer": {
+      "seconds": 0.002,
+      "items": 120,
+      "seconds_per_item": 0.0
+    },
+    "corpus": {
+      "units": 257,
+      "passages": 257,
+      "questions": 120
+    },
+    "calibrate tau, 400 redraws": {
+      "seconds": 0.0194,
+      "items": 400,
+      "seconds_per_item": 0.0
+    },
+    "load G2 reader (DeBERTa-v3 SQuAD2)": {
+      "seconds": 1.8701,
+      "peak_vram_allocated_mib": 702.5,
+      "peak_vram_reserved_mib": 738.0
+    },
+    "G2 score a question": {
+      "seconds": 2.3291,
+      "items": 20,
+      "seconds_per_item": 0.1165,
+      "peak_vram_allocated_mib": 812.3,
+      "peak_vram_reserved_mib": 850.0
+    },
+    "load B2 generator (bf16)": {
+      "seconds": 1.687,
+      "peak_vram_allocated_mib": 5962.0,
+      "peak_vram_reserved_mib": 6036.0
+    },
+    "B2 generate an answer": {
+      "seconds": 23.2625,
+      "items": 20,
+      "seconds_per_item": 1.1631,
+      "peak_vram_allocated_mib": 6067.9,
+      "peak_vram_reserved_mib": 6106.0,
+      "mean_new_tokens": 42.5,
+      "tokens_per_second": 36.5
+    },
+    "G3 self-judge, one forward pass": {
+      "seconds": 1.1518,
+      "items": 20,
+      "seconds_per_item": 0.0576,
+      "peak_vram_allocated_mib": 6248.7,
+      "peak_vram_reserved_mib": 6772.0
+    },
+    "support judge, one forward pass": {
+      "seconds": 1.2694,
+      "items": 20,
+      "seconds_per_item": 0.0635,
+      "peak_vram_allocated_mib": 6282.9,
+      "peak_vram_reserved_mib": 6852.0
+    },
+    "generator": {
+      "backend": "local",
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "quantised_4bit": false,
+      "seed_controlled": true
+    }
+  }
+}

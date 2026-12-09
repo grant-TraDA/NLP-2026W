@@ -1,0 +1,59 @@
+{
+  "builder_script_version": "2.0.2",
+  "cache": {
+    "n_pages": 257,
+    "n_queries": 120,
+    "n_shared_prefix_tokens": 0,
+    "page_vectors": {
+      "max": 791,
+      "min": 791
+    },
+    "query_tokens": {
+      "max": 40,
+      "median": 25.0,
+      "min": 16
+    },
+    "top1_score": {
+      "max": 36.23186111450195,
+      "min": 14.62968921661377
+    }
+  },
+  "cache_breadth": 20,
+  "embedder": {
+    "attn_implementation": "sdpa",
+    "dataloader": "in-process (num_workers forced to 0, pin_memory off)",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "gpu_name": "AMD Radeon AI PRO R9700",
+    "image_batch": 4,
+    "image_pixel_budget": "processor default (size.longest_edge 802816 = 1024 x 28 x 28), same as the served ViDoRe run",
+    "loader": "transformers AutoModel, trust_remote_code",
+    "model_id": "nvidia/nemotron-colembed-vl-8b-v2",
+    "pad_stripping": "rows with L2 norm <= 1e-06",
+    "query_batch": 32,
+    "torch_version": "2.13.0+rocm7.1",
+    "transformers_version": "5.24.1"
+  },
+  "files": {
+    "interaction": "57f777d782f8f1786db70efe0b298aac7b503d9dfba68ec7994c61200dae1b58",
+    "meta": "fa9b9d7e47d10f199b583bc94a8d1005d8f96916f16f6ba007c7e36244f45b1e",
+    "query_vectors": "ae3179fdda52cb44cd7a84bc667ceb6d5467d2ec30fb332902ff85634f64da0c"
+  },
+  "input_hashes": {
+    "lecture01.pdf": "84423238475d5b8d601ccc776cba231977bfe76dee61796657b65a8381adc106",
+    "lecture02.pdf": "969e0d29697e5cb9edcaef9375087425606bc22a24d96ff459b3838af8d4bd0b",
+    "lecture03.pdf": "fa3f9ba9cab51d2cd2bce36eab4abccebe282305826535d197f0129b3fb82942",
+    "lecture04.pdf": "6ac6c90819530ab2027e14ba84844d536bc4c712eb900127d0fd2418da5db044",
+    "lecture05.pdf": "621fc1243bdd2fac4944c861cf06a8b24a5578eed234e2846fc9b8dccb7d69ab",
+    "page_render": "pymupdf zoom 2.0 PNG, named <doc>#p<N>.png",
+    "questions.json": "f9cdeb5d5a438d3642a8fdbee40e5b210c14fca728621cf53bd1e83075267e8f"
+  },
+  "model": "nvidia/nemotron-colembed-vl-8b-v2",
+  "n_patches_buffer": 1024,
+  "pipeline_meta_copy": "/home/veselm73/nlp-abstaining-ai-tutor.clone/data/course_files/meta_nemotron-colembed-vl-8b-v2.npz",
+  "retriever": "nemotron",
+  "script_version": "1.0.0",
+  "smoke": false,
+  "wall_seconds": 107.9,
+  "written_at": "2026-11-30T22:31:50+00:00"
+}

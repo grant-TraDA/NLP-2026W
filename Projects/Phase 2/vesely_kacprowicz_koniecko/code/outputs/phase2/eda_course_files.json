@@ -1,0 +1,216 @@
+{
+  "n_items": 120,
+  "labels": {
+    "by_class": {
+      "partial": 30,
+      "answerable": 60,
+      "unanswerable": 30
+    },
+    "by_split": {
+      "test": 80,
+      "validation": 40
+    },
+    "by_split_class": {
+      "test": {
+        "partial": 20,
+        "answerable": 40,
+        "unanswerable": 20
+      },
+      "validation": {
+        "answerable": 20,
+        "unanswerable": 10,
+        "partial": 10
+      }
+    },
+    "by_author": {
+      "WK": 54,
+      "GK": 66
+    },
+    "adjudicated": 13,
+    "agreement": {
+      "annotators": [
+        "GK",
+        "WK"
+      ],
+      "common_items": 120,
+      "raw_agreement": 0.8916666666666667,
+      "cohen_kappa": 0.8267244251916029
+    }
+  },
+  "lengths": {
+    "question_words": {
+      "n": 120,
+      "mean": 10.766666666666667,
+      "min": 2.0,
+      "p25": 8.0,
+      "median": 11.0,
+      "p75": 13.0,
+      "max": 23.0
+    },
+    "question_chars": {
+      "n": 120,
+      "mean": 61.858333333333334,
+      "min": 13.0,
+      "p25": 45.75,
+      "median": 63.5,
+      "p75": 74.5,
+      "max": 121.0
+    },
+    "point_words": {
+      "n": 238,
+      "mean": 7.063025210084033,
+      "min": 1.0,
+      "p25": 5.0,
+      "median": 7.0,
+      "p75": 9.0,
+      "max": 18.0
+    },
+    "quote_words": {
+      "n": 200,
+      "mean": 18.295,
+      "min": 2.0,
+      "p25": 9.0,
+      "median": 17.0,
+      "p75": 23.0,
+      "max": 58.0
+    },
+    "passage_words": {
+      "n": 257,
+      "mean": 71.24902723735408,
+      "min": 22.0,
+      "p25": 51.0,
+      "median": 68.0,
+      "p75": 87.0,
+      "max": 168.0
+    },
+    "page_words": {
+      "n": 257,
+      "mean": 71.24902723735408,
+      "min": 22.0,
+      "p25": 51.0,
+      "median": 68.0,
+      "p75": 87.0,
+      "max": 168.0
+    },
+    "points_per_item": {
+      "n": 120,
+      "mean": 1.9833333333333334,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 2.0,
+      "p75": 3.0,
+      "max": 5.0
+    },
+    "spans_per_item": {
+      "n": 120,
+      "mean": 1.6666666666666667,
+      "min": 0.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "p75": 2.0,
+      "max": 5.0
+    },
+    "vidore_question_words": {
+      "n": 215,
+      "mean": 15.376744186046512,
+      "min": 3.0,
+      "p25": 10.0,
+      "median": 14.0,
+      "p75": 20.0,
+      "max": 65.0
+    }
+  },
+  "corpus": {
+    "lectures": 5,
+    "pages": 257,
+    "passages": 257,
+    "passage_max_tokens": 256,
+    "passage_overlap": 32
+  },
+  "duplicates": {
+    "duplicate_ids": [],
+    "exact_question_groups": [],
+    "near_duplicate_pairs": [
+      {
+        "a": "WK008",
+        "b": "WK024",
+        "jaccard": 0.667,
+        "same_split": true,
+        "splits": [
+          "test",
+          "test"
+        ]
+      },
+      {
+        "a": "WK014",
+        "b": "WK022",
+        "jaccard": 0.6,
+        "same_split": false,
+        "splits": [
+          "validation",
+          "test"
+        ]
+      }
+    ]
+  },
+  "leakage": {
+    "items_without_split": [],
+    "near_duplicates_across_splits": [
+      {
+        "a": "WK014",
+        "b": "WK022",
+        "jaccard": 0.6,
+        "same_split": false,
+        "splits": [
+          "validation",
+          "test"
+        ]
+      }
+    ],
+    "evidence_pages_in_both_splits": [
+      "lecture01.pdf#p25",
+      "lecture01.pdf#p30",
+      "lecture01.pdf#p32",
+      "lecture02.pdf#p15",
+      "lecture02.pdf#p20",
+      "lecture02.pdf#p23",
+      "lecture02.pdf#p27",
+      "lecture02.pdf#p33",
+      "lecture02.pdf#p8",
+      "lecture03.pdf#p16",
+      "lecture04.pdf#p15",
+      "lecture04.pdf#p21",
+      "lecture04.pdf#p50",
+      "lecture04.pdf#p67",
+      "lecture04.pdf#p69",
+      "lecture04.pdf#p75"
+    ],
+    "answer_points_in_both_splits": 0,
+    "verdict": "see the lists above"
+  },
+  "external": {
+    "SQuAD 2.0": {
+      "reference": "Rajpurkar, Jia and Liang, ACL 2018 (arXiv:1806.03822)",
+      "n_questions": 151054,
+      "unanswerable_share": 0.33,
+      "note": "53,775 unanswerable questions written adversarially against a paragraph, 100k answerable from SQuAD 1.1; the unanswerable third is the design the proposal's 30-of-120 mirrors"
+    },
+    "FaithEval (unanswerable split)": {
+      "reference": "Ming et al., ICLR 2025 (arXiv:2410.03727)",
+      "n_questions": 4900,
+      "unanswerable_share": 1.0,
+      "note": "contexts edited so the answer is absent; the benchmark the proposal cites for the 0.597 faithfulness anchor"
+    }
+  },
+  "external_in_repo": {
+    "vidore_v3_computer_science_english_queries": {
+      "n": 215,
+      "mean": 15.376744186046512,
+      "min": 3.0,
+      "p25": 10.0,
+      "median": 14.0,
+      "p75": 20.0,
+      "max": 65.0
+    }
+  }
+}
