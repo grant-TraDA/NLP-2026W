@@ -1,0 +1,50 @@
+{
+  "dev_pairs": {
+    "confirmed": 12,
+    "uncertain": 177
+  },
+  "dev_review_sha256": "93a839f33a0dcf7bf7ef29e7190432f3d55225528c87b0229b407e6e26b26766",
+  "dev_rows": 7680,
+  "frozen_on": "Dec 2016 and Jan 2017 development data",
+  "ngram": "character 5-gram Jaccard on whitespace-normalized lowercase text",
+  "policy_sha256": "52428349dda8db828d05584f94eb695f2d4a484d1495991f53178ef186bf4061",
+  "record_floor": {
+    "body": 0.4,
+    "teaser": 0.3,
+    "title": 0.3
+  },
+  "retrieval": {
+    "body": {
+      "df_cap": 100,
+      "min_shared": 5,
+      "sample": 8
+    },
+    "teaser": {
+      "df_cap": 100,
+      "min_shared": 3,
+      "sample": 1
+    },
+    "title": {
+      "df_cap": 100,
+      "min_shared": 3,
+      "sample": 1
+    }
+  },
+  "rules": [
+    "Exact normalized teaser, exact normalized title, or exact body of at least min_body_chars is confirmed.",
+    "Body Jaccard of at least body_confirm, with both bodies of at least min_body_chars, is confirmed.",
+    "Near teaser or title (teaser_near, title_near) with body Jaccard of at least body_corroborate is confirmed.",
+    "Near teaser or title without body corroboration, or body Jaccard of at least body_uncertain alone, is uncertain.",
+    "Uncertain pairs are logged and not excluded. Articles about the same event never count without shared text.",
+    "Confirmed links form groups. Members in months after the group's earliest month are excluded from the audited pool."
+  ],
+  "thresholds": {
+    "body_confirm": 0.8,
+    "body_corroborate": 0.4,
+    "body_uncertain": 0.5,
+    "min_body_chars": 1000,
+    "teaser_near": 0.4,
+    "title_near": 0.5
+  },
+  "version": "v5"
+}

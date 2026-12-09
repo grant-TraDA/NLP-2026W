@@ -1,0 +1,113 @@
+{
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "max_seq_length": 256,
+  "normalize_embeddings": true,
+  "dimension": 384,
+  "dtype": "float32",
+  "scope": "webis17/processed",
+  "sample_seed": null,
+  "created_at_utc": "2026-11-29T19:09:37.868754+00:00",
+  "command": "uv run --locked python scripts/cache_embeddings.py --device cpu --local-files-only",
+  "git_revision": "36571ae3e1ad6d92361483e646ff40d287178dd8",
+  "code_dirty": false,
+  "model_files_local_only": true,
+  "batch_size": 32,
+  "device": "cpu",
+  "torch_threads": 12,
+  "hardware": {
+    "platform": "Darwin-27.2.0-arm64",
+    "cpu": "Apple M3 Max",
+    "logical_cpus": 16,
+    "thread_limits": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "python_version": "3.12.10",
+  "package_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "torch": "2.15.0",
+    "sentence-transformers": "6.2.0",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.4.0",
+    "safetensors": "0.8.0"
+  },
+  "source_sha256": "19511759bbea3aab505956251d0ea261faa8c975053c3c8deccfe0c2af99846c",
+  "uv_lock_sha256": "2a6136b6d6eff33a21bd08330c1c5b24cec676338153f0173260b117010d604f",
+  "config_sha256": "ecfcdd35c73e73bcdd2121d2b6f3b3e6370ffc95717a885db34fa1691b3ce675",
+  "split_coverage": {
+    "random_grouped_seed42": {
+      "train": 11185,
+      "val": 3920,
+      "test": 3577,
+      "manifest_sha256": "10fb440bb547614b1ed7fcb9e18658469c89ef7ebdb5511602d2b2253ede3fa2"
+    },
+    "random_grouped_seed43": {
+      "train": 11185,
+      "val": 3920,
+      "test": 3577,
+      "manifest_sha256": "0469ec6a2fbfcc976a4f2643bde683f189cf266a627fa01627c588ed536d5604"
+    },
+    "random_grouped_seed44": {
+      "train": 11185,
+      "val": 3920,
+      "test": 3577,
+      "manifest_sha256": "362c6c395ee5988cc1e13bb545c696daef51905e308096d30462158b1fbbe238"
+    },
+    "temporal_main": {
+      "train": 11182,
+      "val": 3918,
+      "test": 3579,
+      "manifest_sha256": "365454e6a96f8cf1682122e3791121181d2fbe568c777569d437ac15557df7c1"
+    },
+    "temporal_w1_dec_jan_feb": {
+      "train": 3832,
+      "val": 3847,
+      "test": 3503,
+      "manifest_sha256": "a95bcbfa4aff371df77c6bdbfb08f0ebf37bf0819a5dfa83cf5588b1afce30f4"
+    },
+    "temporal_w2_decjan_feb_mar": {
+      "train": 7679,
+      "val": 3503,
+      "test": 3918,
+      "manifest_sha256": "584299baffa9601ee8ad144f43fa8eeb3ee75530ef7e8638777f774525dce57b"
+    }
+  },
+  "tokenization": {
+    "max_tokens_including_special_tokens": 104,
+    "truncated_posts": 0
+  },
+  "validation": {
+    "seed": 42,
+    "direct_reencoded_ids": [
+      "846067226209771520",
+      "828057859078320128",
+      "839782069156921344",
+      "808891265060212736",
+      "827747540565159936"
+    ],
+    "max_absolute_reencoding_error": 1.1920928955078125e-07,
+    "reencoding_atol": 1e-06,
+    "reencoding_rtol": 1e-05,
+    "max_norm_error": 1.1920928955078125e-07
+  },
+  "timing_seconds": {
+    "model_load": 0.10353141603991389,
+    "token_audit": 0.1778677919646725,
+    "encode": 14.346105834003538,
+    "direct_verification": 0.047750082972925156,
+    "save_and_reload": 0.147669667028822
+  },
+  "format_version": 1,
+  "n_rows": 18682,
+  "archive_sha256": "39631f2034325509c4f57eedad3ef9db68f62121d6a833e5bf74ff4701a8e618",
+  "archive_bytes": 34824024,
+  "peak_rss_bytes": 1230864384,
+  "measurement": {
+    "peak_rss": "process-wide high-water host RSS for embedding cache build"
+  }
+}
