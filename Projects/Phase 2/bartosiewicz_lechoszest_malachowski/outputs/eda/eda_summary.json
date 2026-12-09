@@ -1,0 +1,539 @@
+{
+  "malint": {
+    "total_rows": 1600,
+    "disinformation": 584,
+    "credible": 1016,
+    "disinformation_pct": 36.5,
+    "missing_values_total": 2,
+    "overall_lengths": {
+      "count": 1600,
+      "words_mean": 1166.8,
+      "words_std": 1724.2,
+      "words_min": 54,
+      "words_p25": 510,
+      "words_median": 746.0,
+      "words_p75": 1062,
+      "words_p95": 2602,
+      "words_max": 10937,
+      "gt_380_words_pct": 90.38,
+      "gt_512_words_pct": 74.75,
+      "chars_mean": 7337.0,
+      "chars_median": 4750.0
+    },
+    "splits": {
+      "train": {
+        "rows": 770,
+        "disinformation": 306,
+        "credible": 464,
+        "disinformation_pct": 39.74,
+        "post_2024_pct": 15.19,
+        "unique_domains": 45,
+        "lorem_ipsum_rows": 7,
+        "exact_dup_texts_within": 0,
+        "lengths_all": {
+          "count": 770,
+          "words_mean": 1016.7,
+          "words_std": 1322.8,
+          "words_min": 54,
+          "words_p25": 507,
+          "words_median": 736.5,
+          "words_p75": 1027,
+          "words_p95": 2115,
+          "words_max": 10937,
+          "gt_380_words_pct": 89.48,
+          "gt_512_words_pct": 74.03,
+          "chars_mean": 6368.4,
+          "chars_median": 4600.0
+        },
+        "lengths_disinformation": {
+          "count": 306,
+          "words_mean": 1000.9,
+          "words_std": 938.5,
+          "words_min": 87,
+          "words_p25": 493,
+          "words_median": 764.5,
+          "words_p75": 1056,
+          "words_p95": 2413,
+          "words_max": 7103,
+          "gt_380_words_pct": 88.89,
+          "gt_512_words_pct": 73.53,
+          "chars_mean": 6234.7,
+          "chars_median": 4852.5
+        },
+        "lengths_credible": {
+          "count": 464,
+          "words_mean": 1027.1,
+          "words_std": 1525.0,
+          "words_min": 54,
+          "words_p25": 509,
+          "words_median": 720.0,
+          "words_p75": 1017,
+          "words_p95": 1785,
+          "words_max": 10937,
+          "gt_380_words_pct": 89.87,
+          "gt_512_words_pct": 74.35,
+          "chars_mean": 6456.5,
+          "chars_median": 4503.0
+        },
+        "intent_counts": {
+          "UCPI": 175,
+          "UIOA": 124,
+          "PSSA": 121,
+          "CPV": 102,
+          "PASV": 78
+        }
+      },
+      "validation": {
+        "rows": 330,
+        "disinformation": 127,
+        "credible": 203,
+        "disinformation_pct": 38.48,
+        "post_2024_pct": 15.45,
+        "unique_domains": 37,
+        "lorem_ipsum_rows": 1,
+        "exact_dup_texts_within": 0,
+        "lengths_all": {
+          "count": 330,
+          "words_mean": 1050.9,
+          "words_std": 1360.8,
+          "words_min": 85,
+          "words_p25": 511,
+          "words_median": 758.5,
+          "words_p75": 1049,
+          "words_p95": 2270,
+          "words_max": 10818,
+          "gt_380_words_pct": 89.09,
+          "gt_512_words_pct": 74.85,
+          "chars_mean": 6592.6,
+          "chars_median": 4795.0
+        },
+        "lengths_disinformation": {
+          "count": 127,
+          "words_mean": 1056.3,
+          "words_std": 1219.2,
+          "words_min": 205,
+          "words_p25": 506,
+          "words_median": 752.0,
+          "words_p75": 1048,
+          "words_p95": 2602,
+          "words_max": 10818,
+          "gt_380_words_pct": 88.19,
+          "gt_512_words_pct": 74.8,
+          "chars_mean": 6609.5,
+          "chars_median": 4830.0
+        },
+        "lengths_credible": {
+          "count": 203,
+          "words_mean": 1047.5,
+          "words_std": 1445.2,
+          "words_min": 85,
+          "words_p25": 511,
+          "words_median": 760.0,
+          "words_p75": 1049,
+          "words_p95": 1778,
+          "words_max": 10034,
+          "gt_380_words_pct": 89.66,
+          "gt_512_words_pct": 74.88,
+          "chars_mean": 6582.0,
+          "chars_median": 4757.0
+        },
+        "intent_counts": {
+          "UCPI": 63,
+          "UIOA": 55,
+          "PSSA": 48,
+          "CPV": 45,
+          "PASV": 30
+        }
+      },
+      "test": {
+        "rows": 500,
+        "disinformation": 151,
+        "credible": 349,
+        "disinformation_pct": 30.2,
+        "post_2024_pct": 100.0,
+        "unique_domains": 39,
+        "lorem_ipsum_rows": 0,
+        "exact_dup_texts_within": 0,
+        "lengths_all": {
+          "count": 500,
+          "words_mean": 1474.4,
+          "words_std": 2338.9,
+          "words_min": 75,
+          "words_p25": 517,
+          "words_median": 755.5,
+          "words_p75": 1131,
+          "words_p95": 9655,
+          "words_max": 10397,
+          "gt_380_words_pct": 92.6,
+          "gt_512_words_pct": 75.8,
+          "chars_mean": 9320.1,
+          "chars_median": 4894.0
+        },
+        "lengths_disinformation": {
+          "count": 151,
+          "words_mean": 904.8,
+          "words_std": 574.7,
+          "words_min": 165,
+          "words_p25": 652,
+          "words_median": 741.0,
+          "words_p75": 945,
+          "words_p95": 2020,
+          "words_max": 3996,
+          "gt_380_words_pct": 91.39,
+          "gt_512_words_pct": 82.12,
+          "chars_mean": 5702.6,
+          "chars_median": 4736.0
+        },
+        "lengths_credible": {
+          "count": 349,
+          "words_mean": 1720.8,
+          "words_std": 2738.7,
+          "words_min": 75,
+          "words_p25": 503,
+          "words_median": 778.0,
+          "words_p75": 1199,
+          "words_p95": 9777,
+          "words_max": 10397,
+          "gt_380_words_pct": 93.12,
+          "gt_512_words_pct": 73.07,
+          "chars_mean": 10885.3,
+          "chars_median": 5042.0
+        },
+        "intent_counts": {
+          "UCPI": 83,
+          "UIOA": 55,
+          "PSSA": 53,
+          "CPV": 50,
+          "PASV": 46
+        }
+      }
+    },
+    "cross_split_exact_text_overlap": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    },
+    "domain_overlap": {
+      "total_unique_domains": 47,
+      "train_domains": 45,
+      "test_domains": 39,
+      "test_domains_seen_in_train": 38,
+      "test_articles_from_train_domains": 499,
+      "test_articles_from_train_domains_pct": 99.8
+    },
+    "near_duplicates_4gram_jaccard": {
+      "candidate_pairs_checked": 102339,
+      "jaccard_ge_0_80_pairs": 288,
+      "jaccard_ge_0_80_cross_split": 135,
+      "jaccard_ge_0_50_pairs": 332,
+      "jaccard_ge_0_50_cross_split": 153,
+      "jaccard_ge_0_50_label_conflicts": 7
+    }
+  },
+  "multidis": {
+    "available": true,
+    "evaluated_test_rows": 499,
+    "disinformation_fake": 130,
+    "credible_real": 369,
+    "disinformation_pct": 26.05,
+    "exact_dup_texts_within_test": 0,
+    "exact_full_content_overlap_with_malint": 0,
+    "exact_body_text_overlap_with_malint_all": 264,
+    "exact_body_text_overlap_with_malint_train": 132,
+    "lengths_test_499": {
+      "count": 499,
+      "words_mean": 855.1,
+      "words_std": 631.3,
+      "words_min": 39,
+      "words_p25": 527,
+      "words_median": 735.0,
+      "words_p75": 964,
+      "words_p95": 1788,
+      "words_max": 7088,
+      "gt_380_words_pct": 88.98,
+      "gt_512_words_pct": 78.16,
+      "chars_mean": 5344.9,
+      "chars_median": 4671.0
+    },
+    "metadata_reconciliation": {
+      "full_metadata_rows": 5809,
+      "approach_3_unique_articles": 1922,
+      "approach_3_label_counts": {
+        "CREDIBLE_INFORMATION": 1256,
+        "DISINFORMATION": 630,
+        "HARD_TO_SAY": 18,
+        "INCONSISTENT_WITH_THE_TOPIC": 18
+      },
+      "url_overlap_with_malint_all_1922": 1171,
+      "test_499_overlap_by_malint_split": {
+        "train": {
+          "url_overlap": 138,
+          "body_text_overlap": 132,
+          "union_overlap": 138
+        },
+        "validation": {
+          "url_overlap": 68,
+          "body_text_overlap": 65,
+          "union_overlap": 69
+        },
+        "test": {
+          "url_overlap": 79,
+          "body_text_overlap": 68,
+          "union_overlap": 79
+        }
+      },
+      "test_499_total_overlapping_malint": 285,
+      "test_499_clean_disjoint_rows": 214,
+      "test_499_clean_disjoint_fake": 60,
+      "test_499_clean_disjoint_real": 154,
+      "test_499_unique_domains": 38,
+      "test_499_domains_in_malint_train": 37,
+      "clean_214_unique_domains": 32,
+      "clean_214_domains_in_malint_train": 31
+    }
+  },
+  "mipd": {
+    "available": true,
+    "total_rows": 15356,
+    "disinformation": 4997,
+    "credible": 10359,
+    "disinformation_pct": 32.54,
+    "overall_lengths": {
+      "count": 15356,
+      "words_mean": 766.5,
+      "words_std": 909.4,
+      "words_min": 19,
+      "words_p25": 347,
+      "words_median": 544.0,
+      "words_p75": 907,
+      "words_p95": 1924,
+      "words_max": 25018,
+      "gt_380_words_pct": 70.15,
+      "gt_512_words_pct": 53.05,
+      "chars_mean": 5484.7,
+      "chars_median": 3917.0
+    },
+    "splits": {
+      "train": {
+        "rows": 10749,
+        "disinformation": 3502,
+        "credible": 7247,
+        "disinformation_pct": 32.58,
+        "empty_texts": 0,
+        "exact_dup_texts_within": 0,
+        "lengths": {
+          "count": 10749,
+          "words_mean": 764.5,
+          "words_std": 911.4,
+          "words_min": 19,
+          "words_p25": 347,
+          "words_median": 544.0,
+          "words_p75": 906,
+          "words_p95": 1923,
+          "words_max": 25018,
+          "gt_380_words_pct": 70.19,
+          "gt_512_words_pct": 53.16,
+          "chars_mean": 5470.3,
+          "chars_median": 3921.0
+        }
+      },
+      "validation": {
+        "rows": 3086,
+        "disinformation": 1005,
+        "credible": 2081,
+        "disinformation_pct": 32.57,
+        "empty_texts": 0,
+        "exact_dup_texts_within": 0,
+        "lengths": {
+          "count": 3086,
+          "words_mean": 776.5,
+          "words_std": 950.5,
+          "words_min": 48,
+          "words_p25": 348,
+          "words_median": 554.5,
+          "words_p75": 921,
+          "words_p95": 1911,
+          "words_max": 17884,
+          "gt_380_words_pct": 70.25,
+          "gt_512_words_pct": 53.56,
+          "chars_mean": 5563.9,
+          "chars_median": 3958.0
+        }
+      },
+      "test": {
+        "rows": 1521,
+        "disinformation": 490,
+        "credible": 1031,
+        "disinformation_pct": 32.22,
+        "empty_texts": 0,
+        "exact_dup_texts_within": 0,
+        "lengths": {
+          "count": 1521,
+          "words_mean": 760.5,
+          "words_std": 803.6,
+          "words_min": 53,
+          "words_p25": 346,
+          "words_median": 526.0,
+          "words_p75": 899,
+          "words_p95": 2004,
+          "words_max": 10956,
+          "gt_380_words_pct": 69.69,
+          "gt_512_words_pct": 51.22,
+          "chars_mean": 5426.2,
+          "chars_median": 3756.0
+        }
+      }
+    },
+    "cross_split_exact_text_overlap": {
+      "train__validation": 0,
+      "train__test": 0,
+      "validation__test": 0
+    }
+  },
+  "poc_lexical_and_threshold_diagnostics": {
+    "top_disinformation_weights": [
+      {
+        "feature": "you",
+        "weight": 1.1455
+      },
+      {
+        "feature": "your",
+        "weight": 1.0496
+      },
+      {
+        "feature": "com",
+        "weight": 0.9139
+      },
+      {
+        "feature": "news",
+        "weight": 0.7777
+      },
+      {
+        "feature": "straight",
+        "weight": 0.7468
+      },
+      {
+        "feature": "any time",
+        "weight": 0.7325
+      },
+      {
+        "feature": "terms",
+        "weight": 0.7276
+      },
+      {
+        "feature": "by subscribing",
+        "weight": 0.7228
+      },
+      {
+        "feature": "unfiltered",
+        "weight": 0.7228
+      },
+      {
+        "feature": "unfiltered news",
+        "weight": 0.7228
+      },
+      {
+        "feature": "our terms",
+        "weight": 0.7228
+      },
+      {
+        "feature": "can unsubscribe",
+        "weight": 0.7228
+      }
+    ],
+    "top_credible_weights": [
+      {
+        "feature": "said",
+        "weight": -0.8633
+      },
+      {
+        "feature": "ap",
+        "weight": -0.8033
+      },
+      {
+        "feature": "photo",
+        "weight": -0.5741
+      },
+      {
+        "feature": "parliament",
+        "weight": -0.5228
+      },
+      {
+        "feature": "ap photo",
+        "weight": -0.5132
+      },
+      {
+        "feature": "eu",
+        "weight": -0.4803
+      },
+      {
+        "feature": "lgbtq",
+        "weight": -0.4772
+      },
+      {
+        "feature": "wednesday",
+        "weight": -0.4724
+      },
+      {
+        "feature": "countries",
+        "weight": -0.4675
+      },
+      {
+        "feature": "election",
+        "weight": -0.4489
+      },
+      {
+        "feature": "social media",
+        "weight": -0.4446
+      },
+      {
+        "feature": "access",
+        "weight": -0.4425
+      }
+    ],
+    "threshold_sensitivity": [
+      {
+        "threshold": 0.35,
+        "val_pos_f1": 0.7837,
+        "test_pos_f1": 0.7395,
+        "test_precision": 0.5913,
+        "test_recall": 0.9868
+      },
+      {
+        "threshold": 0.4,
+        "val_pos_f1": 0.8432,
+        "test_pos_f1": 0.8522,
+        "test_precision": 0.7577,
+        "test_recall": 0.9735
+      },
+      {
+        "threshold": 0.45,
+        "val_pos_f1": 0.8755,
+        "test_pos_f1": 0.9103,
+        "test_precision": 0.882,
+        "test_recall": 0.9404
+      },
+      {
+        "threshold": 0.5,
+        "val_pos_f1": 0.8816,
+        "test_pos_f1": 0.8651,
+        "test_precision": 0.9058,
+        "test_recall": 0.8278
+      },
+      {
+        "threshold": 0.55,
+        "val_pos_f1": 0.8326,
+        "test_pos_f1": 0.8333,
+        "test_precision": 0.92,
+        "test_recall": 0.7616
+      },
+      {
+        "threshold": 0.6,
+        "val_pos_f1": 0.7671,
+        "test_pos_f1": 0.797,
+        "test_precision": 0.9217,
+        "test_recall": 0.702
+      }
+    ]
+  }
+}

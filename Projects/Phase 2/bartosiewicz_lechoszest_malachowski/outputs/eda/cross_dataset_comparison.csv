@@ -1,0 +1,4 @@
+dataset,language,evaluated_rows,disinformation_pct,median_words,iqr_words,gt_380_words_pct
+MALINT,English,1600,36.5,746.0,510-1062,90.38
+MultiDis (test.csv),English,499,26.05,735.0,527-964,88.98
+MIPD,Polish,15356,32.54,544.0,347-907,70.15

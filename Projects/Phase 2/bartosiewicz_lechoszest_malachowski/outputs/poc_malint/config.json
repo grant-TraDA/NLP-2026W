@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "max_features": 50000,
+  "min_df": 2,
+  "max_df": 0.95,
+  "ngram_min": 1,
+  "ngram_max": 2,
+  "sublinear_tf": true,
+  "logistic_c": 1.0,
+  "class_weight": "balanced",
+  "solver": "liblinear",
+  "max_iter": 2000,
+  "decision_threshold": 0.5
+}

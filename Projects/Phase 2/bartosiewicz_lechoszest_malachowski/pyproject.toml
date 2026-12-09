@@ -1,0 +1,15 @@
+[project]
+name = "dd-nlp"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "joblib==1.6.0",
+    "matplotlib>=3.9,<4.0",
+    "nbformat>=5.10,<6.0",
+    "numpy==1.26.4",
+    "pandas==2.3.3",
+    "psutil==5.9.1",
+    "scikit-learn==1.5.2",
+    "torch>=2.4,<3.0",
+    "transformers>=4.46,<5.0",
+]
